@@ -36,6 +36,13 @@ object frmOptions: TfrmOptions
         Height = 13
         Caption = 'Recent projects kept:'
       end
+      object lblStartPage: TLabel
+        Left = 12
+        Top = 88
+        Width = 55
+        Height = 13
+        Caption = 'Start page:'
+      end
       object chkOpenLast: TCheckBox
         Left = 12
         Top = 16
@@ -61,6 +68,18 @@ object frmOptions: TfrmOptions
         Max = 20
         Position = 10
         TabOrder = 2
+      end
+      object cbStartPage: TComboBox
+        Left = 140
+        Top = 84
+        Width = 200
+        Height = 21
+        Style = csDropDownList
+        ItemHeight = 13
+        TabOrder = 3
+        Items.Strings = (
+          'A stripe at the left'
+          'A band across the top')
       end
     end
     object tsConnection: TTabSheet

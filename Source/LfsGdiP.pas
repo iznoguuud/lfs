@@ -277,7 +277,6 @@ begin
   Result := (Cardinal(Round(Opacity * 255)) shl 24) or ((RGB and $FF) shl 16) or (RGB and $FF00) or ((RGB shr 16) and $FF);
 end;
 
-// Font of the family, or nil
 function LfsGPRoundRect(X, Y, Width, Height, Radius: Single): GpPath;
 var
   D: Single;
@@ -291,6 +290,7 @@ begin
   GdipClosePathFigure(Result);
 end;
 
+// Font of the family, or nil
 function CreateFontOf(Family: GpFontFamily; Size: Single; Style: Integer): GpFont;
 begin
   if GdipCreateFont(Family, Size, Style, UnitPoint, Result) <> Ok then

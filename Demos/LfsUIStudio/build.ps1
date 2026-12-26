@@ -3,7 +3,7 @@
 #   1. LfsUIVersion.rc compiled with brcc32 into LfsUIStudioVersion.res, LfsUIRunnerVersion.res (-dRUNNER) and
 #      LfsUIRunnerConVersion.res (-dRUNNERCON), each linked by its program;
 #      and the checks of a project, Source\LfsUILint.js, into LfsUILint.res beside them;
-#      and the logo of the studio's start page, LfsUIStudioStart.bmp, into LfsUIStudioStart.res;
+#      and the logos of the studio's start page (LfsUIStudioStart.rc) into LfsUIStudioStart.res;
 #   2. LfsUIStudio.exe, LfsUIRunner.exe and LfsUIRunnerCon.exe built in full (-B; their .cfg: unit path ..\..\Source).
 #   3. LfsJsApi.md copied beside them, as in an installed copy: AGENT.md and the AI
 #      assistant look for it there. With -ApiOnly nothing but this, for build-help.ps1.

@@ -5,8 +5,8 @@ unit LfsUIStudio_frmOptions;
 // list opens and its right margin (Format's width), Format's options (Prettier's: the indent, also the editor's, quotes,
 // semicolons, commas, braces, arrows, keys), whether the project is checked while it is edited, the script debugger
 // (whether an error pauses the script), the AI assistant (one of those installed or a command line), and the start (the
-// last project opened, how many recent projects are kept). OK applies them: the servers and the keys that changed are
-// written to that file then.
+// last project opened, how many recent projects are kept, the start page's look). OK applies them: the servers and the
+// keys that changed are written to that file then.
 
 interface
 
@@ -78,6 +78,8 @@ type
     chkOpenLast: TCheckBox;
     edtRecent: TEdit;
     udRecent: TUpDown;
+    lblStartPage: TLabel;
+    cbStartPage: TComboBox;
     btnOK: TButton;
     btnCancel: TButton;
     FontDialog1: TFontDialog;
@@ -122,7 +124,7 @@ implementation
 
 uses
   StrUtils, Math, TypInfo, LfsTypes, LfsUIStudio_Common, LfsUIStudio_Assistant,
-  LfsUIStudio_frmMain;
+  LfsUIStudio_StartPage, LfsUIStudio_frmMain;
 
 {$R *.dfm}
 
@@ -437,6 +439,7 @@ begin
   chkPauseOnErrors.Checked := frmMain.PauseOnErrors;
   chkOpenLast.Checked := frmMain.OpenLastProject;
   udRecent.Position := frmMain.RecentCount;
+  cbStartPage.ItemIndex := Ord(frmMain.StartPage.Look);
   // Those installed; the first one when none was chosen, or the one chosen is gone
   FOwnCommand := frmMain.OwnAssistantCommand;
   FindAssistants(cbAssistant.Items);
@@ -490,6 +493,7 @@ begin
   frmMain.PauseOnErrors := chkPauseOnErrors.Checked;
   frmMain.OpenLastProject := chkOpenLast.Checked;
   frmMain.RecentCount := udRecent.Position;
+  frmMain.StartPage.Look := TStartPageLook(cbStartPage.ItemIndex);
   KeepOwnCommand;
   frmMain.OwnAssistantCommand := FOwnCommand;
   // No command line is no choice: one installed later is taken

@@ -618,6 +618,8 @@ type
     property AutoCheck: boolean read FAutoCheck write SetAutoCheck;
     // Options: an error stops the script or the test that is debugged
     property PauseOnErrors: boolean read GetPauseOnErrors write SetPauseOnErrors;
+    // Options: its Look
+    property StartPage: TStartPage read FStartPage;
     // Format's options (PrintWidth not used: the editor's RightMargin is the width); the editor indents as they say
     property FormatOptions: TLfsJsFormatOptions read FFormat write SetFormatOptions;
   end;
@@ -928,13 +930,16 @@ end;
 // The page on pnlNoProject: the actions, the help, the examples that are there; the recent projects come by UpdateMRUMenu
 procedure TfrmMain.MakeStartPage;
 const
-  StartImages = 55; // of ImageList1: the actions' images for the page's dark stripe, in their order
+  // Of ImageList1: the actions' images for a dark ground
+  AssistantOnDark = 55;
+  NewOnDark = 56;
+  OpenOnDark = 57;
   ProjectExt = '.lfsproj';
   StartExamples: array[0..3, 0..1] of string = (
     ('sample', 'The place to start'),
-    ('laptimes', 'Records and boards'),
-    ('spotter', 'Gaps, cars alongside'),
-    ('dash', 'Drawn over LFS'));
+    ('laptimes', 'Records and boards for a server'),
+    ('spotter', 'Gaps, and cars alongside'),
+    ('dash', 'A dashboard drawn over LFS'));
 var
   Examples: TStringList;
   Example: string;
@@ -946,9 +951,12 @@ begin
   FStartPage.Images := ImageList1;
   FStartPage.Title := 'Studio';
   FStartPage.Subtitle := 'Build in-game apps for Live for Speed';
-  FStartPage.AddAction(actNewWithAssistant, 'New project with AI', StartImages);
-  FStartPage.AddAction(actNew, 'New project', StartImages + 1);
-  FStartPage.AddAction(actOpen, 'Open project...', StartImages + 2);
+  FStartPage.AddAction(actNewWithAssistant, 'New project with AI', 'Describe your idea: the assistant builds it and tests it',
+    AssistantOnDark, AssistantOnDark);
+  FStartPage.AddAction(actNew, 'New project', 'A small one that works: two menus, a HUD and a test', actNew.ImageIndex,
+    NewOnDark);
+  FStartPage.AddAction(actOpen, 'Open project', 'One of yours, or drop it on this window', actOpen.ImageIndex,
+    OpenOnDark);
   FStartPage.AddLink(actHelp, 'Overview');
   FStartPage.AddLink(actManual, 'Manual');
   FStartPage.AddLink(actJsApiHelp, 'Script API');
@@ -3803,6 +3811,7 @@ begin
       end;
     FormatOptions := Options;
     FOpenLast := Ini.ReadBool(Name, 'OpenLastProject', true);
+    FStartPage.Look := TStartPageLook(EnsureRange(Ini.ReadInteger(Name, 'StartPage', 0), 0, Ord(High(TStartPageLook))));
     FAssistant := Ini.ReadString(Name, 'Assistant', '');
     FAssistantCommand := Ini.ReadString(Name, 'AssistantCommand', '');
     // Which server; how it is reached is in insim.ini, or in the file of insim=<file>
@@ -3855,6 +3864,7 @@ begin
         Ini.WriteString(FormatSection, 'QuoteProps', QuoteProps);
       end;
     Ini.WriteBool(Name, 'OpenLastProject', FOpenLast);
+    Ini.WriteInteger(Name, 'StartPage', Ord(FStartPage.Look));
     Ini.WriteString(Name, LfsInSim1.KeptServerKey('Server'), LfsInSim1.Server);
     Ini.WriteString(Name, 'Assistant', FAssistant);
     // In quotes: reading a value takes a pair around it away, which may be the command's own

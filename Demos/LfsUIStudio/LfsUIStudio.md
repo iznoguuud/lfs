@@ -295,7 +295,7 @@ The example project [teleporter](.projects/teleporter.md) was made from a module
 
 | Page | Sets |
 |---|---|
-| General | Whether the last project opens at start, and how many recent projects are kept |
+| General | Whether the last project opens at start, how many recent projects are kept, and how the start page looks: a dark stripe at the left, or a band across the top |
 | LFS connection | Which server to connect to, and for each where it is, its admin password, how often car positions come, and *Host mode*: when that LFS hosts a server, every player on it sees the project's screens and can use them, not only you. Written to `insim.ini`, below |
 | Editor | The font, when the completion list opens, the right margin (also the width *Format* wraps at), whether the project is checked while you edit, and whether the list of functions over the editor is sorted by name |
 | Formatter | How *Format* lays out the script: indent, quotes, semicolons and more |
