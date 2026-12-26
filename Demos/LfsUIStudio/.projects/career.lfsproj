@@ -1,0 +1,1015 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="h_title" value="Rookie"/>
+  <value name="h_level" value="1"/>
+  <value name="h_xp" value="0"/>
+  <value name="h_need" value="100"/>
+  <value name="h_streak" value="0"/>
+  <value name="h_last" value=""/>
+  <value name="c_name" value=""/>
+  <value name="c_title" value=""/>
+  <value name="c_level" value=""/>
+  <value name="c_progress" value=""/>
+  <value name="c_xp" value=""/>
+  <value name="c_laps" value=""/>
+  <value name="c_clean" value=""/>
+  <value name="c_cleanpct" value=""/>
+  <value name="c_streak" value=""/>
+  <value name="c_beststreak" value=""/>
+  <value name="c_pbs" value=""/>
+  <value name="c_contacts" value=""/>
+  <value name="c_penalties" value=""/>
+  <value name="c_rank" value=""/>
+  <value name="c_besthead" value=""/>
+  <value name="b1c" value=""/>
+  <value name="b1t" value=""/>
+  <value name="b2c" value=""/>
+  <value name="b2t" value=""/>
+  <value name="b3c" value=""/>
+  <value name="b3t" value=""/>
+  <value name="r1p" value=""/>
+  <value name="r1n" value=""/>
+  <value name="r1t" value=""/>
+  <value name="r1l" value=""/>
+  <value name="r1x" value=""/>
+  <value name="r2p" value=""/>
+  <value name="r2n" value=""/>
+  <value name="r2t" value=""/>
+  <value name="r2l" value=""/>
+  <value name="r2x" value=""/>
+  <value name="r3p" value=""/>
+  <value name="r3n" value=""/>
+  <value name="r3t" value=""/>
+  <value name="r3l" value=""/>
+  <value name="r3x" value=""/>
+  <value name="r4p" value=""/>
+  <value name="r4n" value=""/>
+  <value name="r4t" value=""/>
+  <value name="r4l" value=""/>
+  <value name="r4x" value=""/>
+  <value name="r5p" value=""/>
+  <value name="r5n" value=""/>
+  <value name="r5t" value=""/>
+  <value name="r5l" value=""/>
+  <value name="r5x" value=""/>
+  <value name="r6p" value=""/>
+  <value name="r6n" value=""/>
+  <value name="r6t" value=""/>
+  <value name="r6l" value=""/>
+  <value name="r6x" value=""/>
+  <value name="r7p" value=""/>
+  <value name="r7n" value=""/>
+  <value name="r7t" value=""/>
+  <value name="r7l" value=""/>
+  <value name="r7x" value=""/>
+  <value name="r8p" value=""/>
+  <value name="r8n" value=""/>
+  <value name="r8t" value=""/>
+  <value name="r8l" value=""/>
+  <value name="r8x" value=""/>
+  <value name="r9p" value=""/>
+  <value name="r9n" value=""/>
+  <value name="r9t" value=""/>
+  <value name="r9l" value=""/>
+  <value name="r9x" value=""/>
+  <value name="r10p" value=""/>
+  <value name="r10n" value=""/>
+  <value name="r10t" value=""/>
+  <value name="r10l" value=""/>
+  <value name="r10x" value=""/>
+  <value name="k_total" value="0"/>
+  <value name="k_you" value=""/>
+  <value name="x_lap" value="10"/>
+  <value name="x_clean" value="15"/>
+  <value name="x_streak" value="5"/>
+  <value name="x_streakmax" value="50"/>
+  <value name="x_pb" value="25"/>
+  <value name="x_contact" value="20"/>
+  <value name="x_penalty" value="30"/>
+  <value name="x_titles1" value=""/>
+  <value name="x_titles2" value=""/>
+  <screen name="Career" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="20" top="34" width="160" height="142" bstyle="32">
+        <element type="text" id="1" left="24" top="38" width="152" height="14" bstyle="17" text="Career ^8| {c_name}"/>
+        <element type="text" id="2" left="26" top="56" width="50" height="10" bstyle="64" text="Title"/>
+        <element type="text" id="3" left="78" top="56" width="98" height="10" bstyle="64" text="^3{c_title} ^7level {c_level}"/>
+        <element type="text" id="4" left="26" top="66" width="50" height="10" bstyle="64" text="XP"/>
+        <element type="text" id="5" left="78" top="66" width="98" height="10" bstyle="64" text="^7{c_xp} ^8({c_progress})"/>
+        <element type="text" id="6" left="26" top="76" width="50" height="10" bstyle="64" text="Laps"/>
+        <element type="text" id="7" left="78" top="76" width="98" height="10" bstyle="64" text="^7{c_laps}^8, clean ^7{c_clean} ^8({c_cleanpct})"/>
+        <element type="text" id="8" left="26" top="86" width="50" height="10" bstyle="64" text="Streak"/>
+        <element type="text" id="9" left="78" top="86" width="98" height="10" bstyle="64" text="^7{c_streak}^8, best ^7{c_beststreak}"/>
+        <element type="text" id="10" left="26" top="96" width="50" height="10" bstyle="64" text="Records"/>
+        <element type="text" id="11" left="78" top="96" width="98" height="10" bstyle="64" text="^7{c_pbs} ^8personal bests"/>
+        <element type="text" id="12" left="26" top="106" width="50" height="10" bstyle="64" text="Caused"/>
+        <element type="text" id="13" left="78" top="106" width="98" height="10" bstyle="64" text="^7{c_contacts} ^8contacts, ^7{c_penalties} ^8penalties"/>
+        <element type="text" id="14" left="26" top="116" width="50" height="10" bstyle="64" text="Rank"/>
+        <element type="text" id="15" left="78" top="116" width="98" height="10" bstyle="64" text="^7{c_rank}"/>
+        <element type="text" id="16" left="26" top="128" width="150" height="8" bstyle="65" text="{c_besthead}"/>
+        <element type="text" id="17" left="26" top="136" width="30" height="8" bstyle="64" text="^7{b1c}"/>
+        <element type="text" id="18" left="58" top="136" width="40" height="8" bstyle="128" text="{b1t}"/>
+        <element type="text" id="19" left="26" top="144" width="30" height="8" bstyle="64" text="^7{b2c}"/>
+        <element type="text" id="20" left="58" top="144" width="40" height="8" bstyle="128" text="{b2t}"/>
+        <element type="text" id="21" left="26" top="152" width="30" height="8" bstyle="64" text="^7{b3c}"/>
+        <element type="text" id="22" left="58" top="152" width="40" height="8" bstyle="128" text="{b3t}"/>
+        <element type="button" id="23" left="104" top="160" width="36" height="12" bstyle="44" text="Ranks" onclick="ranksClick"/>
+        <element type="button" id="24" left="142" top="160" width="34" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Ranks" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="14" top="30" width="172" height="150" bstyle="32">
+        <element type="text" id="1" left="18" top="34" width="164" height="14" bstyle="17" text="Ranks ^8| top drivers of {k_total} by XP"/>
+        <element type="text" id="2" left="18" top="52" width="10" height="8" bstyle="129" text="#"/>
+        <element type="text" id="3" left="30" top="52" width="62" height="8" bstyle="65" text="Driver"/>
+        <element type="text" id="4" left="94" top="52" width="40" height="8" bstyle="65" text="Title"/>
+        <element type="text" id="5" left="136" top="52" width="14" height="8" bstyle="129" text="Lv"/>
+        <element type="text" id="6" left="152" top="52" width="30" height="8" bstyle="129" text="XP"/>
+        <element type="text" id="10" left="18" top="60" width="10" height="8" bstyle="128" text="{r1p}"/>
+        <element type="text" id="11" left="30" top="60" width="62" height="8" bstyle="64" text="{r1n}"/>
+        <element type="text" id="12" left="94" top="60" width="40" height="8" bstyle="64" text="{r1t}"/>
+        <element type="text" id="13" left="136" top="60" width="14" height="8" bstyle="128" text="{r1l}"/>
+        <element type="text" id="14" left="152" top="60" width="30" height="8" bstyle="128" text="{r1x}"/>
+        <element type="text" id="15" left="18" top="68" width="10" height="8" bstyle="128" text="{r2p}"/>
+        <element type="text" id="16" left="30" top="68" width="62" height="8" bstyle="64" text="{r2n}"/>
+        <element type="text" id="17" left="94" top="68" width="40" height="8" bstyle="64" text="{r2t}"/>
+        <element type="text" id="18" left="136" top="68" width="14" height="8" bstyle="128" text="{r2l}"/>
+        <element type="text" id="19" left="152" top="68" width="30" height="8" bstyle="128" text="{r2x}"/>
+        <element type="text" id="20" left="18" top="76" width="10" height="8" bstyle="128" text="{r3p}"/>
+        <element type="text" id="21" left="30" top="76" width="62" height="8" bstyle="64" text="{r3n}"/>
+        <element type="text" id="22" left="94" top="76" width="40" height="8" bstyle="64" text="{r3t}"/>
+        <element type="text" id="23" left="136" top="76" width="14" height="8" bstyle="128" text="{r3l}"/>
+        <element type="text" id="24" left="152" top="76" width="30" height="8" bstyle="128" text="{r3x}"/>
+        <element type="text" id="25" left="18" top="84" width="10" height="8" bstyle="128" text="{r4p}"/>
+        <element type="text" id="26" left="30" top="84" width="62" height="8" bstyle="64" text="{r4n}"/>
+        <element type="text" id="27" left="94" top="84" width="40" height="8" bstyle="64" text="{r4t}"/>
+        <element type="text" id="28" left="136" top="84" width="14" height="8" bstyle="128" text="{r4l}"/>
+        <element type="text" id="29" left="152" top="84" width="30" height="8" bstyle="128" text="{r4x}"/>
+        <element type="text" id="30" left="18" top="92" width="10" height="8" bstyle="128" text="{r5p}"/>
+        <element type="text" id="31" left="30" top="92" width="62" height="8" bstyle="64" text="{r5n}"/>
+        <element type="text" id="32" left="94" top="92" width="40" height="8" bstyle="64" text="{r5t}"/>
+        <element type="text" id="33" left="136" top="92" width="14" height="8" bstyle="128" text="{r5l}"/>
+        <element type="text" id="34" left="152" top="92" width="30" height="8" bstyle="128" text="{r5x}"/>
+        <element type="text" id="35" left="18" top="100" width="10" height="8" bstyle="128" text="{r6p}"/>
+        <element type="text" id="36" left="30" top="100" width="62" height="8" bstyle="64" text="{r6n}"/>
+        <element type="text" id="37" left="94" top="100" width="40" height="8" bstyle="64" text="{r6t}"/>
+        <element type="text" id="38" left="136" top="100" width="14" height="8" bstyle="128" text="{r6l}"/>
+        <element type="text" id="39" left="152" top="100" width="30" height="8" bstyle="128" text="{r6x}"/>
+        <element type="text" id="40" left="18" top="108" width="10" height="8" bstyle="128" text="{r7p}"/>
+        <element type="text" id="41" left="30" top="108" width="62" height="8" bstyle="64" text="{r7n}"/>
+        <element type="text" id="42" left="94" top="108" width="40" height="8" bstyle="64" text="{r7t}"/>
+        <element type="text" id="43" left="136" top="108" width="14" height="8" bstyle="128" text="{r7l}"/>
+        <element type="text" id="44" left="152" top="108" width="30" height="8" bstyle="128" text="{r7x}"/>
+        <element type="text" id="45" left="18" top="116" width="10" height="8" bstyle="128" text="{r8p}"/>
+        <element type="text" id="46" left="30" top="116" width="62" height="8" bstyle="64" text="{r8n}"/>
+        <element type="text" id="47" left="94" top="116" width="40" height="8" bstyle="64" text="{r8t}"/>
+        <element type="text" id="48" left="136" top="116" width="14" height="8" bstyle="128" text="{r8l}"/>
+        <element type="text" id="49" left="152" top="116" width="30" height="8" bstyle="128" text="{r8x}"/>
+        <element type="text" id="50" left="18" top="124" width="10" height="8" bstyle="128" text="{r9p}"/>
+        <element type="text" id="51" left="30" top="124" width="62" height="8" bstyle="64" text="{r9n}"/>
+        <element type="text" id="52" left="94" top="124" width="40" height="8" bstyle="64" text="{r9t}"/>
+        <element type="text" id="53" left="136" top="124" width="14" height="8" bstyle="128" text="{r9l}"/>
+        <element type="text" id="54" left="152" top="124" width="30" height="8" bstyle="128" text="{r9x}"/>
+        <element type="text" id="55" left="18" top="132" width="10" height="8" bstyle="128" text="{r10p}"/>
+        <element type="text" id="56" left="30" top="132" width="62" height="8" bstyle="64" text="{r10n}"/>
+        <element type="text" id="57" left="94" top="132" width="40" height="8" bstyle="64" text="{r10t}"/>
+        <element type="text" id="58" left="136" top="132" width="14" height="8" bstyle="128" text="{r10l}"/>
+        <element type="text" id="59" left="152" top="132" width="30" height="8" bstyle="128" text="{r10x}"/>
+        <element type="text" id="60" left="18" top="144" width="164" height="10" bstyle="64" text="{k_you}"/>
+        <element type="button" id="61" left="108" top="162" width="36" height="12" bstyle="44" text="Career" onclick="careerClick"/>
+        <element type="button" id="62" left="146" top="162" width="36" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Help" kind="menu" command="help">
+    <ui>
+      <element type="panel" id="0" left="20" top="34" width="160" height="142" bstyle="32">
+        <element type="text" id="1" left="24" top="38" width="152" height="14" bstyle="17" text="Career ^8| how XP works"/>
+        <element type="text" id="2" left="26" top="54" width="150" height="8" bstyle="64" text="Every lap you finish: ^7+{x_lap} XP"/>
+        <element type="text" id="3" left="26" top="63" width="150" height="8" bstyle="64" text="A clean lap: ^7+{x_clean} XP^8, and ^7+{x_streak} ^8for each clean lap"/>
+        <element type="text" id="4" left="26" top="72" width="150" height="8" bstyle="64" text="in a row before it (up to ^7+{x_streakmax}^8)"/>
+        <element type="text" id="5" left="26" top="81" width="150" height="8" bstyle="64" text="Beating your best clean lap in that car here: ^7+{x_pb} XP"/>
+        <element type="text" id="6" left="26" top="90" width="150" height="8" bstyle="64" text="A contact you caused: ^1-{x_contact} XP^8; a penalty: ^1-{x_penalty} XP"/>
+        <element type="text" id="7" left="26" top="99" width="150" height="8" bstyle="64" text="A contact, object hit, reset, penalty or hotlap"/>
+        <element type="text" id="8" left="26" top="108" width="150" height="8" bstyle="64" text="violation spoils the lap and ends the streak."/>
+        <element type="text" id="9" left="26" top="117" width="150" height="8" bstyle="64" text="XP never takes you below the level reached. Titles:"/>
+        <element type="text" id="10" left="26" top="126" width="150" height="8" bstyle="64" text="^7{x_titles1}"/>
+        <element type="text" id="11" left="26" top="135" width="150" height="8" bstyle="64" text="^7{x_titles2}"/>
+        <element type="text" id="12" left="26" top="144" width="150" height="8" bstyle="64" text="^7/i career  /i ranks  /i help  /i hud ^8(or ^7!career^8...)"/>
+        <element type="button" id="13" left="142" top="160" width="34" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Hud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="40" top="0" width="100" height="8" bstyle="32" text="^3{h_title} ^7Lv {h_level} ^8| ^7{h_xp}^8/{h_need} XP"/>
+      <element type="text" id="201" left="40" top="8" width="100" height="8" bstyle="32" text="Streak ^7{h_streak}^8 {h_last}"/>
+      <element type="button" id="202" left="141" top="0" width="24" height="8" bstyle="43" text="Career" onclick="careerClick"/>
+      <element type="button" id="203" left="141" top="8" width="24" height="8" bstyle="43" text="Ranks" onclick="ranksClick"/>
+      <element type="button" id="204" left="166" top="0" width="18" height="8" bstyle="43" text="Help" onclick="goto:Help"/>
+      <element type="button" id="205" left="166" top="8" width="18" height="8" bstyle="43" text="Hide" onclick="hudClick"/>
+    </ui>
+  </screen>
+  <script><![CDATA[// Driver careers: XP from laps, levels and titles, personal bests per car and track, ranks.
+// Careers are kept in the project's database, keyed by LFS user name (reachable connections)
+// or by player name (other computers' drivers).
+
+// ---- Settings
+const LAP_XP = 10; // setting: XP for every lap completed [0 to 1000]
+const CLEAN_XP = 15; // setting: XP added for a clean lap [0 to 1000]
+const STREAK_XP = 5; // setting: XP added for each clean lap in a row before this one [0 to 1000]
+const STREAK_MAX_XP = 50; // setting: XP the streak bonus can reach [0 to 10000]
+const PB_XP = 25; // setting: XP for a clean lap that beats the driver's best [0 to 1000]
+const CONTACT_XP = 20; // setting: XP lost for a contact the driver caused [0 to 1000]
+const PENALTY_XP = 30; // setting: XP lost for a penalty [0 to 1000]
+const BLAME_SHARE = 0.7; // part of both approach speeds that makes a car the cause of a contact
+const MIN_BLAME_SPEED = 2; // m/s: closing speed below which nobody is blamed (the lap is still spoiled)
+const REPEAT_TIME = 3000; // ms: the same pair touching again within this is one contact
+const LEVEL_BASE = 100; // XP: from level 1 to level 2
+const LEVEL_STEP = 50; // XP: added to the span of each next level
+const MAX_LEVEL = 50; // the last level
+const TITLES = [
+  [1, "Rookie"],
+  [3, "Novice"],
+  [6, "Amateur"],
+  [10, "Club racer"],
+  [15, "Semi-pro"],
+  [20, "Pro"],
+  [26, "Expert"],
+  [33, "Master"],
+  [41, "Champion"],
+  [50, "Legend"],
+]; // [from level, title]
+const RANK_ROWS = 10; // rows of the Ranks menu
+const BEST_ROWS = 3; // rows of best laps in the Career menu
+const TELL_LAPS = true; // setting: A message with each lap's XP
+
+const RED = "^1",
+  GREEN = "^2",
+  YELLOW = "^3",
+  WHITE = "^7",
+  OWN = "^8";
+const PENALTIES = [1, 3, 5, 6]; // newPenalty values that are a penalty given (2, 4: served)
+const PENALTY_NAMES = ["", "drive-through", "", "stop-go", "", "30 s added", "45 s added"];
+const REASONS = ["", "admin", "wrong way", "false start", "speeding", "stop too short", "stop too late"];
+const VIOLATIONS = {
+  ground: "off track",
+  wall: "wall",
+  speeding: "pit lane speeding",
+  outOfBounds: "out of bounds",
+};
+
+// ---- State
+const sessions = {}; // by ucid: { key } (the career the connection's HUD shows)
+const cars = {}; // by plid: { key, name, ucid, car, partial, spoiled, why }
+const careers = {}; // by key: the careers read or written this run
+const lastTime = {}; // repeated(): last time of each key
+let ranksDirty = true; // the Ranks values need building again
+
+// ---- Database
+const SQL = {
+  setup: `CREATE TABLE IF NOT EXISTS careers (driver TEXT PRIMARY KEY, name TEXT NOT NULL,
+            xp INTEGER NOT NULL, laps INTEGER NOT NULL, clean INTEGER NOT NULL, streak INTEGER NOT NULL,
+            best_streak INTEGER NOT NULL, pbs INTEGER NOT NULL, contacts INTEGER NOT NULL,
+            penalties INTEGER NOT NULL, updated TEXT);
+          CREATE INDEX IF NOT EXISTS careers_xp ON careers (xp);
+          CREATE TABLE IF NOT EXISTS bests (driver TEXT NOT NULL, track TEXT NOT NULL, car TEXT NOT NULL,
+            ms INTEGER NOT NULL, PRIMARY KEY (driver, track, car));`,
+  career: "SELECT * FROM careers WHERE driver = ?",
+  save: `INSERT OR REPLACE INTO careers (driver, name, xp, laps, clean, streak, best_streak, pbs, contacts,
+           penalties, updated) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+  best: "SELECT ms FROM bests WHERE driver = ? AND track = ? AND car = ?",
+  setBest: "INSERT OR REPLACE INTO bests (driver, track, car, ms) VALUES (?, ?, ?, ?)",
+  bestsHere: "SELECT car, ms FROM bests WHERE driver = ? AND track = ? ORDER BY ms LIMIT " + BEST_ROWS,
+  top: "SELECT name, xp FROM careers ORDER BY xp DESC, name LIMIT " + RANK_ROWS,
+  count: "SELECT COUNT(*) AS n FROM careers",
+  above: "SELECT COUNT(*) AS n FROM careers WHERE xp > ?",
+};
+const FIELDS = ["xp", "laps", "clean", "streak", "best_streak", "pbs", "contacts", "penalties"];
+
+try {
+  dbExec(SQL.setup);
+} catch (e) {
+  log("Database: " + e.message);
+}
+
+// A career from the cache, else the database, else a new one (written on its first change).
+function blankCareer(key, name) {
+  const c = { driver: key, name, stored: false };
+  for (const f of FIELDS) c[f] = 0;
+  return c;
+}
+function careerOf(key, name) {
+  let c = careers[key];
+  if (!c) {
+    c = blankCareer(key, name || key.substring(2));
+    try {
+      const rows = dbQuery(SQL.career, key);
+      if (rows.length) {
+        c.name = rows[0].name;
+        c.stored = true;
+        for (const f of FIELDS) c[f] = Number(rows[0][f]) || 0;
+      }
+    } catch (e) {
+      log("Career " + key + ": " + e.message);
+    }
+    careers[key] = c;
+  }
+  if (name) c.name = name;
+  return c;
+}
+
+function saveCareer(c) {
+  try {
+    dbExec(
+      SQL.save,
+      c.driver,
+      c.name,
+      c.xp,
+      c.laps,
+      c.clean,
+      c.streak,
+      c.best_streak,
+      c.pbs,
+      c.contacts,
+      c.penalties,
+      formatDateTime("yyyy-mm-dd hh:nn:ss"),
+    );
+    c.stored = true;
+  } catch (e) {
+    log("Saving " + c.driver + ": " + e.message);
+  }
+  ranksDirty = true;
+  refreshDriver(c.driver);
+}
+
+// ---- Levels and titles
+// Total XP at which a level starts: each level's span is LEVEL_STEP more than the one before.
+function levelStart(level) {
+  const n = level - 1;
+  return n * LEVEL_BASE + (LEVEL_STEP * n * (n - 1)) / 2;
+}
+function levelOf(xp) {
+  let level = 1;
+  while (level < MAX_LEVEL && xp >= levelStart(level + 1)) level++;
+  return level;
+}
+function titleOf(level) {
+  let title = TITLES[0][1];
+  for (const [from, name] of TITLES) if (level >= from) title = name;
+  return title;
+}
+
+// Adds XP (negative: takes it), never below the start of the level reached; tells a level-up.
+// Returns the change made.
+function addXp(c, delta, ucid) {
+  const before = levelOf(c.xp),
+    xpBefore = c.xp;
+  c.xp = Math.max(levelStart(before), c.xp + delta);
+  const after = levelOf(c.xp);
+  if (after > before) {
+    const title = titleOf(after),
+      newTitle = title !== titleOf(before);
+    tell(ucid, YELLOW + "Level up! " + WHITE + "You are level " + after + (newTitle ? ": " + YELLOW + title : ""));
+    log(c.name + "^7 reached level " + after + (newTitle ? " (" + title + ")" : ""));
+  }
+  return c.xp - xpBefore;
+}
+
+// ---- Helpers
+function tell(ucid, text) {
+  if (ucid >= 0) sendMessage(ucid, text);
+}
+function repeated(key) {
+  const now = Date.now(),
+    again = lastTime[key] !== undefined && now - lastTime[key] < REPEAT_TIME;
+  lastTime[key] = now;
+  return again;
+}
+function setRow(set, prefix, r, columns) {
+  for (const c in columns) set(prefix + r + c, columns[c]);
+}
+function lapText(ms) {
+  return Math.floor(ms / 60000) + ":" + ((ms % 60000) / 1000).toFixed(3).padStart(6, "0");
+}
+function signed(n) {
+  return (n < 0 ? RED + n : n > 0 ? GREEN + "+" + n : WHITE + "0") + " XP";
+}
+
+let ownUser = loadData("user"); // this computer's LFS user name when it was last online
+
+// A connection's LFS user name. In single player LFS gives none, only the player name: then the one kept from the last
+// time online, so that a driver is the same in both; '' for none, and until LFS has sent the names
+function userOf(ucid) {
+  const user = userName(ucid);
+  if (ucid !== 0) return user;
+  if (user && user !== ownUser) {
+    ownUser = user;
+    saveData("user", user);
+  }
+  return playerName(0) ? ownUser : "";
+}
+// A connection's career key: its user name, else its player name; '' until the names are known.
+function sessionKey(ucid) {
+  const user = userOf(ucid),
+    name = playerName(ucid);
+  return user ? "u:" + user.toLowerCase() : name ? "p:" + name : "";
+}
+// A car's career key: its connection's when reachable, else its player name.
+// A connection's AI drivers (a name other than the connection's) have no career.
+function driverKey(ucid, name) {
+  if (ucid < 0) return "p:" + name;
+  return playerName(ucid) === name ? sessionKey(ucid) : "";
+}
+
+// The HUD and an open Career menu of each connection that shows this career.
+function refreshDriver(key) {
+  for (const u in sessions) {
+    const ucid = Number(u);
+    if (sessionKey(ucid) !== key) continue;
+    updateHud(ucid);
+    if (showing(ucid, "Career")) fillCareer(ucid);
+  }
+}
+function setLast(key, text) {
+  for (const u in sessions) if (sessionKey(Number(u)) === key) setValue(Number(u), "h_last", text);
+}
+
+// ---- HUD
+function updateHud(ucid) {
+  const s = sessions[ucid];
+  if (!s) return;
+  s.key = sessionKey(ucid);
+  const c = s.key ? careerOf(s.key, "") : blankCareer("", "");
+  const level = levelOf(c.xp),
+    start = levelStart(level);
+  setValue(ucid, "h_title", titleOf(level));
+  setValue(ucid, "h_level", String(level));
+  setValue(ucid, "h_xp", String(c.xp - start));
+  setValue(ucid, "h_need", level >= MAX_LEVEL ? "max" : String(levelStart(level + 1) - start));
+  setValue(ucid, "h_streak", String(c.streak));
+}
+
+function toggleHud(ucid) {
+  if (showing(ucid, "Hud")) {
+    hide(ucid, "Hud");
+    tell(ucid, WHITE + "Career HUD off: " + YELLOW + "/i hud" + WHITE + " shows it again");
+  } else {
+    updateHud(ucid);
+    show(ucid, "Hud");
+  }
+}
+
+// ---- Menus
+function openCareer(ucid) {
+  fillCareer(ucid);
+  show(ucid, "Career");
+}
+function openRanks(ucid) {
+  if (ranksDirty) fillRanks();
+  fillOwnRank(ucid);
+  show(ucid, "Ranks");
+}
+
+function rankOf(c) {
+  if (!c.stored) return 0;
+  try {
+    return Number(dbQuery(SQL.above, c.xp)[0].n) + 1;
+  } catch (e) {
+    log("Rank: " + e.message);
+    return 0;
+  }
+}
+function driverCount() {
+  try {
+    return Number(dbQuery(SQL.count)[0].n);
+  } catch (e) {
+    log("Count: " + e.message);
+    return 0;
+  }
+}
+
+function fillCareer(ucid) {
+  const key = sessionKey(ucid),
+    c = key ? careerOf(key, "") : blankCareer("", playerName(ucid));
+  const level = levelOf(c.xp),
+    rank = rankOf(c),
+    track = trackName();
+  setValue(ucid, "c_name", c.name + OWN);
+  setValue(ucid, "c_title", titleOf(level));
+  setValue(ucid, "c_level", String(level));
+  setValue(
+    ucid,
+    "c_progress",
+    level >= MAX_LEVEL ? "max level" : levelStart(level + 1) - c.xp + " to level " + (level + 1),
+  );
+  setValue(ucid, "c_xp", String(c.xp));
+  setValue(ucid, "c_laps", String(c.laps));
+  setValue(ucid, "c_clean", String(c.clean));
+  setValue(ucid, "c_cleanpct", c.laps ? Math.round((100 * c.clean) / c.laps) + "%" : "-");
+  setValue(ucid, "c_streak", String(c.streak));
+  setValue(ucid, "c_beststreak", String(c.best_streak));
+  setValue(ucid, "c_pbs", String(c.pbs));
+  setValue(ucid, "c_contacts", String(c.contacts));
+  setValue(ucid, "c_penalties", String(c.penalties));
+  setValue(ucid, "c_rank", rank ? rank + " of " + driverCount() : "not ranked yet");
+  let rows = [];
+  if (track)
+    try {
+      rows = dbQuery(SQL.bestsHere, c.driver, track);
+    } catch (e) {
+      log("Bests: " + e.message);
+    }
+  setValue(ucid, "c_besthead", "Best clean laps on " + (track || "?") + (rows.length ? "" : ": none yet"));
+  for (let r = 1; r <= BEST_ROWS; r++) {
+    const row = rows[r - 1];
+    setRow((n, v) => setValue(ucid, n, v), "b", r, row ? { c: row.car, t: lapText(Number(row.ms)) } : { c: "", t: "" });
+  }
+}
+
+// The top drivers, the same for every connection.
+function fillRanks() {
+  let rows = [];
+  try {
+    rows = dbQuery(SQL.top);
+  } catch (e) {
+    log("Ranks: " + e.message);
+  }
+  for (let r = 1; r <= RANK_ROWS; r++) {
+    const row = rows[r - 1],
+      xp = row ? Number(row.xp) : 0,
+      level = levelOf(xp);
+    setRow(
+      (n, v) => setGlobal(n, v),
+      "r",
+      r,
+      row
+        ? {
+            p: String(r),
+            n: row.name + OWN,
+            t: titleOf(level),
+            l: String(level),
+            x: String(xp),
+          }
+        : { p: "", n: "", t: "", l: "", x: "" },
+    );
+  }
+  setGlobal("k_total", String(driverCount()));
+  ranksDirty = false;
+}
+
+function fillOwnRank(ucid) {
+  const key = sessionKey(ucid),
+    c = key ? careerOf(key, "") : null,
+    rank = c ? rankOf(c) : 0;
+  setValue(
+    ucid,
+    "k_you",
+    rank
+      ? "You: " +
+          WHITE +
+          "#" +
+          rank +
+          OWN +
+          ", " +
+          titleOf(levelOf(c.xp)) +
+          " level " +
+          levelOf(c.xp) +
+          ", " +
+          c.xp +
+          " XP"
+      : "You are not ranked yet: finish a lap",
+  );
+}
+
+// ---- Laps
+function onLap(plid, lapTime, totalTime, lapsDone) {
+  const p = cars[plid];
+  if (!p) return;
+  const partial = p.partial,
+    spoiled = p.spoiled,
+    why = p.why;
+  p.partial = false;
+  p.spoiled = false;
+  p.why = "";
+  if (!p.key) return;
+  const c = careerOf(p.key, p.name);
+  c.laps++;
+  let xp = LAP_XP,
+    note,
+    best = "";
+  if (partial) note = "partly seen";
+  else if (spoiled) note = why;
+  else {
+    xp += CLEAN_XP + Math.min(STREAK_MAX_XP, STREAK_XP * c.streak);
+    c.clean++;
+    c.streak++;
+    c.best_streak = Math.max(c.best_streak, c.streak);
+    note = c.streak > 1 ? "clean, streak " + c.streak : "clean";
+    best = checkBest(p, c, lapTime);
+    if (best) {
+      xp += PB_XP;
+      note += ", best";
+    }
+  }
+  if (TELL_LAPS) tell(p.ucid, signed(xp) + WHITE + " lap " + lapText(lapTime) + ": " + note);
+  if (best) tell(p.ucid, YELLOW + "Personal best! " + WHITE + best);
+  addXp(c, xp, p.ucid);
+  setLast(p.key, signed(xp) + OWN + " " + note);
+  saveCareer(c);
+}
+
+// Keeps a clean lap as the best in that car on this track; gives the message of a beaten best, else ''.
+function checkBest(p, c, lapTime) {
+  const track = trackName();
+  if (!track || lapTime <= 0) return "";
+  try {
+    const rows = dbQuery(SQL.best, p.key, track, p.car),
+      old = rows.length ? Number(rows[0].ms) : 0;
+    if (old && lapTime >= old) return "";
+    dbExec(SQL.setBest, p.key, track, p.car, lapTime);
+    if (!old) return "";
+    c.pbs++;
+    return (
+      lapText(lapTime) + " in " + p.car + " on " + track + ", " + ((old - lapTime) / 1000).toFixed(3) + " s faster"
+    );
+  } catch (e) {
+    log("Best: " + e.message);
+    return "";
+  }
+}
+
+// A contact, object hit, reset, penalty or violation: the lap is no longer clean and the streak ends.
+function spoil(plid, why) {
+  const p = cars[plid];
+  if (!p) return;
+  const first = !p.spoiled;
+  if (first) {
+    p.spoiled = true;
+    p.why = why;
+  }
+  if (!p.key) return;
+  const c = careerOf(p.key, p.name);
+  if (first)
+    tell(
+      p.ucid,
+      RED + "Lap spoiled" + WHITE + " (" + why + ")" + (c.streak > 1 ? ": streak of " + c.streak + " ended" : ""),
+    );
+  if (c.streak) {
+    c.streak = 0;
+    saveCareer(c);
+  }
+}
+
+// Takes XP for something the driver caused.
+function charge(plid, xp, counter, text) {
+  const p = cars[plid];
+  if (!p || !p.key) return;
+  const c = careerOf(p.key, p.name);
+  c[counter]++;
+  const lost = addXp(c, -xp, p.ucid);
+  tell(p.ucid, signed(lost) + WHITE + " " + text);
+  setLast(p.key, signed(lost) + OWN + " " + text);
+  saveCareer(c);
+}
+
+// ---- Race events
+function onPlayerJoin(plid, ucid, name, car, inRace) {
+  const key = driverKey(ucid, name);
+  cars[plid] = {
+    key,
+    name,
+    ucid,
+    car,
+    partial: inRace,
+    spoiled: false,
+    why: "",
+  };
+  if (!key) return;
+  const c = careerOf(key, name);
+  if (c.streak) {
+    c.streak = 0;
+    saveCareer(c);
+  } // a new stint starts a new streak
+  else refreshDriver(key);
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+}
+
+// The lap begun before a start or restart is gone, with what spoiled it; the streak goes on.
+function onRaceStart() {
+  for (const p of Object.values(cars)) {
+    p.partial = false;
+    p.spoiled = false;
+    p.why = "";
+  }
+}
+
+function onContact(plid1, plid2, closingSpeed, approach1, approach2) {
+  if (repeated("c" + Math.min(plid1, plid2) + "-" + Math.max(plid1, plid2))) return;
+  spoil(plid1, "contact");
+  spoil(plid2, "contact");
+  const a1 = Math.max(0, approach1),
+    a2 = Math.max(0, approach2),
+    sum = a1 + a2;
+  if (sum <= 0 || closingSpeed < MIN_BLAME_SPEED) return;
+  const blamed = a1 >= BLAME_SHARE * sum ? plid1 : a2 >= BLAME_SHARE * sum ? plid2 : 0;
+  if (!blamed) return; // shared: nobody loses XP
+  const other = cars[blamed === plid1 ? plid2 : plid1];
+  charge(blamed, CONTACT_XP, "contacts", "contact you caused" + (other ? " with " + other.name + WHITE : ""));
+}
+
+function onPenalty(plid, oldPenalty, newPenalty, reason) {
+  if (newPenalty === oldPenalty || !PENALTIES.includes(newPenalty)) return;
+  spoil(plid, "penalty");
+  charge(
+    plid,
+    PENALTY_XP,
+    "penalties",
+    "penalty: " + PENALTY_NAMES[newPenalty] + (REASONS[reason] ? ", " + REASONS[reason] : ""),
+  );
+}
+
+function onObjectHit(plid) {
+  spoil(plid, "object hit");
+}
+function onCarReset(plid) {
+  spoil(plid, "car reset");
+}
+function onHotlapViolation(plid, kind) {
+  spoil(plid, VIOLATIONS[kind] || kind);
+}
+
+// ---- Connections, commands and buttons
+function onSessionStart(ucid) {
+  sessions[ucid] = { key: "" };
+  updateHud(ucid);
+}
+function onSessionEnd(ucid) {
+  delete sessions[ucid];
+}
+
+function onTimer() {
+  // A connection's user name may come after its session started.
+  for (const u in sessions) if (sessions[u].key !== sessionKey(Number(u))) updateHud(Number(u));
+  if (!ranksDirty) return;
+  fillRanks();
+  for (const u in sessions) {
+    const ucid = Number(u);
+    if (showing(ucid, "Ranks")) fillOwnRank(ucid);
+    if (showing(ucid, "Career")) fillCareer(ucid);
+  }
+}
+
+function onCommand(ucid, name, params) {
+  switch (name.toLowerCase()) {
+    case "career":
+      openCareer(ucid);
+      return true;
+    case "ranks":
+      openRanks(ucid);
+      return true;
+    case "hud":
+      toggleHud(ucid);
+      return true;
+  }
+  return false;
+}
+
+function careerClick(ucid) {
+  openCareer(ucid);
+}
+function ranksClick(ucid) {
+  openRanks(ucid);
+}
+function hudClick(ucid) {
+  toggleHud(ucid);
+}
+
+// ---- Help values, from the settings above
+setGlobal("x_lap", String(LAP_XP));
+setGlobal("x_clean", String(CLEAN_XP));
+setGlobal("x_streak", String(STREAK_XP));
+setGlobal("x_streakmax", String(STREAK_MAX_XP));
+setGlobal("x_pb", String(PB_XP));
+setGlobal("x_contact", String(CONTACT_XP));
+setGlobal("x_penalty", String(PENALTY_XP));
+setGlobal(
+  "x_titles1",
+  TITLES.slice(0, 5)
+    .map(([from, name]) => name + " " + from)
+    .join(", ") + ",",
+);
+setGlobal(
+  "x_titles2",
+  TITLES.slice(5)
+    .map(([from, name]) => name + " " + from)
+    .join(", "),
+);
+]]></script>
+  <test><![CDATA[
+// The test of career.lfsproj: the HUD, laps and XP, spoiled laps, contacts, penalties, level-ups and personal bests,
+// the menus and commands, the HUD toggle, and the careers kept over a second run.
+// Run it: LfsUIRunnerCon.exe career.lfsproj test=1
+
+fastClock(); // what it waits for passes at once
+
+// Texts without LFS's colour codes
+const shown = (clickId) => plain(button(clickId));
+const hud = () => shown(200);
+const streak = () => shown(201);
+
+// A lap; messages() has only what came with it
+function drive(plid, lapTime, lapsDone) {
+  messages({ clear: true });
+  lap(plid, lapTime, { lapsDone });
+}
+
+// ---- First run
+startLfs("BL1");
+connectionJoin(0, "me", "Me");
+connectionJoin(1, "rival", "Rival", { remote: true });
+playerJoin(1, 0, "Me", "XFG");
+playerJoin(2, 1, "Rival", "XRG");
+carUpdate({ plid: 1, speed: 80, position: 1 }, { plid: 2, y: 20, speed: 80, position: 2 });
+
+check("script loaded", runLog(), /Script loaded/);
+check("HUD at start", hud(), "Rookie Lv 1 | 0/100 XP");
+check("HUD: the Career button", button(202), "Career");
+check("HUD: the Hide button", button(205), "Hide");
+
+// ---- Clean laps: 10 + 15, then the streak bonus and a personal best
+drive(1, 85000, 1);
+check("clean lap: +25 XP", hud(), "Rookie Lv 1 | 25/100 XP");
+checkSaid("clean lap message", /^\+25 XP lap 1:25\.000: clean$/);
+check("HUD streak 1", streak(), /treak 1 \+25 XP clean/);
+checkNotSaid("first clean lap is no personal best", /Personal best/);
+
+drive(1, 84000, 2);
+check("streak and best: +55 XP", hud(), "Rookie Lv 1 | 80/100 XP");
+checkSaid("personal best message", /Personal best! 1:24\.000 in XFG on BL1, 1\.000 s faster/);
+
+drive(1, 83500, 3);
+check("level 2 at 140 XP", hud(), "Rookie Lv 2 | 40/150 XP");
+checkSaid("level-up message", /Level up! You are level 2$/);
+check("HUD streak 3", streak(), /treak 3 /);
+
+// ---- A spoiled lap: no clean XP, no best though faster, the streak ends
+messages({ clear: true });
+objectHit(1, 8);
+check("object hit ends the streak", streak(), /treak 0 /);
+checkSaid("spoiled message", /Lap spoiled \(object hit\): streak of 3 ended/);
+drive(1, 82000, 4);
+check("spoiled lap: +10 XP", hud(), "Rookie Lv 2 | 50/150 XP");
+checkNotSaid("spoiled lap is no best", /Personal best/);
+
+// ---- A contact this driver caused, then one the rival caused
+messages({ clear: true });
+contact(1, 2);
+check("contact caused: -20 XP", hud(), "Rookie Lv 2 | 30/150 XP");
+checkSaid("contact message", /-20 XP contact you caused with Rival/);
+wait(3100);
+contact(2, 1);
+check("contact not caused costs nothing", hud(), "Rookie Lv 2 | 30/150 XP");
+
+// ---- Penalties: -30, a served one ignored, and never below the level reached
+messages({ clear: true });
+penalty(1, 0, 1, 4);
+check("penalty: -30 XP", hud(), "Rookie Lv 2 | 0/150 XP");
+checkSaid("penalty message", /-30 XP penalty: drive-through, speeding/);
+penalty(1, 1, 2);
+penalty(1, 2, 5, 3);
+check("XP stays at the level reached", hud(), "Rookie Lv 2 | 0/150 XP");
+drive(1, 90000, 5);
+check("lap with a penalty: +10 XP", hud(), "Rookie Lv 2 | 10/150 XP");
+
+// ---- A car reset and a hotlap violation spoil the lap too
+drive(1, 81500, 6);
+check("clean best again: +50 XP", hud(), "Rookie Lv 2 | 60/150 XP");
+carReset(1);
+check("car reset ends the streak", streak(), /treak 0 /);
+drive(1, 81000, 7);
+check("reset lap: +10 XP", hud(), "Rookie Lv 2 | 70/150 XP");
+hotlapViolation(1, "wall");
+drive(1, 80000, 8);
+check("violation lap: +10 XP", hud(), "Rookie Lv 2 | 80/150 XP");
+checkSaid("violation named", /lap 1:20\.000: wall$/);
+
+// ---- The rival (another computer: no messages, keyed by player name)
+drive(2, 95000, 1);
+drive(2, 94000, 2);
+
+// ---- Career menu
+typeLine("/i career");
+checkButton("career title", 1, "Career | Me");
+checkButton("career level", 3, "Rookie level 2");
+checkButton("career XP", 5, "180 (70 to level 3)");
+checkButton("career laps", 7, "8, clean 4 (50%)");
+checkButton("career streak", 9, "0, best 3");
+checkButton("career bests count", 11, "3 personal bests");
+checkButton("career caused", 13, "1 contacts, 2 penalties");
+checkButton("career rank", 15, "1 of 2");
+checkButton("career best laps here", 16, "Best clean laps on BL1");
+checkButton("career best lap: its car", 17, "XFG");
+check("career best lap: its time", button(18), "1:21.500");
+
+// ---- Ranks from the Career menu, and back
+click(23);
+checkButton("ranks title", 1, "Ranks | top drivers of 2 by XP");
+check("ranks row 1", `${shown(11)} ${button(13)} ${button(14)}`, "Me 2 180");
+check("ranks row 2", `${shown(16)} ${button(19)}`, "Rival 35");
+check("ranks row 3 empty", !button(21));
+checkButton("where you stand", 60, "You: #1, Rookie level 2, 180 XP");
+click(61);
+checkButton("back to Career", 1, "Career | Me");
+click(24);
+check("Close closes the menu", button(1), null);
+check("HUD stays", button(200));
+
+// ---- Commands, prefix and HUD buttons
+typeLine("!ranks");
+checkButton("!ranks opens Ranks", 1, /^Ranks/);
+typeLine("/i help");
+checkButton("/i help opens Help", 1, "Career | how XP works");
+checkButton("help shows the settings", 2, "Every lap you finish: +10 XP");
+checkButton("help shows the titles", 10, /^Rookie 1, Novice 3/);
+click(13);
+check("Help closes", button(1), null);
+click(202);
+checkButton("HUD Career button", 1, "Career | Me");
+click(203);
+checkButton("HUD Ranks button", 1, /^Ranks/);
+click(204);
+checkButton("HUD Help button", 1, /how XP works/);
+click(13);
+
+// ---- HUD toggle
+typeLine("/i hud");
+check("/i hud hides the HUD", button(200), null);
+typeLine("/i HUD");
+check("/i hud shows it again", hud(), "Rookie Lv 2 | 80/150 XP");
+click(205);
+check("Hide button hides the HUD", button(200), null);
+typeLine("/i hud");
+
+// ---- Level 3 brings the title Novice
+messages({ clear: true });
+lap(1, 85000, { lapsDone: 9 });
+lap(1, 85000, { lapsDone: 10 });
+lap(1, 85000, { lapsDone: 11 });
+checkSaid("new title at level 3", /Level up! You are level 3: Novice/);
+check("HUD Novice", hud(), /^Novice Lv 3 \| /);
+
+// ---- Second run: the careers are kept
+startLfs("BL1");
+joinMe({ inRace: true });
+carUpdate({ plid: 1, speed: 80, lap: 3, position: 1 });
+check("career kept: level 3", hud(), /^Novice Lv 3 \| /);
+drive(1, 79000, 3);
+checkSaid("lap partly seen: +10", /lap 1:19\.000: partly seen$/);
+checkNotSaid("lap partly seen: no best", /Personal best/);
+drive(1, 82000, 4);
+checkNotSaid("best kept: slower lap is no best", /Personal best/);
+drive(1, 81000, 5);
+checkSaid("best kept: faster lap is a best", /Personal best! 1:21\.000 in XFG on BL1, 0\.500 s faster/);
+
+// ---- A restart: the first lap was seen whole, the streak goes on; what spoiled the lap before it is gone
+raceStart();
+carUpdate({ plid: 1, speed: 80 });
+drive(1, 86000, 1);
+checkSaid("after a restart: a clean first lap, the streak kept", /lap 1:26\.000: clean, streak 3$/);
+objectHit(1);
+raceStart();
+carUpdate({ plid: 1, speed: 80 });
+drive(1, 86000, 1);
+checkSaid("a lap spoiled before a restart does not spoil the next", /lap 1:26\.000: clean$/);
+typeLine("/i ranks");
+checkButton("rival kept in ranks", 16, "Rival");
+
+// ---- Single player, where LFS gives no user name: the career of the last time online goes on
+function startAlone() {
+  startLfs("BL1");
+  connectionJoin(0, "", "Me");
+  playerJoin(1, 0, "Me", "XFG");
+  carUpdate({ plid: 1, speed: 80 });
+}
+const online = hud();
+startAlone();
+check("single player: the same career", hud(), online);
+drive(1, 90000, 1);
+check("single player: a lap counts in it", hud() !== online);
+typeLine("/i career");
+check("single player: the menu shows it", texts(), /Novice level 3/);
+
+// ---- Never online: a career by the player name
+saveData("user", "");
+startAlone();
+check("never online: a new career", hud(), "Rookie Lv 1 | 0/100 XP");
+drive(1, 90000, 1);
+check("never online: a lap counts", hud(), "Rookie Lv 1 | 25/100 XP");
+]]></test>
+</project>

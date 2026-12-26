@@ -1,0 +1,115 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <script><![CDATA[
+// Each race event logged with its parameters, for events.test.js
+
+function onRaceStart(kind, laps, minutes, cars) {
+  log(`RACE ${kind} laps=${laps} minutes=${minutes} cars=${cars}`);
+}
+
+function onPlayerJoin(plid, ucid, name, car, inRace, ai) {
+  log(`JOIN ${plid} ${inRace} ${name}`);
+  log(`DETAILS ${plid} ai=${ai} ${JSON.stringify(carDetails(plid))}`);
+}
+
+function onCarFlag(plid, flag, raised) {
+  log(`FLAG ${plid} ${flag} ${raised}`);
+}
+
+function onCarUpdate(plid, position, lap, speed, x, y, heading, direction, node) {
+  const drift = ((heading - direction + 540) % 360) - 180;
+  if (node) log(`NODE ${plid} ${node}`);
+  log(`CAR ${plid} h=${heading.toFixed(2)} d=${direction.toFixed(2)} drift=${drift.toFixed(1)}`);
+}
+
+function onLap(plid, lapTime, totalTime, lapsDone, fuel) {
+  log(`LAP ${lapsDone} fuel=${fuel}`);
+}
+
+function onSplit(plid, split, splitTime, totalTime, fuel) {
+  log(`SPLIT ${split} fuel=${fuel}`);
+}
+
+function onPit(plid, lapsDone, stops, fuelAdded, tyres) {
+  log(`PIT added=${fuelAdded} n=${tyres.length} ${tyres.join("|")}`);
+}
+
+function onPitEnd(plid, stopTime) {
+  log(`PITEND ${stopTime}`);
+}
+
+function onPitLane(plid, what) {
+  log(`LANE ${what}`);
+}
+
+function onContact(plid1, plid2, closingSpeed, approach1, approach2) {
+  log(`CONTACT ${plid1} ${plid2} ${closingSpeed.toFixed(1)} ${approach1.toFixed(1)} ${approach2.toFixed(1)}`);
+}
+
+function onObjectHit(plid, closingSpeed, x, y, object) {
+  log(`OBJECT ${plid} ${closingSpeed.toFixed(1)} ${x} ${y} ${object}`);
+}
+
+function onHotlapViolation(plid, kind, speed, x, y) {
+  log(`VIOLATION ${plid} ${kind} ${speed}`);
+}
+
+function onFinish(plid, raceTime, bestLap, lapsDone, stops) {
+  log(`FIN ${plid} ${raceTime} ${bestLap} ${lapsDone} ${stops}`);
+}
+
+function onResult(plid, name, car, position, raceTime, bestLap, lapsDone, penaltySeconds, disqualified) {
+  log(
+    `RES ${plid} ${name} ${car} P${position} ${raceTime} ${bestLap} ${lapsDone} +${penaltySeconds} ${disqualified === true}`,
+  );
+}
+
+function onPhysics(data) {
+  log(`PHYSICS ${JSON.stringify(data)}`);
+}
+
+function onAiInfo(plid, gear, speed, rpm, x, y, heading, direction, lights, data) {
+  log(`AIDATA ${JSON.stringify(data)}`);
+  const numbers = [speed, rpm, x, y, heading, direction].map((n) => n.toFixed(1)).join(" ");
+  log(`AI ${plid} g${gear} ${numbers} ${lights.join(" ")}`);
+}
+
+function onSetup(plid, car, fuel, setup) {
+  log(`SETUP ${plid} ${car} ${fuel} ${setup.length} ${setup.slice(0, 8)}`);
+}
+
+function onChat(ucid, plid, name, text) {
+  log(`CHAT ${ucid} ${plid} ${name}: ${text}`);
+}
+
+function onPacket(type, data) {
+  if (["VTN", "SPX", "MCI"].includes(type)) log(`PACKET ${type} ${data.join(" ")}`);
+}
+
+function onProjectMessage(project, name, data) {
+  log(`TOLD ${project} ${name} ${JSON.stringify(data)}`);
+  if (name !== "echo") return;
+  tellProjects("echoed", data);
+  setShared("last", data);
+}
+
+function onShared(project, name, value) {
+  log(`SHARED ${project} ${name} ${JSON.stringify(value)} ${JSON.stringify(getShared(name))}`);
+}
+
+function onCarReset(plid) {
+  log(`RESET ${plid}`);
+}
+
+function onRaceEnd() {
+  log("END");
+}
+
+function onGauges(plid, gear, speed, rpm, throttle, brake, clutch, fuel, lights) {
+  log(`LIGHTS ${lights.length} ${lights.join(" ")}`);
+  log(
+    `GAUGE ${plid} g${gear} ${speed.toFixed(1)} ${rpm.toFixed(0)} t${throttle.toFixed(2)} b${brake.toFixed(2)} c${clutch.toFixed(2)} f${fuel.toFixed(1)}`,
+  );
+}
+]]></script>
+</project>

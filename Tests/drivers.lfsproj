@@ -1,0 +1,46 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <script><![CDATA[
+// What the drivers of the LFS Emulator bring a script, logged for drivers.test.js. !cars logs where the cars are
+
+const cars = {}; // the last update of each, by plid
+setCarUpdateInterval(50);
+
+function onPlayerJoin(plid, ucid, name, car, inRace, ai) {
+  log(`JOIN ${plid} ${name} ${car} ucid=${ucid} ai=${ai}`);
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+}
+
+function onCarUpdate(plid, position, lap, speed, x, y, heading, direction) {
+  cars[plid] = { position, lap, speed, x, y, heading, direction, at: Date.now() };
+}
+
+function onCommand(ucid, name) {
+  if (name === "cars") log(`CARS ${JSON.stringify(cars)}`);
+  return true;
+}
+
+function onSplit(plid, split, splitTime, totalTime) {
+  log(`SPLIT ${plid} ${split} ${splitTime} ${totalTime}`);
+}
+
+function onLap(plid, lapTime, totalTime, lapsDone) {
+  log(`LAP ${plid} ${lapsDone} ${lapTime} ${totalTime}`);
+}
+
+function onFinish(plid, raceTime, bestLap, lapsDone) {
+  log(`FINISH ${plid} ${raceTime} ${bestLap} ${lapsDone}`);
+}
+
+function onResult(plid, name, car, position, raceTime, bestLap, lapsDone) {
+  log(`RESULT ${position} ${plid} ${name} ${car} ${raceTime} ${lapsDone}`);
+}
+
+function onCarFlag(plid, flag, raised) {
+  log(`FLAG ${plid} ${flag} ${raised}`);
+}
+]]></script>
+</project>

@@ -1,0 +1,276 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <script><![CDATA[
+// Which cars are stopped, in the pit lane or under a blue or yellow flag, for the other projects that run at once.
+// Converted from the Session State module of GIS Hub (MIT licence, see sessionstate.md).
+
+// ---- Settings
+const TRACK_BLUE_FLAGS = true; // setting: Track blue flags
+const TRACK_YELLOW_FLAGS = true; // setting: Track yellow flags
+const TRACK_PITLANE = true; // setting: Track drivers in the pit lane
+const TRACK_STOPPED = true; // setting: Track stopped drivers
+const LOG_CHANGES = false; // setting: Write every change to the log
+
+const SHARED = "sessionState"; // the shared value other projects read
+const ASK = "sessionState:"; // how the name of a message that changes the state starts
+
+// LFS's numbers in IS_FLG and IS_CSC
+const FLAG_BLUE = 1;
+const FLAG_YELLOW = 2;
+const CSC_STOP = 0;
+const CSC_START = 1;
+
+// ---- State
+const cars = new Set(); // plids of the cars in the race, those in the garage too
+const pitlane = new Set(); // plids
+const stopped = new Set(); // plids
+const yellow = new Set(); // plids
+const blue = new Map(); // plid shown the flag -> plid of the car behind
+
+// ---- What other projects see
+function publish() {
+  setShared(SHARED, {
+    pitlane: [...pitlane],
+    stopped: [...stopped],
+    blueFlags: Object.fromEntries(blue),
+    yellowFlags: [...yellow],
+  });
+}
+
+// A change that is told: the shared value first, so that it is current when the message arrives
+function tell(name, data) {
+  publish();
+  tellProjects(name, data);
+  if (LOG_CHANGES) log(name + " " + JSON.stringify(data));
+}
+
+// A car gone to the garage or out of the race: nothing is told, the shared value alone changes
+function forget(plid) {
+  const found = [pitlane, stopped, yellow, blue].map((list) => list.delete(plid));
+  if (found.includes(true)) publish();
+}
+
+// ---- What LFS tells
+function onPlayerJoin(plid) {
+  cars.add(plid);
+}
+
+function onPlayerLeave(plid) {
+  cars.delete(plid);
+  forget(plid);
+}
+
+function onRaceStart() {
+  for (const list of [pitlane, stopped, yellow, blue]) list.clear();
+  publish();
+}
+
+function onPitLane(plid, what) {
+  if (!TRACK_PITLANE) return;
+  if (what === "exit") {
+    pitlane.delete(plid);
+    tell("pitlane_driver_removed", { plid });
+  } else if (!pitlane.has(plid)) {
+    pitlane.add(plid);
+    tell("pitlane_driver_added", { plid });
+  }
+}
+
+// PLP (to the garage), FLG (flags, with the car behind) and CSC (a car stops or starts) have no event of their
+// own that tells all of it: their bytes are Size, Type, ReqI, PLID, then the packet's fields.
+function onPacket(type, data) {
+  if (type === "PLP") forget(data[3]);
+  else if (type === "FLG") flagChanged(data[3], data[4] !== 0, data[5], data[6]);
+  else if (type === "CSC") carStateChanged(data[3], data[5]);
+}
+
+function flagChanged(plid, shown, flag, carBehind) {
+  if (flag === FLAG_BLUE && TRACK_BLUE_FLAGS) {
+    if (shown) {
+      blue.set(plid, carBehind);
+      tell("blue_flag_added", { plid, carBehind });
+    } else {
+      blue.delete(plid);
+      tell("blue_flag_removed", { plid });
+    }
+  } else if (flag === FLAG_YELLOW && TRACK_YELLOW_FLAGS) {
+    if (!shown) {
+      yellow.delete(plid);
+      tell("yellow_flag_removed", { plid });
+    } else if (!yellow.has(plid)) {
+      yellow.add(plid);
+      tell("yellow_flag_added", { plid });
+    }
+  }
+}
+
+function carStateChanged(plid, action) {
+  if (!TRACK_STOPPED) return;
+  if (action === CSC_START) {
+    stopped.delete(plid);
+    tell("driver_started_moving", { plid });
+  } else if (action === CSC_STOP) {
+    stopped.add(plid);
+    tell("driver_stopped_moving", { plid });
+  }
+}
+
+// ---- What other projects ask: a change of the state, such as the pit lane of a layout, which LFS does not tell
+const CHANGES = {
+  add_pitlane_driver: (plid) => cars.has(plid) && pitlane.add(plid),
+  remove_pitlane_driver: (plid) => pitlane.delete(plid),
+  add_stopped_driver: (plid) => stopped.add(plid),
+  remove_stopped_driver: (plid) => stopped.delete(plid),
+  add_blue_flag: (plid, carBehind) => Number.isInteger(carBehind) && blue.set(plid, carBehind),
+  remove_blue_flag: (plid) => blue.delete(plid),
+  add_yellow_flag: (plid) => yellow.add(plid),
+  remove_yellow_flag: (plid) => yellow.delete(plid),
+};
+
+// data: { plid }, and { plid, carBehind } for add_blue_flag. No message follows, only the shared value changes.
+function onProjectMessage(project, name, data) {
+  if (!name.startsWith(ASK)) return;
+  const change = name.slice(ASK.length);
+  if (!Object.hasOwn(CHANGES, change) || !Number.isInteger(data?.plid)) {
+    log("Not understood from " + project + ": " + name + " " + JSON.stringify(data));
+    return;
+  }
+  CHANGES[change](data.plid, data.carBehind);
+  publish();
+}
+
+publish();
+]]></script>
+  <test><![CDATA[
+// The test of sessionstate.lfsproj: every list filled and emptied by what LFS tells and what other projects ask.
+// Packets: Size and Type (filled in), ReqI, PLID, then OffOn, Flag, CarBehind for FLG; Sp0, CSCAction for CSC.
+const flag = (plid, on, kind, behind) => packet("FLG", [0, 0, 0, plid, on, kind, behind || 0, 0]);
+const csc = (plid, action) => packet("CSC", [0, 0, 0, plid, 0, action, 0, 0]);
+const state = () => getShared("sessionState");
+const list = (name) => JSON.stringify(state()[name]);
+const told = () =>
+  toldProjects({ clear: true })
+    .map((m) => m.name + " " + JSON.stringify(m.data))
+    .join("; ");
+const ask = (name, data) => projectMessage("other", "sessionState:" + name, data);
+const EMPTY = JSON.stringify({ pitlane: [], stopped: [], blueFlags: {}, yellowFlags: [] });
+
+function begin() {
+  startLfs("BL1");
+  connectionJoin(0, "me", "Me");
+  playerJoin(1, 0, "Me", "XFG");
+  playerJoin(2, 0, "AI 1", "XFG");
+  told();
+}
+
+// ---- The start
+begin();
+check("empty at the start", JSON.stringify(state()), EMPTY);
+
+// ---- Pit lane
+pitLane(1, "enter");
+check("a car in the pit lane", list("pitlane"), "[1]");
+check("and it is told", told(), 'pitlane_driver_added {"plid":1}');
+pitLane(1, "driveThrough");
+check("entering twice adds once", list("pitlane"), "[1]");
+check("and tells nothing", told(), "");
+pitLane(1, "exit");
+check("out of the pit lane", list("pitlane"), "[]");
+check("and it is told", told(), 'pitlane_driver_removed {"plid":1}');
+
+// ---- Blue flags
+flag(2, 1, 1, 1);
+check("a blue flag with the car behind", list("blueFlags"), '{"2":1}');
+check("told", told(), 'blue_flag_added {"plid":2,"carBehind":1}');
+flag(2, 0, 1);
+check("the blue flag goes", list("blueFlags"), "{}");
+check("told", told(), 'blue_flag_removed {"plid":2}');
+
+// ---- Yellow flags
+flag(1, 1, 2);
+flag(1, 1, 2);
+check("a yellow flag, once", list("yellowFlags"), "[1]");
+check("told once", told(), 'yellow_flag_added {"plid":1}');
+flag(1, 0, 2);
+check("the yellow flag goes", list("yellowFlags"), "[]");
+check("told", told(), 'yellow_flag_removed {"plid":1}');
+
+// ---- Stopped cars
+csc(1, 0);
+check("a car stopped", list("stopped"), "[1]");
+check("told", told(), 'driver_stopped_moving {"plid":1}');
+csc(1, 1);
+check("it drives on", list("stopped"), "[]");
+check("told", told(), 'driver_started_moving {"plid":1}');
+
+// ---- To the garage, out of the race, a new start
+function fill(plid) {
+  pitLane(plid, "enter");
+  flag(plid, 1, 1, 9);
+  flag(plid, 1, 2);
+  csc(plid, 0);
+}
+fill(1);
+fill(2);
+told();
+packet("PLP", [0, 0, 0, 1]);
+check(
+  "to the garage: forgotten",
+  JSON.stringify(state()),
+  JSON.stringify({ pitlane: [2], stopped: [2], blueFlags: { 2: 9 }, yellowFlags: [2] }),
+);
+check("without a message", told(), "");
+playerLeave(2);
+check("out of the race: forgotten", JSON.stringify(state()), EMPTY);
+playerJoin(3, 0, "AI 2", "XFG");
+fill(3);
+raceStart("race", 3);
+check("a race start empties all", JSON.stringify(state()), EMPTY);
+
+// ---- What other projects ask
+told();
+ask("add_pitlane_driver", { plid: 1 });
+ask("add_pitlane_driver", { plid: 1 });
+ask("add_pitlane_driver", { plid: 77 });
+check("add_pitlane_driver: cars of the race only, once", list("pitlane"), "[1]");
+ask("add_stopped_driver", { plid: 1 });
+ask("add_blue_flag", { plid: 1, carBehind: 3 });
+ask("add_blue_flag", { plid: 3 });
+ask("add_yellow_flag", { plid: 1 });
+check("add_stopped_driver", list("stopped"), "[1]");
+check("add_blue_flag, not without the car behind", list("blueFlags"), '{"1":3}');
+check("add_yellow_flag", list("yellowFlags"), "[1]");
+for (const name of ["pitlane_driver", "stopped_driver", "blue_flag", "yellow_flag"]) ask("remove_" + name, { plid: 1 });
+check("the four removals", JSON.stringify(state()), EMPTY);
+check("what is asked is not told back", told(), "");
+ask("add_yellow_flag", 1);
+ask("toString", { plid: 1 });
+projectMessage("other", "add_yellow_flag", { plid: 1 });
+check("wrong and foreign messages change nothing", JSON.stringify(state()), EMPTY);
+
+// ---- A script loaded while cars are in the race
+startLfs("BL1");
+connectionJoin(0, "me", "Me");
+playerJoin(5, 0, "Me", "XFG", true);
+ask("add_pitlane_driver", { plid: 5 });
+check("a car driving already is known", list("pitlane"), "[5]");
+
+// ---- The settings
+settings({ TRACK_BLUE_FLAGS: false, TRACK_YELLOW_FLAGS: false, TRACK_PITLANE: false, TRACK_STOPPED: false });
+begin();
+fill(1);
+check("switched off: nothing is tracked", JSON.stringify(state()), EMPTY);
+check("nothing is told", told(), "");
+ask("add_yellow_flag", { plid: 1 });
+check("but another project can still set it", list("yellowFlags"), "[1]");
+
+settings({ LOG_CHANGES: true });
+begin();
+csc(1, 0);
+check(
+  "the log has the change",
+  runLog().some((line) => line.includes('driver_stopped_moving {"plid":1}')),
+);
+settings({});
+]]></test>
+</project>

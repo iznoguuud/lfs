@@ -1,0 +1,299 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <screen name="Main" kind="menu">
+    <ui/>
+  </screen>
+  <script>
+    <![CDATA[
+// dash: a dashboard drawn over LFS from its gauges: a rev counter with the gear and the speed, its red part learned
+// from LFS's shift light, and the throttle and the brake of the last seconds as lines.
+//
+// Moving the rev counter and the pedals' lines, in LfsUI Studio and LfsUI Runner alike:
+// 1. While they are on the screen (a car is driven or viewed) type /i run move in LFS. Each gets a frame.
+// 2. Drag one with the left mouse button. The wheel over it makes it larger or smaller.
+// 3. A double click on one puts it back to the place and size this script gives it.
+// 4. A right click, or /i run move again, ends it.
+// The places are kept in dash.data\<server>\drawings.ini beside the project, as a distance from DIAL_X, DIAL_Y, PEDALS_X and
+// PEDALS_Y below. /i dash switches the dashboard off and on.
+
+// ---- Settings
+const PEDALS_SHOWN = true; // setting: Show the lines of the pedals
+const PEDALS_WIDTH = 90; // setting: Length of the pedals' lines, 200 is the screen's height [20 to 300]
+const PEDALS_SECONDS = 8; // setting: Seconds the pedals' lines go back [2 to 30]
+
+// ---- The rest of the look: the places and sizes before anything is moved with the mouse
+const DIAL_X = 185; // middle of the rev counter, 0 to 200 across the screen
+const DIAL_Y = 172; // ... down it
+const DIAL_RADIUS = 24; // 1/200 of the screen's height, as every length in a drawing
+const PEDALS_X = 2; // left upper corner of the pedals' lines
+const PEDALS_Y = 164;
+const PEDALS_HEIGHT = 26;
+const FROM = -135; // degrees of 0 rpm on the dial, 0 is up
+const TO = 135; // ... of the last number on it
+const LEAST_TOP = 6000; // rpm the dial reaches at least
+const REDRAW_TIME = 30; // ms between two pictures at the least
+const LOST_TIME = 1500; // ms without gauges until the dashboard goes
+const LEVEL = 0.01; // a change of a pedal worth a point on its line
+
+// ---- State
+let shown = true; // not switched off by /i dash
+let car = 0; // the plid the gauges are of
+let model = "";
+let top = LEAST_TOP; // the last number on the dial, in rpm
+const redFrom = {}; // the rpm LFS's shift light first came on at, by the car's model
+let drawnAt = 0; // Date.now() of the last picture, 0 while there is none
+let gaugesAt = 0; // ... of the last gauges
+let pedals = []; // { time, throttle, brake }, the oldest first
+
+// ---- Drawing
+const tenth = (value) => Math.round(value * 10) / 10;
+const angleOf = (rpm) => FROM + ((TO - FROM) * Math.min(rpm, top)) / top;
+
+// The place at an angle of the dial, so far from its middle
+function dialPlace(angle, radius) {
+  const a = (angle * Math.PI) / 180;
+  return [tenth(Math.sin(a) * radius), tenth(-Math.cos(a) * radius)];
+}
+
+// What stays as it is from one picture to the next: the numbers, the red part
+function drawFace() {
+  const r = DIAL_RADIUS;
+  const red = redFrom[model] ?? top;
+  const shapes = [{ shape: "circle", x: 0, y: 0, radius: r, color: "#101418", opacity: 0.6 }];
+  if (red < top) {
+    shapes.push({
+      shape: "arc",
+      x: 0,
+      y: 0,
+      radius: r * 0.95,
+      from: angleOf(red),
+      to: TO,
+      color: "red",
+      thickness: r * 0.06,
+    });
+  }
+  for (let rpm = 0; rpm <= top; rpm += 1000) {
+    const angle = angleOf(rpm);
+    const color = rpm < red ? "white" : "red";
+    const [x, y] = dialPlace(angle, r * 0.7);
+    shapes.push({ shape: "line", points: [...dialPlace(angle, r * 0.84), ...dialPlace(angle, r * 0.96)], color });
+    shapes.push({ shape: "text", x, y, text: rpm / 1000, size: r * 0.2, align: "center", color });
+  }
+  draw("dial.face", DIAL_X, DIAL_Y, shapes);
+}
+
+function drawNeedle(gear, speed, rpm) {
+  const r = DIAL_RADIUS;
+  const angle = angleOf(rpm);
+  const name = gear < 0 ? "R" : gear === 0 ? "N" : gear;
+  draw("dial.needle", DIAL_X, DIAL_Y, [
+    {
+      shape: "line",
+      points: [...dialPlace(angle, r * 0.34), ...dialPlace(angle, r * 0.92)],
+      color: "orange",
+      thickness: r * 0.05,
+    },
+    {
+      shape: "text",
+      x: 0,
+      y: 0,
+      text: name,
+      size: r * 0.5,
+      align: "center",
+      color: rpm < (redFrom[model] ?? top) ? "white" : "red",
+    },
+    { shape: "text", x: 0, y: r * 0.62, text: Math.round(speed), size: r * 0.3, align: "center" },
+    { shape: "text", x: 0, y: r * 0.84, text: "km/h", size: r * 0.15, align: "center", color: "grey" },
+  ]);
+}
+
+function drawPedals(now) {
+  const line = (pedal, color) => ({
+    shape: "line",
+    points: pedals.flatMap((p) => [
+      tenth(PEDALS_WIDTH * (1 - (now - p.time) / (PEDALS_SECONDS * 1000))),
+      tenth(PEDALS_HEIGHT * (0.95 - 0.9 * p[pedal])),
+    ]),
+    color,
+    thickness: 0.7,
+  });
+  const box = { shape: "box", x: 0, y: 0, width: PEDALS_WIDTH, height: PEDALS_HEIGHT, color: "#101418", opacity: 0.6 };
+  draw(
+    "pedals",
+    PEDALS_X,
+    PEDALS_Y,
+    pedals.length > 1 ? [box, line("throttle", "green"), line("brake", "red")] : [box],
+  );
+}
+
+function clear() {
+  removeDrawing();
+  drawnAt = 0;
+  pedals = [];
+}
+
+// ---- What the gauges tell
+// A pedal that stays as it is needs the two ends of its line only
+function keepPedals(now, throttle, brake) {
+  const same = (p) => p && Math.abs(p.throttle - throttle) < LEVEL && Math.abs(p.brake - brake) < LEVEL;
+  if (same(pedals.at(-1)) && same(pedals.at(-2))) pedals.pop();
+  pedals.push({ time: now, throttle, brake });
+  // The point before the oldest one that is seen would lie outside: it is moved to the edge
+  const oldest = now - PEDALS_SECONDS * 1000;
+  while (pedals.length > 1 && pedals[1].time <= oldest) pedals.shift();
+  if (pedals[0].time < oldest) pedals[0].time = oldest;
+}
+
+// Whether the face is another one now
+function learn(plid, rpm, shiftLight) {
+  const before = `${model} ${top} ${redFrom[model]}`;
+  if (plid !== car || carModel(plid) !== model) {
+    car = plid;
+    model = carModel(plid);
+    top = LEAST_TOP;
+    pedals = [];
+  }
+  if (shiftLight && model) redFrom[model] = Math.min(redFrom[model] ?? Infinity, Math.floor(rpm / 100) * 100);
+  top = Math.max(top, Math.ceil(rpm / 1000) * 1000, Math.ceil(((redFrom[model] ?? 0) + 1) / 1000) * 1000);
+  return before !== `${model} ${top} ${redFrom[model]}`;
+}
+
+function onGauges(plid, gear, speed, rpm, throttle, brake, clutch, fuel, lights) {
+  const now = Date.now();
+  gaugesAt = now;
+  if (!shown) return;
+  const another = learn(plid, rpm, lights.includes("shift"));
+  if (another || !drawnAt) drawFace();
+  if (!another && now - drawnAt < REDRAW_TIME) return;
+  drawnAt = now;
+  drawNeedle(gear, speed, rpm);
+  if (!PEDALS_SHOWN) return;
+  keepPedals(now, throttle, brake);
+  drawPedals(now);
+}
+
+// ---- Shown and gone
+// LFS sends the gauges while a car is viewed only: nothing old stays when they end
+function onTimer() {
+  if (drawnAt && Date.now() - gaugesAt > LOST_TIME) clear();
+}
+
+function onCommand(ucid, name) {
+  if (name.toLowerCase() !== "dash") return false;
+  if (ucid !== 0) return true;
+  shown = !shown;
+  if (!shown) clear();
+  sendMessage(ucid, shown ? "The dashboard is on" : "The dashboard is off: /i dash");
+  return true;
+}
+]]>
+  </script>
+  <test>
+    <![CDATA[
+// The test of dash.lfsproj: the dial and its needle, the red part learned, the lines of the pedals, on and off.
+
+const names = () =>
+  drawings()
+    .map((d) => d.name)
+    .join();
+const shapesOf = (name) => drawings().find((d) => d.name === name)?.shapes ?? [];
+const textsOf = (name) =>
+  shapesOf(name)
+    .filter((s) => s.shape === "text")
+    .map((s) => s.text)
+    .join();
+// The angle of the needle in degrees, 0 is up
+function needle() {
+  const [, , x, y] = shapesOf("dial.needle")[0].points;
+  return (Math.atan2(x, -y) * 180) / Math.PI;
+}
+
+fastClock();
+startLfs("BL1");
+joinMe({ car: "XRG" });
+carUpdate({ plid: 1 }); // from here on its model is known
+check("nothing without gauges", names(), "");
+
+// ---- The dial
+gauges(1, { gear: 2, speed: 71.6, rpm: 3000, throttle: 1 });
+check("the dashboard comes with the gauges", names(), "dial.face,dial.needle,pedals");
+check("numbers up to the least", textsOf("dial.face"), "0,1,2,3,4,5,6");
+check("the gear and the speed", textsOf("dial.needle"), "2,72,km/h");
+checkNear("half way is up", needle(), 0, 0.5);
+wait(50);
+gauges(1, { gear: -1, rpm: 0 });
+check("reverse", textsOf("dial.needle"), /^R,0/);
+checkNear("0 rpm", needle(), -135, 0.5);
+wait(50);
+gauges(1, { gear: 0, rpm: 6500 });
+check("neutral", textsOf("dial.needle"), /^N/);
+check("the dial grows", textsOf("dial.face"), "0,1,2,3,4,5,6,7");
+const before = JSON.stringify(shapesOf("dial.needle"));
+gauges(1, { gear: 3, rpm: 2000 });
+check("not drawn more often than it is seen", JSON.stringify(shapesOf("dial.needle")), before);
+
+// ---- The red part
+check(
+  "no red part yet",
+  shapesOf("dial.face").some((s) => s.shape === "arc"),
+  false,
+);
+wait(50);
+gauges(1, { gear: 3, rpm: 6840, lights: ["shift"] });
+const red = shapesOf("dial.face").find((s) => s.shape === "arc");
+checkNear("the red part from LFS's shift light on", red?.from, -135 + (270 * 6800) / 7000, 0.1);
+check("the gear is red in it", shapesOf("dial.needle")[1].color, "red");
+wait(50);
+gauges(1, { gear: 4, rpm: 5000 });
+check("... and white below", shapesOf("dial.needle")[1].color, "white");
+
+// ---- The pedals
+const line = (color) => shapesOf("pedals").find((s) => s.color === color).points;
+wait(9000);
+gauges(1, { gear: 4, rpm: 5000, throttle: 1 });
+check("gone while no gauges come, then begun anew", shapesOf("pedals").length, 1);
+for (let i = 0; i < 100; i++) {
+  wait(100);
+  gauges(1, { gear: 4, rpm: 5000, throttle: i < 60 ? 1 : 0, brake: i < 60 ? 0 : 0.5 });
+}
+check("few points while a pedal stays", line("green").length / 2 <= 6);
+checkNear("the line ends now", line("green").at(-2), 90, 0.1);
+checkNear("... and begins 8 seconds before", line("green")[0], 0, 0.1);
+checkNear("full throttle at first", line("green")[1], 26 * 0.05, 0.1);
+checkNear("none at the end", line("green").at(-1), 26 * 0.95, 0.1);
+checkNear("half the brake", line("red").at(-1), 26 * 0.5, 0.1);
+
+// ---- Another car, the seat left, /i dash
+playerLeave(1);
+playerJoin(2, 0, "Me", "UF1");
+carUpdate({ plid: 2 });
+wait(50);
+gauges(2, { gear: 1, rpm: 900 });
+check("another car's dial begins anew", textsOf("dial.face"), "0,1,2,3,4,5,6");
+check(
+  "without a red part",
+  shapesOf("dial.face").some((s) => s.shape === "arc"),
+  false,
+);
+wait(3000);
+check("gone when no gauges come", names(), "");
+gauges(2, { gear: 1, rpm: 900 });
+check("back with them", names(), "dial.face,dial.needle,pedals");
+typeLine("/i dash");
+wait(50);
+gauges(2, { gear: 1, rpm: 900 });
+check("off", names(), "");
+checkSaid("... and told", /dashboard is off/);
+typeLine("/i dash");
+gauges(2, { gear: 1, rpm: 900 });
+check("on again", names(), "dial.face,dial.needle,pedals");
+
+// ---- Without the pedals
+settings({ PEDALS_SHOWN: false });
+startLfs("BL1");
+joinMe();
+gauges(1, { gear: 1, rpm: 900 });
+check("the pedals left out", names(), "dial.face,dial.needle");
+]]>
+  </test>
+</project>

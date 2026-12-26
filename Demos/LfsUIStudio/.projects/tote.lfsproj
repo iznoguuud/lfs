@@ -1,0 +1,1251 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="tote" value="Tote: waits for two cars"/>
+  <value name="mine" value=""/>
+  <value name="cash" value=""/>
+  <value name="stake" value="50"/>
+  <value name="status" value=""/>
+  <value name="page" value="1/1"/>
+  <value name="openTime" value="Open: 45 s"/>
+  <value name="backing" value="Back: anyone"/>
+  <value name="t1name" value=""/>
+  <value name="t1form" value=""/>
+  <value name="t1win" value=""/>
+  <value name="t1podium" value=""/>
+  <value name="t2name" value=""/>
+  <value name="t2form" value=""/>
+  <value name="t2win" value=""/>
+  <value name="t2podium" value=""/>
+  <value name="t3name" value=""/>
+  <value name="t3form" value=""/>
+  <value name="t3win" value=""/>
+  <value name="t3podium" value=""/>
+  <value name="t4name" value=""/>
+  <value name="t4form" value=""/>
+  <value name="t4win" value=""/>
+  <value name="t4podium" value=""/>
+  <value name="t5name" value=""/>
+  <value name="t5form" value=""/>
+  <value name="t5win" value=""/>
+  <value name="t5podium" value=""/>
+  <value name="t6name" value=""/>
+  <value name="t6form" value=""/>
+  <value name="t6win" value=""/>
+  <value name="t6podium" value=""/>
+  <value name="t7name" value=""/>
+  <value name="t7form" value=""/>
+  <value name="t7win" value=""/>
+  <value name="t7podium" value=""/>
+  <value name="t8name" value=""/>
+  <value name="t8form" value=""/>
+  <value name="t8win" value=""/>
+  <value name="t8podium" value=""/>
+  <value name="b1at" value=""/>
+  <value name="b1driver" value=""/>
+  <value name="b1kind" value=""/>
+  <value name="b1stake" value=""/>
+  <value name="b1odds" value=""/>
+  <value name="b1outcome" value=""/>
+  <value name="b2at" value=""/>
+  <value name="b2driver" value=""/>
+  <value name="b2kind" value=""/>
+  <value name="b2stake" value=""/>
+  <value name="b2odds" value=""/>
+  <value name="b2outcome" value=""/>
+  <value name="b3at" value=""/>
+  <value name="b3driver" value=""/>
+  <value name="b3kind" value=""/>
+  <value name="b3stake" value=""/>
+  <value name="b3odds" value=""/>
+  <value name="b3outcome" value=""/>
+  <value name="b4at" value=""/>
+  <value name="b4driver" value=""/>
+  <value name="b4kind" value=""/>
+  <value name="b4stake" value=""/>
+  <value name="b4odds" value=""/>
+  <value name="b4outcome" value=""/>
+  <value name="b5at" value=""/>
+  <value name="b5driver" value=""/>
+  <value name="b5kind" value=""/>
+  <value name="b5stake" value=""/>
+  <value name="b5odds" value=""/>
+  <value name="b5outcome" value=""/>
+  <value name="b6at" value=""/>
+  <value name="b6driver" value=""/>
+  <value name="b6kind" value=""/>
+  <value name="b6stake" value=""/>
+  <value name="b6odds" value=""/>
+  <value name="b6outcome" value=""/>
+  <value name="b7at" value=""/>
+  <value name="b7driver" value=""/>
+  <value name="b7kind" value=""/>
+  <value name="b7stake" value=""/>
+  <value name="b7odds" value=""/>
+  <value name="b7outcome" value=""/>
+  <value name="b8at" value=""/>
+  <value name="b8driver" value=""/>
+  <value name="b8kind" value=""/>
+  <value name="b8stake" value=""/>
+  <value name="b8odds" value=""/>
+  <value name="b8outcome" value=""/>
+  <value name="r1no" value=""/>
+  <value name="r1name" value=""/>
+  <value name="r1cash" value=""/>
+  <value name="r1profit" value=""/>
+  <value name="r1bets" value=""/>
+  <value name="r1won" value=""/>
+  <value name="r2no" value=""/>
+  <value name="r2name" value=""/>
+  <value name="r2cash" value=""/>
+  <value name="r2profit" value=""/>
+  <value name="r2bets" value=""/>
+  <value name="r2won" value=""/>
+  <value name="r3no" value=""/>
+  <value name="r3name" value=""/>
+  <value name="r3cash" value=""/>
+  <value name="r3profit" value=""/>
+  <value name="r3bets" value=""/>
+  <value name="r3won" value=""/>
+  <value name="r4no" value=""/>
+  <value name="r4name" value=""/>
+  <value name="r4cash" value=""/>
+  <value name="r4profit" value=""/>
+  <value name="r4bets" value=""/>
+  <value name="r4won" value=""/>
+  <value name="r5no" value=""/>
+  <value name="r5name" value=""/>
+  <value name="r5cash" value=""/>
+  <value name="r5profit" value=""/>
+  <value name="r5bets" value=""/>
+  <value name="r5won" value=""/>
+  <value name="r6no" value=""/>
+  <value name="r6name" value=""/>
+  <value name="r6cash" value=""/>
+  <value name="r6profit" value=""/>
+  <value name="r6bets" value=""/>
+  <value name="r6won" value=""/>
+  <value name="r7no" value=""/>
+  <value name="r7name" value=""/>
+  <value name="r7cash" value=""/>
+  <value name="r7profit" value=""/>
+  <value name="r7bets" value=""/>
+  <value name="r7won" value=""/>
+  <value name="r8no" value=""/>
+  <value name="r8name" value=""/>
+  <value name="r8cash" value=""/>
+  <value name="r8profit" value=""/>
+  <value name="r8bets" value=""/>
+  <value name="r8won" value=""/>
+  <screen name="Tote" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="14" top="32" width="172" height="164" bstyle="32">
+        <element type="text" id="1" left="16" top="34" width="168" height="14" bstyle="17" text="The Tote"/>
+        <element type="text" id="2" left="18" top="50" width="164" height="8" bstyle="67" text="{tote}"/>
+        <element type="text" id="3" left="18" top="60" width="58" height="8" bstyle="65" text="Driver"/>
+        <element type="text" id="4" left="76" top="60" width="38" height="8" bstyle="65" text="Last places"/>
+        <element type="text" id="5" left="116" top="60" width="32" height="8" bstyle="1" text="Win"/>
+        <element type="text" id="6" left="150" top="60" width="32" height="8" bstyle="1" text="Podium"/>
+        <element type="text" id="100" left="18" top="70" width="58" height="8" bstyle="64" text="{t1name}"/>
+        <element type="text" id="101" left="76" top="70" width="38" height="8" bstyle="64" text="{t1form}"/>
+        <element type="button" id="102" left="116" top="70" width="32" height="8" bstyle="43" text="{t1win}" onclick="winClick"/>
+        <element type="button" id="103" left="150" top="70" width="32" height="8" bstyle="43" text="{t1podium}" onclick="podiumClick"/>
+        <element type="text" id="110" left="18" top="80" width="58" height="8" bstyle="64" text="{t2name}"/>
+        <element type="text" id="111" left="76" top="80" width="38" height="8" bstyle="64" text="{t2form}"/>
+        <element type="button" id="112" left="116" top="80" width="32" height="8" bstyle="43" text="{t2win}" onclick="winClick"/>
+        <element type="button" id="113" left="150" top="80" width="32" height="8" bstyle="43" text="{t2podium}" onclick="podiumClick"/>
+        <element type="text" id="120" left="18" top="90" width="58" height="8" bstyle="64" text="{t3name}"/>
+        <element type="text" id="121" left="76" top="90" width="38" height="8" bstyle="64" text="{t3form}"/>
+        <element type="button" id="122" left="116" top="90" width="32" height="8" bstyle="43" text="{t3win}" onclick="winClick"/>
+        <element type="button" id="123" left="150" top="90" width="32" height="8" bstyle="43" text="{t3podium}" onclick="podiumClick"/>
+        <element type="text" id="130" left="18" top="100" width="58" height="8" bstyle="64" text="{t4name}"/>
+        <element type="text" id="131" left="76" top="100" width="38" height="8" bstyle="64" text="{t4form}"/>
+        <element type="button" id="132" left="116" top="100" width="32" height="8" bstyle="43" text="{t4win}" onclick="winClick"/>
+        <element type="button" id="133" left="150" top="100" width="32" height="8" bstyle="43" text="{t4podium}" onclick="podiumClick"/>
+        <element type="text" id="140" left="18" top="110" width="58" height="8" bstyle="64" text="{t5name}"/>
+        <element type="text" id="141" left="76" top="110" width="38" height="8" bstyle="64" text="{t5form}"/>
+        <element type="button" id="142" left="116" top="110" width="32" height="8" bstyle="43" text="{t5win}" onclick="winClick"/>
+        <element type="button" id="143" left="150" top="110" width="32" height="8" bstyle="43" text="{t5podium}" onclick="podiumClick"/>
+        <element type="text" id="150" left="18" top="120" width="58" height="8" bstyle="64" text="{t6name}"/>
+        <element type="text" id="151" left="76" top="120" width="38" height="8" bstyle="64" text="{t6form}"/>
+        <element type="button" id="152" left="116" top="120" width="32" height="8" bstyle="43" text="{t6win}" onclick="winClick"/>
+        <element type="button" id="153" left="150" top="120" width="32" height="8" bstyle="43" text="{t6podium}" onclick="podiumClick"/>
+        <element type="text" id="160" left="18" top="130" width="58" height="8" bstyle="64" text="{t7name}"/>
+        <element type="text" id="161" left="76" top="130" width="38" height="8" bstyle="64" text="{t7form}"/>
+        <element type="button" id="162" left="116" top="130" width="32" height="8" bstyle="43" text="{t7win}" onclick="winClick"/>
+        <element type="button" id="163" left="150" top="130" width="32" height="8" bstyle="43" text="{t7podium}" onclick="podiumClick"/>
+        <element type="text" id="170" left="18" top="140" width="58" height="8" bstyle="64" text="{t8name}"/>
+        <element type="text" id="171" left="76" top="140" width="38" height="8" bstyle="64" text="{t8form}"/>
+        <element type="button" id="172" left="116" top="140" width="32" height="8" bstyle="43" text="{t8win}" onclick="winClick"/>
+        <element type="button" id="173" left="150" top="140" width="32" height="8" bstyle="43" text="{t8podium}" onclick="podiumClick"/>
+        <element type="text" id="7" left="18" top="152" width="164" height="8" bstyle="64" text="{status}"/>
+        <element type="text" id="8" left="18" top="164" width="18" height="10" bstyle="64" text="Stake"/>
+        <element type="button" id="9" left="36" top="164" width="10" height="10" bstyle="43" text="-" onclick="lessClick"/>
+        <element type="button" id="10" left="48" top="164" width="28" height="10" bstyle="43" text="${stake}" typein="7" caption="Your stake" ontype="stakeTyped"/>
+        <element type="button" id="11" left="78" top="164" width="10" height="10" bstyle="43" text="+" onclick="moreClick"/>
+        <element type="text" id="12" left="92" top="164" width="44" height="10" bstyle="64" text="of {cash}"/>
+        <element type="button" id="13" left="140" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="14" left="152" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="15" left="172" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="16" left="18" top="182" width="26" height="10" bstyle="44" text="My bets" onclick="openBets"/>
+        <element type="button" id="17" left="46" top="182" width="30" height="10" bstyle="44" text="Rich list" onclick="openRich"/>
+        <element type="button" id="18" left="80" top="182" width="34" height="10" bstyle="43" text="{openTime}" onclick="openTimeClick"/>
+        <element type="button" id="19" left="116" top="182" width="40" height="10" bstyle="43" text="{backing}" onclick="backingClick"/>
+        <element type="button" id="20" left="160" top="182" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Bets" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="14" top="32" width="172" height="146" bstyle="32">
+        <element type="text" id="1" left="16" top="34" width="168" height="14" bstyle="17" text="My bets"/>
+        <element type="text" id="2" left="18" top="50" width="30" height="8" bstyle="65" text="When"/>
+        <element type="text" id="3" left="48" top="50" width="40" height="8" bstyle="65" text="Driver"/>
+        <element type="text" id="4" left="88" top="50" width="22" height="8" bstyle="65" text="To get"/>
+        <element type="text" id="5" left="110" top="50" width="22" height="8" bstyle="129" text="Stake"/>
+        <element type="text" id="6" left="132" top="50" width="18" height="8" bstyle="129" text="Odds"/>
+        <element type="text" id="7" left="150" top="50" width="32" height="8" bstyle="129" text="Outcome"/>
+        <element type="text" id="100" left="18" top="60" width="30" height="8" bstyle="64" text="{b1at}"/>
+        <element type="text" id="101" left="48" top="60" width="40" height="8" bstyle="64" text="{b1driver}"/>
+        <element type="text" id="102" left="88" top="60" width="22" height="8" bstyle="64" text="{b1kind}"/>
+        <element type="text" id="103" left="110" top="60" width="22" height="8" bstyle="128" text="{b1stake}"/>
+        <element type="text" id="104" left="132" top="60" width="18" height="8" bstyle="128" text="{b1odds}"/>
+        <element type="text" id="105" left="150" top="60" width="32" height="8" bstyle="128" text="{b1outcome}"/>
+        <element type="text" id="110" left="18" top="70" width="30" height="8" bstyle="64" text="{b2at}"/>
+        <element type="text" id="111" left="48" top="70" width="40" height="8" bstyle="64" text="{b2driver}"/>
+        <element type="text" id="112" left="88" top="70" width="22" height="8" bstyle="64" text="{b2kind}"/>
+        <element type="text" id="113" left="110" top="70" width="22" height="8" bstyle="128" text="{b2stake}"/>
+        <element type="text" id="114" left="132" top="70" width="18" height="8" bstyle="128" text="{b2odds}"/>
+        <element type="text" id="115" left="150" top="70" width="32" height="8" bstyle="128" text="{b2outcome}"/>
+        <element type="text" id="120" left="18" top="80" width="30" height="8" bstyle="64" text="{b3at}"/>
+        <element type="text" id="121" left="48" top="80" width="40" height="8" bstyle="64" text="{b3driver}"/>
+        <element type="text" id="122" left="88" top="80" width="22" height="8" bstyle="64" text="{b3kind}"/>
+        <element type="text" id="123" left="110" top="80" width="22" height="8" bstyle="128" text="{b3stake}"/>
+        <element type="text" id="124" left="132" top="80" width="18" height="8" bstyle="128" text="{b3odds}"/>
+        <element type="text" id="125" left="150" top="80" width="32" height="8" bstyle="128" text="{b3outcome}"/>
+        <element type="text" id="130" left="18" top="90" width="30" height="8" bstyle="64" text="{b4at}"/>
+        <element type="text" id="131" left="48" top="90" width="40" height="8" bstyle="64" text="{b4driver}"/>
+        <element type="text" id="132" left="88" top="90" width="22" height="8" bstyle="64" text="{b4kind}"/>
+        <element type="text" id="133" left="110" top="90" width="22" height="8" bstyle="128" text="{b4stake}"/>
+        <element type="text" id="134" left="132" top="90" width="18" height="8" bstyle="128" text="{b4odds}"/>
+        <element type="text" id="135" left="150" top="90" width="32" height="8" bstyle="128" text="{b4outcome}"/>
+        <element type="text" id="140" left="18" top="100" width="30" height="8" bstyle="64" text="{b5at}"/>
+        <element type="text" id="141" left="48" top="100" width="40" height="8" bstyle="64" text="{b5driver}"/>
+        <element type="text" id="142" left="88" top="100" width="22" height="8" bstyle="64" text="{b5kind}"/>
+        <element type="text" id="143" left="110" top="100" width="22" height="8" bstyle="128" text="{b5stake}"/>
+        <element type="text" id="144" left="132" top="100" width="18" height="8" bstyle="128" text="{b5odds}"/>
+        <element type="text" id="145" left="150" top="100" width="32" height="8" bstyle="128" text="{b5outcome}"/>
+        <element type="text" id="150" left="18" top="110" width="30" height="8" bstyle="64" text="{b6at}"/>
+        <element type="text" id="151" left="48" top="110" width="40" height="8" bstyle="64" text="{b6driver}"/>
+        <element type="text" id="152" left="88" top="110" width="22" height="8" bstyle="64" text="{b6kind}"/>
+        <element type="text" id="153" left="110" top="110" width="22" height="8" bstyle="128" text="{b6stake}"/>
+        <element type="text" id="154" left="132" top="110" width="18" height="8" bstyle="128" text="{b6odds}"/>
+        <element type="text" id="155" left="150" top="110" width="32" height="8" bstyle="128" text="{b6outcome}"/>
+        <element type="text" id="160" left="18" top="120" width="30" height="8" bstyle="64" text="{b7at}"/>
+        <element type="text" id="161" left="48" top="120" width="40" height="8" bstyle="64" text="{b7driver}"/>
+        <element type="text" id="162" left="88" top="120" width="22" height="8" bstyle="64" text="{b7kind}"/>
+        <element type="text" id="163" left="110" top="120" width="22" height="8" bstyle="128" text="{b7stake}"/>
+        <element type="text" id="164" left="132" top="120" width="18" height="8" bstyle="128" text="{b7odds}"/>
+        <element type="text" id="165" left="150" top="120" width="32" height="8" bstyle="128" text="{b7outcome}"/>
+        <element type="text" id="170" left="18" top="130" width="30" height="8" bstyle="64" text="{b8at}"/>
+        <element type="text" id="171" left="48" top="130" width="40" height="8" bstyle="64" text="{b8driver}"/>
+        <element type="text" id="172" left="88" top="130" width="22" height="8" bstyle="64" text="{b8kind}"/>
+        <element type="text" id="173" left="110" top="130" width="22" height="8" bstyle="128" text="{b8stake}"/>
+        <element type="text" id="174" left="132" top="130" width="18" height="8" bstyle="128" text="{b8odds}"/>
+        <element type="text" id="175" left="150" top="130" width="32" height="8" bstyle="128" text="{b8outcome}"/>
+        <element type="text" id="8" left="18" top="144" width="164" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="9" left="18" top="164" width="20" height="10" bstyle="43" text="Back" onclick="openTote"/>
+        <element type="button" id="10" left="42" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="11" left="54" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="12" left="74" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="13" left="90" top="164" width="60" height="10" bstyle="43" text="Take back open bets" onclick="takeBackClick"/>
+        <element type="button" id="14" left="160" top="164" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Rich" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="14" top="32" width="172" height="146" bstyle="32">
+        <element type="text" id="1" left="16" top="34" width="168" height="14" bstyle="17" text="Rich list"/>
+        <element type="text" id="2" left="30" top="50" width="54" height="8" bstyle="65" text="Player"/>
+        <element type="text" id="3" left="84" top="50" width="30" height="8" bstyle="129" text="Money"/>
+        <element type="text" id="4" left="114" top="50" width="30" height="8" bstyle="129" text="Profit"/>
+        <element type="text" id="5" left="144" top="50" width="18" height="8" bstyle="129" text="Bets"/>
+        <element type="text" id="6" left="162" top="50" width="20" height="8" bstyle="129" text="Won"/>
+        <element type="text" id="100" left="18" top="60" width="10" height="8" bstyle="128" text="{r1no}"/>
+        <element type="text" id="101" left="30" top="60" width="54" height="8" bstyle="64" text="{r1name}"/>
+        <element type="text" id="102" left="84" top="60" width="30" height="8" bstyle="128" text="{r1cash}"/>
+        <element type="text" id="103" left="114" top="60" width="30" height="8" bstyle="128" text="{r1profit}"/>
+        <element type="text" id="104" left="144" top="60" width="18" height="8" bstyle="128" text="{r1bets}"/>
+        <element type="text" id="105" left="162" top="60" width="20" height="8" bstyle="128" text="{r1won}"/>
+        <element type="text" id="110" left="18" top="70" width="10" height="8" bstyle="128" text="{r2no}"/>
+        <element type="text" id="111" left="30" top="70" width="54" height="8" bstyle="64" text="{r2name}"/>
+        <element type="text" id="112" left="84" top="70" width="30" height="8" bstyle="128" text="{r2cash}"/>
+        <element type="text" id="113" left="114" top="70" width="30" height="8" bstyle="128" text="{r2profit}"/>
+        <element type="text" id="114" left="144" top="70" width="18" height="8" bstyle="128" text="{r2bets}"/>
+        <element type="text" id="115" left="162" top="70" width="20" height="8" bstyle="128" text="{r2won}"/>
+        <element type="text" id="120" left="18" top="80" width="10" height="8" bstyle="128" text="{r3no}"/>
+        <element type="text" id="121" left="30" top="80" width="54" height="8" bstyle="64" text="{r3name}"/>
+        <element type="text" id="122" left="84" top="80" width="30" height="8" bstyle="128" text="{r3cash}"/>
+        <element type="text" id="123" left="114" top="80" width="30" height="8" bstyle="128" text="{r3profit}"/>
+        <element type="text" id="124" left="144" top="80" width="18" height="8" bstyle="128" text="{r3bets}"/>
+        <element type="text" id="125" left="162" top="80" width="20" height="8" bstyle="128" text="{r3won}"/>
+        <element type="text" id="130" left="18" top="90" width="10" height="8" bstyle="128" text="{r4no}"/>
+        <element type="text" id="131" left="30" top="90" width="54" height="8" bstyle="64" text="{r4name}"/>
+        <element type="text" id="132" left="84" top="90" width="30" height="8" bstyle="128" text="{r4cash}"/>
+        <element type="text" id="133" left="114" top="90" width="30" height="8" bstyle="128" text="{r4profit}"/>
+        <element type="text" id="134" left="144" top="90" width="18" height="8" bstyle="128" text="{r4bets}"/>
+        <element type="text" id="135" left="162" top="90" width="20" height="8" bstyle="128" text="{r4won}"/>
+        <element type="text" id="140" left="18" top="100" width="10" height="8" bstyle="128" text="{r5no}"/>
+        <element type="text" id="141" left="30" top="100" width="54" height="8" bstyle="64" text="{r5name}"/>
+        <element type="text" id="142" left="84" top="100" width="30" height="8" bstyle="128" text="{r5cash}"/>
+        <element type="text" id="143" left="114" top="100" width="30" height="8" bstyle="128" text="{r5profit}"/>
+        <element type="text" id="144" left="144" top="100" width="18" height="8" bstyle="128" text="{r5bets}"/>
+        <element type="text" id="145" left="162" top="100" width="20" height="8" bstyle="128" text="{r5won}"/>
+        <element type="text" id="150" left="18" top="110" width="10" height="8" bstyle="128" text="{r6no}"/>
+        <element type="text" id="151" left="30" top="110" width="54" height="8" bstyle="64" text="{r6name}"/>
+        <element type="text" id="152" left="84" top="110" width="30" height="8" bstyle="128" text="{r6cash}"/>
+        <element type="text" id="153" left="114" top="110" width="30" height="8" bstyle="128" text="{r6profit}"/>
+        <element type="text" id="154" left="144" top="110" width="18" height="8" bstyle="128" text="{r6bets}"/>
+        <element type="text" id="155" left="162" top="110" width="20" height="8" bstyle="128" text="{r6won}"/>
+        <element type="text" id="160" left="18" top="120" width="10" height="8" bstyle="128" text="{r7no}"/>
+        <element type="text" id="161" left="30" top="120" width="54" height="8" bstyle="64" text="{r7name}"/>
+        <element type="text" id="162" left="84" top="120" width="30" height="8" bstyle="128" text="{r7cash}"/>
+        <element type="text" id="163" left="114" top="120" width="30" height="8" bstyle="128" text="{r7profit}"/>
+        <element type="text" id="164" left="144" top="120" width="18" height="8" bstyle="128" text="{r7bets}"/>
+        <element type="text" id="165" left="162" top="120" width="20" height="8" bstyle="128" text="{r7won}"/>
+        <element type="text" id="170" left="18" top="130" width="10" height="8" bstyle="128" text="{r8no}"/>
+        <element type="text" id="171" left="30" top="130" width="54" height="8" bstyle="64" text="{r8name}"/>
+        <element type="text" id="172" left="84" top="130" width="30" height="8" bstyle="128" text="{r8cash}"/>
+        <element type="text" id="173" left="114" top="130" width="30" height="8" bstyle="128" text="{r8profit}"/>
+        <element type="text" id="174" left="144" top="130" width="18" height="8" bstyle="128" text="{r8bets}"/>
+        <element type="text" id="175" left="162" top="130" width="20" height="8" bstyle="128" text="{r8won}"/>
+        <element type="text" id="7" left="18" top="144" width="164" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="8" left="18" top="164" width="20" height="10" bstyle="43" text="Back" onclick="openTote"/>
+        <element type="button" id="9" left="42" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="10" left="54" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="11" left="74" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="12" left="160" top="164" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="ToteHud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="130" top="0" width="140" height="8" bstyle="32" text="{tote}"/>
+      <element type="text" id="201" left="130" top="8" width="140" height="8" bstyle="32" text="{mine}"/>
+      <element type="button" id="202" left="271" top="0" width="20" height="8" bstyle="43" text="Tote" onclick="openTote"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// tote: a betting office with play money. Odds come from ratings of the drivers, kept from race to race
+
+const START_CASH = 1000; // setting: What a new account has [0 to 1000000]
+const RELIEF_CASH = 200; // setting: What an account that is broke has again after a race [0 to 1000000]
+const STAKE_LEAST = 10; // setting: The least stake [1 to 10000]
+const STAKES = [10, 20, 50, 100, 200, 500, 1000, 2000, 5000]; // the steps of - and +
+const BETS_MOST = 5; // setting: Open bets of an account at most [1 to 5]
+const RUNNERS_LEAST = 2; // cars a race takes for bets
+const PODIUM = 3; // places that pay a podium bet
+const PODIUM_LEAST = 5; // cars from which there are podium bets
+const MARGIN = 0.1; // setting: The part of a fair payout the house keeps [0 to 0.5]
+const ODDS_LEAST = 1.01;
+const ODDS_MOST = 50;
+const RATING_NEW = 1000; // the rating of a driver without results
+const RATING_SPREAD = 400; // a driver rated so much higher wins ten times as often against the other
+const RATING_STEP = 100; // the most a race changes a rating by
+const PLACE_RATING = 30; // what a place on the road is worth while bets are open after the start
+const OPEN_TIMES = [15, 30, 45, 60, 90]; // s after a race start in which bets are taken
+const RESULT_WAIT = 90000; // ms after the first result the others are waited for
+const CONFIRM_TIME = 5000; // ms in which a second click acts
+const LIST_ROWS = 8;
+const UPDATE_INTERVAL = 500; // ms between car updates
+
+// ---- Database
+// An account's `given` is what the house gave it, so that its profit is known. A bet's state: open, won, lost, back
+// (paid back); paid is what came back of it. A result's place is 0 for a driver without one
+
+dbExec(`CREATE TABLE IF NOT EXISTS accounts (id TEXT PRIMARY KEY, name TEXT, cash INTEGER, given INTEGER);
+CREATE TABLE IF NOT EXISTS bets (id INTEGER PRIMARY KEY, account TEXT, driver TEXT, ai INTEGER, kind TEXT,
+  stake INTEGER, odds REAL, state TEXT, paid INTEGER, at TEXT);
+CREATE INDEX IF NOT EXISTS bets_account ON bets (account);
+CREATE INDEX IF NOT EXISTS bets_state ON bets (state);
+CREATE TABLE IF NOT EXISTS drivers (name TEXT, ai INTEGER, rating REAL, races INTEGER, PRIMARY KEY (name, ai));
+CREATE TABLE IF NOT EXISTS races (id INTEGER PRIMARY KEY, at TEXT, track TEXT);
+CREATE TABLE IF NOT EXISTS results (race INTEGER, name TEXT, ai INTEGER, place INTEGER);
+CREATE INDEX IF NOT EXISTS results_driver ON results (name, ai, race)`);
+
+const SQL = {
+  addAccount: "INSERT INTO accounts VALUES (?, ?, ?, ?) ON CONFLICT (id) DO UPDATE SET name = excluded.name",
+  account: "SELECT cash FROM accounts WHERE id = ?",
+  take: "UPDATE accounts SET cash = cash - ? WHERE id = ? AND cash >= ?",
+  pay: "UPDATE accounts SET cash = cash + ? WHERE id = ?",
+  addBet: "INSERT INTO bets (account, driver, ai, kind, stake, odds, state, paid, at) VALUES (?, ?, ?, ?, ?, ?, 'open', 0, ?)",
+  open: "SELECT * FROM bets WHERE state = 'open' ORDER BY id",
+  openOf: "SELECT * FROM bets WHERE state = 'open' AND account = ? ORDER BY id",
+  betsOf: "SELECT * FROM bets WHERE account = ? ORDER BY id DESC",
+  settle: "UPDATE bets SET state = ?, paid = ? WHERE id = ? AND state = 'open'",
+  broke: `UPDATE accounts SET given = given + ? - cash, cash = ?
+    WHERE cash < ? AND id NOT IN (SELECT account FROM bets WHERE state = 'open') RETURNING id`,
+  rich: `SELECT a.id, a.name, a.cash, a.given, count(b.id) AS bets, coalesce(sum(b.state = 'won'), 0) AS won,
+      coalesce(sum(CASE WHEN b.state = 'open' THEN b.stake END), 0) AS staked
+    FROM accounts a LEFT JOIN bets b ON b.account = a.id AND b.state <> 'back'
+    GROUP BY a.id ORDER BY a.cash + staked DESC, a.name`,
+  driver: "SELECT rating FROM drivers WHERE name = ? AND ai = ?",
+  rate: `INSERT INTO drivers VALUES (?, ?, ?, 1)
+    ON CONFLICT (name, ai) DO UPDATE SET rating = excluded.rating, races = races + 1`,
+  form: "SELECT place FROM results WHERE name = ? AND ai = ? ORDER BY race DESC LIMIT 5",
+  addRace: "INSERT INTO races (at, track) VALUES (?, ?) RETURNING id",
+  addResult: "INSERT INTO results VALUES (?, ?, ?, ?)",
+};
+
+// Does all of the work or none of it; gives whether it was done
+function inTransaction(work) {
+  dbExec("BEGIN");
+  try {
+    work();
+    dbExec("COMMIT");
+    return true;
+  } catch (e) {
+    dbExec("ROLLBACK");
+    log(`Nothing was changed: ${e.message}`);
+    return false;
+  }
+}
+
+// ---- Saved settings and texts
+
+function readSaved(name) {
+  try {
+    return JSON.parse(loadData(name) || "{}");
+  } catch (e) {
+    log(`${name}: ${e.message}`);
+    return {};
+  }
+}
+
+// openTime: s after a start; own: whether a driver in the race may back only themselves; user: this computer's LFS user
+// name, which LFS does not tell in single player
+const settings = { openTime: 45, own: false, user: "", ...readSaved("settings") };
+
+function saveSettings() {
+  saveData("settings", JSON.stringify(settings));
+}
+
+// A name without its colour codes, cut to `length` characters
+function plainName(name, length = 14) {
+  return name.replace(/\^\d/g, "").slice(0, length);
+}
+
+function money(amount) {
+  return `${amount < 0 ? "-" : ""}$${Math.abs(amount)}`;
+}
+
+function oddsText(odds) {
+  return odds >= 10 ? odds.toFixed(0) : odds.toFixed(2);
+}
+
+// ---- The runners: the cars in the race, each with its rating and its odds
+
+const cars = {}; // by plid: { plid, ucid, name, ai, place, rating, form, odds: { win, podium } }, odds null for no bet
+let priced = ""; // what the odds were made of
+
+function loadDriver(car) {
+  car.rating = dbQuery(SQL.driver, car.name, car.ai)[0]?.rating ?? RATING_NEW;
+  car.form = dbQuery(SQL.form, car.name, car.ai).map((row) => row.place || "-").join(" ");
+}
+
+// How strong a driver is in a race: each wins against another as often as its part of both strengths says
+function strengthOf(rating) {
+  return 10 ** ((rating - RATING_NEW) / RATING_SPREAD);
+}
+
+// The chances of each to come first and to be among the first three. The places are drawn one after the other, each
+// from those left, by their strengths
+function chances(strengths) {
+  const total = strengths.reduce((sum, s) => sum + s, 0);
+  return strengths.map((mine, i) => {
+    const win = mine / total;
+    if (strengths.length < PODIUM_LEAST) return { win, podium: 0 };
+    let podium = win;
+    strengths.forEach((first, j) => {
+      if (j === i) return;
+      const left = total - first;
+      let after = mine / left; // the chance to be second, or third, once j has won
+      strengths.forEach((next, k) => {
+        if (k !== i && k !== j) after += ((next / left) * mine) / (left - next);
+      });
+      podium += (first / total) * after;
+    });
+    return { win, podium };
+  });
+}
+
+function oddsOf(chance) {
+  if (!chance) return null;
+  const odds = Math.min(ODDS_MOST, Math.max(ODDS_LEAST, (1 - MARGIN) / chance));
+  return odds >= 10 ? Math.floor(odds) : Math.floor(odds * 100 + 1e-6) / 100;
+}
+
+// Works the odds out again when a car, a rating or, after the start, a place has changed
+function refreshOdds() {
+  const all = Object.values(cars);
+  const ratings = all.map((car) => car.rating - (race && car.place ? PLACE_RATING * (car.place - 1) : 0));
+  const basis = all.map((car, i) => `${car.plid}:${ratings[i]}`).join();
+  if (basis === priced) return;
+  priced = basis;
+  const found = all.length >= RUNNERS_LEAST ? chances(ratings.map(strengthOf)) : [];
+  all.forEach((car, i) => (car.odds = { win: oddsOf(found[i]?.win), podium: oddsOf(found[i]?.podium) }));
+}
+
+// ---- Accounts
+// An account belongs to an LFS user name; in single player, where LFS tells none, to the one known from before, else to
+// the player name
+
+const sessions = {}; // by ucid: { account, cash, bets: the open ones, stake, page, asked }
+
+function userOf(ucid) {
+  const user = userName(ucid);
+  if (ucid !== 0) return user;
+  if (user && user !== settings.user) {
+    settings.user = user;
+    saveSettings();
+  }
+  return user || settings.user || plainName(playerName(0), 24);
+}
+
+// The session with its account, made at first; null while LFS has not told who it is
+function accountOf(ucid) {
+  const session = sessions[ucid];
+  if (!session) return null;
+  if (session.account) return session;
+  const user = userOf(ucid);
+  if (!user) return null;
+  dbExec(SQL.addAccount, user, plainName(playerName(ucid), 20) || user, START_CASH, START_CASH);
+  session.account = user;
+  loadAccount(session);
+  return session;
+}
+
+function loadAccount(session) {
+  session.cash = dbQuery(SQL.account, session.account)[0].cash;
+  session.bets = dbQuery(SQL.openOf, session.account);
+}
+
+function loadAccounts() {
+  for (const session of Object.values(sessions)) if (session.account) loadAccount(session);
+}
+
+// A message to the owner of an account, when connected
+function tellOwner(account, text) {
+  for (const ucid in sessions) if (sessions[ucid].account === account) sendMessage(Number(ucid), text);
+}
+
+// ---- Bets
+// An open bet is on the next race that is run to its end. What it pays is fixed as it is made
+
+let race = null; // the race that runs: { closesAt, runners: null while bets are taken, resultAt }
+// A runner is { plid, name, ai, place: null without a result, finished, left }
+
+function isOpen() {
+  return !race?.runners;
+}
+
+// Why a connection cannot make a bet now, "" when it can
+function refusal(ucid, session, car, kind, stake) {
+  if (!isOpen()) return "The bets are closed";
+  if (!car.odds?.[kind]) return kind === "podium" ? `Podium bets take ${PODIUM_LEAST} cars` : "There is no race to bet on";
+  if (session.bets.length >= BETS_MOST) return `You have ${BETS_MOST} open bets, no more are taken`;
+  if (session.bets.some((bet) => bet.driver === car.name && bet.ai === Number(car.ai) && bet.kind === kind)) {
+    return "You have that bet already";
+  }
+  if (stake < STAKE_LEAST) return `The least stake is ${money(STAKE_LEAST)}`;
+  if (stake > session.cash) return `You have only ${money(session.cash)}`;
+  const isDriving = Object.values(cars).some((one) => one.ucid === ucid && !one.ai);
+  if (settings.own && isDriving && (car.ucid !== ucid || car.ai)) return "Drivers may back only themselves";
+  return "";
+}
+
+function placeBet(session, car, kind, stake) {
+  const at = formatDateTime("mm-dd hh:nn");
+  const done = inTransaction(() => {
+    if (!dbExec(SQL.take, stake, session.account, stake)) throw new Error("the account has too little");
+    dbExec(SQL.addBet, session.account, car.name, car.ai, kind, stake, car.odds[kind], at);
+  });
+  loadAccount(session);
+  return done;
+}
+
+// Ends a bet: pays what it brings and tells its owner. Inside a transaction; the messages are given to be sent after
+function endBet(bet, state, paid) {
+  if (!dbExec(SQL.settle, state, paid, bet.id)) return null;
+  if (paid) dbExec(SQL.pay, paid, bet.account);
+  const what = `${money(bet.stake)} on ${plainName(bet.driver)} to ${bet.kind === "win" ? "win" : "make the podium"}`;
+  const texts = {
+    won: `^2Tote: you get ${money(paid)}^7 for ${what}`,
+    lost: `^1Tote: lost^7, ${what}`,
+    back: `^3Tote: paid back^7, ${what}`,
+  };
+  return { account: bet.account, text: texts[state] };
+}
+
+// Ends the open bets for which `judge` gives a state (won, lost, back); others stay open
+function endBets(judge, alsoDo = () => {}) {
+  const ended = [];
+  const done = inTransaction(() => {
+    for (const bet of dbQuery(SQL.open)) {
+      const state = judge(bet);
+      if (!state) continue;
+      const paid = state === "won" ? Math.floor(bet.stake * bet.odds + 1e-6) : state === "back" ? bet.stake : 0;
+      ended.push({ ...bet, state, paid, message: endBet(bet, state, paid) });
+    }
+    alsoDo();
+  });
+  if (!done) return [];
+  loadAccounts();
+  for (const { message } of ended) if (message) tellOwner(message.account, message.text);
+  return ended;
+}
+
+// ---- The race
+
+function startRace() {
+  race = { closesAt: Date.now() + settings.openTime * 1000, runners: null, resultAt: 0 };
+  for (const car of Object.values(cars)) car.place = 0; // those of the race before
+}
+
+function runnerOf(bet) {
+  return race.runners.find((runner) => runner.name === bet.driver && Number(runner.ai) === bet.ai);
+}
+
+// Closes the bets of the race that runs. Those on a driver who is not in it are paid back
+function closeBets() {
+  if (!race || race.runners) return;
+  const all = Object.values(cars);
+  race.runners = all.map(({ plid, name, ai }) => ({ plid, name, ai, place: null, finished: false, left: false }));
+  const tooFew = (bet) => race.runners.length < (bet.kind === "podium" ? PODIUM_LEAST : RUNNERS_LEAST);
+  endBets((bet) => (!runnerOf(bet) || tooFew(bet) ? "back" : null));
+  const open = dbQuery(SQL.open);
+  if (open.length) sendMessage(255, `^3Tote: ^7the bets are closed, ${openText(open)}`);
+}
+
+function openText(bets) {
+  const total = bets.reduce((sum, bet) => sum + bet.stake, 0);
+  return `${money(total)} on ${bets.length} ${bets.length === 1 ? "bet" : "bets"}`;
+}
+
+// What becomes of a bet by the results. A place nobody was given decides nothing, and the bet is paid back
+function judgeBet(bet) {
+  const runner = runnerOf(bet);
+  const paying = bet.kind === "win" ? 1 : PODIUM;
+  if (runner?.place) return runner.place <= paying ? "won" : "lost";
+  const given = race.runners.filter((one) => one.place && one.place <= paying).length;
+  return given >= paying ? "lost" : "back";
+}
+
+function isComplete() {
+  if (!race?.resultAt) return false;
+  const settled = race.runners.every((runner) => runner.place !== null || (runner.left && !runner.finished));
+  return settled || Date.now() - race.resultAt > RESULT_WAIT;
+}
+
+// Ends the race. With results its bets are settled and the drivers rated; without any the bets stay for the next one
+function closeRace() {
+  if (race?.resultAt) settleRace();
+  race = null;
+}
+
+function settleRace() {
+  let broke = [];
+  const ended = endBets(judgeBet, () => {
+    const { id } = dbQuery(SQL.addRace, formatDateTime("yyyy-mm-dd hh:nn"), trackName())[0];
+    for (const { name, ai, place } of race.runners) dbExec(SQL.addResult, id, name, ai, place ?? 0);
+    rateDrivers(race.runners);
+    broke = dbQuery(SQL.broke, RELIEF_CASH, RELIEF_CASH, STAKE_LEAST);
+  });
+  for (const { id } of broke) tellOwner(id, `^3Tote: ^7you were broke, the house gives you ${money(RELIEF_CASH)}`);
+  Object.values(cars).forEach(loadDriver);
+  const best = ended.filter((bet) => bet.state === "won").sort((a, b) => b.paid - b.stake - (a.paid - a.stake))[0];
+  if (!best) return;
+  const name = dbQuery("SELECT name FROM accounts WHERE id = ?", best.account)[0].name;
+  sendMessage(255, `^3Tote: ^7best bet ${name}^7, ${money(best.stake)} on ${plainName(best.driver)} at ${oddsText(best.odds)}`);
+}
+
+// Rates the drivers by who was ahead of whom, against what their ratings said. Two without a place are not compared
+function rateDrivers(runners) {
+  if (runners.length < 2) return;
+  const rated = runners.map((runner) => {
+    const rating = dbQuery(SQL.driver, runner.name, runner.ai)[0]?.rating ?? RATING_NEW;
+    return { ...runner, rating, strength: strengthOf(rating), rank: runner.place || Infinity };
+  });
+  for (const me of rated) {
+    let change = 0;
+    for (const other of rated) {
+      if (other === me || me.rank === other.rank) continue;
+      change += (me.rank < other.rank ? 1 : 0) - me.strength / (me.strength + other.strength);
+    }
+    dbExec(SQL.rate, me.name, me.ai, me.rating + (RATING_STEP * change) / (rated.length - 1));
+  }
+}
+
+// ---- Screens
+
+const MENUS = ["Tote", "Bets", "Rich"];
+
+function toteText() {
+  if (isOpen() && Object.keys(cars).length < RUNNERS_LEAST) return "Tote: waits for two cars";
+  if (!race) return "Tote: open for the next race";
+  if (!race.runners) return `Tote: closes in ${Math.max(0, Math.ceil((race.closesAt - Date.now()) / 1000))} s`;
+  const open = openOfAll();
+  return open.length ? `Tote: closed, ${openText(open)}` : "Tote: closed, no bets";
+}
+
+// The open bets of all, read again only when bets have changed
+let allOpen = null;
+function openOfAll() {
+  return (allOpen ??= dbQuery(SQL.open));
+}
+
+// A connection's money and bets, with the place of the driver it backs while the race runs
+function mineText({ cash, bets }) {
+  if (!bets.length) return `${money(cash)}, no bets`;
+  if (bets.length > 1) return `${money(cash)}, ${openText(bets)}`;
+  const [bet] = bets;
+  const car = Object.values(cars).find((one) => one.name === bet.driver && Number(one.ai) === bet.ai);
+  const place = race && car?.place ? `, now P${car.place}` : "";
+  const podium = bet.kind === "podium" ? " podium" : "";
+  return `${money(cash)}, ${money(bet.stake)} on ${plainName(bet.driver)}${podium} at ${oddsText(bet.odds)}${place}`;
+}
+
+function refreshHud() {
+  setGlobal("tote", toteText());
+  for (const key in sessions) {
+    const session = accountOf(Number(key));
+    if (!session) continue;
+    setValue(Number(key), "mine", mineText(session));
+    setValue(Number(key), "cash", money(session.cash));
+  }
+}
+
+function refreshSettings() {
+  setGlobal("openTime", `Open: ${settings.openTime} s`);
+  setGlobal("backing", `Back: ${settings.own ? "own" : "anyone"}`);
+}
+
+// Shows a connection's page of the items in the table of a prefix: the values <prefix><row><column>
+function showPage(ucid, items, prefix, columns, toRow) {
+  const session = sessions[ucid];
+  const pages = Math.max(1, Math.ceil(items.length / LIST_ROWS));
+  session.page = Math.min(Math.max(0, session.page), pages - 1);
+  setValue(ucid, "page", `${session.page + 1}/${pages}`);
+  const first = session.page * LIST_ROWS;
+  for (let r = 1; r <= LIST_ROWS; r++) {
+    const item = items[first + r - 1];
+    const row = item ? toRow(item, first + r) : {};
+    for (const column of columns) setValue(ucid, prefix + r + column, String(row[column] ?? ""));
+  }
+}
+
+// The runners in a list that keeps its order while its rows are clicked: by rating, the best first
+function listedCars() {
+  return Object.values(cars).sort((a, b) => b.rating - a.rating || a.plid - b.plid);
+}
+
+const OUTCOMES = {
+  open: () => "open",
+  won: (bet) => `^2+${money(bet.paid - bet.stake)}`,
+  lost: (bet) => `^1-${money(bet.stake)}`,
+  back: () => "paid back",
+};
+
+function refreshList(ucid) {
+  if (showing(ucid, "Tote")) {
+    showPage(ucid, listedCars(), "t", ["name", "form", "win", "podium"], (car) => ({
+      name: (car.ucid === ucid && !car.ai ? "^7" : "") + plainName(car.name, 22),
+      form: car.form || "new",
+      win: isOpen() && car.odds?.win ? oddsText(car.odds.win) : "-",
+      podium: isOpen() && car.odds?.podium ? oddsText(car.odds.podium) : "-",
+    }));
+  } else if (showing(ucid, "Bets")) {
+    const bets = dbQuery(SQL.betsOf, sessions[ucid].account ?? "");
+    showPage(ucid, bets, "b", ["at", "driver", "kind", "stake", "odds", "outcome"], (bet) => ({
+      at: bet.at,
+      driver: plainName(bet.driver, 16),
+      kind: bet.kind,
+      stake: money(bet.stake),
+      odds: oddsText(bet.odds),
+      outcome: OUTCOMES[bet.state](bet),
+    }));
+  } else if (showing(ucid, "Rich")) {
+    showPage(ucid, dbQuery(SQL.rich), "r", ["no", "name", "cash", "profit", "bets", "won"], (row, no) => {
+      const all = row.cash + row.staked;
+      const profit = all - row.given;
+      const color = profit > 0 ? "^2" : profit < 0 ? "^1" : "";
+      return { ...row, no, cash: money(all), profit: color + money(profit) };
+    });
+  }
+}
+
+// After anything that changes bets or money
+function refreshAll() {
+  allOpen = null;
+  refreshOdds();
+  refreshHud();
+  for (const ucid in sessions) refreshList(Number(ucid));
+}
+
+function openMenu(ucid, name, status) {
+  accountOf(ucid);
+  sessions[ucid].page = 0;
+  show(ucid, name);
+  setValue(ucid, "status", status);
+  refreshList(ucid);
+}
+
+function openTote(ucid) {
+  openMenu(ucid, "Tote", isOpen() ? "Click odds to bet your stake: it pays the stake times the odds" : "The bets are closed");
+}
+
+function openBets(ucid) {
+  openMenu(ucid, "Bets", "Open bets can be taken back until the race starts");
+}
+
+function openRich(ucid) {
+  openMenu(ucid, "Rich", "Money with that on open bets. Profit is without what the house gave");
+}
+
+function tell(ucid, text) {
+  setValue(ucid, "status", text);
+  if (!MENUS.some((menu) => showing(ucid, menu))) sendMessage(ucid, text);
+}
+
+function turnPage(ucid, by) {
+  sessions[ucid].page += by;
+  refreshList(ucid);
+}
+
+function previousClick(ucid) {
+  turnPage(ucid, -1);
+}
+
+function nextClick(ucid) {
+  turnPage(ucid, 1);
+}
+
+// ---- Betting
+
+function setStake(ucid, stake) {
+  sessions[ucid].stake = stake;
+  setValue(ucid, "stake", String(stake));
+}
+
+function lessClick(ucid) {
+  setStake(ucid, STAKES.findLast((step) => step < sessions[ucid].stake) ?? STAKES[0]);
+}
+
+function moreClick(ucid) {
+  setStake(ucid, STAKES.find((step) => step > sessions[ucid].stake) ?? sessions[ucid].stake);
+}
+
+function stakeTyped(ucid, clickId, cflags, text) {
+  const stake = parseInt(text.replace(/[^\d.-]/g, ""), 10);
+  if (!(stake >= STAKE_LEAST)) return tell(ucid, `^1The least stake is ${money(STAKE_LEAST)}`);
+  setStake(ucid, stake);
+}
+
+// Whether a click repeats the one before within CONFIRM_TIME; the first one asks for it
+function confirmed(ucid, what) {
+  const session = sessions[ucid];
+  const again = session.asked?.what === what && Date.now() - session.asked.at <= CONFIRM_TIME;
+  session.asked = again ? null : { what, at: Date.now() };
+  if (!again) tell(ucid, `^3Click again to ${what}`);
+  return again;
+}
+
+// A bet takes two clicks, both at the same odds: when these changed in between, the second asks again
+function bet(ucid, clickId, kind) {
+  const session = accountOf(ucid);
+  if (!session) return tell(ucid, "^1LFS has not told your name yet, try again");
+  const car = listedCars()[session.page * LIST_ROWS + Math.floor((clickId - 100) / 10)];
+  if (!car) return;
+  const { stake } = session;
+  const why = refusal(ucid, session, car, kind, stake);
+  if (why) return tell(ucid, `^1${why}`);
+  const goal = kind === "win" ? "to win" : "for the podium";
+  const what = `bet ${money(stake)} on ${plainName(car.name)} ${goal} at ${oddsText(car.odds[kind])}`;
+  if (!confirmed(ucid, what)) return;
+  const pays = money(Math.floor(stake * car.odds[kind] + 1e-6));
+  if (placeBet(session, car, kind, stake)) tell(ucid, `^2Your bet is on: ${plainName(car.name)} ${goal} pays ${pays}`);
+  else tell(ucid, "^1The bet could not be made");
+  refreshAll();
+}
+
+function winClick(ucid, clickId) {
+  bet(ucid, clickId, "win");
+}
+
+function podiumClick(ucid, clickId) {
+  bet(ucid, clickId, "podium");
+}
+
+function takeBackClick(ucid) {
+  const session = accountOf(ucid);
+  if (!session?.bets.length) return tell(ucid, "You have no open bets");
+  if (race) return tell(ucid, "^1The race has started, bets stay");
+  if (!confirmed(ucid, "take back your open bets")) return;
+  endBets((one) => (one.account === session.account ? "back" : null));
+  tell(ucid, "Your open bets are paid back");
+  refreshAll();
+}
+
+// ---- Settings: the host's, or an admin's
+
+function change(ucid, name, value) {
+  if (ucid !== 0 && !isAdmin(ucid)) return tell(ucid, "^1Only the host or an admin can change this");
+  settings[name] = value;
+  saveSettings();
+  refreshSettings();
+}
+
+function openTimeClick(ucid) {
+  change(ucid, "openTime", OPEN_TIMES[(OPEN_TIMES.indexOf(settings.openTime) + 1) % OPEN_TIMES.length]);
+}
+
+function backingClick(ucid) {
+  change(ucid, "own", !settings.own);
+}
+
+// ---- Events
+
+setCarUpdateInterval(UPDATE_INTERVAL);
+endBets(() => "back"); // of a run that ended before their race did
+refreshSettings();
+refreshHud();
+
+function onSessionStart(ucid) {
+  sessions[ucid] = { account: "", cash: 0, bets: [], stake: 50, page: 0, asked: null };
+}
+
+function onSessionEnd(ucid) {
+  delete sessions[ucid];
+}
+
+// /i tote opens the runners, /i tote bets one's bets, /i tote rich the rich list
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "tote") return false;
+  const what = params.trim().toLowerCase();
+  if (what === "bets") openBets(ucid);
+  else if (what === "rich") openRich(ucid);
+  else openTote(ucid);
+  return true;
+}
+
+function onTimer() {
+  if (race && !race.runners && Date.now() >= race.closesAt) {
+    closeBets();
+    refreshAll();
+  }
+  if (isComplete()) {
+    closeRace();
+    refreshAll();
+  }
+  if (isOpen()) refreshOdds();
+  refreshHud();
+  if (isOpen()) for (const ucid in sessions) if (showing(Number(ucid), "Tote")) refreshList(Number(ucid));
+}
+
+function onPlayerJoin(plid, ucid, name, model, inRace, ai) {
+  cars[plid] = { plid, ucid, name, ai, place: cars[plid]?.place ?? 0, odds: null };
+  loadDriver(cars[plid]);
+  priced = "";
+  refreshAll();
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+  const runner = race?.runners?.find((one) => one.plid === plid);
+  if (runner) runner.left = true;
+  refreshAll();
+}
+
+function onRaceStart(kind) {
+  closeRace();
+  if (kind === "race") startRace();
+  refreshAll();
+}
+
+function onRaceEnd() {
+  closeRace();
+  refreshAll();
+}
+
+function onCarUpdate(plid, position) {
+  if (cars[plid] && position) cars[plid].place = position;
+}
+
+// Nobody bets once a lap is done, whatever the time
+function onLap() {
+  if (!race || race.runners) return;
+  closeBets();
+  refreshAll();
+}
+
+function onFinish(plid) {
+  closeBets();
+  const runner = race?.runners.find((one) => one.plid === plid);
+  if (runner) runner.finished = true;
+}
+
+// A driver who left after the finish has no plid
+function onResult(plid, name, car, position, time, best, laps, penalty, disqualified) {
+  closeBets();
+  const runner = race?.runners.find((one) => (plid ? one.plid === plid : one.name === name));
+  if (!runner) return;
+  runner.place = disqualified ? 0 : position;
+  race.resultAt ||= Date.now();
+}
+]]></script>
+  <test><![CDATA[
+// The test of tote.lfsproj: odds, bets made, refused and taken back, races that settle them, those that pay them back,
+// ratings, the broke, a second run, host mode, and many races the cars drive by themselves, with the money counted.
+
+fastClock(); // what it waits for passes at once
+
+const NAMES = { 1: "Me", 2: "^1Bob", 3: "AI 1", 4: "AI 2", 5: "AI 3" };
+
+function joinAll() {
+  joinMe();
+  connectionJoin(4, "bob", NAMES[2], { remote: true });
+  playerJoin(2, 4, NAMES[2]);
+  for (const plid of [3, 4, 5]) playerJoin(plid, 0, NAMES[plid], { ai: true });
+}
+
+function order(...plids) {
+  carUpdate(...plids.map((plid, i) => ({ plid, position: i + 1 })));
+}
+
+function resultAll(...plids) {
+  for (const plid of plids) finish(plid, 300000);
+  plids.forEach((plid, i) => result(plid, NAMES[plid], "XFG", i + 1, 300000 + 1000 * i));
+  wait(1100);
+}
+
+// The button of a driver's odds in the open menu, for a win (2) or the podium (3)
+function oddsButton(driver, column, ucid = 0) {
+  const row = [0, 1, 2, 3, 4, 5, 6, 7].find((r) => plain(button(100 + 10 * r, ucid)) === driver);
+  return 100 + 10 * row + column;
+}
+
+function makeBet(driver, column = 2, ucid = 0) {
+  const clickId = oddsButton(driver, column, ucid);
+  click(clickId, { ucid });
+  click(clickId, { ucid });
+}
+
+const cash = (id = "me") => dbQuery("SELECT cash FROM accounts WHERE id = ?", id)[0].cash;
+
+// ================= Run 1
+startLfs("BL1");
+joinMe();
+wait(1100);
+checkButton("one car is no race", 200, "Tote: waits for two cars");
+checkButton("a new account", 201, "$1000, no bets");
+playerLeave(1);
+playerJoin(1, 0, "Me");
+connectionJoin(4, "bob", NAMES[2], { remote: true });
+playerJoin(2, 4, NAMES[2]);
+typeLine("/i tote");
+check("two equal drivers, with the house's part", tableRows().join(), "Me new 1.80 -,Bob new 1.80 -");
+click(oddsButton("Bob", 3));
+checkButton("no podium of two", 7, "Podium bets take 5 cars");
+for (const plid of [3, 4, 5]) playerJoin(plid, 0, NAMES[plid], { ai: true });
+check("five of them", tableRows()[1], "Bob new 4.50 1.50");
+checkButton("it is open", 200, "Tote: open for the next race");
+
+// ---- Making a bet, and what is refused
+click(oddsButton("Bob", 2));
+checkButton("a bet asks first", 7, "Click again to bet $50 on Bob to win at 4.50");
+check("and takes nothing yet", cash(), 1000);
+click(oddsButton("Bob", 2));
+checkButton("then it is on", 7, "Your bet is on: Bob to win pays $225");
+checkButton("the HUD has it", 201, "$950, $50 on Bob at 4.50");
+click(oddsButton("Bob", 2));
+checkButton("the same bet is not made twice", 7, "You have that bet already");
+click("+");
+checkButton("a larger stake", 10, "$100");
+click("-");
+click("-");
+checkButton("a smaller one", 10, "$20");
+typeIn(10, "5");
+checkButton("not too small", 7, "The least stake is $10");
+typeIn(10, "-300");
+checkButton("not below nothing", 10, "$20");
+typeIn(10, "5000");
+click(oddsButton("AI 1", 2));
+checkButton("nor more than there is", 7, "You have only $950");
+typeIn(10, "$200");
+makeBet("AI 1", 3);
+checkButton("two bets", 201, "$750, $250 on 2 bets");
+checkFit("the runners");
+click("My bets");
+check("the menu of bets", plain(button(111)), "Bob");
+checkFit("the bets");
+click("Take back open bets");
+click("Take back open bets");
+check("bets can be taken back", cash(), 1000);
+check("and are marked so", tableRows()[0], /AI 1 podium \$200 1\.50 paid back$/);
+click("Back");
+
+// ---- A race: Bob wins, AI 1 comes fourth
+typeIn(10, "100");
+makeBet("Bob");
+makeBet("AI 1", 3);
+messages({ clear: true });
+raceStart("race", 5);
+order(2, 1, 4, 3, 5);
+wait(2100);
+checkButton("the bets stay open for a while", 200, /^Tote: closes in 4[34] s$/);
+check("the odds follow the places", parseFloat(plain(button(oddsButton("Bob", 2)))) < 4.5, true);
+check("the last one's are longer", parseFloat(plain(button(oddsButton("AI 3", 2)))) > 4.5, true);
+click("My bets");
+click("Take back open bets");
+checkButton("no bet is taken back now", 8, "The race has started, bets stay");
+click("Close");
+wait(44000);
+checkButton("then they are closed", 200, "Tote: closed, $200 on 2 bets");
+checkSaid("and that is told", "Tote: the bets are closed, $200 on 2 bets");
+typeLine("/i tote");
+click(102);
+checkButton("no bet is made any more", 7, "The bets are closed");
+click("Close");
+resultAll(2, 1, 4, 3, 5);
+check("the win is paid at the odds of the bet", cash(), 1250);
+checkSaid("the winner's message", "Tote: you get $450 for $100 on Bob to win");
+checkSaid("the loser's", "Tote: lost, $100 on AI 1 to make the podium");
+checkSaid("the best bet", "Tote: best bet Me, $100 on Bob at 4.50");
+checkButton("it is open again", 200, "Tote: open for the next race");
+typeLine("/i tote");
+check("the winner is rated higher", tableRows().map((row) => row.replace(/ [\d.]+ [\d.]+$/, "")).join(), "Bob 1,Me 2,AI 2 3,AI 1 4,AI 3 5");
+check("with shorter odds", parseFloat(button(102)) < 4.5, true);
+const rating = dbQuery("SELECT sum(rating) AS r FROM drivers")[0].r;
+checkNear("the ratings are only shared out anew", rating, 5000, 0.001);
+
+// ---- Bets that nothing decides are paid back
+makeBet("AI 3");
+makeBet("AI 2");
+check("two bets are on", cash(), 1050);
+raceStart("race", 5);
+order(1, 2, 3, 4);
+playerLeave(5);
+wait(46000);
+check("a driver who is not in it at the close", cash(), 1150);
+raceStart("race", 5);
+wait(46000);
+check("a race begun again keeps the bets", cash(), 1150);
+playerLeave(4);
+finish(1, 300000);
+result(1, "Me", "XFG", 1, 300000);
+raceEnd();
+check("who leaves later has lost", cash(), 1150);
+click("My bets");
+check("as the bets tell", tableRows().slice(0, 2).join(), /AI 2 win .* -\$100,.*AI 3 win .* paid back/);
+click("Close");
+playerJoin(4, 0, NAMES[4], { ai: true });
+playerJoin(5, 0, NAMES[5], { ai: true });
+
+// ---- A disqualified winner, one who left after the finish, and the broke
+typeLine("/i tote");
+typeIn(10, "1150");
+makeBet("AI 3");
+check("all is on one bet", cash(), 0);
+raceStart("race", 5);
+wait(46000);
+finish(5, 300000);
+finish(2, 301000);
+playerLeave(2);
+result(5, NAMES[5], "XFG", 0, 300000, { disqualified: true });
+result(0, NAMES[2], "XFG", 1, 301000);
+raceEnd();
+checkSaid("a disqualified winner loses the bet", /lost, \$1150 on AI 3/);
+checkSaid("the house helps the broke", "Tote: you were broke, the house gives you $200");
+check("with a little", cash(), 200);
+click("Rich list");
+check("which is no profit", tableRows().join(), "1 Me $200 -$1000 4 1");
+checkFit("the rich list");
+click("Close");
+
+// ================= Run 2, on the same data: bets left open are paid back, single player knows the user
+typeLine("/i tote");
+typeIn(10, "100");
+playerJoin(2, 4, NAMES[2]);
+makeBet("AI 1");
+check("a bet is left open", cash(), 100);
+startLfs("BL1");
+connectionJoin(0, "", "Me");
+playerJoin(1, 0, "Me");
+playerJoin(2, 0, NAMES[3], { ai: true });
+wait(1100);
+check("and paid back at the next start", cash(), 200);
+checkButton("the account is found in single player", 201, "$200, no bets");
+
+// ================= Run 3: host mode
+startLfs({ host: true });
+connectionJoin(0, "me", "Me");
+connectionJoin(5, "bob", "Bob", { remote: true });
+connectionJoin(6, "ann", "Ann", { remote: true });
+playerJoin(1, 0, "Me");
+playerJoin(2, 5, "Bob");
+typeLine("/i tote", 5);
+typeLine("/i tote", 6);
+makeBet("Bob", 2, 5);
+makeBet("Bob", 2, 6);
+checkButton("each has their own money", 201, /^\$950, \$50 on Bob/, 5);
+checkButton("and the host too", 201, "$200, no bets");
+click(/^Back: /, { ucid: 5 });
+checkButton("a guest cannot change the rules", 7, "Only the host or an admin can change this", 5);
+typeLine("/i tote");
+click(/^Back: /);
+click(/^Open: /);
+checkShown("the host can", "Back: own");
+checkShown("both", "Open: 60 s");
+click(oddsButton("Me", 2, 5), { ucid: 5 });
+checkButton("a driver backs only themselves then", 7, "Drivers may back only themselves", 5);
+makeBet("Me", 2, 6);
+checkButton("a spectator anyone", 201, "$900, $100 on 2 bets", 6);
+connectionLeave(6);
+messages({ clear: true });
+raceStart("race", 5);
+wait(61000);
+finish(2, 300000);
+finish(1, 301000);
+result(2, "Bob", "XFG", 1, 300000);
+result(1, "Me", "XFG", 2, 301000);
+wait(1100);
+check("a winner is paid", cash("bob") > 1000, true);
+check("also one who has left", cash("ann") > 900, true);
+checkSaid("each is told alone", /^5: Tote: you get/);
+checkNotSaid("the host has no part in it", /^0: /);
+
+// ================= Run 4: twelve races the cars drive by themselves; the best driver's odds must get shorter
+startLfs("BL1");
+joinMe();
+aiDrive(1, 1);
+aiDrivers(1, 5);
+aiDrivers(4, 2);
+typeLine("/i tote");
+click(/^Back: /);
+typeIn(10, "10");
+const quoted = [];
+for (let i = 0; i < 12; i++) {
+  quoted.push(parseFloat(button(oddsButton("AI 1", 2))));
+  makeBet("AI 1");
+  raceStart("race", 3);
+  const settled = waitFor(() => /open for the next/.test(button(200)), 400000);
+  if (!settled) check(`race ${i + 1} is settled`, false);
+}
+check("a driver who keeps winning pays less and less", quoted[11] < quoted[0] / 2, true);
+check("no bet is left open", dbQuery("SELECT count(*) AS n FROM bets WHERE state = 'open'")[0].n, 0);
+const books = dbQuery(`SELECT a.id, a.cash - a.given AS profit, coalesce(sum(b.paid - b.stake), 0) AS bets
+  FROM accounts a LEFT JOIN bets b ON b.account = a.id GROUP BY a.id`);
+check("every account is the sum of its bets", books.filter((row) => row.profit !== row.bets).length, 0);
+checkFit("the runners after many races");
+]]></test>
+</project>

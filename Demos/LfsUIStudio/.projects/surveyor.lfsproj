@@ -1,0 +1,639 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="near" value="Surveyor"/>
+  <value name="kind" value="places"/>
+  <value name="placesTitle" value="Places"/>
+  <value name="page" value="1/1"/>
+  <value name="p1kind" value=""/>
+  <value name="p1name" value=""/>
+  <value name="p1at" value=""/>
+  <value name="p1heading" value=""/>
+  <value name="p1radius" value=""/>
+  <value name="p2kind" value=""/>
+  <value name="p2name" value=""/>
+  <value name="p2at" value=""/>
+  <value name="p2heading" value=""/>
+  <value name="p2radius" value=""/>
+  <value name="p3kind" value=""/>
+  <value name="p3name" value=""/>
+  <value name="p3at" value=""/>
+  <value name="p3heading" value=""/>
+  <value name="p3radius" value=""/>
+  <value name="p4kind" value=""/>
+  <value name="p4name" value=""/>
+  <value name="p4at" value=""/>
+  <value name="p4heading" value=""/>
+  <value name="p4radius" value=""/>
+  <value name="p5kind" value=""/>
+  <value name="p5name" value=""/>
+  <value name="p5at" value=""/>
+  <value name="p5heading" value=""/>
+  <value name="p5radius" value=""/>
+  <value name="p6kind" value=""/>
+  <value name="p6name" value=""/>
+  <value name="p6at" value=""/>
+  <value name="p6heading" value=""/>
+  <value name="p6radius" value=""/>
+  <value name="p7kind" value=""/>
+  <value name="p7name" value=""/>
+  <value name="p7at" value=""/>
+  <value name="p7heading" value=""/>
+  <value name="p7radius" value=""/>
+  <value name="p8kind" value=""/>
+  <value name="p8name" value=""/>
+  <value name="p8at" value=""/>
+  <value name="p8heading" value=""/>
+  <value name="p8radius" value=""/>
+  <value name="status" value=""/>
+  <value name="car" value=""/>
+  <screen name="Places" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="10" top="34" width="180" height="144" bstyle="32">
+        <element type="text" id="1" left="12" top="36" width="176" height="14" bstyle="17" text="{placesTitle}"/>
+        <element type="text" id="2" left="14" top="52" width="26" height="8" bstyle="65" text="Kind"/>
+        <element type="text" id="3" left="40" top="52" width="48" height="8" bstyle="65" text="Name"/>
+        <element type="text" id="4" left="88" top="52" width="36" height="8" bstyle="129" text="x, y"/>
+        <element type="text" id="5" left="124" top="52" width="12" height="8" bstyle="129" text="Head"/>
+        <element type="text" id="6" left="136" top="52" width="16" height="8" bstyle="129" text="Radius"/>
+        <element type="text" id="100" left="14" top="62" width="26" height="8" bstyle="64" text="{p1kind}"/>
+        <element type="button" id="101" left="40" top="62" width="48" height="8" bstyle="107" text="{p1name}" typein="152" caption="The place's name" ontype="nameTyped"/>
+        <element type="text" id="102" left="88" top="62" width="36" height="8" bstyle="128" text="{p1at}"/>
+        <element type="text" id="103" left="124" top="62" width="12" height="8" bstyle="128" text="{p1heading}"/>
+        <element type="text" id="104" left="136" top="62" width="16" height="8" bstyle="128" text="{p1radius}"/>
+        <element type="button" id="105" left="152" top="62" width="6" height="8" bstyle="43" text="-" onclick="smallerClick"/>
+        <element type="button" id="106" left="158" top="62" width="6" height="8" bstyle="43" text="+" onclick="largerClick"/>
+        <element type="button" id="107" left="164" top="62" width="14" height="8" bstyle="43" text="Here" onclick="hereClick"/>
+        <element type="button" id="108" left="178" top="62" width="8" height="8" bstyle="45" text="x" onclick="removeClick"/>
+        <element type="text" id="110" left="14" top="72" width="26" height="8" bstyle="64" text="{p2kind}"/>
+        <element type="button" id="111" left="40" top="72" width="48" height="8" bstyle="107" text="{p2name}" typein="152" caption="The place's name" ontype="nameTyped"/>
+        <element type="text" id="112" left="88" top="72" width="36" height="8" bstyle="128" text="{p2at}"/>
+        <element type="text" id="113" left="124" top="72" width="12" height="8" bstyle="128" text="{p2heading}"/>
+        <element type="text" id="114" left="136" top="72" width="16" height="8" bstyle="128" text="{p2radius}"/>
+        <element type="button" id="115" left="152" top="72" width="6" height="8" bstyle="43" text="-" onclick="smallerClick"/>
+        <element type="button" id="116" left="158" top="72" width="6" height="8" bstyle="43" text="+" onclick="largerClick"/>
+        <element type="button" id="117" left="164" top="72" width="14" height="8" bstyle="43" text="Here" onclick="hereClick"/>
+        <element type="button" id="118" left="178" top="72" width="8" height="8" bstyle="45" text="x" onclick="removeClick"/>
+        <element type="text" id="120" left="14" top="82" width="26" height="8" bstyle="64" text="{p3kind}"/>
+        <element type="button" id="121" left="40" top="82" width="48" height="8" bstyle="107" text="{p3name}" typein="152" caption="The place's name" ontype="nameTyped"/>
+        <element type="text" id="122" left="88" top="82" width="36" height="8" bstyle="128" text="{p3at}"/>
+        <element type="text" id="123" left="124" top="82" width="12" height="8" bstyle="128" text="{p3heading}"/>
+        <element type="text" id="124" left="136" top="82" width="16" height="8" bstyle="128" text="{p3radius}"/>
+        <element type="button" id="125" left="152" top="82" width="6" height="8" bstyle="43" text="-" onclick="smallerClick"/>
+        <element type="button" id="126" left="158" top="82" width="6" height="8" bstyle="43" text="+" onclick="largerClick"/>
+        <element type="button" id="127" left="164" top="82" width="14" height="8" bstyle="43" text="Here" onclick="hereClick"/>
+        <element type="button" id="128" left="178" top="82" width="8" height="8" bstyle="45" text="x" onclick="removeClick"/>
+        <element type="text" id="130" left="14" top="92" width="26" height="8" bstyle="64" text="{p4kind}"/>
+        <element type="button" id="131" left="40" top="92" width="48" height="8" bstyle="107" text="{p4name}" typein="152" caption="The place's name" ontype="nameTyped"/>
+        <element type="text" id="132" left="88" top="92" width="36" height="8" bstyle="128" text="{p4at}"/>
+        <element type="text" id="133" left="124" top="92" width="12" height="8" bstyle="128" text="{p4heading}"/>
+        <element type="text" id="134" left="136" top="92" width="16" height="8" bstyle="128" text="{p4radius}"/>
+        <element type="button" id="135" left="152" top="92" width="6" height="8" bstyle="43" text="-" onclick="smallerClick"/>
+        <element type="button" id="136" left="158" top="92" width="6" height="8" bstyle="43" text="+" onclick="largerClick"/>
+        <element type="button" id="137" left="164" top="92" width="14" height="8" bstyle="43" text="Here" onclick="hereClick"/>
+        <element type="button" id="138" left="178" top="92" width="8" height="8" bstyle="45" text="x" onclick="removeClick"/>
+        <element type="text" id="140" left="14" top="102" width="26" height="8" bstyle="64" text="{p5kind}"/>
+        <element type="button" id="141" left="40" top="102" width="48" height="8" bstyle="107" text="{p5name}" typein="152" caption="The place's name" ontype="nameTyped"/>
+        <element type="text" id="142" left="88" top="102" width="36" height="8" bstyle="128" text="{p5at}"/>
+        <element type="text" id="143" left="124" top="102" width="12" height="8" bstyle="128" text="{p5heading}"/>
+        <element type="text" id="144" left="136" top="102" width="16" height="8" bstyle="128" text="{p5radius}"/>
+        <element type="button" id="145" left="152" top="102" width="6" height="8" bstyle="43" text="-" onclick="smallerClick"/>
+        <element type="button" id="146" left="158" top="102" width="6" height="8" bstyle="43" text="+" onclick="largerClick"/>
+        <element type="button" id="147" left="164" top="102" width="14" height="8" bstyle="43" text="Here" onclick="hereClick"/>
+        <element type="button" id="148" left="178" top="102" width="8" height="8" bstyle="45" text="x" onclick="removeClick"/>
+        <element type="text" id="150" left="14" top="112" width="26" height="8" bstyle="64" text="{p6kind}"/>
+        <element type="button" id="151" left="40" top="112" width="48" height="8" bstyle="107" text="{p6name}" typein="152" caption="The place's name" ontype="nameTyped"/>
+        <element type="text" id="152" left="88" top="112" width="36" height="8" bstyle="128" text="{p6at}"/>
+        <element type="text" id="153" left="124" top="112" width="12" height="8" bstyle="128" text="{p6heading}"/>
+        <element type="text" id="154" left="136" top="112" width="16" height="8" bstyle="128" text="{p6radius}"/>
+        <element type="button" id="155" left="152" top="112" width="6" height="8" bstyle="43" text="-" onclick="smallerClick"/>
+        <element type="button" id="156" left="158" top="112" width="6" height="8" bstyle="43" text="+" onclick="largerClick"/>
+        <element type="button" id="157" left="164" top="112" width="14" height="8" bstyle="43" text="Here" onclick="hereClick"/>
+        <element type="button" id="158" left="178" top="112" width="8" height="8" bstyle="45" text="x" onclick="removeClick"/>
+        <element type="text" id="160" left="14" top="122" width="26" height="8" bstyle="64" text="{p7kind}"/>
+        <element type="button" id="161" left="40" top="122" width="48" height="8" bstyle="107" text="{p7name}" typein="152" caption="The place's name" ontype="nameTyped"/>
+        <element type="text" id="162" left="88" top="122" width="36" height="8" bstyle="128" text="{p7at}"/>
+        <element type="text" id="163" left="124" top="122" width="12" height="8" bstyle="128" text="{p7heading}"/>
+        <element type="text" id="164" left="136" top="122" width="16" height="8" bstyle="128" text="{p7radius}"/>
+        <element type="button" id="165" left="152" top="122" width="6" height="8" bstyle="43" text="-" onclick="smallerClick"/>
+        <element type="button" id="166" left="158" top="122" width="6" height="8" bstyle="43" text="+" onclick="largerClick"/>
+        <element type="button" id="167" left="164" top="122" width="14" height="8" bstyle="43" text="Here" onclick="hereClick"/>
+        <element type="button" id="168" left="178" top="122" width="8" height="8" bstyle="45" text="x" onclick="removeClick"/>
+        <element type="text" id="170" left="14" top="132" width="26" height="8" bstyle="64" text="{p8kind}"/>
+        <element type="button" id="171" left="40" top="132" width="48" height="8" bstyle="107" text="{p8name}" typein="152" caption="The place's name" ontype="nameTyped"/>
+        <element type="text" id="172" left="88" top="132" width="36" height="8" bstyle="128" text="{p8at}"/>
+        <element type="text" id="173" left="124" top="132" width="12" height="8" bstyle="128" text="{p8heading}"/>
+        <element type="text" id="174" left="136" top="132" width="16" height="8" bstyle="128" text="{p8radius}"/>
+        <element type="button" id="175" left="152" top="132" width="6" height="8" bstyle="43" text="-" onclick="smallerClick"/>
+        <element type="button" id="176" left="158" top="132" width="6" height="8" bstyle="43" text="+" onclick="largerClick"/>
+        <element type="button" id="177" left="164" top="132" width="14" height="8" bstyle="43" text="Here" onclick="hereClick"/>
+        <element type="button" id="178" left="178" top="132" width="8" height="8" bstyle="45" text="x" onclick="removeClick"/>
+        <element type="text" id="7" left="14" top="154" width="172" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="8" left="14" top="164" width="24" height="10" bstyle="44" text="Export" onclick="exportClick"/>
+        <element type="button" id="9" left="40" top="164" width="32" height="10" bstyle="43" text="Undo mark" onclick="undoClick"/>
+        <element type="button" id="10" left="74" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="11" left="86" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="12" left="106" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="13" left="164" top="164" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="SurveyHud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="124" top="0" width="94" height="8" bstyle="32" text="{near}"/>
+      <element type="text" id="201" left="124" top="8" width="94" height="8" bstyle="32" text="{car}"/>
+      <element type="button" id="202" left="218" top="0" width="26" height="8" bstyle="44" text="Mark" onclick="markClick"/>
+      <element type="button" id="203" left="218" top="8" width="26" height="8" bstyle="43" text="Mark as..." typein="24" caption="The place's name" ontype="markTyped"/>
+      <element type="button" id="204" left="244" top="0" width="32" height="8" bstyle="43" text="{kind}" typein="24" caption="What to mark, one word" ontype="kindTyped"/>
+      <element type="button" id="205" left="244" top="8" width="32" height="8" bstyle="43" text="Places" onclick="openPlaces"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// surveyor: marks places on the track while driving and exports them as the TRACKS of a script
+
+const UPDATE_INTERVAL = 50; // ms between car updates: a mark is where the last one was
+const RADIUS = 20; // metres: a new place's
+const RADIUS_STEP = 5; // metres the - and + buttons change it by
+const RADIUS_MIN = 5;
+const NEAR = 500; // metres up to which the HUD tells the nearest place
+const LIST_ROWS = 8;
+const CONFIRM_TIME = 5000; // ms in which a second click acts
+const MENUS = ["Places"];
+const DEFAULTS = { kind: "places" }; // kind: what the Mark button marks
+const FIELDS = ["name", "x", "y", "heading", "radius"]; // a place's fields in the export, in this order
+
+// ---- Database
+
+dbExec(`
+  CREATE TABLE IF NOT EXISTS places (id INTEGER PRIMARY KEY, track TEXT, kind TEXT, name TEXT, x REAL, y REAL,
+    heading INTEGER, radius INTEGER);
+  CREATE INDEX IF NOT EXISTS places_track ON places (track, kind);
+`);
+
+const SQL = {
+  track: "SELECT * FROM places WHERE track = ? ORDER BY kind, id",
+  all: "SELECT * FROM places ORDER BY track, kind, id",
+  add: "INSERT INTO places (track, kind, name, x, y, heading, radius) VALUES (?, ?, ?, ?, ?, ?, ?) RETURNING *",
+  remove: "DELETE FROM places WHERE id = ?",
+  rename: "UPDATE places SET name = ? WHERE id = ?",
+  resize: "UPDATE places SET radius = max(?, radius + ?) WHERE id = ?",
+  move: "UPDATE places SET x = ?, y = ?, heading = ? WHERE id = ?",
+  newest: "SELECT * FROM places WHERE track = ? ORDER BY id DESC LIMIT 1",
+};
+
+// ---- Saved settings
+
+// A saved JSON object, empty when there is none or it cannot be read
+function readSaved(name) {
+  try {
+    return JSON.parse(loadData(name) || "{}");
+  } catch (e) {
+    log(`${name}: ${e.message}`);
+    return {};
+  }
+}
+
+const settings = { ...DEFAULTS, ...readSaved("settings") };
+
+function saveSettings() {
+  saveData("settings", JSON.stringify(settings));
+}
+
+// ---- The cars
+
+const cars = {}; // the cars in the race, by plid
+
+// A car joined, or an update of one known (it left its garage, maybe in another model)
+function addCar(plid, ucid, name, model) {
+  cars[plid] = {
+    plid,
+    ucid,
+    name,
+    model,
+    x: 0,
+    y: 0,
+    speed: 0,
+    heading: 0,
+    direction: 0,
+    position: 0,
+    lap: 0,
+    seen: 0, // Date.now() of its last position, 0 for none
+    inPits: false,
+  };
+  return cars[plid];
+}
+
+// The car of a plid, made from what LFS tells when its joining was not seen
+function carAt(plid) {
+  return cars[plid] || addCar(plid, driverUCID(plid), driverName(plid), carModel(plid));
+}
+
+// Keeps a car's place from onCarUpdate's arguments
+function moveCar(plid, position, lap, speed, x, y, heading, direction) {
+  return Object.assign(carAt(plid), { position, lap, speed, x, y, heading, direction, seen: Date.now() });
+}
+
+// Whether a car is driven by this computer's driver, not by one of their AI drivers
+function isMine(car) {
+  return car.ucid === 0 && car.name === playerName(0);
+}
+
+function myCar() {
+  return Object.values(cars).find(isMine);
+}
+
+// ---- Tables
+
+// Fills the rows 1 to `count` of a table, the values <prefix><row><column>: toRow gives an item's columns, the rows
+// past the items are emptied
+function fillRows(ucid, prefix, count, columns, items, toRow) {
+  for (let r = 1; r <= count; r++) {
+    const row = r <= items.length ? toRow(items[r - 1], r) : {};
+    for (const column of columns) setValue(ucid, prefix + r + column, String(row[column] ?? ""));
+  }
+}
+
+// The row (from 0) of a clicked cell: the cells of row r have the IDs 100 + 10 r and up
+function clickedRow(clickId) {
+  return Math.floor((clickId - 100) / 10);
+}
+
+// Pages of a list that fills a menu's table; the script's refreshList() shows it
+let page = 0;
+let listed = []; // the items on the page shown
+
+// Shows the page of the items: its rows, the values <prefix><row><column>, and its number, {page}
+function showPage(items, size, prefix, columns, toRow) {
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  page = Math.min(Math.max(0, page), pages - 1);
+  listed = items.slice(page * size, (page + 1) * size);
+  setValue(0, "page", `${page + 1}/${pages}`);
+  fillRows(0, prefix, size, columns, listed, (item, r) => toRow(item, page * size + r));
+}
+
+function previousClick() {
+  page--;
+  refreshList();
+}
+
+function nextClick() {
+  page++;
+  refreshList();
+}
+
+// Tells the driver in the status line of the menu that is open (MENUS), else by a message
+function tell(text) {
+  setValue(0, "status", text);
+  if (!MENUS.some((menu) => showing(0, menu))) sendMessage(0, text);
+}
+
+// Whether a click repeats the one before within CONFIRM_TIME; the first one asks for it. `what` tells what is done
+let asked = { what: "", at: 0 };
+function confirmed(what) {
+  const again = asked.what === what && Date.now() - asked.at <= CONFIRM_TIME;
+  asked = again ? { what: "", at: 0 } : { what, at: Date.now() };
+  if (!again) tell(`Click again to ${what}`);
+  return again;
+}
+
+// ---- Places
+
+// The track without its configuration, as the configurations of a track share their places: BL for BL1 and BL2R
+function trackKey() {
+  return trackName().slice(0, 2);
+}
+
+let track = ""; // the track the places are loaded for: its first two letters, as its configurations share places
+let places = [];
+
+function loadPlaces() {
+  track = trackKey();
+  places = dbQuery(SQL.track, track);
+  refreshHud();
+  refreshList();
+}
+
+// Where the driver's car is, as a place's columns; null when it is not on the track
+function here() {
+  const car = myCar();
+  if (!car || !car.seen) {
+    tell("You are not driving");
+    return null;
+  }
+  return [Math.round(car.x * 10) / 10, Math.round(car.y * 10) / 10, Math.round(car.heading) % 360];
+}
+
+// Marks the car's place. A kind becomes a field of the export, so it must be a name JavaScript takes
+function mark(kind, name) {
+  if (!/^[a-z_]\w*$/i.test(kind)) return tell(`${kind || "Nothing"} is no kind: one word of letters and digits`);
+  const at = here();
+  if (!at) return;
+  const count = places.filter((place) => place.kind === kind).length;
+  const place = dbQuery(SQL.add, track, kind, name || `${kind} ${count + 1}`, ...at, RADIUS)[0];
+  loadPlaces();
+  tell(`Marked ${place.name} (${kind}) at ${place.x}, ${place.y}`);
+}
+
+function undo() {
+  const last = dbQuery(SQL.newest, track)[0];
+  if (!last) return tell("There is no mark to take back");
+  dbExec(SQL.remove, last.id);
+  loadPlaces();
+  tell(`${last.name} taken back`);
+}
+
+// How far a place is ahead of another one that has a heading, and to its right, in metres
+function beside(from, place) {
+  const a = (from.heading * Math.PI) / 180;
+  const dx = place.x - from.x;
+  const dy = place.y - from.y;
+  return { right: dx * Math.cos(a) + dy * Math.sin(a), ahead: dy * Math.cos(a) - dx * Math.sin(a) };
+}
+
+// The nearest place to a car: { place, distance, right, ahead }, null for none within NEAR
+function nearestPlace(car) {
+  let found = null;
+  for (const place of places) {
+    const distance = Math.hypot(place.x - car.x, place.y - car.y);
+    if (distance <= NEAR && !(found && distance >= found.distance)) found = { place, distance, ...beside(car, place) };
+  }
+  return found;
+}
+
+// ---- Export
+
+// Every place by track and kind: { BL: { cameras: [{ name, x, y, heading, radius }] } }
+function exportedTracks() {
+  const tracks = {};
+  for (const place of dbQuery(SQL.all)) {
+    const kinds = (tracks[place.track] ??= {});
+    (kinds[place.kind] ??= []).push(Object.fromEntries(FIELDS.map((field) => [field, place[field]])));
+  }
+  return tracks;
+}
+
+// The places as the source of a script, laid out as the studio's Format does
+function tracksSource(tracks) {
+  const lines = ["const TRACKS = {"];
+  for (const [name, kinds] of Object.entries(tracks)) {
+    lines.push(`  ${name}: {`);
+    for (const [kind, list] of Object.entries(kinds)) {
+      lines.push(`    ${kind}: [`);
+      for (const place of list) {
+        lines.push(`      { ${FIELDS.map((field) => `${field}: ${JSON.stringify(place[field])}`).join(", ")} },`);
+      }
+      lines.push("    ],");
+    }
+    lines.push("  },");
+  }
+  return [...lines, "};", ""].join("\n");
+}
+
+function exportClick() {
+  const tracks = exportedTracks();
+  const count = dbQuery(SQL.all).length;
+  if (!count) return tell("There is nothing to export");
+  saveData("tracks", JSON.stringify(tracks, null, 2));
+  saveData("tracks_source", tracksSource(tracks));
+  tell(`${count} places on ${Object.keys(tracks).join(", ")} exported: tracks_source.json`);
+}
+
+// ---- Screens
+
+const COLUMNS = ["kind", "name", "at", "heading", "radius"];
+
+function refreshHud() {
+  const car = myCar();
+  const near = car && car.seen ? nearestPlace(car) : null;
+  let text = `${places.length} places on ${track}`;
+  if (near) {
+    const { place, distance, right, ahead } = near;
+    const side = Math.abs(right) > Math.abs(ahead) ? (right > 0 ? "right" : "left") : ahead > 0 ? "ahead" : "behind";
+    text = `${place.name}: ${distance <= place.radius ? "^2here" : `${Math.round(distance)} m ${side}`}`;
+  }
+  setValue(0, "near", text);
+  setValue(0, "kind", settings.kind);
+  if (car && car.seen)
+    setValue(0, "car", `x ${car.x.toFixed(1)}  y ${car.y.toFixed(1)}  heading ${Math.round(car.heading) % 360}`);
+}
+
+function refreshList() {
+  if (!showing(0, "Places")) return;
+  setValue(0, "placesTitle", `Places on ${track}`);
+  showPage(places, LIST_ROWS, "p", COLUMNS, (place) => ({
+    kind: place.kind,
+    name: place.name,
+    at: `${place.x}, ${place.y}`,
+    heading: place.heading,
+    radius: `${place.radius} m`,
+  }));
+}
+
+function openPlaces() {
+  page = 0;
+  show(0, "Places");
+  setValue(0, "status", "Click a name to change it; Here moves a place to your car");
+  refreshList();
+}
+
+function markClick() {
+  mark(settings.kind, "");
+}
+
+function markTyped(ucid, clickId, cflags, text) {
+  mark(settings.kind, text.trim());
+}
+
+function kindTyped(ucid, clickId, cflags, text) {
+  const kind = text.trim();
+  if (!/^[a-z_]\w*$/i.test(kind)) return tell("A kind is one word of letters and digits, such as cameras");
+  settings.kind = kind;
+  saveSettings();
+  refreshHud();
+}
+
+function undoClick() {
+  undo();
+}
+
+// Changes the place of a clicked row by an SQL text whose last value is the place's id
+function changePlace(clickId, sql, ...values) {
+  const place = listed[clickedRow(clickId)];
+  if (!place) return;
+  dbExec(sql, ...values, place.id);
+  loadPlaces();
+}
+
+function nameTyped(ucid, clickId, cflags, text) {
+  if (text.trim()) changePlace(clickId, SQL.rename, text.trim());
+}
+
+function smallerClick(ucid, clickId) {
+  changePlace(clickId, SQL.resize, RADIUS_MIN, -RADIUS_STEP);
+}
+
+function largerClick(ucid, clickId) {
+  changePlace(clickId, SQL.resize, RADIUS_MIN, RADIUS_STEP);
+}
+
+function hereClick(ucid, clickId) {
+  const place = listed[clickedRow(clickId)];
+  const at = place && here();
+  if (!at || !confirmed(`move ${place.name} here`)) return;
+  changePlace(clickId, SQL.move, ...at);
+  tell(`${place.name} moved to ${at[0]}, ${at[1]}`);
+}
+
+function removeClick(ucid, clickId) {
+  const place = listed[clickedRow(clickId)];
+  if (!place || !confirmed(`remove ${place.name}`)) return;
+  changePlace(clickId, SQL.remove);
+  tell(`${place.name} removed`);
+}
+
+// ---- Events
+
+setCarUpdateInterval(UPDATE_INTERVAL);
+
+function onSessionStart() {
+  refreshHud();
+}
+
+// /i mark [kind [name]] marks a place, /i mark undo takes the last one back; /i places opens the list, /i places
+// export exports them
+function onCommand(ucid, name, params) {
+  const command = name.toLowerCase();
+  const [first, ...rest] = params.trim().split(/\s+/);
+  if (command === "mark") {
+    if (first.toLowerCase() === "undo") undo();
+    else mark(first || settings.kind, rest.join(" "));
+  } else if (command !== "places") return false;
+  else if (first.toLowerCase() === "export") exportClick();
+  else openPlaces();
+  return true;
+}
+
+function onTimer() {
+  if (trackKey() !== track) loadPlaces();
+  else refreshHud();
+}
+
+function onPlayerJoin(plid, ucid, name, model) {
+  addCar(plid, ucid, name, model);
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+}
+
+function onCarUpdate(...place) {
+  moveCar(...place);
+}
+]]></script>
+  <test><![CDATA[
+// The test of surveyor.lfsproj: places marked by command and button, edited, moved and removed, both exports compared
+// with what they must be, and the places kept for the second run.
+// Run it: LfsUIRunnerCon.exe surveyor.lfsproj test=1
+
+fastClock(); // what it waits for passes at once
+
+const place = (x, y, direction = 0) => carUpdate({ plid: 1, x, y, speed: 50, direction });
+const cells = (...clickIds) => clickIds.map((clickId) => button(clickId)).join(" | ");
+
+// ================= Run 1
+startLfs();
+connectionJoin(0, "me", "Me");
+wait(1100);
+typeLine("/i mark");
+checkSaid("without a car nothing is marked", /You are not driving/);
+playerJoin(1, 0, "Me", "XFG");
+place(100.27, -50.5, 90);
+checkShown("the car's place is on the HUD", /^x 100\.3  y -50\.5  heading 90$/);
+
+// ---- By command, by the buttons, with a kind and a name
+typeLine('/i mark cameras Main "fast" street');
+checkSaid("a mark is told", /Marked Main "fast" street \(cameras\) at 100\.3, -50\.5/);
+place(200, 0, 359.8);
+click("Mark");
+checkSaid("the button marks the kind chosen, with a number for a name", /Marked places 1 \(places\) at 200, 0/);
+typeIn("places", "two words");
+checkSaid("a kind is one word", /A kind is one word/);
+typeIn("places", "stations");
+place(300, 10);
+typeIn(/^Mark as/, "Old Shell");
+checkSaid("a typed name is taken", /Marked Old Shell \(stations\) at 300, 10/);
+click("Mark");
+typeLine("/i mark undo");
+checkSaid("the last mark is taken back", /stations 2 taken back/);
+
+// ---- The nearest place, seen from the car: driving west, north is to its right
+place(300, -70, 90);
+checkShown("the nearest place, on the right", "Old Shell: 80 m right");
+place(295, 5);
+checkShown("within its radius", "Old Shell: here");
+checkFit("Hud");
+
+// ---- Editing
+typeLine("/i places");
+check("the places are listed by kind", cells(100, 110, 120), "cameras | places | stations");
+checkFit("Places");
+typeIn(111, "Car park");
+check("a place is renamed", button(111), "Car park");
+click(106);
+click(115);
+check("the radius is changed", cells(104, 114), "25 m | 15 m");
+place(210, 5, 45);
+click(117);
+checkShown("moving asks again", /Click again to move Car park here/);
+click(117);
+check("a place is moved to the car", cells(112, 113), "210, 5 | 45");
+
+// ---- Another configuration of the track shares its places, another track has its own
+setTrack("BL2R");
+wait(1100);
+checkShown("the places of the whole track", "Car park");
+setTrack("SO1");
+wait(1100);
+checkNotShown("another track has its own", "Car park");
+typeLine("/i mark cameras Tunnel");
+
+// ---- The exports
+click("Export");
+checkShown("the export is told", /4 places on BL, SO exported/);
+const tracks = JSON.parse(loadData("tracks"));
+check("as JSON", `${tracks.BL.stations[0].name} ${tracks.SO.cameras[0].x}`, "Old Shell 210");
+check(
+  "and as the source of a script",
+  loadData("tracks_source"),
+  `const TRACKS = {
+  BL: {
+    cameras: [
+      { name: "Main \\"fast\\" street", x: 100.3, y: -50.5, heading: 90, radius: 25 },
+    ],
+    places: [
+      { name: "Car park", x: 210, y: 5, heading: 45, radius: 15 },
+    ],
+    stations: [
+      { name: "Old Shell", x: 300, y: 10, heading: 0, radius: 20 },
+    ],
+  },
+  SO: {
+    cameras: [
+      { name: "Tunnel", x: 210, y: 5, heading: 45, radius: 20 },
+    ],
+  },
+};
+`,
+);
+
+// ================= Run 2, on the same data
+startLfs();
+joinMe({ inRace: true });
+place(0, 0);
+checkShown("the kind chosen is kept", "stations");
+typeLine("/i places");
+checkShown("and the places", 'Main "fast" street');
+click(108);
+click(108);
+checkNotShown("a place is removed at the second click", 'Main "fast" street');
+]]></test>
+</project>

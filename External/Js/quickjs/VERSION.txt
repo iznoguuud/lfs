@@ -1,0 +1,1 @@
+quickjs-ng v0.18.0 (github.com/quickjs-ng/quickjs, commit d7215b0ad3fc2c562e8317fd9bca058fd4863804, 2026-11-01): the library's sources without its programs, tests and libc module

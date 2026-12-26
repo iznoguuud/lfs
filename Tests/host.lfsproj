@@ -1,0 +1,53 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="state" value="racing"/>
+  <value name="own" value="-"/>
+  <screen name="Hud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="140" top="0" width="120" height="8" bstyle="32" text="{player} ({user}): {state} {own}"/>
+    </ui>
+  </screen>
+  <screen name="Main" kind="menu" command="main">
+    <ui>
+      <element type="panel" id="0" left="20" top="40" width="160" height="60" bstyle="32">
+        <element type="button" id="1" left="24" top="44" width="60" height="10" bstyle="43" text="Press" onclick="pressClick"/>
+        <element type="button" id="2" left="24" top="60" width="60" height="10" bstyle="43" text="Own" typein="24" ontype="set:own"/>
+        <element type="button" id="3" left="24" top="76" width="60" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// What reaches whom, for host.test.js: each player's own screen and values, commands, a driver sent to spectate
+
+// No mods, and no name that is said to be out
+function onJoinRequest(ucid, name, car, data) {
+  log(`ASKS ${ucid} ${name} ${car} ai=${data.ai} mass=${data.addedMass}`);
+  if (name === "Throws") throw new Error("no answer");
+  if (car.length > 3) sendMessage(ucid, "No mods here");
+  return car.length === 3;
+}
+
+function onPlayerJoin(plid, ucid, name) {
+  log(`JOIN ${plid} ucid=${ucid} user=${userName(ucid)}`);
+}
+
+function onSessionEnd(ucid) {
+  log(`GONE ${ucid}`);
+}
+
+function pressClick(ucid) {
+  setValue(ucid, "own", "pressed");
+  sendMessage(ucid, "You pressed");
+}
+
+// /i out plid: the driver of the car out of the race, everyone told
+function onCommand(ucid, name, params) {
+  if (name !== "out") return false;
+  const driver = driverUCID(Number(params));
+  setValue(driver, "state", "out");
+  sendCommand(`/spec ${userName(driver)}`);
+  sendMessage(255, `${driverName(Number(params))} is out, says ${playerName(ucid)}`);
+  return true;
+}
+]]></script>
+</project>

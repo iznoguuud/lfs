@@ -1,0 +1,1373 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="adminTitle" value="Server admin"/>
+  <value name="rulesTitle" value="The rules of this server"/>
+  <value name="spectateButton" value="Spectate"/>
+  <value name="kickButton" value="Kick"/>
+  <value name="banButton" value="Ban for 12 hours"/>
+  <value name="restart" value="Restart"/>
+  <value name="qualify" value="Qualify"/>
+  <value name="end" value="End race"/>
+  <value name="trackButton" value="Next track"/>
+  <value name="closeButton" value="Close"/>
+  <value name="vote" value=""/>
+  <value name="next" value=""/>
+  <value name="status" value=""/>
+  <value name="picked" value=""/>
+  <value name="page" value="1/1"/>
+  <value name="p1name" value=""/>
+  <value name="p1state" value=""/>
+  <value name="p2name" value=""/>
+  <value name="p2state" value=""/>
+  <value name="p3name" value=""/>
+  <value name="p3state" value=""/>
+  <value name="p4name" value=""/>
+  <value name="p4state" value=""/>
+  <value name="p5name" value=""/>
+  <value name="p5state" value=""/>
+  <value name="p6name" value=""/>
+  <value name="p6state" value=""/>
+  <value name="p7name" value=""/>
+  <value name="p7state" value=""/>
+  <value name="p8name" value=""/>
+  <value name="p8state" value=""/>
+  <value name="rule1" value=""/>
+  <value name="rule2" value=""/>
+  <value name="rule3" value=""/>
+  <value name="rule4" value=""/>
+  <value name="rule5" value=""/>
+  <value name="rule6" value=""/>
+  <value name="rule7" value=""/>
+  <value name="rule8" value=""/>
+  <screen name="Admin" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="12" top="30" width="176" height="162" bstyle="32">
+        <element type="text" id="1" left="16" top="32" width="168" height="14" bstyle="17" text="{adminTitle}"/>
+        <element type="text" id="2" left="16" top="48" width="168" height="10" bstyle="64" text="{next}"/>
+        <element type="button" id="100" left="16" top="60" width="84" height="10" bstyle="107" text="{p1name}" onclick="pickClick"/>
+        <element type="text" id="101" left="102" top="60" width="82" height="10" bstyle="64" text="{p1state}"/>
+        <element type="button" id="110" left="16" top="70" width="84" height="10" bstyle="107" text="{p2name}" onclick="pickClick"/>
+        <element type="text" id="111" left="102" top="70" width="82" height="10" bstyle="64" text="{p2state}"/>
+        <element type="button" id="120" left="16" top="80" width="84" height="10" bstyle="107" text="{p3name}" onclick="pickClick"/>
+        <element type="text" id="121" left="102" top="80" width="82" height="10" bstyle="64" text="{p3state}"/>
+        <element type="button" id="130" left="16" top="90" width="84" height="10" bstyle="107" text="{p4name}" onclick="pickClick"/>
+        <element type="text" id="131" left="102" top="90" width="82" height="10" bstyle="64" text="{p4state}"/>
+        <element type="button" id="140" left="16" top="100" width="84" height="10" bstyle="107" text="{p5name}" onclick="pickClick"/>
+        <element type="text" id="141" left="102" top="100" width="82" height="10" bstyle="64" text="{p5state}"/>
+        <element type="button" id="150" left="16" top="110" width="84" height="10" bstyle="107" text="{p6name}" onclick="pickClick"/>
+        <element type="text" id="151" left="102" top="110" width="82" height="10" bstyle="64" text="{p6state}"/>
+        <element type="button" id="160" left="16" top="120" width="84" height="10" bstyle="107" text="{p7name}" onclick="pickClick"/>
+        <element type="text" id="161" left="102" top="120" width="82" height="10" bstyle="64" text="{p7state}"/>
+        <element type="button" id="170" left="16" top="130" width="84" height="10" bstyle="107" text="{p8name}" onclick="pickClick"/>
+        <element type="text" id="171" left="102" top="130" width="82" height="10" bstyle="64" text="{p8state}"/>
+        <element type="button" id="3" left="16" top="142" width="10" height="10" bstyle="43" text="&lt;" onclick="pageClick"/>
+        <element type="text" id="4" left="28" top="142" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="5" left="48" top="142" width="10" height="10" bstyle="43" text="&gt;" onclick="pageClick"/>
+        <element type="text" id="6" left="62" top="142" width="122" height="10" bstyle="64" text="{picked}"/>
+        <element type="button" id="7" left="16" top="154" width="54" height="10" bstyle="43" text="{spectateButton}" onclick="awayClick"/>
+        <element type="button" id="8" left="72" top="154" width="54" height="10" bstyle="45" text="{kickButton}" onclick="awayClick"/>
+        <element type="button" id="9" left="128" top="154" width="56" height="10" bstyle="45" text="{banButton}" onclick="awayClick"/>
+        <element type="button" id="10" left="16" top="166" width="32" height="10" bstyle="43" text="{restart}" onclick="raceClick"/>
+        <element type="button" id="11" left="50" top="166" width="32" height="10" bstyle="43" text="{qualify}" onclick="raceClick"/>
+        <element type="button" id="12" left="84" top="166" width="32" height="10" bstyle="43" text="{end}" onclick="raceClick"/>
+        <element type="button" id="13" left="118" top="166" width="36" height="10" bstyle="43" text="{trackButton}" onclick="trackClick"/>
+        <element type="button" id="14" left="156" top="166" width="28" height="10" bstyle="45" text="{closeButton}" onclick="close"/>
+        <element type="text" id="15" left="16" top="178" width="168" height="10" bstyle="64" text="{status}"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Rules" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="12" top="40" width="176" height="116" bstyle="32">
+        <element type="text" id="1" left="16" top="42" width="168" height="14" bstyle="17" text="{rulesTitle}"/>
+        <element type="text" id="2" left="16" top="60" width="168" height="10" bstyle="64" text="{rule1}"/>
+        <element type="text" id="3" left="16" top="70" width="168" height="10" bstyle="64" text="{rule2}"/>
+        <element type="text" id="4" left="16" top="80" width="168" height="10" bstyle="64" text="{rule3}"/>
+        <element type="text" id="5" left="16" top="90" width="168" height="10" bstyle="64" text="{rule4}"/>
+        <element type="text" id="6" left="16" top="100" width="168" height="10" bstyle="64" text="{rule5}"/>
+        <element type="text" id="7" left="16" top="110" width="168" height="10" bstyle="64" text="{rule6}"/>
+        <element type="text" id="8" left="16" top="120" width="168" height="10" bstyle="64" text="{rule7}"/>
+        <element type="text" id="9" left="16" top="130" width="168" height="10" bstyle="64" text="{rule8}"/>
+        <element type="button" id="10" left="150" top="142" width="34" height="12" bstyle="45" text="{closeButton}" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Vote" kind="overlay">
+    <ui>
+      <element type="text" id="200" left="150" top="16" width="100" height="8" bstyle="32" text="{vote}"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// admin: looks after a server in host mode: votes, cars that stand, the chat, the next race, tracks, cars and mods in turn,
+// handicaps, who may drive, and a menu for the host and admins. LFS does it all, by its host commands and packets. Each
+// player is told in the language of their LFS, where TEXTS has it.
+
+// ---- Settings
+const VOTE_SHARE = 0; // setting: Votes that decide, % of the drivers; 0: as LFS counts them [0 to 50]
+const VOTE_LAPS = 0; // setting: Laps of the leader after which votes are cancelled; 0: never [0 to 1000]
+const IDLE_TIME = 120; // setting: Seconds a car may stand on the track; 0: any time [0 to 3600]
+const FLOOD_LINES = 5; // setting: Chat lines allowed in 5 seconds; 0: any number [0 to 50]
+const BAD_WORDS = ""; // setting: Words nobody may say, with commas between them; bad* is all that begin so
+const WARNINGS = 2; // setting: Warnings for the chat before a driver is sent away [0 to 20]
+const SENT_AWAY = "kick"; // setting: How a driver is sent away for the chat [kick, spectate]
+const NEXT_RACE = 0; // setting: Seconds from the end of a race to the next one; 0: none is started [0 to 600]
+const TRACKS = ""; // setting: Tracks in turn, as BL1, SO4R, FE2; empty: the track stays
+const CARS = ""; // setting: Cars allowed on each of them, as XFG+XRG, TBO; empty: as the host has them
+const MODS = ""; // setting: Mods allowed on each of them, as C52608+B7B8DC, ALL, NONE; empty: as the host has them
+const TRACK_RACES = 3; // setting: Races on a track before the next one [1 to 100]
+const HANDICAPS = ""; // setting: kg and % of the intake for a car, one on a track, a user: XRT:50:5, XRT/AS1:20:0, @bob:30:10
+const ENTRY = ""; // setting: Lap times to drive here, one of them is enough: XFG:BL1:1:45.00, XRT:BL1:1:38.50
+const ENTRY_FROM = 10; // setting: Drivers from which ENTRY holds; with fewer everybody may drive [0 to 47]
+
+const FLOOD_TIME = 5000; // ms
+const IDLE_NOTICE = 30; // seconds before the end of IDLE_TIME a driver is told
+const STANDING = 2; // km/h
+const VOTE_TIME = 30; // seconds a vote counts
+const RACE_WAIT = 180; // seconds after the winner that a race is over, whoever still drives
+const SETUP_TIME = 6; // seconds in the race setup screen before LFS is given another track
+const LIST_ROWS = 8;
+const TEXT_SHOWN = 54; // characters of a line in the menus
+const RULES = 8; // lines of the menu Rules
+const MODS_AT_ONCE = 7; // mods that fit into one command
+
+// ---- Lists of the settings
+function listOf(text, pattern, what) {
+  const entries = text.split(",").map((entry) => entry.trim().toUpperCase());
+  return entries.filter((entry) => {
+    const fits = pattern.test(entry);
+    if (entry && !fits) log(`${what}: ${entry} is left out, it is written wrong`);
+    return fits;
+  });
+}
+
+const TRACK = "(?:BL|SO|FE|AU|KY|WE|AS|RO|LA)\\d{1,2}[RXY]?";
+const CAR = "(?:[A-Z][A-Z0-9]{2}|[0-9A-F]{6})"; // one of LFS's, or a mod
+const HANDICAP = new RegExp(`^(@.+|${CAR}(?:/${TRACK})?):(1?\\d?\\d|200):([0-4]?\\d|50)$`);
+const LAP = new RegExp(`^(${CAR}):(${TRACK}):(\\d+)[:.]([0-5]\\d(?:\\.\\d{1,3})?)$`);
+
+const trackList = listOf(TRACKS, new RegExp(`^${TRACK}$`), "Tracks");
+const carList = listOf(CARS, /^(?=.{3,57}$)[A-Z0-9]{3,4}([+-][A-Z0-9]{3,4})*$/, "Cars"); // LFS takes 63 characters
+const modList = listOf(MODS, /^(ALL|NONE|[0-9A-F]{6}(\+[0-9A-F]{6})*)$/, "Mods");
+const handicaps = {}; // by "XRT", "XRT/AS1" or "@BOB": mass (kg), restriction (%)
+for (const entry of listOf(HANDICAPS, HANDICAP, "Handicaps")) {
+  const [, whose, mass, restriction] = HANDICAP.exec(entry);
+  handicaps[whose] = { mass: Number(mass), restriction: Number(restriction) };
+}
+const entryLaps = listOf(ENTRY, LAP, "Entry").map((entry) => {
+  const [, model, track, minutes, seconds] = LAP.exec(entry);
+  return { model, track, ms: Math.round((Number(minutes) * 60 + Number(seconds)) * 1000) };
+});
+const badWords = BAD_WORDS.split(",")
+  .map((word) => word.trim().toLowerCase())
+  .filter((word) => /[^*]/.test(word));
+
+// ---- Texts, each by the language of a player's LFS (playerLanguage); English is taken where a language is missing.
+// {name} stands for what is put in. A text whose words depend on that is a function
+const many = (count, one, several) => `${count} ${count === 1 ? one : several}`;
+const listed = (parts, between) => parts.filter(Boolean).join(between);
+
+const TEXTS = {
+  adminTitle: { en: "Server admin", el: "Διαχείριση του server" },
+  rulesTitle: { en: "The rules of this server", el: "Οι κανόνες του server" },
+  spectateButton: { en: "Spectate", el: "Στους θεατές" },
+  kickButton: { en: "Kick", el: "Αποβολή" },
+  banButton: { en: "Ban for 12 hours", el: "Αποκλεισμός 12 ώρ." },
+  restart: { en: "Restart", el: "Επανέναρξη" },
+  qualify: { en: "Qualify", el: "Κατάταξη" },
+  end: { en: "End race", el: "Τέλος" },
+  trackButton: { en: "Next track", el: "Νέα πίστα" },
+  closeButton: { en: "Close", el: "Κλείσιμο" },
+  clickPlayer: { en: "Click a player above", el: "Κάνε κλικ σε έναν παίκτη" },
+  chosen: { en: "Chosen: {name}", el: "Επιλογή: {name}" },
+  pickFirst: { en: "Click a player first", el: "Διάλεξε πρώτα έναν παίκτη" },
+  hostStays: { en: "The host stays", el: "Ο host μένει" },
+  noOther: { en: "No other track or cars in the settings", el: "Δεν υπάρχει άλλη πίστα ή αυτοκίνητα στις ρυθμίσεις" },
+  changes: { en: "The track changes", el: "Η πίστα αλλάζει" },
+  adminsOnly: { en: "only the host and admins may do this", el: "μόνο για τον host και τους admins" },
+  needsHost: {
+    en: "this needs host mode, and the LFS that hosts the server",
+    el: "θέλει host mode, στο LFS που φιλοξενεί τον server",
+  },
+
+  // What a player does
+  spectating: { en: "spectating", el: "θεατής" },
+  standing: { en: "standing {seconds} s", el: "ακίνητος {seconds} δ." },
+  driving: { en: "driving {model}", el: "οδηγεί {model}" },
+  host: { en: "host", el: "host" },
+  admin: { en: "admin", el: "admin" },
+  warned: { en: ({ count }) => many(count, "warning", "warnings"), el: "{count} προειδ." },
+
+  // Votes
+  counted: {
+    en: ({ what, count }) => `${what}: ${many(count, "vote", "votes")}`,
+    el: ({ what, count }) => `${what}: ${many(count, "ψήφος", "ψήφοι")}`,
+  },
+  countedOf: { en: "{what}: {count} of {needed} votes", el: "{what}: {count} από {needed} ψήφους" },
+  passed: { en: "{what}: the vote has passed", el: "{what}: η ψηφοφορία πέρασε" },
+  tooLate: {
+    en: ({ laps }) => `no votes once the leader has done ${many(laps, "lap", "laps")}`,
+    el: ({ laps }) => `όχι ψηφοφορίες αφού ο πρώτος κάνει ${many(laps, "γύρο", "γύρους")}`,
+  },
+
+  // Tracks and races
+  place: {
+    en: ({ track, model, mods }) => listed([track, listed([model, mods && "other mods"], " and ")], " with "),
+    el: ({ track, model, mods }) => listed([track, listed([model, mods && "άλλα mods"], " και ")], " με "),
+  },
+  changed: { en: "now {place}, join and get ready", el: "τώρα {place}, μπείτε και ετοιμαστείτε" },
+  trackIn: { en: "{track} in {seconds} s", el: "{track} σε {seconds} δευτ." },
+  otherCars: { en: "other cars", el: "άλλα αυτοκίνητα" },
+  raceIn: { en: "the next race in {seconds} s", el: "ο επόμενος αγώνας σε {seconds} δευτ." },
+  next: { en: "Next: {place} after {races}", el: "Επόμενο: {place} μετά από {races}" },
+  thisRace: { en: "this race", el: "αυτόν τον αγώνα" },
+  moreRaces: {
+    en: ({ count }) => many(count, "more race", "more races"),
+    el: ({ count }) => many(count, "αγώνα ακόμα", "αγώνες ακόμα"),
+  },
+  stays: { en: "The track and the cars stay", el: "Η πίστα και τα αυτοκίνητα μένουν ίδια" },
+
+  // Sent away, and why
+  spectate: { en: "{name} was sent to spectate: {why}", el: "{name} στάλθηκε στους θεατές: {why}" },
+  kick: { en: "{name} was kicked: {why}", el: "{name} αποβλήθηκε: {why}" },
+  ban: { en: "{name} was banned for 12 hours: {why}", el: "{name} αποκλείστηκε για 12 ώρες: {why}" },
+  stood: { en: "stood for {seconds} s", el: "ακίνητος για {seconds} δευτ." },
+  badLanguage: { en: "bad language", el: "ανάρμοστη γλώσσα" },
+  tooMany: { en: "too many lines in the chat", el: "πάρα πολλά μηνύματα στο chat" },
+  by: { en: "by {name}", el: "από {name}" },
+  driveOn: {
+    en: "drive on, or you are sent to spectate in {seconds} s",
+    el: "ξεκίνα, αλλιώς σε {seconds} δευτ. πας στους θεατές",
+  },
+  warning: { en: "^1warning {count} of {limit}: ^8{why}", el: "^1προειδοποίηση {count} από {limit}: ^8{why}" },
+
+  // Who may drive
+  needLap: {
+    en: "you need a lap of {time} in {model} on {track}{best}",
+    el: "χρειάζεσαι γύρο {time} με {model} στην {track}{best}",
+  },
+  yourBest: { en: ", your best is {time}", el: ", ο καλύτερός σου είναι {time}" },
+  fewer: {
+    en: ({ drivers }) => `with fewer than ${many(drivers, "driver", "drivers")} everybody may drive`,
+    el: "με λιγότερους από {drivers} οδηγούς οδηγούν όλοι",
+  },
+
+  // The rules
+  votesBy: {
+    en: "Votes: {share} % of the drivers restart or end a race",
+    el: "Ψηφοφορίες: αποφασίζει το {share} % των οδηγών",
+  },
+  votesByLfs: { en: "Votes: as LFS counts them", el: "Ψηφοφορίες: όπως τις μετράει το LFS" },
+  votesUntil: {
+    en: ({ laps }) => `No votes once the leader has done ${many(laps, "lap", "laps")}`,
+    el: ({ laps }) => `Όχι ψηφοφορίες αφού ο πρώτος κάνει ${many(laps, "γύρο", "γύρους")}`,
+  },
+  idle: {
+    en: "Who stands on the track for {seconds} s has to spectate",
+    el: "Όποιος μένει ακίνητος {seconds} δευτ. πάει στους θεατές",
+  },
+  chat: {
+    en: ({ warnings, way }) => `Chat: ${many(warnings, "warning", "warnings")}, then ${way}`,
+    el: ({ warnings, way }) => `Chat: ${many(warnings, "προειδοποίηση", "προειδοποιήσεις")}, μετά ${way}`,
+  },
+  kickWay: { en: "kick", el: "αποβολή" },
+  spectateWay: { en: "spectate", el: "στους θεατές" },
+  cars: { en: "Cars: {cars}", el: "Αυτοκίνητα: {cars}" },
+  handicaps: { en: "Handicaps: {given}", el: "Χάντικαπ: {given}" },
+  entry: {
+    en: ({ drivers, laps }) => `From ${many(drivers, "driver", "drivers")} on: ${laps.join(" or ")}`,
+    el: ({ drivers, laps }) => `Από ${drivers} οδηγούς και πάνω: ${laps.join(" ή ")}`,
+  },
+};
+
+// The texts the menus have as values of the same names
+const LABELS = [
+  "adminTitle",
+  "rulesTitle",
+  "spectateButton",
+  "kickButton",
+  "banButton",
+  "restart",
+  "qualify",
+  "end",
+].concat(["trackButton", "closeButton"]);
+
+// A text is its name and what is put in, which may be texts too: ["kick", { name: "Bob", why: ["by", { name: "Me" }] }]
+const isText = (value) => Array.isArray(value) && value[0] in TEXTS;
+
+function textIn(language, [name, given = {}]) {
+  const text = TEXTS[name][language] ?? TEXTS[name].en;
+  const put = {};
+  for (const key in given) put[key] = isText(given[key]) ? textIn(language, given[key]) : given[key];
+  return typeof text === "function" ? text(put) : text.replace(/\{(\w+)\}/g, (all, key) => put[key] ?? all);
+}
+
+const textFor = (ucid, ...text) => textIn(playerLanguage(ucid), text);
+
+// ---- State
+const sessions = {}; // by ucid: lines (when the last chat lines came), page and picked (an admin's in the menu), bests (laptimes')
+const cars = {}; // by plid: ucid, model, ai, speed, still (s), fresh (LFS told of it since the last second), finished, mass, restriction
+const votes = {}; // by ucid: action, left (s)
+const warnings = {}; // by user name
+let voteShown = 0; // the action of the vote on the screens
+let race = null; // the race that runs: kind, lap (the leader's), since (s after the winner), next (s to the next one)
+let leaving = false; // the race is ended for the next track
+let setup = 0; // seconds left in the race setup screen before the next track
+let turn = { step: 0, races: 0 }; // the place in the lists, the races driven there
+let asked = ""; // the track LFS was asked for, until it is there
+let begun = false;
+
+const isRacer = (car) => car.ucid >= 0 && !car.ai;
+const carOf = (ucid) => Object.values(cars).find((car) => car.ucid === ucid && !car.ai);
+const mayAdmin = (ucid) => ucid === 0 || isAdmin(ucid);
+const nameOf = (ucid) => `${playerName(ucid)}^8`;
+const cut = (text) => (text.length > TEXT_SHOWN ? `${text.slice(0, TEXT_SHOWN - 2)}..` : text);
+const everybody = () => Object.keys(sessions).map(Number);
+const trackNow = () => asked || trackName();
+
+function tell(ucid, ...text) {
+  sendMessage(ucid, `^3Server: ^8${textFor(ucid, ...text)}`);
+}
+
+function tellAll(...text) {
+  for (const ucid of everybody()) tell(ucid, ...text);
+}
+
+// ---- Tracks and cars in turn
+function loadTurn() {
+  try {
+    const kept = JSON.parse(loadData("turn") || "{}");
+    if (Number.isInteger(kept.step) && Number.isInteger(kept.races)) turn = kept;
+  } catch (error) {
+    log(`The place in the list of tracks cannot be read: ${error.message}`);
+  }
+}
+
+function saveTurn() {
+  try {
+    saveData("turn", JSON.stringify(turn));
+  } catch (error) {
+    log(`The place in the list of tracks is not kept: ${error.message}`);
+  }
+}
+
+const inTurn = (list, step) => (list.length ? list[step % list.length] : "");
+
+// What comes after this track: behind its place in the list, the first one when it is not there
+function nextTurn() {
+  const here = trackNow();
+  let step = turn.step + 1;
+  if (trackList.length && inTurn(trackList, turn.step) !== here) step = trackList.indexOf(here) + 1;
+  const [track, model, mods] = [trackList, carList, modList].map((list) => inTurn(list, step));
+  const otherMods = mods !== inTurn(modList, turn.step);
+  const isOther = (track && track !== here) || model !== inTurn(carList, turn.step) || otherMods;
+  return { step, track, isOther, place: ["place", { track: track !== here && track, model, mods: otherMods }] };
+}
+
+function allowCars() {
+  const [model, mods] = [carList, modList].map((list) => inTurn(list, turn.step));
+  if (model) sendCommand(`/cars ${model}`);
+  const codes = mods ? mods.split("+") : [];
+  for (let i = 0; i < codes.length; i += MODS_AT_ONCE) {
+    sendCommand(`/mods${i ? "+=" : " "}${codes.slice(i, i + MODS_AT_ONCE).join("+")}`);
+  }
+  if (model || mods) sendCommand("/enforce");
+}
+
+// In the race setup screen, where alone LFS takes another track. The drivers join again, with a car allowed there
+function changeTrack() {
+  const { step, track, place, isOther } = nextTurn();
+  leaving = false;
+  if (!isOther) return;
+  turn = { step, races: 0 };
+  saveTurn();
+  sendCommand("/clear");
+  allowCars();
+  if (track && track !== trackNow()) sendCommand(`/track ${track}`);
+  tellAll("changed", { place });
+  log(`Next: ${textIn("en", place)}`);
+  asked = track;
+}
+
+const isDue = () => turn.races >= TRACK_RACES && nextTurn().isOther;
+
+function leaveTrack() {
+  leaving = true;
+  if (race) sendCommand("/end");
+  else setup = SETUP_TIME;
+}
+
+// ---- The race and the one after it
+const newRace = (kind) => ({ kind, lap: 0, since: null, next: null });
+
+function onRaceStart(kind) {
+  race = newRace(kind);
+  leaving = false;
+  setup = 0;
+  asked = "";
+  for (const car of Object.values(cars)) Object.assign(car, { still: 0, finished: false });
+  giveHandicaps(); // the track may be another one
+}
+
+function onRaceEnd() {
+  if (leaving || isDue()) setup = SETUP_TIME;
+  race = null;
+}
+
+function onLap(plid, lapTime, totalTime, lapsDone) {
+  if (race) race.lap = Math.max(race.lap, lapsDone);
+}
+
+function onFinish(plid) {
+  if (cars[plid]) cars[plid].finished = true;
+  if (race?.kind !== "race" || race.since !== null) return;
+  race.since = 0;
+  if (!nextTurn().isOther) return;
+  turn.races++;
+  saveTurn();
+}
+
+// Over when every car is home, or some time after the winner; an empty track starts no race
+function stepRace() {
+  if (setup && --setup === 0) changeTrack();
+  if (!NEXT_RACE || !race || race.since === null) return;
+  const racers = Object.values(cars);
+  race.since++;
+  if (race.next === null) {
+    if (race.since < RACE_WAIT && !racers.every((car) => car.finished)) return;
+    race.next = NEXT_RACE;
+    if (isDue()) tellAll("trackIn", { track: nextTurn().track || ["otherCars"], seconds: NEXT_RACE });
+    else tellAll("raceIn", { seconds: NEXT_RACE });
+  } else if (--race.next === 0) {
+    race.since = null;
+    if (isDue()) leaveTrack();
+    else if (racers.length) sendCommand("/restart");
+  }
+}
+
+// ---- Votes, by the numbers LFS gives its connections
+const VOTES = { 1: "end", 2: "restart", 3: "qualify" }; // by LFS's VOTE_x: its command, and the name of its text
+const VOTE_CANCELLED = 5; // LFS's TINY_VTC
+const VOTE_DONE = 3; // LFS's SMALL_VTA
+
+const votesFor = (action) => Object.values(votes).filter((vote) => vote.action === action).length;
+
+// The votes that decide, 0 when LFS alone does
+function votesNeeded() {
+  const drivers = Object.values(cars).filter(isRacer).length;
+  return VOTE_SHARE && Math.max(1, Math.ceil((drivers * VOTE_SHARE) / 100));
+}
+
+function tellVotes() {
+  const count = votesFor(voteShown);
+  if (!count) return hide(255, "Vote");
+  const needed = votesNeeded();
+  const text = [needed ? "countedOf" : "counted", { what: [VOTES[voteShown]], count, needed }];
+  for (const ucid of everybody()) setValue(ucid, "vote", `^7${textFor(ucid, ...text)}`);
+  show(255, "Vote");
+}
+
+function clearVotes() {
+  for (const ucid in votes) delete votes[ucid];
+  tellVotes();
+}
+
+function takeVote(ucid, action) {
+  delete votes[ucid];
+  if (VOTES[action]) {
+    if (VOTE_LAPS && race?.kind === "race" && race.since === null && race.lap >= VOTE_LAPS) {
+      sendCommand("/cv");
+      clearVotes();
+      return tell(ucid, "tooLate", { laps: VOTE_LAPS });
+    }
+    votes[ucid] = { action, left: VOTE_TIME };
+    voteShown = action;
+  }
+}
+
+// Votes are shown and decided a second later at most: what LFS decides at once, a host's own command too, is over by then
+function stepVotes() {
+  if (!voteShown) return;
+  const needed = votesNeeded();
+  const decided = needed && Object.keys(VOTES).find((action) => votesFor(Number(action)) >= needed);
+  if (decided) {
+    tellAll("passed", { what: [VOTES[decided]] });
+    sendCommand("/cv");
+    sendCommand(`/${VOTES[decided]}`);
+    return clearVotes();
+  }
+  for (const ucid in votes) if (--votes[ucid].left <= 0) delete votes[ucid];
+  tellVotes();
+  if (!votesFor(voteShown)) voteShown = 0;
+}
+
+function onPacket(type, data) {
+  if (!isHost()) return;
+  if (type === "VTN") takeVote(data[4], data[5]);
+  else if ((type === "TINY" && data[3] === VOTE_CANCELLED) || (type === "SMALL" && data[3] === VOTE_DONE)) clearVotes();
+}
+
+// ---- Sent away
+const WAYS = { spectate: (user) => `/spec ${user}`, kick: (user) => `/kick ${user}`, ban: (user) => `/ban ${user} 0` };
+
+// `why` is a text of TEXTS with what is put in. Other projects are told of a kick or ban by "news" { kind: "kick", text }
+function sendAway(ucid, way, why) {
+  const given = { name: nameOf(ucid), why };
+  const text = textIn("en", [way, given]);
+  tellAll(way, given);
+  log(`${text} (${userName(ucid)})`);
+  if (way !== "spectate") tellProjects("news", { kind: "kick", text });
+  sendCommand(WAYS[way](userName(ucid)));
+}
+
+// ---- Handicaps
+// A user's own one counts before the car's on this track, and that before the car's
+function handicapOf(car) {
+  const user = car.ai ? "" : userName(car.ucid);
+  const whose = [`@${user}`, `${car.model}/${trackName()}`, car.model].map((name) => name.toUpperCase());
+  return handicaps[whose.find((name) => handicaps[name])] ?? { mass: 0, restriction: 0 };
+}
+
+// Sent when it is another than the car has. LFS forgets it as the driver joins again
+function giveHandicaps() {
+  for (const plid in cars) {
+    const { mass, restriction } = handicapOf(cars[plid]);
+    if (mass === cars[plid].mass && restriction === cars[plid].restriction) continue;
+    Object.assign(cars[plid], { mass, restriction });
+    sendPacket("PLH", [0, 0, 0, 1, Number(plid), 3, mass, restriction]); // 3: both are set
+  }
+}
+
+// ---- Who may drive: the lap times are those of a project that shares "lapTimes" and answers "bestLapsWanted" { ucid }
+// with "bestLaps" { ucid, laps: [{ car, track, ms }] }, as laptimes does, after each better lap too
+const clock = (ms) => `${Math.floor(ms / 60000)}:${((ms % 60000) / 1000).toFixed(2).padStart(5, "0")}`;
+
+function askBests(ucids = Object.keys(sessions)) {
+  if (!entryLaps.length || !getShared("lapTimes")) return;
+  for (const ucid of ucids) tellProjects("bestLapsWanted", { ucid: Number(ucid) });
+}
+
+function onShared(project, name) {
+  if (name === "lapTimes") askBests();
+}
+
+function onProjectMessage(project, name, data) {
+  if (name === "bestLaps" && sessions[data.ucid]) sessions[data.ucid].bests = data.laps;
+}
+
+// What a driver lacks, the lap they are nearest to, as a text; null for one who may drive. Who drives already may leave the garage
+function lacks(ucid) {
+  const bests = getShared("lapTimes") && sessions[ucid]?.bests;
+  const drivers = Object.values(cars).filter(isRacer).length;
+  if (!bests || !entryLaps.length || drivers < ENTRY_FROM || mayAdmin(ucid) || carOf(ucid)) return null;
+  const missing = entryLaps.map((lap) => {
+    const best = bests.find(({ car, track }) => car === lap.model && track === lap.track)?.ms ?? Infinity;
+    return { ...lap, best, over: best - lap.ms };
+  });
+  const nearest = missing.reduce((least, lap) => (lap.over < least.over ? lap : least));
+  if (nearest.over <= 0) return null;
+  const { model, track, ms, best } = nearest;
+  const yours = best === Infinity ? "" : ["yourBest", { time: clock(best) }];
+  return ["needLap", { time: clock(ms), model, track, best: yours }];
+}
+
+function onJoinRequest(ucid, name, model, data) {
+  const why = isHost() && ucid >= 0 && !data.ai && lacks(ucid);
+  if (!why) return true;
+  tell(ucid, ...why);
+  if (ENTRY_FROM > 0) tell(ucid, "fewer", { drivers: ENTRY_FROM });
+  log(`${name}^8 may not drive: ${textIn("en", why)}`);
+  return false;
+}
+
+// ---- Cars that stand
+function stepIdle(car) {
+  if (!car.fresh) return; // no news of it: paused, or in the garage
+  car.fresh = false;
+  car.still = car.speed > STANDING || car.finished ? 0 : car.still + 1;
+  if (!IDLE_TIME || !car.still || mayAdmin(car.ucid)) return;
+  const notice = Math.min(IDLE_NOTICE, Math.floor(IDLE_TIME / 2));
+  if (car.still >= IDLE_TIME) {
+    car.still = 0;
+    sendAway(car.ucid, "spectate", ["stood", { seconds: IDLE_TIME }]);
+  } else if (car.still === IDLE_TIME - notice) {
+    tell(car.ucid, "driveOn", { seconds: notice });
+  }
+}
+
+// ---- The chat
+function isBad(text) {
+  const said = text.toLowerCase().split(/[^\p{L}\p{N}]+/u);
+  return badWords.some((bad) =>
+    bad.endsWith("*") ? said.some((word) => word.startsWith(bad.slice(0, -1))) : said.includes(bad),
+  );
+}
+
+function warn(ucid, why) {
+  const user = userName(ucid);
+  warnings[user] = (warnings[user] ?? 0) + 1;
+  if (warnings[user] <= WARNINGS) {
+    const text = ["warning", { count: warnings[user], limit: WARNINGS, why }];
+    log(`${nameOf(ucid)} (${user}): ${textIn("en", text)}`);
+    return tell(ucid, ...text);
+  }
+  delete warnings[user];
+  sendAway(ucid, SENT_AWAY, why);
+}
+
+function onChat(ucid, plid, name, text) {
+  const session = sessions[ucid];
+  if (!isHost() || !session || mayAdmin(ucid)) return;
+  const now = Date.now();
+  session.lines = [...session.lines.filter((time) => now - time < FLOOD_TIME), now];
+  if (isBad(text)) return warn(ucid, ["badLanguage"]);
+  if (!FLOOD_LINES || session.lines.length <= FLOOD_LINES) return;
+  session.lines = [];
+  warn(ucid, ["tooMany"]);
+}
+
+// ---- What the menus show
+function nextText() {
+  const { isOther, place } = nextTurn();
+  const count = Math.max(0, TRACK_RACES - turn.races);
+  return isOther ? ["next", { place, races: count ? ["moreRaces", { count }] : ["thisRace"] }] : ["stays"];
+}
+
+function fillRules(ucid) {
+  const [model, mods] = [carList, modList].map((list) => inTurn(list, turn.step));
+  const weights = Object.entries(handicaps).map(([whose, given]) => `${whose} ${given.mass} kg ${given.restriction} %`);
+  const laps = entryLaps.map((lap) => `${lap.model} ${lap.track} ${clock(lap.ms)}`);
+  const rules = [
+    VOTE_SHARE ? ["votesBy", { share: VOTE_SHARE }] : ["votesByLfs"],
+    VOTE_LAPS && ["votesUntil", { laps: VOTE_LAPS }],
+    IDLE_TIME && ["idle", { seconds: IDLE_TIME }],
+    (FLOOD_LINES || badWords.length) && ["chat", { warnings: WARNINGS, way: [`${SENT_AWAY}Way`] }],
+    (model || mods) && ["cars", { cars: listed([model, mods && `mods ${mods}`], ", ") }],
+    weights.length && ["handicaps", { given: weights.join(", ") }],
+    laps.length && ["entry", { drivers: ENTRY_FROM, laps }],
+    nextTurn().isOther && nextText(),
+  ].filter(Boolean);
+  for (let r = 0; r < RULES; r++) setValue(ucid, `rule${r + 1}`, rules[r] ? cut(textFor(ucid, ...rules[r])) : "");
+}
+
+// What a player does now, told to another one
+function stateOf(player, ucid) {
+  const car = carOf(player);
+  const given = warnings[userName(player)];
+  const states = [
+    car ? (car.still ? ["standing", { seconds: car.still }] : ["driving", { model: car.model }]) : ["spectating"],
+  ];
+  if (mayAdmin(player)) states.push([player ? "admin" : "host"]);
+  else if (given) states.push(["warned", { count: given }]);
+  return states.map((state) => textFor(ucid, ...state)).join(", ");
+}
+
+// The players, whoever is not told a name yet left out (a dedicated host has none)
+const players = () => everybody().filter(playerName);
+
+function fillAdmin(ucid) {
+  const session = sessions[ucid];
+  const list = players();
+  const pages = Math.max(1, Math.ceil(list.length / LIST_ROWS));
+  session.page = Math.min(session.page, pages - 1);
+  for (let r = 0; r < LIST_ROWS; r++) {
+    const player = list[session.page * LIST_ROWS + r];
+    const known = player !== undefined;
+    setValue(ucid, `p${r + 1}name`, known ? playerName(player) : "");
+    setValue(ucid, `p${r + 1}state`, known ? stateOf(player, ucid) : "");
+  }
+  setValue(ucid, "page", `${session.page + 1}/${pages}`);
+  const picked = session.picked === null ? ["clickPlayer"] : ["chosen", { name: playerName(session.picked) }];
+  setValue(ucid, "picked", textFor(ucid, ...picked));
+  setValue(ucid, "next", cut(textFor(ucid, ...nextText())));
+}
+
+// ---- The menus' buttons
+// What a button stands for: pages to turn, a way of WAYS, an action of VOTES
+const BUTTONS = { 3: -1, 5: 1, 7: "spectate", 8: "kick", 9: "ban", 10: 2, 11: 3, 12: 1 };
+
+const FILLS = { Admin: fillAdmin, Rules: fillRules };
+
+function openMenu(ucid, menu) {
+  for (const label of LABELS) setValue(ucid, label, textFor(ucid, label));
+  setValue(ucid, "status", "");
+  FILLS[menu](ucid);
+  show(ucid, menu);
+}
+
+function pageClick(ucid, clickId) {
+  sessions[ucid].page = Math.max(0, sessions[ucid].page + BUTTONS[clickId]);
+  fillAdmin(ucid);
+}
+
+function pickClick(ucid, clickId) {
+  const player = players()[sessions[ucid].page * LIST_ROWS + (clickId - 100) / 10];
+  if (player !== undefined) sessions[ucid].picked = player;
+  fillAdmin(ucid);
+}
+
+// A button of the menu, for who may still use it: the menu can be open as an admin's rights end. The name of a
+// text that it returns is told
+function act(ucid, does) {
+  const why = mayAdmin(ucid) ? does() : "adminsOnly";
+  setValue(ucid, "status", why ? textFor(ucid, why) : "");
+  fillAdmin(ucid);
+}
+
+function awayClick(ucid, clickId) {
+  act(ucid, () => {
+    const { picked } = sessions[ucid];
+    const way = BUTTONS[clickId];
+    if (picked === null) return "pickFirst";
+    if (picked === 0 && way !== "spectate") return "hostStays";
+    sendAway(picked, way, ["by", { name: nameOf(ucid) }]);
+  });
+}
+
+function raceClick(ucid, clickId) {
+  act(ucid, () => {
+    const command = `/${VOTES[BUTTONS[clickId]]}`;
+    log(`${command} by ${nameOf(ucid)}`);
+    sendCommand(command);
+  });
+}
+
+function trackClick(ucid) {
+  act(ucid, () => {
+    if (!nextTurn().isOther) return "noOther";
+    leaveTrack();
+    return "changes";
+  });
+}
+
+// ---- Events
+function onCommand(ucid, name, params) {
+  const word = name.toLowerCase();
+  if (word !== "admin" && word !== "rules") return false;
+  if (!isHost()) tell(ucid, "needsHost");
+  else if (word === "rules") openMenu(ucid, "Rules");
+  else if (!mayAdmin(ucid)) tell(ucid, "adminsOnly");
+  else if (params.trim().toLowerCase() === "next") trackClick(ucid);
+  else openMenu(ucid, "Admin");
+  return true;
+}
+
+function onSessionStart(ucid) {
+  sessions[ucid] = { lines: [], page: 0, picked: null, bests: null };
+  if (begun) askBests([ucid]);
+}
+
+function onSessionEnd(ucid) {
+  delete sessions[ucid];
+  for (const session of Object.values(sessions)) if (session.picked === ucid) session.picked = null;
+  if (votes[ucid]) takeVote(ucid, 0);
+}
+
+function onPlayerJoin(plid, ucid, name, model, inRace, ai) {
+  cars[plid] = { ucid, model, ai, speed: 0, still: 0, fresh: false, finished: false, mass: 0, restriction: 0 };
+  if (inRace) race ??= newRace("race");
+  if (begun && isHost()) giveHandicaps();
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+}
+
+function onCarUpdate(plid, position, lap, speed) {
+  if (cars[plid]) Object.assign(cars[plid], { speed, fresh: true });
+}
+
+// The first second: whether the server is there to be looked after, and the track are known now
+function begin() {
+  begun = true;
+  if (!isHost()) return log("Host mode is off, or this LFS does not host the server: nothing is done");
+  allowCars();
+  giveHandicaps();
+  askBests();
+  if (entryLaps.length && !getShared("lapTimes"))
+    log("Everybody may drive: ENTRY needs the project laptimes beside this one");
+}
+
+function onTimer() {
+  if (!begun) begin();
+  if (!isHost()) return;
+  if (asked === trackName()) asked = "";
+  stepRace();
+  stepVotes();
+  Object.values(cars).filter(isRacer).forEach(stepIdle);
+  for (const ucid of everybody()) {
+    for (const menu in FILLS) if (showing(ucid, menu)) FILLS[menu](ucid);
+  }
+}
+
+loadTurn();
+]]></script>
+  <test><![CDATA[
+// The test of admin.lfsproj: a server in host mode with its votes, cars that stand, the chat, races, tracks and cars in
+// turn, the menu of the host and admins, and what a guest may not do.
+
+fastClock();
+
+const VOTE = { none: 0, end: 1, restart: 2, qualify: 3 };
+const vote = (ucid, action) => packet("VTN", [0, 0, 0, 0, ucid, VOTE[action], 0, 0]);
+const commands = () => messages().filter((text) => text.startsWith("/"));
+const said = () => commands().join(", ");
+const forget = () => messages({ clear: true });
+
+// A server with its host, who drives, and guests with a car each, plid as ucid; the settings given
+function server(options, guests = ["bob", "cem", "eve"]) {
+  settings(options);
+  startLfs({ track: "BL1", host: true });
+  joinMe();
+  guests.forEach((user, i) => {
+    const name = user[0].toUpperCase() + user.slice(1);
+    connectionJoin(i + 2, user, name, { remote: true });
+    playerJoin(i + 2, i + 2, name);
+  });
+  wait(1100);
+}
+
+const car = (plid, speed) => ovalCar(plid, 50 * plid, speed);
+const drive = (seconds, ...speeds) => driveFor(seconds * 1000, () => speeds.map((speed, i) => car(i + 1, speed)), 500);
+
+// A race of two laps that these cars finish
+function race(...plids) {
+  raceStart("race", 2);
+  plids.forEach((plid) => finish(plid, 170000, { lapsDone: 2 }));
+}
+
+// ================= As it comes: nothing of the server is changed
+server({});
+check("the cars are left as the host has them", said(), "");
+vote(2, "restart");
+checkShown("a vote is seen by all", "Restart: 1 vote", 3);
+checkFit("the vote", 3);
+vote(3, "restart");
+checkShown("the next one is counted", "Restart: 2 votes", 0);
+vote(3, "restart");
+checkShown("the same player only once", "Restart: 2 votes", 0);
+vote(3, "none");
+checkShown("a vote taken back", "Restart: 1 vote", 0);
+connectionLeave(2);
+wait(1100);
+checkNotShown("one who left has none", /Restart:/, 3);
+vote(3, "end");
+checkShown("another vote", "End race: 1 vote");
+packet("TINY", [0, 0, 0, 5]);
+checkNotShown("LFS cancelled it", /End race:/);
+vote(3, "end");
+packet("SMALL", [0, 0, 0, 3, 1, 0, 0, 0]);
+checkNotShown("LFS carried it out", /End race:/);
+const timesShown = () => runLog().filter((line) => /Vote shown/.test(line)).length;
+const shownBefore = timesShown();
+vote(3, "end");
+packet("SMALL", [0, 0, 0, 3, 1, 0, 0, 0]);
+wait(3000);
+check("what LFS decides at once is never shown", timesShown(), shownBefore);
+vote(3, "qualify");
+wait(31000);
+checkNotShown("a vote ends after some time", /Qualify:/);
+check("LFS decides the votes itself", said(), "");
+race(1, 3, 4);
+wait(20000);
+check("no race is started", said(), "");
+
+// ================= Votes: half of the four drivers
+server({ VOTE_SHARE: 50, VOTE_LAPS: 1 });
+raceStart("race", 5);
+vote(2, "restart");
+checkShown("how many are needed", "Restart: 1 of 2 votes");
+wait(3000);
+check("one is not enough", said(), "");
+vote(3, "end");
+wait(3000);
+check("nor are two for different things", said(), "");
+vote(3, "restart");
+wait(1100);
+check("two of four decide", said(), "/cv, /restart");
+checkSaid("all are told", /2: .*Restart: the vote has passed/);
+checkNotShown("the vote is gone", /Restart:/);
+forget();
+vote(2, "end");
+vote(3, "end");
+packet("SMALL", [0, 0, 0, 3, 1, 0, 0, 0]);
+wait(3000);
+check("one LFS decided too is not carried out twice", said(), "");
+lap(1, 85000, { lapsDone: 1 });
+vote(4, "restart");
+check("too late in the race: cancelled", said(), "/cv");
+checkSaid("and the voter told", /4: .*once the leader has done 1 lap$/);
+checkNotShown("nothing to see", /Restart:/);
+forget();
+finish(1, 170000);
+vote(4, "restart");
+check("allowed again after the winner", said(), "");
+checkShown("and counted", "Restart: 1 of 2 votes");
+
+// ================= Cars that stand
+server({ IDLE_TIME: 40 });
+raceStart("race", 5);
+forget();
+drive(18, 0, 0, 80, 0);
+checkNotSaid("not at once", /drive on/);
+drive(4, 0, 0, 80, 0);
+checkSaid("a driver who stands is told", /2: .*drive on, or you are sent to spectate in 20 s/);
+checkNotSaid("the host is not", /^0: .*drive on/);
+checkNotSaid("nor one who drives", /3: .*drive on/);
+drive(2, 0, 0, 80, 60);
+drive(20, 0, 0, 80, 0);
+check("then sent to spectate, who drove on is not", said(), "/spec bob");
+checkSaid("all hear why", /2: .*Bob.* was sent to spectate: stood for 40 s/);
+forget();
+finish(3, 170000);
+drive(50, 60, 60, 0, 60);
+check("who has finished may stand", said(), "");
+wait(60000);
+check("a car LFS tells nothing of does not count", said(), "");
+adminChange(4, true);
+wait(6000);
+drive(50, 60, 60, 60, 0);
+check("nor does an admin's", said(), "");
+server({ IDLE_TIME: 0 });
+drive(200, 0, 0, 0, 0);
+check("switched off", said(), "");
+
+// ================= The chat
+server({ BAD_WORDS: "darn, heck*", FLOOD_LINES: 3, WARNINGS: 1 });
+for (let line = 1; line <= 3; line++) typeLine(`line ${line}`, 2);
+checkNotSaid("three lines are fine", /warning/);
+typeLine("line 4", 2);
+checkSaid("a fourth is too many", /2: .*warning 1 of 1: .*too many lines in the chat/);
+check(
+  "the log has it",
+  runLog().some((line) => /Bob \(bob\): warning 1 of 1/.test(line)),
+);
+for (let line = 1; line <= 8; line++) {
+  typeLine(`slowly ${line}`, 3);
+  wait(2000);
+}
+checkNotSaid("with time between them they are fine", /3: .*warning/);
+typeLine("the darning is done", 3);
+checkNotSaid("only whole words", /3: .*warning/);
+typeLine("Oh DARN!", 3);
+checkSaid("a word nobody may say", /3: .*warning 1 of 1: .*bad language/);
+check("nobody is sent away yet", said(), "");
+typeLine("what the heckler", 3);
+check("the second time, by the beginning of a word", said(), "/kick cem");
+checkSaid("all hear why", /2: .*Cem.* was kicked: bad language/);
+forget();
+typeLine("darn");
+checkNotSaid("the host may", /warning|kicked/);
+connectionLeave(2);
+connectionJoin(7, "bob", "Bob", { remote: true });
+typeLine("darn", 7);
+check("coming back does not take the warning away", said(), "/kick bob");
+server({ BAD_WORDS: "darn,,*", WARNINGS: 0, SENT_AWAY: "spectate", FLOOD_LINES: 0 });
+for (let line = 1; line <= 30; line++) typeLine(`line ${line}`, 2);
+check("any number of lines", said(), "");
+typeLine("darn", 2);
+check("no warning, to the spectators", said(), "/spec bob");
+
+// ================= The next race
+server({ NEXT_RACE: 10 });
+raceStart("race", 2);
+finish(1, 170000);
+finish(2, 171000);
+wait(20000);
+check("two still drive", said(), "");
+playerLeave(3);
+finish(4, 172000);
+wait(2000);
+checkSaid("all are home", /2: .*the next race in 10 s/);
+check("not at once", said(), "");
+wait(10000);
+check("the next race", said(), "/restart");
+wait(30000);
+check("only once", said(), "/restart");
+race(1);
+forget();
+wait(170000);
+check("somebody does not come home", said(), "");
+wait(25000);
+check("it is not waited for without end", said(), "/restart");
+race(1, 2, 4);
+wait(5000);
+raceStart("race", 2);
+forget();
+wait(30000);
+check("one started by hand meanwhile", said(), "");
+raceStart("qualifying");
+finish(1, 170000);
+wait(200000);
+check("not after a qualifying", said(), "");
+
+// ================= Tracks and cars in turn
+const TURN = { NEXT_RACE: 5, TRACKS: "BL1, so4r, XX9, FE2", CARS: "XFG+XRG, TBO", TRACK_RACES: 2 };
+server(TURN);
+check("the cars of the first track", said(), "/cars XFG+XRG, /enforce");
+check(
+  "a track that does not exist is told",
+  runLog().some((line) => /XX9 is left out/.test(line)),
+);
+typeLine("/i rules", 2);
+checkShown("the rules tell the cars", "Cars: XFG+XRG", 2);
+checkShown("and what comes next", "Next: SO4R with TBO after 2 more races", 2);
+checkFit("the rules", 2);
+forget();
+race(1, 2, 3, 4);
+checkShown("a race less", "Next: SO4R with TBO after 1 more race", 2);
+wait(8000);
+check("the first race: once more here", said(), "/restart");
+race(1, 2, 3, 4);
+forget();
+wait(3000);
+checkSaid("the track is announced", /2: .*SO4R in 5 s/);
+wait(5000);
+check("the second: to the race setup screen", said(), "/end");
+raceEnd();
+wait(4000);
+check("which takes some time", said(), "/end");
+wait(3000);
+check("then the cars and the track", said(), "/end, /clear, /cars TBO, /enforce, /track SO4R");
+checkSaid("all are told", /2: .*now SO4R with TBO, join and get ready/);
+checkShown("the rules follow", "Next: FE2 with XFG+XRG after 2 more races", 2);
+setTrack("SO4R");
+wait(30000);
+check("nothing more until a race is over", commands().length, 5);
+
+// The place in the lists is kept; ended by hand before its time the track stays
+startLfs({ track: "SO4R", host: true });
+joinMe();
+wait(1100);
+check("the next run has the cars of its track", said(), "/cars TBO, /enforce");
+race(1);
+raceEnd();
+wait(10000);
+check("one race of two: it stays", commands().length, 2);
+forget();
+race(1);
+raceEnd();
+wait(10000);
+check("the second, ended by hand: the next track", said(), "/clear, /cars XFG+XRG, /enforce, /track FE2");
+setTrack("FE2");
+race(1);
+race(1);
+raceEnd();
+raceStart("race", 2);
+forget();
+wait(10000);
+check("a race started at once is let be", said(), "");
+setTrack("AS1");
+raceEnd();
+wait(10000);
+check("a track that is not in the list: the first one", said(), /\/track BL1$/);
+
+// ================= Mods, in turn with the tracks
+const NINE = ["A00001", "A00002", "A00003", "A00004", "A00005", "A00006", "A00007", "A00008", "A00009"];
+server({ NEXT_RACE: 5, TRACKS: "BL1, FE2", MODS: `${NINE.join("+")}, none`, TRACK_RACES: 1 });
+check(
+  "more mods than one command takes",
+  said(),
+  `/mods ${NINE.slice(0, 7).join("+")}, /mods+=${NINE.slice(7).join("+")}, /enforce`,
+);
+typeLine("/i rules", 2);
+checkShown("the rules name them", /^Cars: mods A00001\+A00002/, 2);
+checkShown("and the next track", "Next: FE2 with other mods after 1 more race", 2);
+forget();
+race(1, 2, 3, 4);
+wait(8000);
+raceEnd();
+wait(7000);
+check("none on the next one", said(), "/end, /clear, /mods NONE, /enforce, /track FE2");
+server({ MODS: "A0000, B7B8DC" });
+check("a wrong one is left out", said(), "/mods B7B8DC, /enforce");
+
+// ================= Handicaps
+const given = () =>
+  sentPackets({ clear: true })
+    .filter(({ type }) => type === "PLH")
+    .map(({ data }) => data.slice(4).join(" "))
+    .join(", ");
+settings({ HANDICAPS: "XFG:20:5, xfg/fe2:40:0, @Bob:200:50, XRT:201:0, 1A2B3C:10:1" });
+startLfs({ track: "BL1", host: true });
+joinMe();
+connectionJoin(2, "bob", "Bob", { remote: true });
+check(
+  "a wrong one is told",
+  runLog().some((line) => /XRT:201:0 is left out/.test(line)),
+);
+wait(1100);
+check("for the car", given(), "1 3 20 5");
+playerJoin(2, 2, "Bob", "XFG");
+check("a user's own counts before it", given(), "2 3 200 50");
+playerJoin(3, 2, "AI 1", "XFG", { ai: true });
+check("but not for their AI drivers", given(), "3 3 20 5");
+playerJoin(4, 0, "AI 2", "XRG", { ai: true });
+check("none for another car", given(), "");
+playerJoin(4, 0, "AI 2", "1A2B3C", { ai: true });
+check("out of the garage in a mod", given(), "4 3 10 1");
+raceStart("race", 5);
+check("not sent again", given(), "");
+setTrack("FE2");
+raceStart("race", 5);
+check("for the car on this track", given(), "1 3 40 0, 3 3 40 0");
+playerJoin(1, 0, "Me", "XFG");
+check("LFS forgets it as the driver joins again", given(), "1 3 40 0");
+typeLine("/i rules");
+checkShown("the rules name them", /^Handicaps: XFG 20 kg 5 %, XFG\/FE2 40 kg 0 %/);
+
+// ================= Entry by lap time
+const asked = () =>
+  toldProjects({ clear: true })
+    .filter(({ name }) => name === "bestLapsWanted")
+    .map(({ data }) => data.ucid)
+    .join();
+const bests = (ucid, ...laps) =>
+  projectMessage("laptimes", "bestLaps", { ucid, laps: laps.map(([model, track, ms]) => ({ car: model, track, ms })) });
+const drives = (plid) => carDetails(plid) !== null;
+settings({ ENTRY: "XFG:BL1:1:25.00, XRT:BL1:1:20.5, XFG:BL1:99", ENTRY_FROM: 2 });
+startLfs({ track: "BL1", host: true });
+joinMe();
+connectionJoin(2, "bob", "Bob", { remote: true });
+connectionJoin(3, "cem", "Cem", { remote: true, admin: true });
+wait(1100);
+check(
+  "a wrong one is told",
+  runLog().some((line) => /XFG:BL1:99 is left out/.test(line)),
+);
+check(
+  "without laptimes the log tells it",
+  runLog().some((line) => /ENTRY needs the project laptimes/.test(line)),
+);
+playerJoin(9, 0, "AI 1", { ai: true });
+connectionJoin(4, "eve", "Eve", { remote: true });
+playerJoin(4, 4, "Eve");
+check("and everybody may drive", drives(4));
+playerLeave(4);
+shared("laptimes", "lapTimes", true);
+check("it starts later: all are asked for", asked(), "0,2,3,4");
+connectionJoin(5, "gus", "Gus", { remote: true });
+check("then each one who comes", asked(), "5");
+bests(2, ["XFG", "BL1", 86200], ["XRT", "BL1", 99000], ["XFG", "FE1", 60000]);
+bests(4);
+bests(5, ["XRT", "BL1", 80500]);
+playerJoin(2, 2, "Bob");
+check("one driver there: who is too slow may drive too", drives(2));
+playerLeave(2);
+playerJoin(5, 5, "Gus");
+check("one of the laps is enough", drives(5));
+forget();
+playerJoin(2, 2, "Bob");
+check("two drivers: too slow", drives(2), false);
+checkSaid("told the nearest lap", /2: .*you need a lap of 1:25\.00 in XFG on BL1, your best is 1:26\.20$/);
+checkSaid("and when it is not asked for", /2: .*with fewer than 2 drivers everybody may drive/);
+playerJoin(4, 4, "Eve");
+check("without any lap", drives(4), false);
+checkSaid("told what is wanted", /4: .*you need a lap of 1:25\.00 in XFG on BL1$/);
+playerJoin(3, 3, "Cem");
+check("an admin may always", drives(3));
+bests(2, ["XFG", "BL1", 85000]);
+playerJoin(2, 2, "Bob");
+check("just fast enough", drives(2));
+bests(2);
+playerJoin(2, 2, "Bob", "XRG");
+check("who drives already may leave the garage", drives(2));
+typeLine("/i rules", 2);
+checkShown("the rules tell it", "From 2 drivers on: XFG BL1 1:25.00 or XRT BL1 1:20.50", 2);
+checkFit("all of them", 2);
+shared("laptimes", "lapTimes", null);
+playerJoin(4, 4, "Eve");
+check("laptimes ended: everybody again", drives(4));
+
+// ================= The menu
+server({ TRACKS: "BL1,SO4R" });
+typeLine("/i admin", 2);
+checkSaid("not for a guest", /2: .*only the host and admins/);
+check("no menu", button(1, 2), null);
+adminChange(3, true);
+wait(6000);
+drive(3, 0, 80, 80, 80);
+typeLine("/i admin", 3);
+check("an admin has it", button(1, 3), "Server admin");
+wait(1100);
+check(
+  "the players and what they do",
+  plain(tableRows(100, 10, 8, 3)).join(", "),
+  /^Me standing \d s, host, Bob driving XFG, Cem driving XFG, admin, Eve driving XFG$/,
+);
+checkFit("the menu", 3);
+forget();
+click("Kick", { ucid: 3 });
+checkButton("somebody has to be chosen", 15, "Click a player first", 3);
+click("Eve", { ucid: 3 });
+checkButton("the one chosen", 6, "Chosen: Eve", 3);
+toldProjects({ clear: true });
+click("Spectate", { ucid: 3 });
+check("sent to spectate", said(), "/spec eve");
+check("which is no news for other projects", toldProjects().length, 0);
+checkSaid("all know by whom", /2: .*Eve.* was sent to spectate: by .*Cem/);
+forget();
+click("Kick", { ucid: 3 });
+click("Ban for 12 hours", { ucid: 3 });
+check("kicked and banned", said(), "/kick eve, /ban eve 0");
+check(
+  "other projects are told",
+  toldProjects().map(({ name, data }) => `${name} ${data.kind}: ${plain(data.text)}`),
+  "news kick: Eve was kicked: by Cem",
+);
+connectionLeave(4);
+wait(1100);
+checkButton("who left is not chosen any more", 6, "Click a player above", 3);
+forget();
+click("Me", { ucid: 3 });
+click("Kick", { ucid: 3 });
+checkButton("the host cannot be kicked", 15, "The host stays", 3);
+click("Restart", { ucid: 3 });
+click("Qualify", { ucid: 3 });
+click("End race", { ucid: 3 });
+check("the race's buttons", said(), "/restart, /qualify, /end");
+forget();
+raceStart("race", 5);
+click("Next track", { ucid: 3 });
+check("the next track, out of a race", said(), "/end");
+raceEnd();
+wait(7000);
+check("comes", said(), "/end, /clear, /track SO4R");
+setTrack("SO4R");
+forget();
+typeLine("/i admin next");
+wait(7000);
+check("by a command, from the race setup screen", said(), "/clear, /track BL1");
+setTrack("BL1");
+adminChange(3, false);
+wait(6000);
+forget();
+click("Restart", { ucid: 3 });
+check("no admin any more", said(), "");
+checkButton("is told so", 15, "only the host and admins may do this", 3);
+
+// Eleven players are two pages
+server({}, ["ann", "bea", "cat", "dan", "eli", "fay", "gus", "hal", "ian", "jim"]);
+typeLine("/i admin");
+checkButton("two pages", 4, "1/2");
+click(5);
+click(5);
+check("the second one", tableRows().length, 3);
+click(/^Jim/);
+checkButton("chosen there", 6, "Chosen: Jim");
+click(3);
+check("the first again", tableRows().length, 8);
+click("Next track");
+checkButton("no list, no other track", 15, "No other track or cars in the settings");
+
+// ================= Each player in the language of their LFS
+const source = /const many = [^]*?\n};\n/.exec(readFile("admin.lfsproj").replace(/\r\n/g, "\n"))[0];
+const texts = new Function(source + "return TEXTS;")();
+// What is put into a text: its {names}, or those that a function reads
+function putInto(text = "") {
+  const names = new Set();
+  if (typeof text === "function") text(new Proxy({}, { get: (none, name) => names.add(name) && [] }));
+  else for (const [, name] of text.matchAll(/\{(\w+)\}/g)) names.add(name);
+  return [...names].sort().join();
+}
+for (const language of new Set(Object.values(texts).flatMap((text) => Object.keys(text)))) {
+  const wrong = (isWrong) =>
+    Object.keys(texts)
+      .filter((name) => isWrong(texts[name]))
+      .join();
+  check(
+    "every text in " + language,
+    wrong((text) => !text[language]),
+    "",
+  );
+  check(
+    "with the same put in",
+    wrong((text) => putInto(text[language]) !== putInto(text.en)),
+    "",
+  );
+}
+
+settings({
+  VOTE_SHARE: 50,
+  VOTE_LAPS: 3,
+  IDLE_TIME: 40,
+  BAD_WORDS: "darn",
+  TRACKS: "BL1,SO4R",
+  CARS: "XFG+XRG,TBO",
+  NEXT_RACE: 5,
+});
+startLfs({ track: "BL1", host: true });
+joinMe();
+connectionJoin(2, "bob", "Bob", { remote: true, language: "de" });
+connectionJoin(3, "nikos", "Νίκος", { remote: true, language: "el" });
+connectionJoin(4, "maria", "Μαρία", { remote: true, language: "el", admin: true });
+[2, 3, 4].forEach((ucid) => playerJoin(ucid, ucid, ["Bob", "Νίκος", "Μαρία"][ucid - 2]));
+wait(1100);
+typeLine("/i rules", 3);
+check("the rules in Greek", button(1, 3), "Οι κανόνες του server");
+checkShown("what holds", "Ψηφοφορίες: αποφασίζει το 50 % των οδηγών", 3);
+checkShown("with the numbers in their place", "Όχι ψηφοφορίες αφού ο πρώτος κάνει 3 γύρους", 3);
+checkShown("the next track", "Επόμενο: SO4R με TBO μετά από 3 αγώνες ακόμα", 3);
+checkShown("the button", "Κλείσιμο", 3);
+checkFit("the Greek rules", 3);
+typeLine("/i rules", 2);
+check("English for a language that is not here", button(1, 2), "The rules of this server");
+vote(3, "restart");
+checkShown("a vote for a Greek", "Επανέναρξη: 1 από 2 ψήφους", 3);
+checkShown("the same one for another", "Restart: 1 of 2 votes", 2);
+checkFit("the Greek vote", 3);
+forget();
+typeLine("oh darn", 3);
+checkSaid("a warning", /3: .*προειδοποίηση 1 από 2: .*ανάρμοστη γλώσσα/);
+drive(12, 80, 80, 0, 80);
+drive(12, 80, 80, 0, 80);
+checkSaid("a driver who stands", /3: .*ξεκίνα, αλλιώς σε 20 δευτ\. πας στους θεατές/);
+drive(20, 80, 80, 0, 80);
+checkSaid("sent away: told in Greek", /4: .*Νίκος.* στάλθηκε στους θεατές: ακίνητος για 40 δευτ\./);
+checkSaid("and in English", /2: .*Νίκος.* was sent to spectate: stood for 40 s/);
+check(
+  "the log is in English",
+  runLog().some((line) => /Νίκος was sent to spectate: stood for 40 s \(nikos\)/.test(line)),
+);
+typeLine("/i admin", 3);
+checkSaid("not for a guest", /3: .*μόνο για τον host και τους admins/);
+drive(2, 0, 80, 0, 80);
+typeLine("/i admin", 4);
+checkShown("the menu of a Greek admin", "Διαχείριση του server", 4);
+wait(1100);
+check(
+  "what the players do",
+  plain(tableRows(100, 10, 8, 4)).join(", "),
+  /^Me ακίνητος \d δ\., host, Bob οδηγεί XFG, Νίκος/,
+);
+checkFit("the Greek menu", 4);
+click("Αποβολή", { ucid: 4 });
+checkButton("somebody has to be chosen", 15, "Διάλεξε πρώτα έναν παίκτη", 4);
+click("Bob", { ucid: 4 });
+checkButton("chosen", 6, "Επιλογή: Bob", 4);
+click("Στους θεατές", { ucid: 4 });
+checkSaid("by whom, to each in their own", /2: .*Bob.* was sent to spectate: by .*Μαρία/);
+checkSaid("in Greek too", /3: .*Bob.* στάλθηκε στους θεατές: από .*Μαρία/);
+checkFit("still", 4);
+forget();
+race(1, 2, 3, 4);
+wait(3000);
+checkSaid("the next race", /3: .*ο επόμενος αγώνας σε 5 δευτ\./);
+
+// ================= Without host mode it leaves everything alone
+settings({ NEXT_RACE: 5, CARS: "XFG", VOTE_SHARE: 10 });
+startLfs("BL1");
+joinMe();
+race(1);
+vote(0, "restart");
+drive(130, 0);
+check("nothing is done", said(), "");
+check(
+  "the log tells why",
+  runLog().some((line) => /Host mode is off/.test(line)),
+);
+typeLine("/i admin");
+checkSaid("and the driver told why", /needs host mode/);
+typeLine("/i something");
+checkNotSaid("other commands are not its own", /something/);
+]]></test>
+</project>

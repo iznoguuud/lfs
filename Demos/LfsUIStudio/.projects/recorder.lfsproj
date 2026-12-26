@@ -1,0 +1,672 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="recState" value="Not recording"/>
+  <value name="recButton" value="Record"/>
+  <value name="auto" value="on"/>
+  <value name="page" value="1/1"/>
+  <value name="r1id" value=""/>
+  <value name="r1at" value=""/>
+  <value name="r1track" value=""/>
+  <value name="r1kind" value=""/>
+  <value name="r1length" value=""/>
+  <value name="r1events" value=""/>
+  <value name="r1places" value=""/>
+  <value name="r2id" value=""/>
+  <value name="r2at" value=""/>
+  <value name="r2track" value=""/>
+  <value name="r2kind" value=""/>
+  <value name="r2length" value=""/>
+  <value name="r2events" value=""/>
+  <value name="r2places" value=""/>
+  <value name="r3id" value=""/>
+  <value name="r3at" value=""/>
+  <value name="r3track" value=""/>
+  <value name="r3kind" value=""/>
+  <value name="r3length" value=""/>
+  <value name="r3events" value=""/>
+  <value name="r3places" value=""/>
+  <value name="r4id" value=""/>
+  <value name="r4at" value=""/>
+  <value name="r4track" value=""/>
+  <value name="r4kind" value=""/>
+  <value name="r4length" value=""/>
+  <value name="r4events" value=""/>
+  <value name="r4places" value=""/>
+  <value name="r5id" value=""/>
+  <value name="r5at" value=""/>
+  <value name="r5track" value=""/>
+  <value name="r5kind" value=""/>
+  <value name="r5length" value=""/>
+  <value name="r5events" value=""/>
+  <value name="r5places" value=""/>
+  <value name="r6id" value=""/>
+  <value name="r6at" value=""/>
+  <value name="r6track" value=""/>
+  <value name="r6kind" value=""/>
+  <value name="r6length" value=""/>
+  <value name="r6events" value=""/>
+  <value name="r6places" value=""/>
+  <value name="r7id" value=""/>
+  <value name="r7at" value=""/>
+  <value name="r7track" value=""/>
+  <value name="r7kind" value=""/>
+  <value name="r7length" value=""/>
+  <value name="r7events" value=""/>
+  <value name="r7places" value=""/>
+  <value name="r8id" value=""/>
+  <value name="r8at" value=""/>
+  <value name="r8track" value=""/>
+  <value name="r8kind" value=""/>
+  <value name="r8length" value=""/>
+  <value name="r8events" value=""/>
+  <value name="r8places" value=""/>
+  <value name="status" value=""/>
+  <screen name="Recordings" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="8" top="34" width="184" height="144" bstyle="32">
+        <element type="text" id="1" left="10" top="36" width="180" height="14" bstyle="17" text="Recordings"/>
+        <element type="text" id="2" left="12" top="52" width="14" height="8" bstyle="1" text="No"/>
+        <element type="text" id="3" left="26" top="52" width="44" height="8" bstyle="65" text="Started"/>
+        <element type="text" id="4" left="70" top="52" width="18" height="8" bstyle="65" text="Track"/>
+        <element type="text" id="5" left="88" top="52" width="30" height="8" bstyle="65" text="Kind"/>
+        <element type="text" id="6" left="118" top="52" width="20" height="8" bstyle="129" text="Length"/>
+        <element type="text" id="7" left="138" top="52" width="22" height="8" bstyle="129" text="Events"/>
+        <element type="text" id="8" left="160" top="52" width="28" height="8" bstyle="129" text="Positions"/>
+        <element type="button" id="100" left="12" top="62" width="14" height="8" bstyle="43" text="{r1id}" onclick="selectClick"/>
+        <element type="text" id="101" left="26" top="62" width="44" height="8" bstyle="64" text="{r1at}"/>
+        <element type="text" id="102" left="70" top="62" width="18" height="8" bstyle="64" text="{r1track}"/>
+        <element type="text" id="103" left="88" top="62" width="30" height="8" bstyle="64" text="{r1kind}"/>
+        <element type="text" id="104" left="118" top="62" width="20" height="8" bstyle="128" text="{r1length}"/>
+        <element type="text" id="105" left="138" top="62" width="22" height="8" bstyle="128" text="{r1events}"/>
+        <element type="text" id="106" left="160" top="62" width="28" height="8" bstyle="128" text="{r1places}"/>
+        <element type="button" id="110" left="12" top="72" width="14" height="8" bstyle="43" text="{r2id}" onclick="selectClick"/>
+        <element type="text" id="111" left="26" top="72" width="44" height="8" bstyle="64" text="{r2at}"/>
+        <element type="text" id="112" left="70" top="72" width="18" height="8" bstyle="64" text="{r2track}"/>
+        <element type="text" id="113" left="88" top="72" width="30" height="8" bstyle="64" text="{r2kind}"/>
+        <element type="text" id="114" left="118" top="72" width="20" height="8" bstyle="128" text="{r2length}"/>
+        <element type="text" id="115" left="138" top="72" width="22" height="8" bstyle="128" text="{r2events}"/>
+        <element type="text" id="116" left="160" top="72" width="28" height="8" bstyle="128" text="{r2places}"/>
+        <element type="button" id="120" left="12" top="82" width="14" height="8" bstyle="43" text="{r3id}" onclick="selectClick"/>
+        <element type="text" id="121" left="26" top="82" width="44" height="8" bstyle="64" text="{r3at}"/>
+        <element type="text" id="122" left="70" top="82" width="18" height="8" bstyle="64" text="{r3track}"/>
+        <element type="text" id="123" left="88" top="82" width="30" height="8" bstyle="64" text="{r3kind}"/>
+        <element type="text" id="124" left="118" top="82" width="20" height="8" bstyle="128" text="{r3length}"/>
+        <element type="text" id="125" left="138" top="82" width="22" height="8" bstyle="128" text="{r3events}"/>
+        <element type="text" id="126" left="160" top="82" width="28" height="8" bstyle="128" text="{r3places}"/>
+        <element type="button" id="130" left="12" top="92" width="14" height="8" bstyle="43" text="{r4id}" onclick="selectClick"/>
+        <element type="text" id="131" left="26" top="92" width="44" height="8" bstyle="64" text="{r4at}"/>
+        <element type="text" id="132" left="70" top="92" width="18" height="8" bstyle="64" text="{r4track}"/>
+        <element type="text" id="133" left="88" top="92" width="30" height="8" bstyle="64" text="{r4kind}"/>
+        <element type="text" id="134" left="118" top="92" width="20" height="8" bstyle="128" text="{r4length}"/>
+        <element type="text" id="135" left="138" top="92" width="22" height="8" bstyle="128" text="{r4events}"/>
+        <element type="text" id="136" left="160" top="92" width="28" height="8" bstyle="128" text="{r4places}"/>
+        <element type="button" id="140" left="12" top="102" width="14" height="8" bstyle="43" text="{r5id}" onclick="selectClick"/>
+        <element type="text" id="141" left="26" top="102" width="44" height="8" bstyle="64" text="{r5at}"/>
+        <element type="text" id="142" left="70" top="102" width="18" height="8" bstyle="64" text="{r5track}"/>
+        <element type="text" id="143" left="88" top="102" width="30" height="8" bstyle="64" text="{r5kind}"/>
+        <element type="text" id="144" left="118" top="102" width="20" height="8" bstyle="128" text="{r5length}"/>
+        <element type="text" id="145" left="138" top="102" width="22" height="8" bstyle="128" text="{r5events}"/>
+        <element type="text" id="146" left="160" top="102" width="28" height="8" bstyle="128" text="{r5places}"/>
+        <element type="button" id="150" left="12" top="112" width="14" height="8" bstyle="43" text="{r6id}" onclick="selectClick"/>
+        <element type="text" id="151" left="26" top="112" width="44" height="8" bstyle="64" text="{r6at}"/>
+        <element type="text" id="152" left="70" top="112" width="18" height="8" bstyle="64" text="{r6track}"/>
+        <element type="text" id="153" left="88" top="112" width="30" height="8" bstyle="64" text="{r6kind}"/>
+        <element type="text" id="154" left="118" top="112" width="20" height="8" bstyle="128" text="{r6length}"/>
+        <element type="text" id="155" left="138" top="112" width="22" height="8" bstyle="128" text="{r6events}"/>
+        <element type="text" id="156" left="160" top="112" width="28" height="8" bstyle="128" text="{r6places}"/>
+        <element type="button" id="160" left="12" top="122" width="14" height="8" bstyle="43" text="{r7id}" onclick="selectClick"/>
+        <element type="text" id="161" left="26" top="122" width="44" height="8" bstyle="64" text="{r7at}"/>
+        <element type="text" id="162" left="70" top="122" width="18" height="8" bstyle="64" text="{r7track}"/>
+        <element type="text" id="163" left="88" top="122" width="30" height="8" bstyle="64" text="{r7kind}"/>
+        <element type="text" id="164" left="118" top="122" width="20" height="8" bstyle="128" text="{r7length}"/>
+        <element type="text" id="165" left="138" top="122" width="22" height="8" bstyle="128" text="{r7events}"/>
+        <element type="text" id="166" left="160" top="122" width="28" height="8" bstyle="128" text="{r7places}"/>
+        <element type="button" id="170" left="12" top="132" width="14" height="8" bstyle="43" text="{r8id}" onclick="selectClick"/>
+        <element type="text" id="171" left="26" top="132" width="44" height="8" bstyle="64" text="{r8at}"/>
+        <element type="text" id="172" left="70" top="132" width="18" height="8" bstyle="64" text="{r8track}"/>
+        <element type="text" id="173" left="88" top="132" width="30" height="8" bstyle="64" text="{r8kind}"/>
+        <element type="text" id="174" left="118" top="132" width="20" height="8" bstyle="128" text="{r8length}"/>
+        <element type="text" id="175" left="138" top="132" width="22" height="8" bstyle="128" text="{r8events}"/>
+        <element type="text" id="176" left="160" top="132" width="28" height="8" bstyle="128" text="{r8places}"/>
+        <element type="text" id="9" left="12" top="154" width="176" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="10" left="12" top="164" width="26" height="10" bstyle="43" text="{recButton}" onclick="recordClick"/>
+        <element type="button" id="11" left="40" top="164" width="24" height="10" bstyle="44" text="Export" onclick="exportClick"/>
+        <element type="button" id="12" left="66" top="164" width="24" height="10" bstyle="43" text="Delete" onclick="deleteClick"/>
+        <element type="button" id="13" left="92" top="164" width="28" height="10" bstyle="43" text="Auto {auto}" onclick="autoClick"/>
+        <element type="button" id="14" left="122" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="15" left="134" top="164" width="20" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="16" left="156" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="17" left="166" top="164" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="RecHud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="142" top="0" width="90" height="8" bstyle="32" text="{recState}"/>
+      <element type="button" id="201" left="233" top="0" width="24" height="8" bstyle="43" text="Recorder" onclick="openRecordings"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// recorder: writes a race's events and the cars' positions to the database, and exports a recording in parts that
+// recorder.replay.js plays back into any project
+
+const SAMPLE_INTERVAL = 200; // ms between two positions of a car
+const PART_ITEMS = 500; // events and position frames in an exported part: a part is written in one tick
+const LIST_ROWS = 8; // recordings on a page of the menu
+const CONFIRM_TIME = 5000; // ms in which a second click deletes
+const MENUS = ["Recordings"];
+const FORMAT = 1; // the export's version, checked by the replay
+const DEFAULTS = { auto: true }; // auto: a race start starts a recording, the race's end ends it
+
+// ---- Database
+
+dbExec(`
+  CREATE TABLE IF NOT EXISTS sessions (id INTEGER PRIMARY KEY, started TEXT, track TEXT, kind TEXT, laps INTEGER,
+    minutes INTEGER, length INTEGER DEFAULT 0, items INTEGER DEFAULT 0, events INTEGER DEFAULT 0,
+    positions INTEGER DEFAULT 0);
+  CREATE TABLE IF NOT EXISTS events (session INTEGER, seq INTEGER, t INTEGER, type TEXT, data TEXT,
+    PRIMARY KEY (session, seq)) WITHOUT ROWID;
+  CREATE TABLE IF NOT EXISTS positions (session INTEGER, seq INTEGER, t INTEGER, plid INTEGER, x REAL, y REAL,
+    speed REAL, heading REAL, direction REAL, lap INTEGER, position INTEGER,
+    PRIMARY KEY (session, seq, plid)) WITHOUT ROWID;
+`);
+
+const SQL = {
+  begin: "INSERT INTO sessions (started, track, kind, laps, minutes) VALUES (?, ?, ?, ?, ?) RETURNING id",
+  event: "INSERT INTO events VALUES (?, ?, ?, ?, ?)",
+  position: "INSERT INTO positions VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+  totals: "UPDATE sessions SET length = ?, items = ?, events = ?, positions = ? WHERE id = ?",
+  list: "SELECT * FROM sessions ORDER BY id DESC",
+  session: "SELECT * FROM sessions WHERE id = ?",
+  partEvents: "SELECT seq, t, type, data FROM events WHERE session = ? AND seq >= ? AND seq < ? ORDER BY seq",
+  partPositions: "SELECT * FROM positions WHERE session = ? AND seq >= ? AND seq < ? ORDER BY seq, plid",
+  remove:
+    "DELETE FROM events WHERE session = ?; DELETE FROM positions WHERE session = ?; DELETE FROM sessions WHERE id = ?",
+};
+
+// ---- Saved settings
+
+// A saved JSON object, empty when there is none or it cannot be read
+function readSaved(name) {
+  try {
+    return JSON.parse(loadData(name) || "{}");
+  } catch (e) {
+    log(`${name}: ${e.message}`);
+    return {};
+  }
+}
+
+const settings = { ...DEFAULTS, ...readSaved("settings") };
+
+function saveSettings() {
+  saveData("settings", JSON.stringify(settings));
+}
+
+// ---- The cars
+
+const cars = {}; // the cars in the race, by plid
+
+// A car joined, or an update of one known (it left its garage, maybe in another model)
+function addCar(plid, ucid, name, model) {
+  cars[plid] = {
+    plid,
+    ucid,
+    name,
+    model,
+    x: 0,
+    y: 0,
+    speed: 0,
+    heading: 0,
+    direction: 0,
+    position: 0,
+    lap: 0,
+    seen: 0, // Date.now() of its last position, 0 for none
+    inPits: false,
+  };
+  return cars[plid];
+}
+
+// The car of a plid, made from what LFS tells when its joining was not seen
+function carAt(plid) {
+  return cars[plid] || addCar(plid, driverUCID(plid), driverName(plid), carModel(plid));
+}
+
+// Keeps a car's place from onCarUpdate's arguments
+function moveCar(plid, position, lap, speed, x, y, heading, direction) {
+  return Object.assign(carAt(plid), { position, lap, speed, x, y, heading, direction, seen: Date.now() });
+}
+
+// ---- Texts
+
+// A time in ms as m:ss.mmm
+function formatTime(ms) {
+  const time = Math.max(0, Math.round(ms));
+  return `${Math.floor(time / 60000)}:${((time % 60000) / 1000).toFixed(3).padStart(6, "0")}`;
+}
+
+// ---- Tables
+
+// Fills the rows 1 to `count` of a table, the values <prefix><row><column>: toRow gives an item's columns, the rows
+// past the items are emptied
+function fillRows(ucid, prefix, count, columns, items, toRow) {
+  for (let r = 1; r <= count; r++) {
+    const row = r <= items.length ? toRow(items[r - 1], r) : {};
+    for (const column of columns) setValue(ucid, prefix + r + column, String(row[column] ?? ""));
+  }
+}
+
+// The row (from 0) of a clicked cell: the cells of row r have the IDs 100 + 10 r and up
+function clickedRow(clickId) {
+  return Math.floor((clickId - 100) / 10);
+}
+
+// Pages of a list that fills a menu's table; the script's refreshList() shows it
+let page = 0;
+let listed = []; // the items on the page shown
+
+// Shows the page of the items: its rows, the values <prefix><row><column>, and its number, {page}
+function showPage(items, size, prefix, columns, toRow) {
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  page = Math.min(Math.max(0, page), pages - 1);
+  listed = items.slice(page * size, (page + 1) * size);
+  setValue(0, "page", `${page + 1}/${pages}`);
+  fillRows(0, prefix, size, columns, listed, (item, r) => toRow(item, page * size + r));
+}
+
+function previousClick() {
+  page--;
+  refreshList();
+}
+
+function nextClick() {
+  page++;
+  refreshList();
+}
+
+// Tells the driver in the status line of the menu that is open (MENUS), else by a message
+function tell(text) {
+  setValue(0, "status", text);
+  if (!MENUS.some((menu) => showing(0, menu))) sendMessage(0, text);
+}
+
+// Whether a click repeats the one before within CONFIRM_TIME; the first one asks for it. `what` tells what is done
+let asked = { what: "", at: 0 };
+function confirmed(what) {
+  const again = asked.what === what && Date.now() - asked.at <= CONFIRM_TIME;
+  asked = again ? { what: "", at: 0 } : { what, at: Date.now() };
+  if (!again) tell(`Click again to ${what}`);
+  return again;
+}
+
+// ---- Recording
+
+let recording = null; // { id, start, seq, events, positions, frame, waiting }, null when not recording
+
+// Starts a recording: the race's settings and the cars already in it are its first events
+function startRecording(kind, laps, minutes) {
+  stopRecording();
+  const track = trackName();
+  const id = dbQuery(SQL.begin, formatDateTime("yyyy-mm-dd hh:nn:ss"), track, kind, laps, minutes)[0].id;
+  recording = { id, start: Date.now(), seq: 0, events: 0, positions: 0, frame: null, waiting: [] };
+  note("start", { track, kind, laps, minutes, player: playerName(0) });
+  for (const car of Object.values(cars)) note("join", joinData(car, true));
+  log(`Recording ${id} started`);
+}
+
+function stopRecording() {
+  if (!recording) return;
+  writeWaiting();
+  log(`Recording ${recording.id} ended: ${recording.events} events, ${recording.positions} positions`);
+  recording = null;
+}
+
+function joinData(car, inRace) {
+  return { plid: car.plid, mine: car.ucid === 0, name: car.name, car: car.model, inRace };
+}
+
+// Keeps an event for the next write; nothing when not recording
+function note(type, data) {
+  if (!recording) return;
+  recording.frame = null; // positions after the event belong to a new frame, to keep the order
+  recording.events++;
+  const t = Date.now() - recording.start;
+  recording.waiting.push([SQL.event, recording.id, recording.seq++, t, type, JSON.stringify(data)]);
+}
+
+// Keeps a car's position. The positions of one update of LFS make a frame: they share its number and time
+function notePosition(car) {
+  let frame = recording.frame;
+  if (!frame || frame.plids.has(car.plid)) {
+    frame = recording.frame = { seq: recording.seq++, t: Date.now() - recording.start, plids: new Set() };
+  }
+  frame.plids.add(car.plid);
+  recording.positions++;
+  const place = [car.x, car.y, car.speed, car.heading, car.direction].map((n) => Math.round(n * 100) / 100);
+  recording.waiting.push([SQL.position, recording.id, frame.seq, frame.t, car.plid, ...place, car.lap, car.position]);
+}
+
+// Writes what waits, all in one transaction
+function writeWaiting() {
+  const { id, seq, start, events, positions, waiting } = recording;
+  recording.waiting = [];
+  dbExec("BEGIN");
+  try {
+    for (const [sql, ...values] of waiting) dbExec(sql, ...values);
+    dbExec(SQL.totals, Date.now() - start, seq, events, positions, id);
+    dbExec("COMMIT");
+  } catch (e) {
+    dbExec("ROLLBACK");
+    throw e;
+  }
+}
+
+// ---- Export
+
+let exporting = null; // { session, part, parts }: a part is written each tick, a call may not run over a second
+
+function startExport(id) {
+  if (recording && recording.id === id) writeWaiting();
+  const session = dbQuery(SQL.session, id)[0];
+  if (!session) return tell(`There is no recording ${id}`);
+  if (exporting) return tell(`Recording ${exporting.session.id} is still being exported`);
+  exporting = { session, part: 0, parts: Math.ceil(session.items / PART_ITEMS) };
+  tell(`Exporting recording ${id} in ${exporting.parts} parts`);
+}
+
+// Writes the next part, rec_<id>_<part>.json; after the last the index, rec_<id>.json, which tells that all is there
+function exportPart() {
+  const { session, part, parts } = exporting;
+  if (part >= parts) {
+    exporting = null;
+    saveData(`rec_${session.id}`, JSON.stringify({ format: FORMAT, parts, session }));
+    return tell(`Recording ${session.id} exported: rec_${session.id}.json and ${parts} parts`);
+  }
+  const from = part * PART_ITEMS;
+  const items = [];
+  for (const e of dbQuery(SQL.partEvents, session.id, from, from + PART_ITEMS)) {
+    items[e.seq - from] = { t: e.t, type: e.type, data: JSON.parse(e.data) };
+  }
+  for (const p of dbQuery(SQL.partPositions, session.id, from, from + PART_ITEMS)) {
+    const frame = (items[p.seq - from] ??= { t: p.t, type: "positions", data: [] });
+    frame.data.push([p.plid, p.x, p.y, p.speed, p.heading, p.direction, p.lap, p.position]);
+  }
+  exporting.part++;
+  saveData(`rec_${session.id}_${exporting.part}`, JSON.stringify({ session: session.id, part: exporting.part, items }));
+}
+
+// ---- Screens
+
+const COLUMNS = ["id", "at", "track", "kind", "length", "events", "places"];
+let selected = 0; // the id of the recording the buttons act on
+
+function showLength(ms) {
+  return formatTime(ms).split(".")[0];
+}
+
+function refreshHud() {
+  const state = recording
+    ? `^1REC^8 ${recording.id}  ${showLength(Date.now() - recording.start)}  ${recording.events} ev  ${recording.positions} pos`
+    : `Not recording${settings.auto ? ", waits for a race" : ""}`;
+  setValue(0, "recState", state);
+  setValue(0, "recButton", recording ? "Stop" : "Record");
+  setValue(0, "auto", settings.auto ? "on" : "off");
+}
+
+function refreshList() {
+  const sessions = dbQuery(SQL.list);
+  if (!selected && sessions.length) selected = sessions[0].id;
+  showPage(sessions, LIST_ROWS, "r", COLUMNS, (s) => ({
+    id: (s.id === selected ? "^3" : "") + s.id,
+    at: s.started.slice(2, 16),
+    track: s.track,
+    kind: s.kind,
+    length: showLength(s.length),
+    events: s.events,
+    places: s.positions,
+  }));
+}
+
+function openRecordings() {
+  setValue(0, "status", "Click a number to choose a recording");
+  refreshList();
+  show(0, "Recordings");
+}
+
+function selectClick(ucid, clickId) {
+  const session = listed[clickedRow(clickId)];
+  if (!session) return;
+  selected = session.id;
+  tell(`Recording ${selected}: ${session.track} ${session.kind}, ${session.events} events`);
+  refreshList();
+}
+
+function recordClick() {
+  if (recording) stopRecording();
+  else startRecording("practice", 0, 0);
+  refreshHud();
+  refreshList();
+}
+
+function autoClick() {
+  settings.auto = !settings.auto;
+  saveSettings();
+  refreshHud();
+}
+
+function exportClick() {
+  startExport(selected);
+}
+
+function deleteClick() {
+  if (recording && recording.id === selected) return tell("Stop the recording first");
+  if (!confirmed(`delete recording ${selected}`)) return;
+  dbExec(SQL.remove, selected, selected, selected);
+  tell(`Recording ${selected} deleted`);
+  selected = 0;
+  refreshList();
+}
+
+// ---- Events
+
+setCarUpdateInterval(SAMPLE_INTERVAL);
+
+function onSessionStart() {
+  refreshHud();
+}
+
+// /i rec opens the menu; /i rec start, stop, export [number]
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "rec") return false;
+  const [what, number] = params.trim().toLowerCase().split(/\s+/);
+  if (what === "start") startRecording("practice", 0, 0);
+  else if (what === "stop") stopRecording();
+  else if (what === "export") {
+    const newest = dbQuery(SQL.list)[0];
+    startExport(number ? parseInt(number, 10) : newest ? newest.id : 0);
+  } else openRecordings();
+  refreshHud();
+  return true;
+}
+
+function onTimer() {
+  if (recording) writeWaiting();
+  if (exporting) exportPart();
+  refreshHud();
+  if (recording && showing(0, "Recordings")) refreshList();
+}
+
+function onPlayerJoin(plid, ucid, name, model, inRace) {
+  note("join", joinData(addCar(plid, ucid, name, model), inRace));
+}
+
+function onPlayerLeave(plid) {
+  note("leave", { plid });
+  delete cars[plid];
+}
+
+function onRaceStart(kind, laps, minutes) {
+  if (settings.auto || recording) startRecording(kind, laps, minutes);
+}
+
+function onRaceEnd() {
+  note("end", {});
+  if (settings.auto) stopRecording();
+}
+
+function onCarUpdate(...place) {
+  const car = moveCar(...place);
+  if (recording) notePosition(car);
+}
+
+function onLap(plid, ms, total, laps, fuel) {
+  note("lap", { plid, ms, total, laps, fuel });
+}
+
+function onSplit(plid, split, ms, total, fuel) {
+  note("split", { plid, split, ms, total, fuel });
+}
+
+function onPit(plid, laps, stops, fuel, tyres) {
+  note("pit", { plid, laps, stops, fuel, tyres });
+}
+
+function onPitEnd(plid, ms) {
+  note("pitEnd", { plid, ms });
+}
+
+function onPitLane(plid, what) {
+  note("pitLane", { plid, what });
+}
+
+function onPenalty(plid, old, now, reason) {
+  note("penalty", { plid, old, now, reason });
+}
+
+function onContact(plid, other, closing, approach, otherApproach) {
+  note("contact", { plid, other, closing, approach, otherApproach });
+}
+
+function onObjectHit(plid, speed, x, y) {
+  note("hit", { plid, speed, x, y });
+}
+
+function onHotlapViolation(plid, kind, speed, x, y) {
+  note("violation", { plid, kind, speed, x, y });
+}
+
+function onCarReset(plid) {
+  note("reset", { plid });
+}
+
+function onFinish(plid, ms, best, laps, stops) {
+  note("finish", { plid, ms, best, laps, stops });
+}
+
+function onResult(plid, name, car, position, ms, best, laps, penalty, disqualified) {
+  note("result", { plid, name, car, position, ms, best, laps, penalty, disqualified });
+}
+]]></script>
+  <test><![CDATA[
+// The test of recorder.lfsproj and of recording.js: a race with every kind of event recorded, exported in small parts
+// and checked; the export played at double speed into a second run, whose own recording must hold the same, item for
+// item; then recording by hand, deleting, and what is kept for the third run.
+// Run it: LfsUIRunnerCon.exe recorder.lfsproj test=1
+
+include("recording.js");
+fastClock(); // what it waits for passes at once
+
+// What a recording holds beside its times, to compare two of them: its events, and the cars' places
+function eventsOf({ items }) {
+  return items.filter((item) => item.type !== "positions").map((item) => `${item.type} ${JSON.stringify(item.data)}`);
+}
+function placesOf({ items }) {
+  const frames = items.filter((item) => item.type === "positions");
+  return frames.flatMap(({ data }) => data.map(([plid, x, y]) => `${plid}:${Math.round(x)},${Math.round(y)}`));
+}
+
+// ================= Run 1
+settings({ PART_ITEMS: 20 });
+startLfs();
+joinMe();
+connectionJoin(5, "bob", "^1Bob", { remote: true });
+playerJoin(2, 5, "^1Bob", "XRG");
+checkShown("waits for a race", /Not recording, waits/);
+check("asks for 200 ms car updates", carUpdateInterval(), 200);
+
+raceStart("race", 3);
+driveFor(3000, (ms) => [ovalCar(1, ms / 20, 180), ovalCar(2, ms / 25, 144)], 100);
+checkShown("the race start starts a recording", /REC 1 /);
+split(1, 1, 30000, { fuel: 80 });
+lap(1, 65432, { fuel: 75.5 });
+contact(1, 2, { approach1: 12, approach2: -3 });
+objectHit(2, 6, 10, 20);
+hotlapViolation(1, "ground", { x: 5, y: 6 });
+penalty(2, 0, 1, 4);
+pitLane(2, "enter");
+pit(2, { fuelAdded: 20, tyres: ["R2", "R2"] });
+pitEnd(2, 9000);
+pitLane(2, "exit");
+carReset(2);
+finish(1, 200000);
+result(1, "Me", "XFG", 1, 200000);
+playerLeave(2);
+raceEnd();
+checkShown("the race end ends it", /Not recording/);
+
+typeLine("/i rec");
+checkShown("the menu lists the recording", "BL1");
+checkShown("as a race", "race");
+checkFit("Recordings");
+click("Export");
+waitFor(() => find(/exported/) !== null, 9000);
+checkShown("exported in parts", /exported: rec_1.json and [2-9] parts/);
+
+const first = readRecording(loadData, 1);
+const events = eventsOf(first);
+const places = placesOf(first);
+const TYPES =
+  "start join split lap contact hit violation penalty pitLane pit pitEnd reset finish result leave end".split(" ");
+for (const type of TYPES) check(`the export has the ${type}`, events, new RegExp(`^${type} `));
+const placesOfCar = (plid) => places.filter((place) => place.startsWith(`${plid}:`)).length;
+check("and the positions of both cars", placesOfCar(1) > 20 && placesOfCar(2) > 20);
+check("in the order they came", !first.items.some((item, i) => i && item.t < first.items[i - 1].t));
+check(
+  "the index counts them",
+  `${first.session.events}, ${first.session.positions}`,
+  `${events.length}, ${places.length}`,
+);
+
+// ================= Run 2, on the same data: the export played, which is recorded again
+startLfs();
+playRecording(first, 2);
+wait(1300);
+typeLine("/i rec export");
+waitFor(() => messages().some((text) => /exported/.test(text)), 9000);
+checkSaid("the replay is recorded and exported", /Recording 2 exported/);
+const second = readRecording(loadData, 2);
+check("the replay sends every item", second.items.length, first.items.length);
+check("the replay gives the same events", eventsOf(second).join("\n"), events.join("\n"));
+check("and the same positions", placesOf(second).join(" "), places.join(" "));
+
+// ---- By hand, without a race, and deleting
+typeLine("/i rec");
+click("Record");
+checkShown("the button starts a recording", /REC 3 /);
+click("Stop");
+click("3");
+click("Delete");
+checkShown("deleting asks again", /Click again to delete recording 3/);
+click("Delete");
+checkShown("a second click deletes", /Recording 3 deleted/);
+click("Auto on");
+
+// ================= Run 3, on the same data
+startLfs();
+connectionJoin(0, "me", "Me");
+raceStart();
+wait(1300);
+checkShown("auto off is kept, a race start records nothing", "Not recording");
+typeLine("/i rec");
+checkShown("the recordings are kept", "BL1");
+]]></test>
+</project>

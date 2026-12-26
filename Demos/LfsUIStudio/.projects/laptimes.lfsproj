@@ -1,0 +1,955 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="track" value="-"/>
+  <value name="car" value="-"/>
+  <value name="last" value="-"/>
+  <value name="pb" value="-"/>
+  <value name="record" value="-"/>
+  <value name="title" value=""/>
+  <value name="note" value=""/>
+  <value name="mystats" value=""/>
+  <value name="b1n" value=""/>
+  <value name="b1c" value=""/>
+  <value name="b1t" value=""/>
+  <value name="b1g" value=""/>
+  <value name="b1w" value=""/>
+  <value name="b2n" value=""/>
+  <value name="b2c" value=""/>
+  <value name="b2t" value=""/>
+  <value name="b2g" value=""/>
+  <value name="b2w" value=""/>
+  <value name="b3n" value=""/>
+  <value name="b3c" value=""/>
+  <value name="b3t" value=""/>
+  <value name="b3g" value=""/>
+  <value name="b3w" value=""/>
+  <value name="b4n" value=""/>
+  <value name="b4c" value=""/>
+  <value name="b4t" value=""/>
+  <value name="b4g" value=""/>
+  <value name="b4w" value=""/>
+  <value name="b5n" value=""/>
+  <value name="b5c" value=""/>
+  <value name="b5t" value=""/>
+  <value name="b5g" value=""/>
+  <value name="b5w" value=""/>
+  <value name="b6n" value=""/>
+  <value name="b6c" value=""/>
+  <value name="b6t" value=""/>
+  <value name="b6g" value=""/>
+  <value name="b6w" value=""/>
+  <value name="b7n" value=""/>
+  <value name="b7c" value=""/>
+  <value name="b7t" value=""/>
+  <value name="b7g" value=""/>
+  <value name="b7w" value=""/>
+  <value name="b8n" value=""/>
+  <value name="b8c" value=""/>
+  <value name="b8t" value=""/>
+  <value name="b8g" value=""/>
+  <value name="b8w" value=""/>
+  <value name="b9n" value=""/>
+  <value name="b9c" value=""/>
+  <value name="b9t" value=""/>
+  <value name="b9g" value=""/>
+  <value name="b9w" value=""/>
+  <value name="b10n" value=""/>
+  <value name="b10c" value=""/>
+  <value name="b10t" value=""/>
+  <value name="b10g" value=""/>
+  <value name="b10w" value=""/>
+  <value name="m1w" value=""/>
+  <value name="m1c" value=""/>
+  <value name="m1t" value=""/>
+  <value name="m1s" value=""/>
+  <value name="m1f" value=""/>
+  <value name="m2w" value=""/>
+  <value name="m2c" value=""/>
+  <value name="m2t" value=""/>
+  <value name="m2s" value=""/>
+  <value name="m2f" value=""/>
+  <value name="m3w" value=""/>
+  <value name="m3c" value=""/>
+  <value name="m3t" value=""/>
+  <value name="m3s" value=""/>
+  <value name="m3f" value=""/>
+  <value name="m4w" value=""/>
+  <value name="m4c" value=""/>
+  <value name="m4t" value=""/>
+  <value name="m4s" value=""/>
+  <value name="m4f" value=""/>
+  <value name="m5w" value=""/>
+  <value name="m5c" value=""/>
+  <value name="m5t" value=""/>
+  <value name="m5s" value=""/>
+  <value name="m5f" value=""/>
+  <value name="m6w" value=""/>
+  <value name="m6c" value=""/>
+  <value name="m6t" value=""/>
+  <value name="m6s" value=""/>
+  <value name="m6f" value=""/>
+  <value name="m7w" value=""/>
+  <value name="m7c" value=""/>
+  <value name="m7t" value=""/>
+  <value name="m7s" value=""/>
+  <value name="m7f" value=""/>
+  <value name="m8w" value=""/>
+  <value name="m8c" value=""/>
+  <value name="m8t" value=""/>
+  <value name="m8s" value=""/>
+  <value name="m8f" value=""/>
+  <value name="m9w" value=""/>
+  <value name="m9c" value=""/>
+  <value name="m9t" value=""/>
+  <value name="m9s" value=""/>
+  <value name="m9f" value=""/>
+  <value name="m10w" value=""/>
+  <value name="m10c" value=""/>
+  <value name="m10t" value=""/>
+  <value name="m10s" value=""/>
+  <value name="m10f" value=""/>
+  <screen name="Board" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="10" top="30" width="180" height="152" bstyle="32">
+        <element type="text" id="1" left="14" top="34" width="172" height="14" bstyle="17" text="{title}"/>
+        <element type="text" id="2" left="14" top="50" width="8" height="8" bstyle="128" text="^8#"/>
+        <element type="text" id="3" left="24" top="50" width="56" height="8" bstyle="64" text="^8Driver"/>
+        <element type="text" id="4" left="82" top="50" width="18" height="8" bstyle="64" text="^8Car"/>
+        <element type="text" id="5" left="102" top="50" width="26" height="8" bstyle="128" text="^8Time"/>
+        <element type="text" id="6" left="130" top="50" width="24" height="8" bstyle="128" text="^8Gap"/>
+        <element type="text" id="7" left="156" top="50" width="30" height="8" bstyle="128" text="^8When"/>
+        <element type="text" id="8" left="14" top="58" width="8" height="8" bstyle="128" text="^81."/>
+        <element type="text" id="9" left="24" top="58" width="56" height="8" bstyle="64" text="{b1n}"/>
+        <element type="text" id="10" left="82" top="58" width="18" height="8" bstyle="64" text="{b1c}"/>
+        <element type="text" id="11" left="102" top="58" width="26" height="8" bstyle="128" text="{b1t}"/>
+        <element type="text" id="12" left="130" top="58" width="24" height="8" bstyle="128" text="{b1g}"/>
+        <element type="text" id="13" left="156" top="58" width="30" height="8" bstyle="128" text="{b1w}"/>
+        <element type="text" id="14" left="14" top="68" width="8" height="8" bstyle="128" text="^82."/>
+        <element type="text" id="15" left="24" top="68" width="56" height="8" bstyle="64" text="{b2n}"/>
+        <element type="text" id="16" left="82" top="68" width="18" height="8" bstyle="64" text="{b2c}"/>
+        <element type="text" id="17" left="102" top="68" width="26" height="8" bstyle="128" text="{b2t}"/>
+        <element type="text" id="18" left="130" top="68" width="24" height="8" bstyle="128" text="{b2g}"/>
+        <element type="text" id="19" left="156" top="68" width="30" height="8" bstyle="128" text="{b2w}"/>
+        <element type="text" id="20" left="14" top="76" width="8" height="8" bstyle="128" text="^83."/>
+        <element type="text" id="21" left="24" top="76" width="56" height="8" bstyle="64" text="{b3n}"/>
+        <element type="text" id="22" left="82" top="76" width="18" height="8" bstyle="64" text="{b3c}"/>
+        <element type="text" id="23" left="102" top="76" width="26" height="8" bstyle="128" text="{b3t}"/>
+        <element type="text" id="24" left="130" top="76" width="24" height="8" bstyle="128" text="{b3g}"/>
+        <element type="text" id="25" left="156" top="76" width="30" height="8" bstyle="128" text="{b3w}"/>
+        <element type="text" id="26" left="14" top="86" width="8" height="8" bstyle="128" text="^84."/>
+        <element type="text" id="27" left="24" top="86" width="56" height="8" bstyle="64" text="{b4n}"/>
+        <element type="text" id="28" left="82" top="86" width="18" height="8" bstyle="64" text="{b4c}"/>
+        <element type="text" id="29" left="102" top="86" width="26" height="8" bstyle="128" text="{b4t}"/>
+        <element type="text" id="30" left="130" top="86" width="24" height="8" bstyle="128" text="{b4g}"/>
+        <element type="text" id="31" left="156" top="86" width="30" height="8" bstyle="128" text="{b4w}"/>
+        <element type="text" id="32" left="14" top="94" width="8" height="8" bstyle="128" text="^85."/>
+        <element type="text" id="33" left="24" top="94" width="56" height="8" bstyle="64" text="{b5n}"/>
+        <element type="text" id="34" left="82" top="94" width="18" height="8" bstyle="64" text="{b5c}"/>
+        <element type="text" id="35" left="102" top="94" width="26" height="8" bstyle="128" text="{b5t}"/>
+        <element type="text" id="36" left="130" top="94" width="24" height="8" bstyle="128" text="{b5g}"/>
+        <element type="text" id="37" left="156" top="94" width="30" height="8" bstyle="128" text="{b5w}"/>
+        <element type="text" id="38" left="14" top="104" width="8" height="8" bstyle="128" text="^86."/>
+        <element type="text" id="39" left="24" top="104" width="56" height="8" bstyle="64" text="{b6n}"/>
+        <element type="text" id="40" left="82" top="104" width="18" height="8" bstyle="64" text="{b6c}"/>
+        <element type="text" id="41" left="102" top="104" width="26" height="8" bstyle="128" text="{b6t}"/>
+        <element type="text" id="42" left="130" top="104" width="24" height="8" bstyle="128" text="{b6g}"/>
+        <element type="text" id="43" left="156" top="104" width="30" height="8" bstyle="128" text="{b6w}"/>
+        <element type="text" id="44" left="14" top="112" width="8" height="8" bstyle="128" text="^87."/>
+        <element type="text" id="45" left="24" top="112" width="56" height="8" bstyle="64" text="{b7n}"/>
+        <element type="text" id="46" left="82" top="112" width="18" height="8" bstyle="64" text="{b7c}"/>
+        <element type="text" id="47" left="102" top="112" width="26" height="8" bstyle="128" text="{b7t}"/>
+        <element type="text" id="48" left="130" top="112" width="24" height="8" bstyle="128" text="{b7g}"/>
+        <element type="text" id="49" left="156" top="112" width="30" height="8" bstyle="128" text="{b7w}"/>
+        <element type="text" id="50" left="14" top="122" width="8" height="8" bstyle="128" text="^88."/>
+        <element type="text" id="51" left="24" top="122" width="56" height="8" bstyle="64" text="{b8n}"/>
+        <element type="text" id="52" left="82" top="122" width="18" height="8" bstyle="64" text="{b8c}"/>
+        <element type="text" id="53" left="102" top="122" width="26" height="8" bstyle="128" text="{b8t}"/>
+        <element type="text" id="54" left="130" top="122" width="24" height="8" bstyle="128" text="{b8g}"/>
+        <element type="text" id="55" left="156" top="122" width="30" height="8" bstyle="128" text="{b8w}"/>
+        <element type="text" id="56" left="14" top="130" width="8" height="8" bstyle="128" text="^89."/>
+        <element type="text" id="57" left="24" top="130" width="56" height="8" bstyle="64" text="{b9n}"/>
+        <element type="text" id="58" left="82" top="130" width="18" height="8" bstyle="64" text="{b9c}"/>
+        <element type="text" id="59" left="102" top="130" width="26" height="8" bstyle="128" text="{b9t}"/>
+        <element type="text" id="60" left="130" top="130" width="24" height="8" bstyle="128" text="{b9g}"/>
+        <element type="text" id="61" left="156" top="130" width="30" height="8" bstyle="128" text="{b9w}"/>
+        <element type="text" id="62" left="14" top="140" width="8" height="8" bstyle="128" text="^810."/>
+        <element type="text" id="63" left="24" top="140" width="56" height="8" bstyle="64" text="{b10n}"/>
+        <element type="text" id="64" left="82" top="140" width="18" height="8" bstyle="64" text="{b10c}"/>
+        <element type="text" id="65" left="102" top="140" width="26" height="8" bstyle="128" text="{b10t}"/>
+        <element type="text" id="66" left="130" top="140" width="24" height="8" bstyle="128" text="{b10g}"/>
+        <element type="text" id="67" left="156" top="140" width="30" height="8" bstyle="128" text="{b10w}"/>
+        <element type="text" id="68" left="14" top="150" width="172" height="8" bstyle="64" text="{note}"/>
+        <element type="button" id="69" left="14" top="162" width="34" height="12" bstyle="43" text="This car" onclick="thisCarClick"/>
+        <element type="button" id="70" left="50" top="162" width="34" height="12" bstyle="43" text="All cars" onclick="allCarsClick"/>
+        <element type="button" id="71" left="86" top="162" width="34" height="12" bstyle="44" text="My laps" onclick="myLapsClick"/>
+        <element type="button" id="72" left="136" top="162" width="50" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="MyLaps" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="10" top="30" width="180" height="152" bstyle="32">
+        <element type="text" id="1" left="14" top="34" width="172" height="14" bstyle="17" text="Your latest laps on {track}"/>
+        <element type="text" id="2" left="14" top="50" width="18" height="8" bstyle="64" text="^8When"/>
+        <element type="text" id="3" left="34" top="50" width="18" height="8" bstyle="64" text="^8Car"/>
+        <element type="text" id="4" left="54" top="50" width="26" height="8" bstyle="128" text="^8Time"/>
+        <element type="text" id="5" left="84" top="50" width="70" height="8" bstyle="64" text="^8Sectors"/>
+        <element type="text" id="6" left="156" top="50" width="30" height="8" bstyle="128" text="^8Lap"/>
+        <element type="text" id="7" left="14" top="58" width="18" height="8" bstyle="64" text="{m1w}"/>
+        <element type="text" id="8" left="34" top="58" width="18" height="8" bstyle="64" text="{m1c}"/>
+        <element type="text" id="9" left="54" top="58" width="26" height="8" bstyle="128" text="{m1t}"/>
+        <element type="text" id="10" left="84" top="58" width="70" height="8" bstyle="64" text="{m1s}"/>
+        <element type="text" id="11" left="156" top="58" width="30" height="8" bstyle="128" text="{m1f}"/>
+        <element type="text" id="12" left="14" top="68" width="18" height="8" bstyle="64" text="{m2w}"/>
+        <element type="text" id="13" left="34" top="68" width="18" height="8" bstyle="64" text="{m2c}"/>
+        <element type="text" id="14" left="54" top="68" width="26" height="8" bstyle="128" text="{m2t}"/>
+        <element type="text" id="15" left="84" top="68" width="70" height="8" bstyle="64" text="{m2s}"/>
+        <element type="text" id="16" left="156" top="68" width="30" height="8" bstyle="128" text="{m2f}"/>
+        <element type="text" id="17" left="14" top="76" width="18" height="8" bstyle="64" text="{m3w}"/>
+        <element type="text" id="18" left="34" top="76" width="18" height="8" bstyle="64" text="{m3c}"/>
+        <element type="text" id="19" left="54" top="76" width="26" height="8" bstyle="128" text="{m3t}"/>
+        <element type="text" id="20" left="84" top="76" width="70" height="8" bstyle="64" text="{m3s}"/>
+        <element type="text" id="21" left="156" top="76" width="30" height="8" bstyle="128" text="{m3f}"/>
+        <element type="text" id="22" left="14" top="86" width="18" height="8" bstyle="64" text="{m4w}"/>
+        <element type="text" id="23" left="34" top="86" width="18" height="8" bstyle="64" text="{m4c}"/>
+        <element type="text" id="24" left="54" top="86" width="26" height="8" bstyle="128" text="{m4t}"/>
+        <element type="text" id="25" left="84" top="86" width="70" height="8" bstyle="64" text="{m4s}"/>
+        <element type="text" id="26" left="156" top="86" width="30" height="8" bstyle="128" text="{m4f}"/>
+        <element type="text" id="27" left="14" top="94" width="18" height="8" bstyle="64" text="{m5w}"/>
+        <element type="text" id="28" left="34" top="94" width="18" height="8" bstyle="64" text="{m5c}"/>
+        <element type="text" id="29" left="54" top="94" width="26" height="8" bstyle="128" text="{m5t}"/>
+        <element type="text" id="30" left="84" top="94" width="70" height="8" bstyle="64" text="{m5s}"/>
+        <element type="text" id="31" left="156" top="94" width="30" height="8" bstyle="128" text="{m5f}"/>
+        <element type="text" id="32" left="14" top="104" width="18" height="8" bstyle="64" text="{m6w}"/>
+        <element type="text" id="33" left="34" top="104" width="18" height="8" bstyle="64" text="{m6c}"/>
+        <element type="text" id="34" left="54" top="104" width="26" height="8" bstyle="128" text="{m6t}"/>
+        <element type="text" id="35" left="84" top="104" width="70" height="8" bstyle="64" text="{m6s}"/>
+        <element type="text" id="36" left="156" top="104" width="30" height="8" bstyle="128" text="{m6f}"/>
+        <element type="text" id="37" left="14" top="112" width="18" height="8" bstyle="64" text="{m7w}"/>
+        <element type="text" id="38" left="34" top="112" width="18" height="8" bstyle="64" text="{m7c}"/>
+        <element type="text" id="39" left="54" top="112" width="26" height="8" bstyle="128" text="{m7t}"/>
+        <element type="text" id="40" left="84" top="112" width="70" height="8" bstyle="64" text="{m7s}"/>
+        <element type="text" id="41" left="156" top="112" width="30" height="8" bstyle="128" text="{m7f}"/>
+        <element type="text" id="42" left="14" top="122" width="18" height="8" bstyle="64" text="{m8w}"/>
+        <element type="text" id="43" left="34" top="122" width="18" height="8" bstyle="64" text="{m8c}"/>
+        <element type="text" id="44" left="54" top="122" width="26" height="8" bstyle="128" text="{m8t}"/>
+        <element type="text" id="45" left="84" top="122" width="70" height="8" bstyle="64" text="{m8s}"/>
+        <element type="text" id="46" left="156" top="122" width="30" height="8" bstyle="128" text="{m8f}"/>
+        <element type="text" id="47" left="14" top="130" width="18" height="8" bstyle="64" text="{m9w}"/>
+        <element type="text" id="48" left="34" top="130" width="18" height="8" bstyle="64" text="{m9c}"/>
+        <element type="text" id="49" left="54" top="130" width="26" height="8" bstyle="128" text="{m9t}"/>
+        <element type="text" id="50" left="84" top="130" width="70" height="8" bstyle="64" text="{m9s}"/>
+        <element type="text" id="51" left="156" top="130" width="30" height="8" bstyle="128" text="{m9f}"/>
+        <element type="text" id="52" left="14" top="140" width="18" height="8" bstyle="64" text="{m10w}"/>
+        <element type="text" id="53" left="34" top="140" width="18" height="8" bstyle="64" text="{m10c}"/>
+        <element type="text" id="54" left="54" top="140" width="26" height="8" bstyle="128" text="{m10t}"/>
+        <element type="text" id="55" left="84" top="140" width="70" height="8" bstyle="64" text="{m10s}"/>
+        <element type="text" id="56" left="156" top="140" width="30" height="8" bstyle="128" text="{m10f}"/>
+        <element type="text" id="57" left="14" top="150" width="172" height="8" bstyle="64" text="{mystats}"/>
+        <element type="button" id="58" left="14" top="162" width="40" height="12" bstyle="44" text="Board" onclick="boardClick"/>
+        <element type="button" id="59" left="136" top="162" width="50" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="LapsHud" kind="overlay" command="lapshud" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="14" top="0" width="142" height="8" bstyle="32" text="^7{car} ^8{track} | last ^7{last} ^8| PB ^7{pb} ^8| rec. ^7{record}"/>
+      <element type="button" id="201" left="156" top="0" width="22" height="8" bstyle="43" text="Board" onclick="boardClick"/>
+      <element type="button" id="202" left="178" top="0" width="22" height="8" bstyle="43" text="My laps" onclick="myLapsClick"/>
+    </ui>
+  </screen>
+  <script>
+    <![CDATA[// Lap times league: every lap driven is kept in the project's database (data.db in the folder
+// laptimes.data\<server> beside the project) with its driver, track, car, splits and whether it was clean.
+//
+// - The HUD shows each driver their last lap, their best and the record for their car here.
+// - Board (/i laps): the best clean lap of each driver, in your car or in all cars, and where
+//   you stand.
+// - My laps (/i mylaps): your latest laps here with their sectors.
+//
+// A lap is not clean when it is an out lap (the first of a race, after the pits or joining), when
+// the car stopped in the pits, was reset or broke a hotlap rule (off the track, a wall, out of
+// bounds, pit speeding), or when the script did not see all of it.
+//
+// Other projects can ask for a player's best laps ("Other projects" below).
+//
+// The records of LFSLapper are taken over from its GripPB.dbs, copied into the project's data folder: each
+// time the script loads, as long as the file is there ("LFSLapper's records").
+//
+// Work per lap: one ranking query per car driven, shared by every connection, and one for the
+// driver's bests after a clean lap; a menu is filled when it opens and, after a lap, only while
+// it is open.
+
+// ---- Settings
+
+const BOARD_ROWS = 10;
+const MY_LAPS_ROWS = 10;
+
+// What a hotlap violation writes as the reason a lap is not clean
+const VIOLATIONS = {
+  ground: "off track",
+  wall: "wall",
+  speeding: "pit speeding",
+  outOfBounds: "out of bounds",
+};
+
+// LFS colour codes (DIM: the button's own text colour)
+const RED = "^1",
+  GREEN = "^2",
+  YELLOW = "^3",
+  WHITE = "^7",
+  DIM = "^8";
+
+// refreshAll: whose open My laps to fill again, besides a connection's ucid
+const NOBODY = -2,
+  EVERYBODY = -3;
+
+// ---- The database
+
+dbExec(`
+  CREATE TABLE IF NOT EXISTS laps (
+    id INTEGER PRIMARY KEY,
+    driver TEXT NOT NULL,                  -- the player name, as LFS shows it
+    user TEXT NOT NULL DEFAULT '',         -- the LFS user name, '' where LFS does not tell it
+    track TEXT NOT NULL,
+    car TEXT NOT NULL,
+    ms INTEGER NOT NULL,                   -- the lap time
+    split1 INTEGER, split2 INTEGER, split3 INTEGER, -- ms from the lap's start, NULL for none
+    clean INTEGER NOT NULL,                -- 1: it counts for the records
+    note TEXT NOT NULL DEFAULT '',         -- why it does not
+    at TEXT NOT NULL DEFAULT (datetime('now', 'localtime'))
+  );
+  CREATE INDEX IF NOT EXISTS laps_best ON laps (track, car, clean, ms);
+  CREATE INDEX IF NOT EXISTS laps_driver ON laps (driver, track, id);
+`);
+// A database made before the user names were kept
+if (!dbQuery("SELECT name FROM pragma_table_info('laps') WHERE name = 'user'").length)
+  dbExec("ALTER TABLE laps ADD COLUMN user TEXT NOT NULL DEFAULT ''");
+// LFS user names are the same in capitals and small letters
+dbExec(`
+  DROP INDEX IF EXISTS laps_user;
+  CREATE INDEX IF NOT EXISTS laps_user_name ON laps (user COLLATE NOCASE, clean);
+`);
+
+// The queries, each text always the same (the database keeps it prepared). A ranking is each
+// driver's best clean lap, best first, with their clean laps counted; in a min() query the other
+// columns are those of the row with the minimum.
+const SQL = {
+  insertLap: `
+    INSERT INTO laps (driver, user, track, car, ms, split1, split2, split3, clean, note)
+    VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+  // A user's, with those of their player name from before the user names were kept
+  bestLaps: `
+    SELECT car, track, min(ms) AS ms FROM laps
+    WHERE clean = 1 AND (user = ? COLLATE NOCASE OR (user = '' AND driver = ?))
+    GROUP BY car, track`,
+  rankingInCar: `
+    SELECT driver, car, min(ms) AS ms, count(*) AS laps, strftime('%d/%m %H:%M', at) AS whenText
+    FROM laps WHERE track = ? AND car = ? AND clean = 1
+    GROUP BY driver ORDER BY ms, driver`,
+  rankingInAllCars: `
+    SELECT driver, car, min(ms) AS ms, count(*) AS laps, strftime('%d/%m %H:%M', at) AS whenText
+    FROM laps WHERE track = ? AND clean = 1
+    GROUP BY driver, car ORDER BY ms, driver`,
+  latestLaps: `
+    SELECT car, ms, split1, split2, split3, clean, note, strftime('%H:%M', at) AS whenText
+    FROM laps WHERE driver = ? AND track = ?
+    ORDER BY id DESC LIMIT ?`,
+  totals: `
+    SELECT count(*) AS laps, coalesce(sum(clean), 0) AS clean, coalesce(sum(ms), 0) AS ms
+    FROM laps WHERE driver = ? AND track = ?`,
+  // LFSLapper's, an array of rows, but those that are there already or lack their driver, car or track
+  takeLaps: `
+    WITH new AS (
+      SELECT value ->> 'driver' AS driver, value ->> 'user' AS user, value ->> 'track' AS track, value ->> 'car' AS car,
+        value ->> 'ms' AS ms, value ->> 'split1' AS split1, value ->> 'split2' AS split2, value ->> 'split3' AS split3,
+        value ->> 'at' AS at
+      FROM json_each(?))
+    INSERT OR IGNORE INTO laps (driver, user, track, car, ms, split1, split2, split3, at, clean)
+    SELECT *, 1 FROM new WHERE NOT EXISTS (
+      SELECT 1 FROM laps WHERE track = new.track AND car = new.car AND clean = 1 AND ms = new.ms
+        AND user = new.user COLLATE NOCASE AND at = new.at)`,
+};
+
+// ---- LFSLapper's records
+// Read each time the script loads: at every start, reload and new connection to LFS. Only laps that are
+// not in the table are added, so a newer copy of the file brings its new ones. A lap deleted from the
+// table comes back while the file is there: delete the file (the laps taken over stay) once LFSLapper is
+// not used any more.
+
+const LAPPER_FILE = "GripPB.dbs";
+
+// The laps LFSLapper keeps of a driver, car and track, the ten best (the time in fi_epb can be the average of some of
+// them, LapTimeUsedForPb). Its dates are 2025/01/31, a split it has not is 0
+const LAPPER_LAPS = `
+  SELECT nickName AS driver, userName AS user, trackName AS track, carName AS car, lapTime AS ms,
+    nullif(split1, 0) AS split1, nullif(split2, 0) AS split2, nullif(split3, 0) AS split3,
+    replace(l.date, '/', '-') || ' ' || substr(l.time || ':00', 1, 8) AS at
+  FROM fi_lpb l JOIN fi_epb USING (idEpb) WHERE lapTime > 0`;
+
+// Its laps into the table; those there from an earlier time stay as they are
+function takeLapperLaps() {
+  let laps;
+  try {
+    laps = dbQueryFile(LAPPER_FILE, LAPPER_LAPS);
+  } catch (e) {
+    log(`LFSLapper's records in ${LAPPER_FILE} cannot be taken over: ${e.message}`);
+  }
+  const taken = laps ? dbExec(SQL.takeLaps, laps) : 0;
+  if (taken) log(`LFSLapper: ${taken} laps taken over from ${LAPPER_FILE}`);
+}
+takeLapperLaps();
+
+// ---- State
+
+const cars = {}; // plid -> { name, car, ucid, splits, note, last, lastNote }
+const sessions = {}; // ucid -> { all, name, car, driving }
+let track = "";
+let rankings = {}; // car ('' for all cars) -> its ranking, until the laps or the track change
+
+// ---- Text
+
+// 83456 -> '1:23.456', 9870 -> '9.870'
+function time(ms) {
+  if (ms === null || ms === undefined) return "-";
+  const minutes = Math.floor(ms / 60000),
+    seconds = (ms % 60000) / 1000;
+  if (minutes === 0) return seconds.toFixed(3);
+  return minutes + ":" + (seconds < 10 ? "0" : "") + seconds.toFixed(3);
+}
+
+// 300 -> '+0.300'
+function gap(ms) {
+  return (ms < 0 ? "-" : "+") + (Math.abs(ms) / 1000).toFixed(3);
+}
+
+// A time with its gap to another: '1:24.200 (-0.300)'; no gap when there is no other
+function timeAndGap(ms, other) {
+  return time(ms) + (other === null || other === undefined ? "" : " (" + gap(ms - other) + ")");
+}
+
+// A lap's sectors from its splits: '28.31  27.04  25.70'
+function sectors(lap) {
+  const splits = [lap.split1, lap.split2, lap.split3].filter((s) => s !== null && s > 0);
+  if (splits.length === 0) return DIM + "-";
+  const ends = splits.concat(lap.ms);
+  return ends.map((end, i) => ((end - (i > 0 ? ends[i - 1] : 0)) / 1000).toFixed(2)).join("  ");
+}
+
+// 1 -> '1st', 12 -> '12th', 22 -> '22nd'
+function ordinal(n) {
+  const teens = n % 100 >= 11 && n % 100 <= 13;
+  return n + (teens ? "th" : ["th", "st", "nd", "rd"][n % 10] || "th");
+}
+
+// ---- Messages
+
+function tellEveryone(text) {
+  sendMessage(255, text);
+}
+
+// The car's connection drives it itself, not one of its AI drivers
+function isOwn(c) {
+  return c.ucid >= 0 && playerName(c.ucid) === c.name;
+}
+
+function tellDriver(c, text) {
+  if (isOwn(c)) sendMessage(c.ucid, text);
+}
+
+// ---- Other projects
+// "lapTimes" shared tells them that this one runs. "bestLapsWanted" { ucid } is answered with "bestLaps" { ucid, laps:
+// [{ car, track, ms }] }, the player's best clean lap in each car on each track; it comes after each clean lap too.
+// "news" { kind: "record", text } tells a new record
+
+setShared("lapTimes", true);
+
+function tellBestLaps(ucid) {
+  const user = userName(ucid);
+  if (user) tellProjects("bestLaps", { ucid, laps: dbQuery(SQL.bestLaps, user, playerName(ucid)) });
+}
+
+function onProjectMessage(project, name, data) {
+  if (name === "bestLapsWanted") tellBestLaps(data.ucid);
+}
+
+// ---- The cars
+
+// A car of the race: from onPlayerJoin, else the race's (a car on the track when the script
+// started, whose lap now is not seen whole)
+function carOf(plid, name, car, ucid) {
+  if (cars[plid]) return cars[plid];
+  name = name || driverName(plid);
+  if (!name) return null;
+  return (cars[plid] = {
+    name: name,
+    car: car || carModel(plid),
+    ucid: ucid === undefined ? driverUCID(plid) : ucid,
+    splits: [],
+    note: car ? "" : "partly seen", // why the lap now is not clean, '' while it is
+    last: null, // the last lap's time and note
+    lastNote: "",
+  });
+}
+
+// The car a connection drives itself, null for none
+function ownCar(ucid) {
+  return Object.values(cars).find((c) => c.ucid === ucid && playerName(ucid) === c.name) || null;
+}
+
+// The lap now is not clean, for the first reason seen
+function spoil(plid, why) {
+  const c = carOf(plid);
+  if (c && !c.note) c.note = why;
+}
+
+// InRace: the car was driving already when the script loaded (LFS's answer at connect): its lap
+// now is not seen whole
+function onPlayerJoin(plid, ucid, name, car, inRace) {
+  delete cars[plid];
+  const c = carOf(plid, name, car, ucid);
+  if (inRace) c.note = "partly seen";
+  refreshAll(NOBODY);
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+  refreshAll(NOBODY);
+}
+
+// The lap begun before a start or restart is gone, with what spoiled it
+function onRaceStart() {
+  for (const c of Object.values(cars)) {
+    c.splits = [];
+    c.note = "";
+  }
+}
+
+// Cars already on the track when the script started come with their first update
+function onCarUpdate(plid, position, lap, speed, x, y) {
+  if (!cars[plid] && carOf(plid)) refreshAll(NOBODY);
+}
+
+function onSplit(plid, split, splitTime, totalTime) {
+  const c = carOf(plid);
+  if (c && split >= 1 && split <= 3) c.splits[split - 1] = splitTime;
+}
+
+function onHotlapViolation(plid, kind, speed, x, y) {
+  spoil(plid, VIOLATIONS[kind] || kind);
+}
+function onCarReset(plid) {
+  spoil(plid, "reset");
+}
+function onPit(plid, lapsDone, stops) {
+  spoil(plid, "pit stop");
+}
+
+// ---- Laps
+
+function onLap(plid, lapTime, totalTime, lapsDone) {
+  const c = carOf(plid);
+  if (!c) return;
+  followTrack();
+  const note = c.note || (lapsDone <= 1 ? "out lap" : "");
+  if (track && lapTime > 0) {
+    announce(c, lapTime, note); // first: it compares with the laps before this one
+    saveLap(c, lapTime, note);
+    if (!note && isOwn(c)) tellBestLaps(c.ucid);
+  }
+  c.last = lapTime;
+  c.lastNote = note;
+  c.splits = [];
+  c.note = "";
+  refreshAll(c.ucid);
+}
+
+// A clean lap: a new record told to everyone, a personal best to the driver
+function announce(c, lapTime, note) {
+  if (note) return;
+  const before = ranking(c.car),
+    record = before[0],
+    best = bestOf(before, c.name);
+  if (!record || lapTime < record.ms) {
+    const text = `New ${c.car} record on ${track}: ${c.name}${YELLOW} ${timeAndGap(lapTime, record && record.ms)}`;
+    tellEveryone(YELLOW + text);
+    tellProjects("news", { kind: "record", text });
+  } else if (best === null || lapTime < best) tellDriver(c, GREEN + "Personal best: " + timeAndGap(lapTime, best));
+}
+
+function saveLap(c, lapTime, note) {
+  const s = c.splits;
+  const user = isOwn(c) ? userName(c.ucid) : "";
+  dbExec(SQL.insertLap, c.name, user, track, c.car, lapTime, s[0], s[1], s[2], note ? 0 : 1, note);
+  rankings = {};
+  log(c.name + ": " + time(lapTime) + " in " + c.car + " on " + track + (note ? " (" + note + ")" : ""));
+}
+
+// The track LFS is on; true when it changed
+function followTrack() {
+  const t = trackName();
+  if (t === track) return false;
+  track = t;
+  rankings = {};
+  return true;
+}
+
+// ---- Rankings
+
+// The ranking of a car on the track ('' for all cars: by driver and car), queried once until
+// the laps or the track change
+function ranking(car) {
+  const key = car || "";
+  if (!rankings[key])
+    rankings[key] = !track ? [] : car ? dbQuery(SQL.rankingInCar, track, car) : dbQuery(SQL.rankingInAllCars, track);
+  return rankings[key];
+}
+
+// A driver's best in a ranking (their first row), null for none
+function bestOf(list, name) {
+  const row = list.find((r) => r.driver === name);
+  return row ? row.ms : null;
+}
+
+// ---- What each connection sees
+
+// A connection's state, brought up to date: whether its Board shows all cars, its driver and
+// car (the last driven, kept while spectating), the car it drives now
+function sessionOf(ucid) {
+  const s = sessions[ucid] || (sessions[ucid] = { all: false, name: "", car: "", driving: null });
+  s.driving = ownCar(ucid);
+  if (s.driving) {
+    s.name = s.driving.name;
+    s.car = s.driving.car;
+  }
+  if (!s.name) s.name = playerName(ucid);
+  return s;
+}
+
+// Every connection's HUD, the Boards open, and the My laps open of MyLapsOf (a connection's
+// ucid, NOBODY or EVERYBODY)
+function refreshAll(myLapsOf) {
+  for (const key in sessions) {
+    const ucid = Number(key);
+    showHud(ucid);
+    if (showing(ucid, "Board")) fillBoard(ucid);
+    if ((myLapsOf === EVERYBODY || myLapsOf === ucid) && showing(ucid, "MyLaps")) fillMyLaps(ucid);
+  }
+}
+
+// The values of row R of a menu's table: Prefix + R + each column's letter
+function setRow(ucid, prefix, r, columns) {
+  for (const column in columns) setValue(ucid, prefix + r + column, columns[column]);
+}
+
+function showHud(ucid) {
+  const s = sessionOf(ucid),
+    c = s.driving;
+  const list = s.car ? ranking(s.car) : [],
+    record = list[0];
+  setValue(ucid, "track", track || "-");
+  setValue(ucid, "car", s.car || "-");
+  setValue(ucid, "last", c && c.last ? time(c.last) + (c.lastNote ? " " + RED + "(" + c.lastNote + ")" : "") : "-");
+  setValue(ucid, "pb", time(bestOf(list, s.name)));
+  setValue(ucid, "record", record ? time(record.ms) + " " + DIM + record.driver : "-");
+}
+
+// Board: b<row> n (driver), c (car), t (time), g (gap to the first), w (when)
+const NO_BOARD_ROW = { n: "", c: "", t: "", g: "", w: "" };
+
+function fillBoard(ucid) {
+  const s = sessionOf(ucid),
+    all = s.all || !s.car;
+  const list = ranking(all ? "" : s.car);
+  setValue(ucid, "title", "Lap records: " + (track || "-") + ", " + (all ? "all cars" : s.car));
+  for (let r = 1; r <= BOARD_ROWS; r++)
+    setRow(ucid, "b", r, list[r - 1] ? boardRow(list[r - 1], r, list[0], s.name) : NO_BOARD_ROW);
+  setValue(ucid, "note", track ? boardNote(list, all, s.name) : "");
+}
+
+// The connection's own row marked
+function boardRow(row, r, first, name) {
+  const mine = row.driver === name;
+  return {
+    n: (mine ? YELLOW + "> " + WHITE : "") + row.driver,
+    c: row.car,
+    t: (mine ? YELLOW : WHITE) + time(row.ms),
+    g: r > 1 ? DIM + gap(row.ms - first.ms) : "",
+    w: DIM + row.whenText,
+  };
+}
+
+// '5 clean laps by 2 drivers | you: 1st in 1:24.200'
+function boardNote(list, all, name) {
+  const laps = list.reduce((sum, row) => sum + row.laps, 0);
+  const drivers = all ? new Set(list.map((row) => row.driver)).size : list.length;
+  const place = list.findIndex((row) => row.driver === name);
+  return (
+    WHITE +
+    laps +
+    DIM +
+    " clean laps by " +
+    WHITE +
+    drivers +
+    DIM +
+    " drivers" +
+    (place < 0 ? "" : DIM + " | you: " + WHITE + ordinal(place + 1) + DIM + " in " + WHITE + time(list[place].ms))
+  );
+}
+
+// My laps: m<row> w (when), c (car), t (time), s (sectors), f (PB, clean or why not)
+const NO_MY_LAPS_ROW = { w: "", c: "", t: "", s: "", f: "" };
+
+function fillMyLaps(ucid) {
+  const s = sessionOf(ucid);
+  const laps = track ? dbQuery(SQL.latestLaps, s.name, track, MY_LAPS_ROWS) : [];
+  for (let r = 1; r <= MY_LAPS_ROWS; r++)
+    setRow(ucid, "m", r, laps[r - 1] ? myLapsRow(laps[r - 1], s.name) : NO_MY_LAPS_ROW);
+  setValue(ucid, "mystats", track ? totalsText(dbQuery(SQL.totals, s.name, track)[0]) : "");
+}
+
+// PB: a clean lap that is its car's best in the rankings
+function myLapsRow(lap, name) {
+  const pb = lap.clean && lap.ms === bestOf(ranking(lap.car), name);
+  return {
+    w: DIM + lap.whenText,
+    c: lap.car,
+    t: (lap.clean ? WHITE : DIM) + time(lap.ms),
+    s: WHITE + sectors(lap),
+    f: pb ? GREEN + "PB" : lap.clean ? WHITE + "clean" : RED + lap.note,
+  };
+}
+
+// '10 laps on BL1, 6 clean, 0h 14m driven'
+function totalsText(totals) {
+  const minutes = Math.round(totals.ms / 60000);
+  return (
+    WHITE +
+    totals.laps +
+    DIM +
+    " laps on " +
+    track +
+    ", " +
+    WHITE +
+    totals.clean +
+    DIM +
+    " clean, " +
+    WHITE +
+    Math.floor(minutes / 60) +
+    "h " +
+    (minutes % 60) +
+    "m" +
+    DIM +
+    " driven"
+  );
+}
+
+// ---- Connections, commands and buttons
+
+function onSessionStart(ucid) {
+  showHud(ucid);
+}
+
+function onSessionEnd(ucid) {
+  delete sessions[ucid];
+}
+
+// The menus open filled: /i laps, /i mylaps and the buttons naming these
+function boardClick(ucid) {
+  fillBoard(ucid);
+  show(ucid, "Board");
+}
+
+function myLapsClick(ucid) {
+  fillMyLaps(ucid);
+  show(ucid, "MyLaps");
+}
+
+const COMMANDS = { laps: boardClick, mylaps: myLapsClick };
+
+function onCommand(ucid, name, params) {
+  const command = COMMANDS[name.toLowerCase()];
+  if (command) command(ucid);
+  return !!command;
+}
+
+// The Board's This car / All cars
+function thisCarClick(ucid) {
+  sessionOf(ucid).all = false;
+  fillBoard(ucid);
+}
+
+function allCarsClick(ucid) {
+  sessionOf(ucid).all = true;
+  fillBoard(ucid);
+}
+
+// A new track: everything shown again
+function onTimer() {
+  if (followTrack()) refreshAll(EVERYBODY);
+}
+]]>
+  </script>
+  <test><![CDATA[
+// The test of laptimes.lfsproj, twice on the same data: three drivers on BL1 (this computer's Driver 1 and
+// another's Driver 2 in XFGs, the host's in an XRT, one car already driving when the script loads), out laps, clean
+// laps with splits, a lap off the track, a new record, the Board (/i laps, All cars), My laps (!mylaps), the laps kept
+// for the second run, a race restarted.
+// Run it: LfsUIRunnerCon.exe laptimes.lfsproj test=1
+
+// A lap of a car with its two splits
+fastClock(); // what it waits for passes at once
+function drive(plid, lapTime, lapsDone) {
+  split(plid, 1, Math.floor(lapTime * 0.33));
+  split(plid, 2, Math.floor(lapTime * 0.66));
+  lap(plid, lapTime, { lapsDone });
+}
+
+for (const run of [1, 2]) {
+  print(`--- run ${run}`);
+  // A guest on a server: this computer is connection 3, another computer's 1, the host's 0
+  startLfs("BL1");
+  connectionJoin(0, "host", "Host Driver");
+  connectionJoin(1, "user1", "Driver 2", { remote: true });
+  connectionJoin(3, "user3", "Driver 1");
+  playerJoin(3, 0, "Host Driver", "XRT", { inRace: true });
+  playerJoin(2, 1, "Driver 2", "XFG");
+  playerJoin(1, 3, "Driver 1", "XFG");
+
+  if (run === 1) {
+    waitFor(() => /BL1/.test(button(200)));
+    check("HUD at start", button(200), /XFG.*BL1.*last \^7-/);
+    drive(3, 83000, 5); // the car driving already: its lap is not clean
+    drive(1, 95000, 1); // out laps
+    drive(2, 94000, 1);
+    drive(1, 85000, 2); // clean: the first records
+    drive(2, 84500, 2);
+    hotlapViolation(1, "ground");
+    drive(1, 83900, 3); // off the track
+    contact(2, 1); // Driver 2 hits Driver 1: nothing for laptimes
+    drive(1, 84200, 4); // Driver 1's record
+    drive(1, 84400, 5);
+    drive(2, 84300, 3);
+    check("records told", messages().filter((text) => text.includes("New XFG record")).length, 3);
+    checkNotSaid("no record for a lap partly seen", /XRT record/);
+    check("HUD after the laps", button(200), /last \^71:24.400.*PB \^71:24.200.*1:24.200 \^8Driver 1/);
+  } else {
+    drive(1, 95000, 1);
+    drive(1, 84800, 2);
+  }
+
+  typeLine("/i laps");
+  check("Board opens with /i laps", button(1), "Lap records: BL1, XFG");
+  check("Board row 1: the driver", button(9), /Driver 1/);
+  check("Board row 1: the time", button(11), /1:24.200/);
+  check(`Board counts (run ${run})`, button(68).startsWith(`^7${run === 1 ? 5 : 6}^8 clean laps by ^72^8 drivers`));
+  click(70);
+  check("All cars", button(1), "Lap records: BL1, all cars");
+  typeLine("!mylaps");
+  check("My laps opens with !mylaps", button(1), "Your latest laps on BL1");
+  const rows = [8, 13, 18, 23, 28, 33, 38, 43, 48, 53].filter((id) => button(id)).length;
+  check(`My laps rows (run ${run})`, rows, run === 1 ? 5 : 7);
+  check(
+    "PB marked",
+    [11, 16, 21, 26, 31, 36, 41].map((id) => button(id)),
+    "^2PB",
+  );
+
+  if (run === 2) {
+    // The lap begun before the restart, off the track, is gone; the first one after it is an out lap, not partly seen
+    hotlapViolation(1, "ground");
+    raceStart();
+    carUpdate({ plid: 1, speed: 80 });
+    drive(1, 96000, 1);
+    check("after a restart: an out lap", button(200), /1:36\.000.*out lap/);
+  }
+}
+
+// ---- Another project asks for a player's best laps: by the user name, not the player name, which anybody can take
+startLfs({ track: "BL1", host: true });
+connectionJoin(0, "host", "Host Driver");
+connectionJoin(1, "user1", "Driver 2", { remote: true });
+connectionJoin(4, "thief", "Fast", { remote: true });
+playerJoin(1, 1, "Driver 2", "XFG");
+playerJoin(4, 4, "Fast", "XFG");
+playerJoin(5, 0, "AI 1", "XFG", { ai: true });
+check("others are told that it runs", getShared("lapTimes"), true);
+const toldOthers = (wanted) => toldProjects({ clear: true }).filter(({ name }) => name === wanted);
+const bestLaps = () => JSON.stringify(toldOthers("bestLaps").map(({ name, data }) => ({ name, ...data })));
+const newsTold = () =>
+  toldOthers("news")
+    .map(({ data }) => `${data.kind}: ${plain(data.text)}`)
+    .join(" | ");
+bestLaps();
+const told = (ucid, ...laps) => JSON.stringify([{ name: "bestLaps", ucid, laps }]);
+drive(1, 83500, 2);
+check("a clean lap: the driver's bests", bestLaps(), told(1, { car: "XFG", track: "BL1", ms: 83500 }));
+hotlapViolation(1, "ground");
+drive(1, 80000, 3);
+drive(5, 79000, 2);
+check("none for a lap that does not count, nor an AI driver's", bestLaps(), "[]");
+projectMessage("admin", "bestLapsWanted", { ucid: 4 });
+check("somebody new has none", bestLaps(), told(4));
+connectionLeave(4);
+connectionJoin(4, "thief", "Driver 2", { remote: true });
+dbExec("UPDATE laps SET user = 'user1' WHERE driver = 'Driver 2'");
+projectMessage("admin", "bestLapsWanted", { ucid: 4 });
+check("nor who takes a fast driver's name", bestLaps(), told(4));
+dbExec("INSERT INTO laps (driver, track, car, ms, clean) VALUES ('Driver 2', 'FE1', 'XRT', 60000, 1)");
+projectMessage("admin", "bestLapsWanted", { ucid: 1 });
+check("laps kept without a user name count by the player name", bestLaps(), /"XRT","track":"FE1","ms":60000/);
+projectMessage("admin", "bestLapsWanted", { ucid: 200 });
+check("no answer about somebody who is not there", bestLaps(), "[]");
+drive(1, 78000, 4);
+check("a record is news for them", newsTold(), "record: New XFG record on BL1: Driver 2 1:18.000 (-1.000)");
+drive(1, 78500, 5);
+check("another lap is not", newsTold(), "");
+
+// ---- LFSLapper's records, in a file with its tables
+const lapperTables = `
+  CREATE TABLE fi_epb (idEpb INTEGER PRIMARY KEY NOT NULL DEFAULT '', userName CHAR(20), nickName CHAR(20),
+    nickNameStripped CHAR(20), carName CHAR(6), trackName CHAR(4), laps INTEGER, date CHAR(10), time CHAR(10),
+    pbLapTime INTEGER, pbLapTimeSplit1 INTEGER, pbLapTimeSplit2 INTEGER, pbLapTimeSplit3 INTEGER);
+  CREATE TABLE fi_lpb (idEpb INTEGER, date CHAR(10), time CHAR(10), lapTime INTEGER, split1 INTEGER, split2 INTEGER,
+    split3 INTEGER);`;
+saveDatabase(
+  "GripPB.dbs",
+  `${lapperTables}
+  INSERT INTO fi_epb (idEpb, userName, nickName, carName, trackName, pbLapTime) VALUES
+    (1, 'speedy', '^1Speedy Ω', 'XFG', 'BL1', 71500), (2, 'user1', 'Driver 2', 'XFG', 'BL1', 90000),
+    (3, 'speedy', '^1Speedy Ω', 'FBM', 'AS1X', 3599990);
+  INSERT INTO fi_lpb VALUES (1, '2025/01/09', '21:06', 71000, 23000, 47000, 0),
+    (1, '2025/01/10', '08:30', 72000, 0, 0, 0), (2, '2024/12/31', '23:59', 90000, 30000, 60000, 0);`,
+);
+const lapsKept = () => dbQuery("SELECT count(*) AS n FROM laps")[0].n;
+reload();
+check("LFSLapper's laps are taken over", runLog().join("\n"), /LFSLapper: 3 laps taken over from GripPB\.dbs/);
+const allLaps = lapsKept();
+check(
+  "with driver, splits and date",
+  JSON.stringify(dbQuery("SELECT * FROM laps WHERE ms = 71000").map(({ id, ...lap }) => Object.values(lap))),
+  JSON.stringify([["^1Speedy Ω", "speedy", "BL1", "XFG", 71000, 23000, 47000, null, 1, "", "2025-01-09 21:06:00"]]),
+);
+connectionJoin(5, "Speedy", "Other name", { remote: true });
+playerJoin(5, 5, "Other name", "XFG");
+projectMessage("admin", "bestLapsWanted", { ucid: 5 });
+check("they are the user's, in capitals too", bestLaps(), told(5, { car: "XFG", track: "BL1", ms: 71000 }));
+waitFor(() => /BL1/.test(button(200, 5)));
+typeLine("/i laps", 5);
+check("they are on the board", texts(5).join(" "), /Speedy Ω.*1:11\.000/);
+reload();
+check("not a second time", lapsKept(), allLaps);
+saveDatabase("GripPB.dbs", "DROP TABLE fi_lpb");
+reload();
+check("another file is told", runLog().join("\n"), /GripPB\.dbs cannot be taken over: no such table: fi_lpb/);
+check("and changes nothing", lapsKept(), allLaps);
+
+// A database of a version without the user names
+stopLfs();
+startLfs("BL1");
+dbExec("DROP INDEX laps_user_name");
+dbExec("ALTER TABLE laps DROP COLUMN user");
+reload();
+check("its laps are kept", dbQuery("SELECT count(*) AS n FROM laps WHERE user = ''")[0].n > 10);
+]]></test>
+</project>

@@ -1,0 +1,503 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="call" value=""/>
+  <value name="towPrice" value=""/>
+  <value name="repairPrice" value=""/>
+  <value name="state" value="You are not in the race"/>
+  <value name="left" value=""/>
+  <value name="limit" value="Tows: 3 a race"/>
+  <value name="offers" value="Offers: on"/>
+  <value name="last" value="Nobody was towed yet"/>
+  <screen name="Tow" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="16" top="40" width="164" height="118" bstyle="32">
+        <element type="text" id="1" left="20" top="44" width="156" height="14" bstyle="17" text="Tow service"/>
+        <element type="text" id="2" left="20" top="60" width="156" height="10" bstyle="64" text="{state}"/>
+        <element type="text" id="3" left="20" top="70" width="156" height="10" bstyle="64" text="{left}"/>
+        <element type="text" id="4" left="20" top="80" width="156" height="10" bstyle="64" text="^8{last}"/>
+        <element type="button" id="5" left="20" top="94" width="76" height="14" bstyle="44" text="Tow me{towPrice}" onclick="towClick"/>
+        <element type="button" id="6" left="100" top="94" width="76" height="14" bstyle="44" text="Tow and repair{repairPrice}" onclick="repairClick"/>
+        <element type="text" id="7" left="20" top="112" width="156" height="8" bstyle="65" text="For the host and admins"/>
+        <element type="button" id="8" left="20" top="122" width="76" height="12" bstyle="43" text="{limit}" onclick="limitClick"/>
+        <element type="button" id="9" left="100" top="122" width="76" height="12" bstyle="43" text="{offers}" onclick="offersClick"/>
+        <element type="button" id="10" left="142" top="140" width="34" height="14" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Offer" kind="overlay">
+    <ui>
+      <element type="text" id="200" left="200" top="60" width="140" height="10" bstyle="32" text="{call}"/>
+      <element type="button" id="201" left="200" top="70" width="46" height="10" bstyle="44" text="Tow me{towPrice}" onclick="towClick"/>
+      <element type="button" id="202" left="246" top="70" width="56" height="10" bstyle="44" text="And repair{repairPrice}" onclick="repairClick"/>
+      <element type="button" id="203" left="302" top="70" width="38" height="10" bstyle="45" text="No" onclick="noClick"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// A tow service: a car that is stuck is put back on the road beside the place where it stands, facing the right way,
+// when no other car is near. It costs time, and a number of tows a race; money too while a project with a bank, as
+// cruise, runs at once.
+
+// ---- Settings
+const STUCK_SPEED = 5; // km/h
+const STUCK_TIME = 6; // setting: Seconds a car stands in trouble before it is offered a tow [1 to 60]
+const TOW_TIME = 5; // setting: Seconds a tow takes [1 to 120]
+const REPAIR_TIME = 20; // setting: Seconds a tow with the repair takes [1 to 300]
+const EDGE = 2; // metres from the road's edge the car is put at
+const NEAR = 12; // metres to another car that keep a tow waiting
+const APPROACH = 120; // metres behind the place a car that comes keeps it waiting
+const WRONG_WAY = 60; // degrees off the road's direction a standing car is in trouble
+const LIMITS = [1, 3, 5, 0]; // tows a race, 0: any number
+const TOW_PRICE = 150; // setting: Price of a tow, of the bank's money [0 to 100000]
+const REPAIR_PRICE = 600; // setting: Price of a tow with the repair [0 to 100000]
+
+// ---- State
+const cars = {}; // by plid: ucid, name, the last update, stuck (s), tows (this race), off (it left the grid), refused, job { repair, left, asked: the bank }
+const options = { limit: 3, offers: true };
+let road = { track: "", path: null }; // LFS's path of the track, null for one without a lap
+let timed = false; // a race or qualifying: the tows are counted
+
+// ---- Settings kept from run to run
+function loadOptions() {
+  try {
+    const kept = JSON.parse(loadData("options") || "{}");
+    if (LIMITS.includes(kept.limit)) options.limit = kept.limit;
+    options.offers = kept.offers ?? options.offers;
+  } catch (error) {
+    log(`The settings cannot be read: ${error.message}`);
+  }
+}
+
+function tellOptions() {
+  setGlobal("limit", options.limit ? `Tows: ${options.limit} a race` : "Tows: any number");
+  setGlobal("offers", `Offers: ${options.offers ? "on" : "off"}`);
+}
+
+function saveOptions() {
+  tellOptions();
+  try {
+    saveData("options", JSON.stringify(options));
+  } catch (error) {
+    log(`The settings are not kept: ${error.message}`);
+  }
+}
+
+// ---- The bank: a project running at once that shares "bank" { currency } and answers "charge" { ucid, amount, why }
+// with "charged" { ucid, paid }. Without one the tows are free
+const priceOf = (repair) => (repair ? REPAIR_PRICE : TOW_PRICE);
+
+function tellPrices() {
+  const bank = getShared("bank");
+  setGlobal("towPrice", bank ? ` ${bank.currency}${TOW_PRICE}` : "");
+  setGlobal("repairPrice", bank ? ` ${bank.currency}${REPAIR_PRICE}` : "");
+}
+
+function onShared(project, name) {
+  if (name === "bank") tellPrices();
+}
+
+function onProjectMessage(project, name, data) {
+  if (name !== "charged") return;
+  const car = ownCar(data.ucid);
+  if (!car?.job?.asked) return;
+  if (data.paid) return finishJob(car, placeFor(car));
+  car.job = null;
+  hide(car.ucid, "Offer");
+  sendMessage(car.ucid, "^3Tow service: ^8you do not have the money");
+}
+
+// ---- Places on the road
+function pathNow() {
+  if (road.track !== trackName()) {
+    const path = trackPath();
+    road = { track: trackName(), path: path?.length ? path : null };
+  }
+  return road.path;
+}
+
+const turn = (a, b) => Math.abs(((a - b + 540) % 360) - 180);
+
+// Where the car is to stand: on the road beside it, inside the edge. null without a path of the track
+function placeFor(car) {
+  const here = pathNow() && trackPosition(car.x, car.y);
+  if (!here) return null;
+  const node = pathNow().nodes[here.node];
+  const angle = (here.direction * Math.PI) / 180;
+  const [leftmost, rightmost] = [Math.min(0, EDGE - node.roadLeft), Math.max(0, node.roadRight - EDGE)];
+  const aside = Math.min(rightmost, Math.max(leftmost, here.right)) - here.right;
+  return {
+    x: car.x + Math.cos(angle) * aside,
+    y: car.y + Math.sin(angle) * aside,
+    heading: here.direction,
+    along: here.along,
+  };
+}
+
+// Another car stands there or comes that way
+function isBusy(place, plid) {
+  const { length } = pathNow();
+  return Object.values(cars).some((other) => {
+    if (other.plid === plid || !other.known) return false;
+    if (Math.hypot(other.x - place.x, other.y - place.y) < NEAR) return true;
+    const at = trackPosition(other.x, other.y);
+    const behind = (place.along - at.along + length) % length;
+    return other.speed > STUCK_SPEED && behind < APPROACH;
+  });
+}
+
+// Standing beside the road or the wrong way round
+function inTrouble(car) {
+  const here = pathNow() && trackPosition(car.x, car.y);
+  if (!here) return false;
+  const node = pathNow().nodes[here.node];
+  return here.right > node.roadRight || here.right < -node.roadLeft || turn(car.heading, here.direction) > WRONG_WAY;
+}
+
+// ---- The tows
+const ownCar = (ucid) => Object.values(cars).find((car) => car.ucid === ucid && !car.ai);
+const onGrid = (car) => timed && !car.off; // LFS punishes a car moved there
+const towsLeft = (car) => (options.limit && timed ? Math.max(0, options.limit - car.tows) : Infinity);
+
+function order(ucid, repair) {
+  const car = ownCar(ucid);
+  let why = "";
+  if (!car) why = "You are not in the race";
+  else if (car.job) why = "The tow is on its way";
+  else if (!pathNow()) why = "LFS has no path of this track: no tows here";
+  else if (car.speed > STUCK_SPEED) why = "Stop the car first";
+  else if (onGrid(car)) why = "Not on the grid: LFS would punish the car";
+  else if (!towsLeft(car)) why = "You have no tows left in this race";
+  if (why) return sendMessage(ucid, `^3Tow service: ^8${why}`);
+  car.job = { repair, left: repair ? REPAIR_TIME : TOW_TIME };
+  show(ucid, "Offer");
+  tell(car);
+}
+
+function finishJob(car, place) {
+  moveCar(car.plid, place.x, place.y, place.heading, car.job.repair);
+  if (timed) car.tows++;
+  setGlobal("last", `${car.name}^8 was towed${car.job.repair ? " and repaired" : ""}`);
+  log(`${car.name} is towed${car.job.repair ? " and repaired" : ""}`);
+  car.job = null;
+  car.stuck = 0;
+  hide(car.ucid, "Offer");
+  sendMessage(car.ucid, "^2Tow service: ^8you are back on the road");
+}
+
+// A tow the driver no longer needs is called off
+function stepJob(car) {
+  if (car.job.asked && getShared("bank")) return; // its answer comes
+  if (car.speed > STUCK_SPEED) {
+    car.job = null;
+    hide(car.ucid, "Offer");
+    sendMessage(car.ucid, "^3Tow service: ^8called off, you are driving");
+    return;
+  }
+  if (car.job.left > 0) car.job.left--;
+  if (car.job.left > 0) return;
+  const place = placeFor(car);
+  if (isBusy(place, car.plid)) return;
+  if (!getShared("bank")) return finishJob(car, place);
+  car.job.asked = true;
+  tellProjects("charge", {
+    ucid: car.ucid,
+    amount: priceOf(car.job.repair),
+    why: car.job.repair ? "tow and repair" : "tow",
+  });
+}
+
+function offer(car) {
+  const wanted = options.offers && !car.refused && !onGrid(car) && car.stuck >= STUCK_TIME && towsLeft(car);
+  if (wanted && !showing(car.ucid, "Offer")) show(car.ucid, "Offer");
+  if (!wanted && showing(car.ucid, "Offer")) hide(car.ucid, "Offer");
+}
+
+// ---- Texts
+function tell(car) {
+  const left = towsLeft(car);
+  let state = car.speed > STUCK_SPEED ? "You are driving" : "Ready to tow you";
+  let call = "^7Stuck? The tow service can help";
+  if (car.job) {
+    call = car.job.left ? `^7Tow in ^3${car.job.left} s` : "^7Waiting for a gap in the traffic";
+    state = call;
+  }
+  setValue(car.ucid, "call", call);
+  setValue(car.ucid, "state", state);
+  setValue(car.ucid, "left", left === Infinity ? "As many tows as you need" : `Tows left in this race: ${left}`);
+}
+
+// ---- Buttons and commands
+function towClick(ucid) {
+  order(ucid, false);
+}
+
+function repairClick(ucid) {
+  order(ucid, true);
+}
+
+// Not offered again until the car has moved; a tow on its way is called off
+function noClick(ucid) {
+  const car = ownCar(ucid);
+  if (car) {
+    car.refused = true;
+    car.job = null;
+    tell(car);
+  }
+  hide(ucid, "Offer");
+}
+
+const mayChange = (ucid) => ucid === 0 || isAdmin(ucid);
+
+function changeOption(ucid, change) {
+  if (!mayChange(ucid)) return sendMessage(ucid, "^3Tow service: ^8only the host and admins change this");
+  change();
+  saveOptions();
+  for (const car of Object.values(cars)) if (car.ucid >= 0 && !car.ai) tell(car);
+}
+
+function limitClick(ucid) {
+  changeOption(ucid, () => (options.limit = LIMITS[(LIMITS.indexOf(options.limit) + 1) % LIMITS.length]));
+}
+
+function offersClick(ucid) {
+  changeOption(ucid, () => (options.offers = !options.offers));
+}
+
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "tow") return false;
+  const word = params.trim().toLowerCase();
+  if (word === "me") order(ucid, false);
+  else if (word === "repair") order(ucid, true);
+  else show(ucid, "Tow");
+  return true;
+}
+
+// ---- Events
+function onPlayerJoin(plid, ucid, name, car, inRace, ai) {
+  const tows = cars[plid]?.tows ?? 0; // out of the garage again: the race's tows stay counted
+  cars[plid] = { plid, ucid, name, ai, tows, speed: 0, x: 0, y: 0, heading: 0, stuck: 0, off: true, known: false };
+  if (ucid >= 0 && !ai) tell(cars[plid]);
+}
+
+function onPlayerLeave(plid) {
+  const car = cars[plid];
+  delete cars[plid];
+  if (!car || car.ucid < 0 || car.ai) return;
+  hide(car.ucid, "Offer");
+  setValue(car.ucid, "state", "You are not in the race");
+  setValue(car.ucid, "left", "");
+}
+
+function onRaceStart(kind) {
+  timed = kind !== "practice";
+  for (const car of Object.values(cars)) {
+    if (car.job) hide(car.ucid, "Offer");
+    Object.assign(car, { tows: 0, stuck: 0, off: false, job: null, refused: false, known: false });
+  }
+}
+
+function onRaceEnd() {
+  timed = false;
+}
+
+function onCarUpdate(plid, position, lap, speed, x, y, heading) {
+  const car = cars[plid];
+  if (!car) return;
+  Object.assign(car, { speed, x, y, heading, known: true });
+  if (speed <= STUCK_SPEED) return;
+  car.refused = false;
+  car.off = true;
+}
+
+function onTimer() {
+  for (const car of Object.values(cars)) {
+    if (car.ucid < 0 || car.ai || !car.known) continue;
+    car.stuck = car.speed <= STUCK_SPEED && inTrouble(car) ? car.stuck + 1 : 0;
+    if (car.job) stepJob(car);
+    else offer(car);
+    tell(car);
+  }
+}
+
+loadOptions();
+tellOptions();
+tellPrices();
+]]></script>
+  <test><![CDATA[
+// The test of tow.lfsproj: when a tow is offered, where the car is put, what it waits for and what it costs.
+
+fastClock();
+startLfs("BL1");
+joinMe();
+raceStart("race", 5);
+
+// My car at a place of the test circuit, turned by so many degrees; the others where they are told
+const at = (metres, right, turned = 0, speed = 0, plid = 1) => {
+  const place = ovalPlace(metres, right);
+  return { plid, x: place.x, y: place.y, speed, heading: place.direction + turned };
+};
+const stand = (seconds, ...cars) => driveFor(seconds * 1000, () => cars, 500);
+
+// ---- Offered to a car in trouble only
+stand(8, at(100, 1));
+check("not to one that waits on the road", button(200), null);
+stand(3, at(100, 30));
+check("not at once to one beside it", button(200), null);
+stand(1, at(100, 1, 0, 80));
+stand(5, at(100, 30));
+check("nor before some seconds", button(200), null);
+stand(3, at(100, 30));
+checkShown("a car beside the road is offered a tow", /Stuck\?/);
+checkFit("the offer");
+const offerLeft = Math.min(...buttons().map((b) => b.left));
+check("on the right half, as menus are on the left", offerLeft >= 100);
+click("No");
+stand(8, at(100, 30));
+check("No is an answer", button(200), null);
+stand(1, at(100, 1, 0, 60));
+stand(8, at(100, 1, 170));
+checkShown("one the wrong way round is offered one too", /Stuck\?/);
+
+// ---- The tow
+click("Tow me");
+checkShown("it takes some seconds", /Tow in \d s/);
+check("nothing happened yet", movedTo(1), null);
+stand(6, at(100, 1, 170));
+const place = movedTo(1);
+check("the car is put somewhere", place !== null);
+const { x, y, direction } = ovalPlace(100);
+checkNear("beside where it stood", place.y, y, 8);
+checkNear("on the road", Math.abs(place.x - x), 3, 3);
+checkNear("facing the right way", place.heading, direction, 2);
+check("with its damage", place.repaired, false);
+check("the offer is gone", button(200), null);
+checkSaid("the driver is told", /back on the road/);
+
+// ---- In the second half turn, on the other side, with the repair
+const bend = ovalSize().length - 40;
+stand(2, at(bend, -25));
+messages({ clear: true });
+typeLine("/i tow repair");
+stand(10, at(bend, -25));
+checkShown("a repair takes longer", /Tow in \d+ s/);
+stand(12, at(bend, -25));
+check("repaired", movedTo(1).repaired, true);
+const near = ovalPlace(bend);
+checkNear("on the road again", Math.hypot(movedTo(1).x - near.x, movedTo(1).y - near.y), 4, 5);
+checkNear("along the bend", movedTo(1).heading, near.direction % 360, 12);
+
+// ---- Not in front of others
+playerJoin(2, 0, "AI 1", { ai: true });
+const before = JSON.stringify(movedTo(1));
+stand(1, at(150, 30), at(148, 3, 0, 0, 2));
+typeLine("/i tow me");
+stand(7, at(150, 30), at(148, 3, 0, 0, 2));
+checkShown("a car at the place: it waits", /Waiting for a gap/);
+stand(3, at(150, 30), at(80, 3, 0, 120, 2));
+check("one that comes: it waits", JSON.stringify(movedTo(1)), before);
+stand(2, at(150, 30), at(400, 3, 0, 120, 2));
+check("the road is free", JSON.stringify(movedTo(1)) !== before);
+
+// ---- Three a race
+messages({ clear: true });
+stand(1, at(150, 30));
+typeLine("!tow me");
+checkSaid("no fourth", /no tows left/);
+stand(8, at(150, 30));
+check("nor is one offered", button(200), null);
+typeLine("/i tow");
+check("the menu tells it", button(3), "Tows left in this race: 0");
+const menu = buttons().find((b) => b.clickId === 0);
+check("the offer is beside the menu, not under it", menu.left + menu.width <= offerLeft);
+checkFit("the menu");
+click(8);
+check("the host allows more", button(3), "Tows left in this race: 2");
+raceStart("race", 5);
+stand(1, at(150, 1));
+check("a new race, all of them again", button(3), "Tows left in this race: 5");
+messages({ clear: true });
+click(5);
+checkSaid("none on the grid", /Not on the grid/);
+
+// ---- What cannot be done
+messages({ clear: true });
+stand(1, at(150, 1, 0, 90));
+click(5);
+checkSaid("not while driving", /Stop the car first/);
+stand(1, at(150, 30));
+click(6);
+stand(1, at(150, 1, 0, 90));
+checkSaid("called off when the car drives on", /called off/);
+click(9);
+stand(10, at(150, 30));
+check("no offers when they are off", button(200), null);
+playerLeave(1);
+check("out of the race", button(2), "You are not in the race");
+messages({ clear: true });
+click(5);
+checkSaid("nobody to tow", /not in the race/);
+
+// ---- Paid, while a project with a bank runs at once
+startLfs("BL1");
+joinMe();
+raceStart("practice");
+stand(1, at(100, 1, 0, 90));
+shared("cruise", "bank", { currency: "$" });
+typeLine("/i tow");
+check("the prices", texts().filter((text) => text.includes("$")).join(", "), "Tow me $150, Tow and repair $600");
+checkFit("the menu with them");
+stand(1, at(100, 30));
+click(6);
+stand(19, at(100, 30));
+check("not charged before it comes", toldProjects().length, 0);
+stand(3, at(100, 30));
+const [charge] = toldProjects({ clear: true });
+check("the bank is asked", `${charge?.name} ${charge?.data.ucid} ${charge?.data.amount}`, "charge 0 600");
+check("and nothing done before it answers", movedTo(1), null);
+projectMessage("cruise", "charged", { ucid: 0, paid: false });
+checkSaid("without the money no tow", /do not have the money/);
+check("the car stays", movedTo(1), null);
+click(5);
+stand(7, at(100, 30));
+check("a tow is cheaper", toldProjects({ clear: true })[0]?.data.amount, 150);
+projectMessage("cruise", "charged", { ucid: 0, paid: true });
+check("paid: the car is moved", movedTo(1) !== null);
+const paidPlace = JSON.stringify(movedTo(1));
+click(5);
+stand(7, at(150, 30));
+check("the bank is asked again", toldProjects({ clear: true }).length, 1);
+shared("cruise", "bank", null);
+stand(2, at(150, 30));
+check("the bank's project ended meanwhile: free", JSON.stringify(movedTo(1)) !== paidPlace);
+check("no prices any more", texts().some((text) => text.includes("$")), false);
+
+// ---- The settings are there in the next run; practice counts no tows
+startLfs("BL1");
+joinMe();
+raceStart("practice");
+typeLine("/i tow");
+check("the limit is kept", button(8), "Tows: 5 a race");
+check("offers stay off", button(9), "Offers: off");
+check("any number in practice", button(3), "As many tows as you need");
+click(9);
+stand(8, at(100, 30));
+checkShown("in practice a car that never drove is offered one too", /Stuck\?/);
+
+// ---- On a server in host mode every driver has their own
+startLfs({ track: "BL1", host: true });
+connectionJoin(0, "me", "Me");
+connectionJoin(5, "bob", "Bob", { remote: true });
+playerJoin(3, 5, "Bob");
+raceStart("race", 5);
+stand(1, at(80, 1, 0, 90, 3));
+stand(1, at(100, 30, 0, 0, 3));
+typeLine("/i tow me", 5);
+checkShown("a guest's tow", /Tow in \d s/, 5);
+check("on their screen only", button(200, 0), null);
+stand(6, at(100, 30, 0, 0, 3));
+check("their car is put on the road", movedTo(3) !== null);
+messages({ clear: true });
+typeLine("/i tow", 5);
+click(8, { ucid: 5 });
+checkSaid("a guest changes nothing", /5: .*only the host and admins/);
+]]></test>
+</project>

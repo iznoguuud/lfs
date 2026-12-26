@@ -1,0 +1,378 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="hud" value="^8Stand still before the lights, then press Start"/>
+  <value name="state" value="Ready"/>
+  <value name="mine" value="No start of yours yet"/>
+  <value name="b1p" value=""/>
+  <value name="b1n" value=""/>
+  <value name="b1r" value=""/>
+  <value name="b1h" value=""/>
+  <value name="b2p" value=""/>
+  <value name="b2n" value=""/>
+  <value name="b2r" value=""/>
+  <value name="b2h" value=""/>
+  <value name="b3p" value=""/>
+  <value name="b3n" value=""/>
+  <value name="b3r" value=""/>
+  <value name="b3h" value=""/>
+  <value name="b4p" value=""/>
+  <value name="b4n" value=""/>
+  <value name="b4r" value=""/>
+  <value name="b4h" value=""/>
+  <value name="b5p" value=""/>
+  <value name="b5n" value=""/>
+  <value name="b5r" value=""/>
+  <value name="b5h" value=""/>
+  <value name="b6p" value=""/>
+  <value name="b6n" value=""/>
+  <value name="b6r" value=""/>
+  <value name="b6h" value=""/>
+  <screen name="Board" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="16" top="36" width="172" height="128" bstyle="32">
+        <element type="text" id="1" left="20" top="40" width="164" height="14" bstyle="17" text="Reaction"/>
+        <element type="text" id="2" left="20" top="56" width="164" height="10" bstyle="64" text="{state}"/>
+        <element type="text" id="3" left="20" top="66" width="164" height="10" bstyle="64" text="{mine}"/>
+        <element type="text" id="4" left="36" top="80" width="76" height="8" bstyle="65" text="Best starts"/>
+        <element type="text" id="5" left="112" top="80" width="36" height="8" bstyle="129" text="Reaction"/>
+        <element type="text" id="6" left="148" top="80" width="36" height="8" bstyle="129" text="0-100"/>
+        <element type="text" id="10" left="20" top="90" width="16" height="8" bstyle="64" text="{b1p}"/>
+        <element type="text" id="11" left="36" top="90" width="76" height="8" bstyle="64" text="{b1n}"/>
+        <element type="text" id="12" left="112" top="90" width="36" height="8" bstyle="128" text="{b1r}"/>
+        <element type="text" id="13" left="148" top="90" width="36" height="8" bstyle="128" text="{b1h}"/>
+        <element type="text" id="14" left="20" top="98" width="16" height="8" bstyle="64" text="{b2p}"/>
+        <element type="text" id="15" left="36" top="98" width="76" height="8" bstyle="64" text="{b2n}"/>
+        <element type="text" id="16" left="112" top="98" width="36" height="8" bstyle="128" text="{b2r}"/>
+        <element type="text" id="17" left="148" top="98" width="36" height="8" bstyle="128" text="{b2h}"/>
+        <element type="text" id="18" left="20" top="106" width="16" height="8" bstyle="64" text="{b3p}"/>
+        <element type="text" id="19" left="36" top="106" width="76" height="8" bstyle="64" text="{b3n}"/>
+        <element type="text" id="20" left="112" top="106" width="36" height="8" bstyle="128" text="{b3r}"/>
+        <element type="text" id="21" left="148" top="106" width="36" height="8" bstyle="128" text="{b3h}"/>
+        <element type="text" id="22" left="20" top="114" width="16" height="8" bstyle="64" text="{b4p}"/>
+        <element type="text" id="23" left="36" top="114" width="76" height="8" bstyle="64" text="{b4n}"/>
+        <element type="text" id="24" left="112" top="114" width="36" height="8" bstyle="128" text="{b4r}"/>
+        <element type="text" id="25" left="148" top="114" width="36" height="8" bstyle="128" text="{b4h}"/>
+        <element type="text" id="26" left="20" top="122" width="16" height="8" bstyle="64" text="{b5p}"/>
+        <element type="text" id="27" left="36" top="122" width="76" height="8" bstyle="64" text="{b5n}"/>
+        <element type="text" id="28" left="112" top="122" width="36" height="8" bstyle="128" text="{b5r}"/>
+        <element type="text" id="29" left="148" top="122" width="36" height="8" bstyle="128" text="{b5h}"/>
+        <element type="text" id="30" left="20" top="130" width="16" height="8" bstyle="64" text="{b6p}"/>
+        <element type="text" id="31" left="36" top="130" width="76" height="8" bstyle="64" text="{b6n}"/>
+        <element type="text" id="32" left="112" top="130" width="36" height="8" bstyle="128" text="{b6r}"/>
+        <element type="text" id="33" left="148" top="130" width="36" height="8" bstyle="128" text="{b6h}"/>
+        <element type="button" id="40" left="20" top="146" width="60" height="14" bstyle="44" text="Start" onclick="startClick"/>
+        <element type="button" id="41" left="150" top="146" width="34" height="14" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Hud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="126" top="0" width="124" height="8" bstyle="32" text="{hud}"/>
+      <element type="button" id="201" left="250" top="0" width="24" height="8" bstyle="44" text="Start" onclick="startClick"/>
+      <element type="button" id="202" left="274" top="0" width="24" height="8" bstyle="43" text="Board" onclick="boardClick"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// A reaction game with the track's start lights: they go red one after the other, stay so for a time nobody knows, and
+// turn green. Every driver who stood still when it began is measured: the reaction, and from there to 100 km/h.
+
+// ---- Settings
+const RED_EVERY = 1000; // ms between two red lights
+const HOLD_FROM = 1000; // ms all of them stay on, at least
+const HOLD_TO = 4000; // and at most
+const MOVING = 2; // km/h: a car that is faster has started
+const TARGET = 100; // km/h the start is measured to
+const GIVE_UP = 15000; // ms after green the start is over for everybody
+const UPDATE = 20; // ms between car updates while a start runs: the times are no finer than that
+const ROWS = 6; // of the board
+
+// ---- State
+const REDS = ["red1", "red2", "red3"];
+const cars = {}; // by plid: plid, ucid, name, car, speed, known (an update came)
+let run = null; // the start that runs: { reds, next, green, drivers }; a driver: { car, out, reaction, hundred }
+
+dbExec(
+  "CREATE TABLE IF NOT EXISTS starts (user TEXT, name TEXT, car TEXT, reaction INTEGER, hundred INTEGER, at INTEGER)",
+);
+
+// ---- Texts
+const seconds = (ms) => (ms === null ? "-" : `${(ms / 1000).toFixed(2)} s`);
+const userOf = (ucid) => userName(ucid) || playerName(ucid);
+
+function tell(ucid, text) {
+  setValue(ucid, "hud", text);
+}
+
+function tellDrivers(text) {
+  for (const { car, out } of Object.values(run.drivers)) if (!out) tell(car.ucid, text);
+}
+
+function fillBoard() {
+  const best = dbQuery(
+    "SELECT name, MIN(reaction) AS reaction, hundred FROM starts GROUP BY user ORDER BY 2 LIMIT ?",
+    ROWS,
+  );
+  for (let r = 1; r <= ROWS; r++) {
+    const row = best[r - 1];
+    setGlobal(`b${r}p`, row ? `${r}.` : "");
+    setGlobal(`b${r}n`, row ? row.name : "");
+    setGlobal(`b${r}r`, row ? seconds(row.reaction) : "");
+    setGlobal(`b${r}h`, row ? seconds(row.hundred) : "");
+  }
+}
+
+function fillMine(ucid) {
+  const [mine] = dbQuery("SELECT COUNT(*) AS n, MIN(reaction) AS best FROM starts WHERE user = ?", userOf(ucid));
+  setValue(ucid, "mine", mine.n ? `Your best of ${mine.n}: ${seconds(mine.best)}` : "No start of yours yet");
+}
+
+// ---- A start
+function begin(ucid) {
+  if (run) return sendMessage(ucid, "^3Reaction: ^8a start is running already");
+  const standing = Object.values(cars).filter((car) => car.known && car.speed <= MOVING);
+  if (!standing.some((car) => car.ucid === ucid)) {
+    return sendMessage(ucid, "^3Reaction: ^8stand still in your car first, where you see the lights");
+  }
+  const drivers = {};
+  for (const car of standing) drivers[car.plid] = { car, out: "", reaction: null, hundred: null };
+  run = { reds: 0, next: Date.now() + RED_EVERY, green: 0, drivers };
+  setCarUpdateInterval(UPDATE);
+  setLights("main", []);
+  tellDrivers("^7Get ready, and wait for ^2green");
+  setGlobal("state", `A start with ${standing.length} ${standing.length === 1 ? "driver" : "drivers"}`);
+}
+
+function stepLights(now) {
+  if (run.green || now < run.next) return;
+  if (run.reds < REDS.length) {
+    run.reds++;
+    setLights("main", REDS.slice(0, run.reds));
+    run.next = now + (run.reds < REDS.length ? RED_EVERY : HOLD_FROM + Math.random() * (HOLD_TO - HOLD_FROM));
+    return;
+  }
+  setLights("main", ["green"]);
+  run.green = now;
+  tellDrivers("^2GO!");
+}
+
+function measure(driver, now) {
+  if (driver.out || driver.car.speed <= MOVING) return;
+  if (!run.green) {
+    driver.out = "false start";
+    tell(driver.car.ucid, "^1False start");
+    sendMessage(255, `^1False start: ^8${driver.car.name}`);
+    return;
+  }
+  if (driver.reaction === null) {
+    driver.reaction = now - run.green;
+    tell(driver.car.ucid, `^7Reaction ^2${seconds(driver.reaction)}`);
+  }
+  if (driver.hundred === null && driver.car.speed >= TARGET) {
+    driver.hundred = now - run.green - driver.reaction;
+    tell(driver.car.ucid, `^7Reaction ^2${seconds(driver.reaction)}^7, 0-${TARGET} ^2${seconds(driver.hundred)}`);
+  }
+}
+
+function step() {
+  if (!run) return;
+  const now = Date.now();
+  const drivers = Object.values(run.drivers);
+  stepLights(now);
+  for (const driver of drivers) measure(driver, now);
+  if (drivers.every((driver) => driver.out || driver.hundred !== null)) finish();
+  else if (run.green && now - run.green > GIVE_UP) finish();
+}
+
+// The lights and the car updates as before; the starts kept, the quickest one told to everybody
+function finish() {
+  const done = Object.values(run.drivers).filter((driver) => driver.reaction !== null);
+  const all = Object.values(run.drivers);
+  stopRun();
+  for (const { car, reaction, hundred } of done) {
+    const values = [userOf(car.ucid), car.name, car.car, reaction, hundred, Date.now()];
+    dbExec("INSERT INTO starts VALUES (?, ?, ?, ?, ?, ?)", ...values);
+  }
+  for (const driver of all) {
+    if (!driver.out && driver.reaction === null) tell(driver.car.ucid, "^8You did not start");
+    if (cars[driver.car.plid]) fillMine(driver.car.ucid);
+  }
+  done.sort((a, b) => a.reaction - b.reaction);
+  if (done.length > 1) sendMessage(255, `^2Quickest start: ^8${done[0].car.name}^8, ${seconds(done[0].reaction)}`);
+  setGlobal("state", done.length ? `Quickest: ${done[0].car.name}^8, ${seconds(done[0].reaction)}` : "Nobody started");
+  fillBoard();
+}
+
+function stopRun() {
+  run = null;
+  setLights("main");
+  setCarUpdateInterval(0);
+}
+
+// ---- Buttons and commands
+function startClick(ucid) {
+  begin(ucid);
+}
+
+function boardClick(ucid) {
+  fillMine(ucid);
+  show(ucid, "Board");
+}
+
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "reaction") return false;
+  if (params.trim().toLowerCase() === "start") begin(ucid);
+  else boardClick(ucid);
+  return true;
+}
+
+// ---- Events
+function onPlayerJoin(plid, ucid, name, car, inRace, ai) {
+  if (ucid >= 0 && !ai) cars[plid] = { plid, ucid, name, car, speed: 0, known: false };
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+  if (!run?.drivers[plid]) return;
+  run.drivers[plid].out = "left";
+  step();
+}
+
+// LFS uses the lights for its own start
+function onRaceStart() {
+  if (!run) return;
+  tellDrivers("^8The race start ended it");
+  stopRun();
+  setGlobal("state", "Ready");
+}
+
+function onCarUpdate(plid, position, lap, speed) {
+  const car = cars[plid];
+  if (!car) return;
+  car.speed = speed;
+  car.known = true;
+  step();
+}
+
+function onTimer() {
+  step();
+}
+
+fillBoard();
+]]></script>
+  <test><![CDATA[
+// The test of reaction.lfsproj: the lights in their order, reactions, a false start, the board and the lights given back.
+
+settings({ HOLD_FROM: 1500, HOLD_TO: 1500 });
+fastClock();
+startLfs("BL1");
+joinMe();
+
+// My car, and another one from the second start on, at these speeds for some ms
+const cars = (ms, ...speeds) =>
+  driveFor(ms, () => speeds.map((speed, i) => ({ plid: i + 1, x: 4 * i, speed })), 20);
+
+// ---- Only from a standstill
+click("Start");
+checkSaid("not before the car is known", /stand still in your car first/);
+messages({ clear: true });
+cars(100, 60);
+click("Start");
+checkSaid("nor while it drives", /stand still in your car first/);
+check("the lights are LFS's", lights(), null);
+const slow = carUpdateInterval();
+
+// ---- The lights
+cars(200, 0);
+click("Start");
+check("the lights are off first", lights().join(), "");
+checkShown("the driver is told", /Get ready/);
+checkFit("the HUD");
+check("the updates come quickly", carUpdateInterval(), 20);
+cars(1040, 0);
+check("one red", lights().join(), "red1");
+cars(1000, 0);
+check("two", lights().join(), "red1,red2");
+cars(1000, 0);
+check("three", lights().join(), "red1,red2,red3");
+cars(1400, 0);
+check("they stay for a while", lights().join(), "red1,red2,red3");
+cars(140, 0);
+check("green", lights().join(), "green");
+checkShown("go", "GO!");
+
+// ---- The reaction, and to 100 km/h
+const goes = Date.now();
+cars(260, 0);
+cars(40, 5);
+const text = plain(button(200));
+check("the reaction is told", text, /^Reaction 0\.\d\d s$/);
+checkNear("as long as it took", parseFloat(text.slice(9)), 0.3, 0.12);
+cars(6000, 50);
+check("the lights stay green meanwhile", lights().join(), "green");
+cars(60, 101);
+check("0-100", plain(button(200)), /, 0-100 6\.0\d s$/);
+checkFit("the HUD with both");
+check("LFS has its lights again", lights(), null);
+check("and the updates are slow again", carUpdateInterval(), slow);
+click("Board");
+check("the board", tableRows(10, 4, 6)[0], /^1\. Me 0\.\d\d s 6\.0\d s$/);
+checkButton("my best", 3, /^Your best of 1: 0\.\d\d s$/);
+checkFit("the menu");
+click("Close");
+
+// ---- Two drivers of this computer: one jumps the start
+playerJoin(2, 0, "Two");
+messages({ clear: true });
+cars(100, 0, 0);
+typeLine("/i reaction start");
+cars(2000, 0, 0);
+cars(100, 0, 30);
+checkSaid("a false start is told to all", "False start: Two");
+check("the other one waits on", lights().join(), "red1,red2");
+click("Start");
+checkSaid("no second start meanwhile", /running already/);
+cars(2700, 0, 0);
+check("green for the one who waited", lights().join(), "green");
+cars(16000, 0, 0);
+check("nobody goes: it ends", lights(), null);
+checkShown("told so", "You did not start");
+
+// ---- A driver who leaves, a race start
+cars(100, 0, 0);
+click("Start");
+playerLeave(2);
+playerLeave(1);
+check("nobody left: the lights are LFS's", lights(), null);
+playerJoin(1, 0, "Me");
+cars(100, 0);
+click("Start");
+cars(1100, 0);
+raceStart("race", 3);
+check("a race start has the lights", lights(), null);
+checkShown("told so too", "The race start ended it");
+
+// ---- The board is there in the next run
+startLfs("BL1");
+joinMe();
+typeLine("!reaction");
+check("the best start is kept", tableRows(10, 4, 6).length, 1);
+
+// ---- In host mode everybody who stands takes part
+startLfs({ track: "BL1", host: true });
+connectionJoin(0, "me", "Me");
+connectionJoin(5, "bob", "Bob", { remote: true });
+playerJoin(1, 0, "Me");
+playerJoin(2, 5, "Bob");
+cars(100, 0, 0);
+click("Start", { ucid: 5 });
+cars(4700, 0, 0);
+check("green on every screen", `${plain(button(200, 0))} ${plain(button(200, 5))}`, "GO! GO!");
+cars(200, 0, 10);
+cars(200, 10, 60);
+messages({ clear: true });
+cars(100, 101, 101);
+checkSaid("the quickest one", /255: Quickest start: Bob, 0\.\d\d s/);
+click("Board", { ucid: 5 });
+check("the guest's own best", plain(button(3, 5)), /^Your best of 1/);
+]]></test>
+</project>

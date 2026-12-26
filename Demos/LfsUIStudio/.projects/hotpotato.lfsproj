@@ -1,0 +1,863 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="p1place" value=""/>
+  <value name="p1name" value=""/>
+  <value name="p1lives" value=""/>
+  <value name="p1passes" value=""/>
+  <value name="p1wins" value=""/>
+  <value name="p2place" value=""/>
+  <value name="p2name" value=""/>
+  <value name="p2lives" value=""/>
+  <value name="p2passes" value=""/>
+  <value name="p2wins" value=""/>
+  <value name="p3place" value=""/>
+  <value name="p3name" value=""/>
+  <value name="p3lives" value=""/>
+  <value name="p3passes" value=""/>
+  <value name="p3wins" value=""/>
+  <value name="p4place" value=""/>
+  <value name="p4name" value=""/>
+  <value name="p4lives" value=""/>
+  <value name="p4passes" value=""/>
+  <value name="p4wins" value=""/>
+  <value name="p5place" value=""/>
+  <value name="p5name" value=""/>
+  <value name="p5lives" value=""/>
+  <value name="p5passes" value=""/>
+  <value name="p5wins" value=""/>
+  <value name="p6place" value=""/>
+  <value name="p6name" value=""/>
+  <value name="p6lives" value=""/>
+  <value name="p6passes" value=""/>
+  <value name="p6wins" value=""/>
+  <value name="p7place" value=""/>
+  <value name="p7name" value=""/>
+  <value name="p7lives" value=""/>
+  <value name="p7passes" value=""/>
+  <value name="p7wins" value=""/>
+  <value name="p8place" value=""/>
+  <value name="p8name" value=""/>
+  <value name="p8lives" value=""/>
+  <value name="p8passes" value=""/>
+  <value name="p8wins" value=""/>
+  <value name="status" value=""/>
+  <value name="on" value=""/>
+  <value name="lives" value=""/>
+  <value name="fuse" value=""/>
+  <value name="page" value=""/>
+  <value name="bomb" value="Hot Potato: needs 2 cars driving"/>
+  <value name="mine" value=""/>
+  <value name="alert" value=""/>
+  <screen name="Potato" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="18" top="34" width="164" height="154" bstyle="32">
+        <element type="text" id="1" left="20" top="36" width="160" height="14" bstyle="17" text="Hot Potato"/>
+        <element type="text" id="21" left="36" top="52" width="60" height="8" bstyle="65" text="Driver"/>
+        <element type="text" id="22" left="96" top="52" width="34" height="8" bstyle="129" text="Lives"/>
+        <element type="text" id="23" left="130" top="52" width="24" height="8" bstyle="129" text="Passes"/>
+        <element type="text" id="24" left="154" top="52" width="24" height="8" bstyle="129" text="Wins"/>
+        <element type="text" id="100" left="22" top="62" width="12" height="8" bstyle="128" text="{p1place}"/>
+        <element type="text" id="101" left="36" top="62" width="60" height="8" bstyle="64" text="{p1name}"/>
+        <element type="text" id="102" left="96" top="62" width="34" height="8" bstyle="128" text="{p1lives}"/>
+        <element type="text" id="103" left="130" top="62" width="24" height="8" bstyle="128" text="{p1passes}"/>
+        <element type="text" id="104" left="154" top="62" width="24" height="8" bstyle="128" text="{p1wins}"/>
+        <element type="text" id="110" left="22" top="72" width="12" height="8" bstyle="128" text="{p2place}"/>
+        <element type="text" id="111" left="36" top="72" width="60" height="8" bstyle="64" text="{p2name}"/>
+        <element type="text" id="112" left="96" top="72" width="34" height="8" bstyle="128" text="{p2lives}"/>
+        <element type="text" id="113" left="130" top="72" width="24" height="8" bstyle="128" text="{p2passes}"/>
+        <element type="text" id="114" left="154" top="72" width="24" height="8" bstyle="128" text="{p2wins}"/>
+        <element type="text" id="120" left="22" top="82" width="12" height="8" bstyle="128" text="{p3place}"/>
+        <element type="text" id="121" left="36" top="82" width="60" height="8" bstyle="64" text="{p3name}"/>
+        <element type="text" id="122" left="96" top="82" width="34" height="8" bstyle="128" text="{p3lives}"/>
+        <element type="text" id="123" left="130" top="82" width="24" height="8" bstyle="128" text="{p3passes}"/>
+        <element type="text" id="124" left="154" top="82" width="24" height="8" bstyle="128" text="{p3wins}"/>
+        <element type="text" id="130" left="22" top="92" width="12" height="8" bstyle="128" text="{p4place}"/>
+        <element type="text" id="131" left="36" top="92" width="60" height="8" bstyle="64" text="{p4name}"/>
+        <element type="text" id="132" left="96" top="92" width="34" height="8" bstyle="128" text="{p4lives}"/>
+        <element type="text" id="133" left="130" top="92" width="24" height="8" bstyle="128" text="{p4passes}"/>
+        <element type="text" id="134" left="154" top="92" width="24" height="8" bstyle="128" text="{p4wins}"/>
+        <element type="text" id="140" left="22" top="102" width="12" height="8" bstyle="128" text="{p5place}"/>
+        <element type="text" id="141" left="36" top="102" width="60" height="8" bstyle="64" text="{p5name}"/>
+        <element type="text" id="142" left="96" top="102" width="34" height="8" bstyle="128" text="{p5lives}"/>
+        <element type="text" id="143" left="130" top="102" width="24" height="8" bstyle="128" text="{p5passes}"/>
+        <element type="text" id="144" left="154" top="102" width="24" height="8" bstyle="128" text="{p5wins}"/>
+        <element type="text" id="150" left="22" top="112" width="12" height="8" bstyle="128" text="{p6place}"/>
+        <element type="text" id="151" left="36" top="112" width="60" height="8" bstyle="64" text="{p6name}"/>
+        <element type="text" id="152" left="96" top="112" width="34" height="8" bstyle="128" text="{p6lives}"/>
+        <element type="text" id="153" left="130" top="112" width="24" height="8" bstyle="128" text="{p6passes}"/>
+        <element type="text" id="154" left="154" top="112" width="24" height="8" bstyle="128" text="{p6wins}"/>
+        <element type="text" id="160" left="22" top="122" width="12" height="8" bstyle="128" text="{p7place}"/>
+        <element type="text" id="161" left="36" top="122" width="60" height="8" bstyle="64" text="{p7name}"/>
+        <element type="text" id="162" left="96" top="122" width="34" height="8" bstyle="128" text="{p7lives}"/>
+        <element type="text" id="163" left="130" top="122" width="24" height="8" bstyle="128" text="{p7passes}"/>
+        <element type="text" id="164" left="154" top="122" width="24" height="8" bstyle="128" text="{p7wins}"/>
+        <element type="text" id="170" left="22" top="132" width="12" height="8" bstyle="128" text="{p8place}"/>
+        <element type="text" id="171" left="36" top="132" width="60" height="8" bstyle="64" text="{p8name}"/>
+        <element type="text" id="172" left="96" top="132" width="34" height="8" bstyle="128" text="{p8lives}"/>
+        <element type="text" id="173" left="130" top="132" width="24" height="8" bstyle="128" text="{p8passes}"/>
+        <element type="text" id="174" left="154" top="132" width="24" height="8" bstyle="128" text="{p8wins}"/>
+        <element type="text" id="9" left="22" top="146" width="156" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="10" left="22" top="156" width="36" height="10" bstyle="43" text="{on}" onclick="toggleClick"/>
+        <element type="button" id="11" left="60" top="156" width="28" height="10" bstyle="43" text="{lives}" onclick="livesClick"/>
+        <element type="button" id="12" left="90" top="156" width="48" height="10" bstyle="43" text="{fuse}" onclick="fuseClick"/>
+        <element type="button" id="13" left="140" top="156" width="38" height="10" bstyle="43" text="New game" onclick="newGameClick"/>
+        <element type="button" id="14" left="22" top="174" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="15" left="34" top="174" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="16" left="54" top="174" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="17" left="156" top="174" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="PotatoHud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="134" top="0" width="132" height="8" bstyle="32" text="{bomb}"/>
+      <element type="text" id="201" left="134" top="8" width="132" height="8" bstyle="32" text="{mine}"/>
+      <element type="button" id="202" left="268" top="0" width="24" height="8" bstyle="43" text="Potato" onclick="openPotato"/>
+    </ui>
+  </screen>
+  <screen name="Alert" kind="overlay">
+    <ui>
+      <element type="text" id="210" left="160" top="24" width="80" height="20" bstyle="32" text="{alert}"/>
+    </ui>
+  </screen>
+  <script>
+    <![CDATA[
+// hotpotato: one car carries a ticking bomb and hands it on by staying close to another car. Whoever has it when the
+// fuse runs out loses a life; the last car with lives wins
+
+const DEFAULTS = { on: true, lives: 3, fuse: 1 }; // fuse: which of FUSES
+const LIVES_MAX = 5;
+const FUSES = [
+  [20, 40],
+  [30, 60],
+  [60, 90],
+]; // s a bomb takes, from and to
+const PLAYERS_LEAST = 2; // cars a game takes
+const MOVING_SPEED = 20; // km/h from which a car counts as driving
+const MOVED_TIME = 30000; // ms for which a car that has stopped still counts as driving
+const START_TIME = 15000; // setting: ms from enough cars to the first bomb [1000 to 120000]
+const BREAK_TIME = 5000; // setting: ms from an explosion to the next bomb [1000 to 60000]
+const OVER_TIME = 10000; // ms the result stands
+const PASS_DISTANCE = 12; // setting: Metres between two cars' middles to pass the bomb [4 to 40]
+const PASS_BEHIND = 4; // m the other car may be behind and still counts as beside
+const PASS_TIME = 1500; // setting: ms to stay that close [100 to 10000]
+const NO_RETURN_TIME = 5000; // ms in which the bomb cannot go straight back
+const LAST_CHANCE = 5000; // ms the fuse has at least after a pass, once for each bomb
+const HARD_CONTACT = 4; // setting: m/s from which a contact is hard [1 to 30]
+const BLAME = 0.3; // the carrier's share of the closing speed from which a contact burns the fuse
+const BURN_TIME = 5000; // ms it burns
+const REPEAT_TIME = 2000; // ms in which more contacts are the same one
+const STALE_TIME = 1000; // ms after which a car's place is not known any more: it is in the garage
+const PAUSE_TIME = 2000; // ms without any car update after which the clock stands: LFS is paused
+const LOW_FUSE = 10; // s from which the alert blinks
+const LIST_ROWS = 8;
+
+// ---- Saved data
+
+// A saved JSON object, empty when there is none or it cannot be read
+function readSaved(name) {
+  try {
+    return JSON.parse(loadData(name) || "{}");
+  } catch (e) {
+    log(`${name}: ${e.message}`);
+    return {};
+  }
+}
+
+const settings = { ...DEFAULTS, ...readSaved("settings") };
+const wins = readSaved("wins"); // games won, by driver name
+
+function save(name, data) {
+  try {
+    saveData(name, JSON.stringify(data));
+  } catch (e) {
+    log(`${name}: ${e.message}`);
+  }
+}
+
+// ---- State
+// The phase is "waiting" for cars, "countdown" to a game, "live" with a bomb out, "break" between two bombs or "over".
+// A player is { plid, ucid, name, ai, lives, passes, place, left }: place 0 while still in
+
+const cars = {}; // by plid: { plid, ucid, name, ai, x, y, heading, at: ms of its last update, movedAt }
+let phase = "waiting";
+let timeLeft = 0; // ms the phase still takes; with a bomb out, its fuse
+let players = []; // of this game, or of the last one until the next begins
+let bomb = null; // { plid, from: who passed it on, noReturn: ms, target: plid, held: ms close to it, saved }
+let exploded = 0; // the plid of the last explosion of this game
+let boomed = 0; // the same, until the next bomb: who is shown the boom
+let steppedAt = Date.now(); // when the clock was last moved on
+let updatedAt = 0; // the last car update
+let burntAt = 0; // the last contact that burnt the fuse
+
+function enter(next, ms = 0) {
+  phase = next;
+  timeLeft = ms;
+}
+
+// Drops the game: it counts for nobody
+function dropGame() {
+  players = [];
+  bomb = null;
+  enter("waiting");
+}
+
+function playersIn() {
+  return players.filter((player) => !player.place);
+}
+
+function playerOf(plid) {
+  return players.find((player) => player.plid === plid && !player.place);
+}
+
+// The player a connection's driver is or was: the one still driven, else the one of the driver's name, as somebody
+// else can have the ucid by then
+function playerAt(ucid) {
+  const drivers = players.filter((player) => player.ucid >= 0 && !player.ai);
+  const driven = drivers.find((player) => player.ucid === ucid && !player.place);
+  return driven ?? drivers.find((player) => player.name === playerName(ucid));
+}
+
+// ---- Places
+
+function isKnown(car) {
+  return car !== undefined && Date.now() - car.at <= STALE_TIME;
+}
+
+// Where another car is seen from a car, in metres: { distance, ahead }; null when one's place is not known
+function placeFrom(plid, otherPlid) {
+  const car = cars[plid];
+  const other = cars[otherPlid];
+  if (!isKnown(car) || !isKnown(other)) return null;
+  const angle = (car.heading * Math.PI) / 180;
+  const dx = other.x - car.x;
+  const dy = other.y - car.y;
+  return { distance: Math.hypot(dx, dy), ahead: dy * Math.cos(angle) - dx * Math.sin(angle) };
+}
+
+// The players the carrier may give the bomb to, the nearest first: { player, distance, ahead }
+function takers() {
+  return playersIn()
+    .filter(({ plid }) => plid !== bomb.plid && !(plid === bomb.from && bomb.noReturn > 0))
+    .map((player) => ({ player, ...placeFrom(bomb.plid, player.plid) }))
+    .filter(({ distance }) => distance !== undefined)
+    .sort((a, b) => a.distance - b.distance);
+}
+
+// ---- The game
+
+// The cars that drive, or did a moment ago
+function drivingCars() {
+  return Object.values(cars).filter((car) => car.movedAt && Date.now() - car.movedAt <= MOVED_TIME);
+}
+
+// Begins a game, unless cars have left at the end of the countdown and too few are there
+function startGame() {
+  const driving = drivingCars();
+  if (driving.length < PLAYERS_LEAST) return dropGame();
+  players = driving.map(({ plid, ucid, name, ai }) => {
+    return { plid, ucid, name, ai, lives: settings.lives, passes: 0, place: 0, left: false };
+  });
+  exploded = 0;
+  announce(`^3Hot Potato: ^7${players.length} cars, ${livesText(settings.lives)} each. Stay close to pass the bomb on`);
+  dropBomb();
+}
+
+// A new bomb for one of the players, not for the one the last went off with
+function dropBomb() {
+  const able = playersIn().filter(({ plid }) => plid !== exploded);
+  const { plid, name } = able[Math.floor(Math.random() * able.length)];
+  const [from, to] = FUSES[settings.fuse] ?? FUSES[DEFAULTS.fuse];
+  bomb = { plid, from: 0, noReturn: 0, target: 0, held: 0, saved: false };
+  boomed = 0;
+  enter("live", (from + Math.random() * (to - from)) * 1000);
+  announce(`${name}^7 has the ^1bomb`);
+}
+
+function passBomb(taker) {
+  const giver = playerOf(bomb.plid);
+  giver.passes++;
+  let { saved } = bomb;
+  if (timeLeft < LAST_CHANCE && !saved) {
+    timeLeft = LAST_CHANCE;
+    saved = true;
+  }
+  bomb = { plid: taker.plid, from: giver.plid, noReturn: NO_RETURN_TIME, target: 0, held: 0, saved };
+  announce(`${giver.name}^7 passes the bomb to ${taker.name}`);
+  refresh();
+}
+
+// Counts the time the carrier stays close to one car. A car it is close to stays the target while it is in reach, even
+// when another one comes nearer
+function tryPass(gone) {
+  bomb.noReturn = Math.max(0, bomb.noReturn - gone);
+  const near = takers().filter(({ distance, ahead }) => distance <= PASS_DISTANCE && ahead >= -PASS_BEHIND);
+  const taker = (near.find(({ player }) => player.plid === bomb.target) ?? near[0])?.player;
+  const isSame = taker !== undefined && taker.plid === bomb.target;
+  bomb.held = isSame ? bomb.held + gone : 0;
+  bomb.target = taker?.plid ?? 0;
+  if (isSame && bomb.held >= PASS_TIME) passBomb(taker);
+}
+
+function explode() {
+  const player = playerOf(bomb.plid);
+  exploded = player.plid;
+  boomed = player.plid;
+  bomb = null;
+  player.lives--;
+  if (player.lives) announce(`^1Boom! ^7${player.name}^7 has ${livesText(player.lives)} left`);
+  else {
+    player.place = playersIn().length;
+    announce(`^1Boom! ^7${player.name}^7 is out: P${player.place} of ${players.length}`);
+  }
+  if (playersIn().length > 1) enter("break", BREAK_TIME);
+  else endGame();
+}
+
+function endGame() {
+  const winner = playersIn()[0];
+  winner.place = 1;
+  wins[winner.name] = (wins[winner.name] ?? 0) + 1;
+  save("wins", wins);
+  announce(`${winner.name}^2 wins Hot Potato`);
+  bomb = null;
+  enter("over", OVER_TIME);
+}
+
+// A player leaves the race: out at once. A game in which no bomb has gone off yet is dropped when too few are left
+function leaveGame(player) {
+  const place = playersIn().length;
+  Object.assign(player, { place, lives: 0, left: true });
+  if (bomb?.target === player.plid) Object.assign(bomb, { target: 0, held: 0 });
+  if (place - 1 < PLAYERS_LEAST) {
+    if (exploded) endGame();
+    else dropGame();
+  } else if (bomb?.plid === player.plid) {
+    bomb = null;
+    enter("break", BREAK_TIME);
+  }
+}
+
+// Moves the clock on to now: from the carrier's updates, and each second for when there are none
+function advance() {
+  const now = Date.now();
+  const gone = now - steppedAt;
+  steppedAt = now;
+  if (phase === "waiting" || now - updatedAt > PAUSE_TIME) return;
+  timeLeft -= gone;
+  if (phase === "live") tryPass(gone);
+  if (timeLeft > 0) return;
+  if (phase === "countdown") startGame();
+  else if (phase === "live") explode();
+  else if (phase === "break") dropBomb();
+  else enter("waiting");
+  refresh();
+}
+
+// ---- Screens
+
+const COLUMNS = ["place", "name", "lives", "passes", "wins"];
+const pages = {}; // the page of the menu's list, by ucid: every connection with a session has one
+
+// A name without its colour codes, cut to `length` characters
+function plainName(name, length = 16) {
+  return name.replace(/\^\d/g, "").slice(0, length);
+}
+
+function livesText(lives) {
+  return lives === 1 ? "1 life" : `${lives} lives`;
+}
+
+// A message on every screen the project reaches
+function announce(text) {
+  sendMessage(255, text);
+}
+
+function secondsLeft() {
+  return Math.max(0, Math.ceil(timeLeft / 1000));
+}
+
+function bombText() {
+  if (!settings.on) return "Hot Potato: off";
+  if (phase === "waiting") return `Hot Potato: needs ${PLAYERS_LEAST} cars driving`;
+  if (phase === "countdown") return `Hot Potato: starts in ${secondsLeft()} s`;
+  if (phase === "over") return `Hot Potato: ${plainName(players.find(({ place }) => place === 1).name)} wins`;
+  const count = `${playersIn().length} left`;
+  if (phase === "break") return `The next bomb in ${secondsLeft()} s | ${count}`;
+  return `Bomb: ${plainName(playerOf(bomb.plid).name)} | ${secondsLeft()} s | ${count}`;
+}
+
+function metresText({ distance, ahead }) {
+  return `${Math.round(distance)} m ${ahead >= 0 ? "ahead" : "behind"}`;
+}
+
+function carrierText() {
+  if (bomb.target) {
+    const percent = Math.floor((4 * bomb.held) / PASS_TIME) * 25;
+    return `^2Passing it to ${plainName(playerOf(bomb.target).name)}: ${percent}%`;
+  }
+  const nearest = takers()[0];
+  return nearest ? `^1Yours! ^8${plainName(nearest.player.name)}: ${metresText(nearest)}` : "^1Yours! ^8Nobody near";
+}
+
+// How a connection's driver stands
+function standText(ucid) {
+  if (!players.length) return "";
+  const me = playerAt(ucid);
+  if (!me) return "You can join the next game";
+  if (me.place) return me.place === 1 ? "^2You win" : `Out: P${me.place} of ${players.length}`;
+  if (bomb?.plid === me.plid) return carrierText();
+  const place = bomb && placeFrom(me.plid, bomb.plid);
+  return `Lives: ${me.lives}${place ? ` | the bomb is ${metresText(place)}` : ""}`;
+}
+
+// The large text for the carrier, and for whom the bomb went off with; "" for none
+function alertText(ucid) {
+  const me = playerAt(ucid);
+  if (!me) return "";
+  if (bomb?.plid === me.plid) {
+    const seconds = secondsLeft();
+    return `${seconds <= LOW_FUSE && seconds % 2 ? "^3" : "^1"}BOMB ${seconds}`;
+  }
+  return boomed === me.plid && (phase === "break" || phase === "over") ? "^1BOOM!" : "";
+}
+
+function refreshMine(ucid) {
+  setValue(ucid, "mine", standText(ucid));
+  const text = alertText(ucid);
+  setValue(ucid, "alert", text);
+  if (text && !showing(ucid, "Alert")) show(ucid, "Alert");
+  else if (!text && showing(ucid, "Alert")) hide(ucid, "Alert");
+}
+
+function refresh() {
+  setGlobal("bomb", bombText());
+  for (const key in pages) {
+    const ucid = Number(key);
+    refreshMine(ucid);
+    if (showing(ucid, "Potato")) refreshList(ucid);
+  }
+}
+
+function refreshSettings() {
+  const [from, to] = FUSES[settings.fuse] ?? FUSES[DEFAULTS.fuse];
+  setGlobal("on", `Active: ${settings.on ? "yes" : "no"}`);
+  setGlobal("lives", `Lives: ${settings.lives}`);
+  setGlobal("fuse", `Fuse: ${from}-${to} s`);
+}
+
+// A driver's name in the list, marked as an AI driver's unless the name says so itself ("AI 1")
+function listName({ name, ai }) {
+  const plain = plainName(name, 20);
+  return ai && !/^AI\b/.test(plain) ? `AI ${plain}` : plain;
+}
+
+function toRow(player, place) {
+  const { plid, passes, name, left } = player;
+  let lives = player.lives;
+  if (player.place) lives = player.place === 1 ? "^2winner" : left ? "left" : "out";
+  else if (bomb?.plid === plid) lives = `^1bomb ^8${lives}`;
+  return { place, name: listName(player), lives, passes, wins: wins[name] ?? 0 };
+}
+
+// The players still in by their lives, then those who are out by their place
+function refreshList(ucid) {
+  const sorted = [...players].sort((a, b) => a.place - b.place || b.lives - a.lives || b.passes - a.passes);
+  const count = Math.max(1, Math.ceil(sorted.length / LIST_ROWS));
+  const page = Math.min(Math.max(0, pages[ucid]), count - 1);
+  pages[ucid] = page;
+  setValue(ucid, "page", `${page + 1}/${count}`);
+  for (let r = 1; r <= LIST_ROWS; r++) {
+    const no = page * LIST_ROWS + r;
+    const row = no <= sorted.length ? toRow(sorted[no - 1], no) : {};
+    for (const column of COLUMNS) setValue(ucid, `p${r}${column}`, String(row[column] ?? ""));
+  }
+}
+
+// ---- The menu: its settings are the host's, or an admin's
+
+function openPotato(ucid) {
+  pages[ucid] = 0;
+  setValue(ucid, "status", mayChange(ucid) ? "Lives count from the next game" : "The host sets the rules");
+  refreshList(ucid);
+  show(ucid, "Potato");
+}
+
+function turnPage(ucid, by) {
+  pages[ucid] = (pages[ucid] ?? 0) + by;
+  refreshList(ucid);
+}
+
+function previousClick(ucid) {
+  turnPage(ucid, -1);
+}
+
+function nextClick(ucid) {
+  turnPage(ucid, 1);
+}
+
+function mayChange(ucid) {
+  return ucid === 0 || isAdmin(ucid);
+}
+
+// Whether a connection may change the rules; it is told when not
+function checkRights(ucid) {
+  if (mayChange(ucid)) return true;
+  setValue(ucid, "status", "^1Only the host or an admin can do this");
+  return false;
+}
+
+function change(ucid, name, value) {
+  if (!checkRights(ucid)) return;
+  settings[name] = value;
+  save("settings", settings);
+  refreshSettings();
+  refresh();
+}
+
+function toggleClick(ucid) {
+  if (mayChange(ucid)) dropGame();
+  change(ucid, "on", !settings.on);
+}
+
+function livesClick(ucid) {
+  change(ucid, "lives", (settings.lives % LIVES_MAX) + 1);
+}
+
+function fuseClick(ucid) {
+  change(ucid, "fuse", (settings.fuse + 1) % FUSES.length);
+}
+
+function newGameClick(ucid) {
+  if (!checkRights(ucid)) return;
+  dropGame();
+  refresh();
+}
+
+// ---- Events
+
+refreshSettings();
+setGlobal("bomb", bombText());
+setCarUpdateInterval(100);
+
+function onSessionStart(ucid) {
+  pages[ucid] = 0;
+  refresh();
+}
+
+function onSessionEnd(ucid) {
+  delete pages[ucid];
+}
+
+function onCommand(ucid, name) {
+  if (name.toLowerCase() !== "potato") return false;
+  openPotato(ucid);
+  return true;
+}
+
+// The sessions go on when the script is loaded again, without an onSessionStart: those that show the HUD are found once
+let isSessionsKnown = false;
+function findSessions() {
+  if (isSessionsKnown) return;
+  isSessionsKnown = true;
+  for (let ucid = 0; ucid < 255; ucid++) if (showing(ucid, "PotatoHud")) pages[ucid] ??= 0;
+}
+
+function onTimer() {
+  findSessions();
+  const isEnough = settings.on && drivingCars().length >= PLAYERS_LEAST;
+  advance();
+  if (phase === "waiting" && isEnough) enter("countdown", START_TIME);
+  else if (phase === "countdown" && !isEnough) enter("waiting");
+  refresh();
+}
+
+// A car that comes out of its garage keeps its plid, and its place in the game
+function onPlayerJoin(plid, ucid, name, model, inRace, ai) {
+  cars[plid] = { x: 0, y: 0, heading: 0, at: 0, movedAt: 0, ...cars[plid], plid, ucid, name, ai };
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+  const player = playerOf(plid);
+  if (!player) return;
+  leaveGame(player);
+  refresh();
+}
+
+// The cars are on the grid: a game begins once they drive
+function onRaceStart() {
+  for (const plid in cars) cars[plid].movedAt = 0;
+  dropGame();
+  refresh();
+}
+
+function onRaceEnd() {
+  onRaceStart();
+}
+
+function onCarUpdate(plid, position, lap, speed, x, y, heading) {
+  const car = cars[plid];
+  if (!car) return;
+  updatedAt = Date.now();
+  Object.assign(car, { x, y, heading, at: updatedAt });
+  if (speed >= MOVING_SPEED) car.movedAt = updatedAt;
+  if (plid !== bomb?.plid) return;
+  const wasClose = bomb.target;
+  advance();
+  if (pages[car.ucid] !== undefined && !car.ai && (wasClose || bomb?.target)) refreshMine(car.ucid);
+}
+
+// A hard contact burns the fuse, unless the other car drove into the carrier
+function onContact(plid1, plid2, closingSpeed, approach1, approach2) {
+  if (phase !== "live" || closingSpeed < HARD_CONTACT || (plid1 !== bomb.plid && plid2 !== bomb.plid)) return;
+  const approach = plid1 === bomb.plid ? approach1 : approach2;
+  const now = Date.now();
+  if (approach < BLAME * closingSpeed || now - burntAt < REPEAT_TIME) return;
+  burntAt = now;
+  timeLeft -= BURN_TIME;
+  announce(`^1Contact: ^7the fuse burns ${BURN_TIME / 1000} s faster`);
+  refresh();
+}
+]]>
+  </script>
+  <test>
+    <![CDATA[
+// The test of hotpotato.lfsproj: a game with every rule of the pass, the fuse and the contacts, played to its winner;
+// leaving, a pause, the settings and wins kept, host mode with a guest, and a game among AI drivers.
+// Run it: LfsUIRunnerCon.exe hotpotato.lfsproj test=1
+
+fastClock(); // what it waits for passes at once
+
+const NAMES = { 1: "Me", 2: "^1Bob", 3: "AI 1" };
+const FAR = { 1: 0, 2: 200, 3: 400 }; // metres along the circuit
+const STEP = 100; // ms between car updates
+let driven = 0; // metres
+
+// The cars drive at 72 km/h, each so many metres along from the first
+function drive(ms, places = FAR) {
+  const start = driven;
+  driveFor(
+    ms,
+    (gone) => Object.entries(places).map(([plid, metres]) => ovalCar(Number(plid), start + 0.02 * gone + metres, 72)),
+    STEP,
+  );
+  driven += 0.02 * ms;
+}
+
+const hud = (ucid = 0) => plain(button(200, ucid)) ?? "";
+const fuse = () => Number(/\| (\d+) s/.exec(hud())?.[1]);
+
+// The plid of the car with the bomb, 0 for none
+function holder() {
+  const name = /^Bomb: (.*?) \|/.exec(hud())?.[1];
+  return Number(Object.keys(NAMES).find((plid) => plain(NAMES[plid]) === name) ?? 0);
+}
+
+// The places with one car so many metres ahead of another, the third far from both
+function placed(back, front, metres) {
+  const third = [1, 2, 3].find((plid) => plid !== back && plid !== front);
+  return { [back]: 0, [front]: metres, [third]: 250 };
+}
+
+function driveUntil(condition, seconds) {
+  for (let i = 0; i < seconds && !condition(); i++) drive(1000);
+  return condition();
+}
+
+// ================= Run 1: a game of three
+settings({ FUSES: [[40, 40], [40, 40], [40, 40]] });
+startLfs();
+joinMe();
+drive(3000, { 1: 0 });
+checkButton("one car is no game", 200, "Hot Potato: needs 2 cars driving");
+connectionJoin(4, "bob", NAMES[2], { remote: true });
+playerJoin(2, 4, NAMES[2]);
+playerJoin(3, 0, NAMES[3], { ai: true });
+drive(2000);
+checkButton("with more it counts down", 200, /^Hot Potato: starts in 1\d s$/);
+check("there is no alert yet", button(210), null);
+driveUntil(holder, 20);
+checkSaid("the game is announced", /^Hot Potato: 3 cars, 3 lives each/);
+checkButton("somebody has the bomb", 200, /^Bomb: (Me|Bob|AI 1) \| (39|40) s \| 3 left$/);
+
+// ---- Passing it on
+const first = holder();
+const second = (first % 3) + 1;
+drive(1000, placed(first, second, 8));
+check("a moment close is not enough", holder(), first);
+drive(1000, placed(first, second, 8));
+check("staying close passes it on", holder(), second);
+checkSaid("and is told", `${plain(NAMES[first])} passes the bomb to ${plain(NAMES[second])}`);
+drive(3000, placed(second, first, 8));
+check("it cannot go straight back", holder(), second);
+drive(4000, placed(second, first, 8));
+check("later it can", holder(), first);
+drive(8000, placed(second, first, 8));
+check("a car behind does not get it", holder(), first);
+
+// ---- Contacts
+let before = fuse();
+contact(first, second);
+checkNear("ramming burns the fuse", before - fuse(), 5, 1);
+before = fuse();
+contact(first, second);
+check("once for a contact", fuse(), before);
+drive(3000);
+before = fuse();
+contact(second, first);
+check("being rammed does not burn it", fuse(), before);
+contact(first, second, 2, 2, 0);
+check("nor does a light touch", fuse(), before);
+
+// ---- A pause
+wait(3000);
+before = fuse();
+wait(10000);
+check("the fuse stands while LFS is paused", fuse(), before);
+
+// ---- The last chance, and the explosion
+driveUntil(() => fuse() <= 3, 40);
+drive(1800, placed(first, second, 8));
+check("a late pass", holder(), second);
+check("leaves a last chance", fuse() >= 4 && fuse() <= 5);
+messages({ clear: true });
+driveUntil(() => !holder(), 8);
+checkSaid("the bomb goes off", `Boom! ${plain(NAMES[second])} has 2 lives left`);
+checkButton("a break", 200, /^The next bomb in \d s \| 3 left$/);
+driveUntil(holder, 8);
+check("the next bomb is for somebody else", holder() !== 0 && holder() !== second);
+
+// ---- The driver's own screen
+if (holder() !== 1) drive(2000, placed(holder(), 1, 8));
+check("the driver gets it", holder(), 1);
+drive(1100);
+checkButton("the alert", 210, /^BOMB \d+$/);
+checkButton("and who is near", 201, /^Yours! (Bob|AI 1): \d+ m (ahead|behind)$/);
+checkFit("the HUD with the bomb");
+drive(5000);
+drive(1000, placed(1, 2, 8));
+checkButton("a pass on its way", 201, /^Passing it to Bob: (50|75)%$/);
+drive(1000, placed(1, 2, 8));
+check("Bob has it", holder(), 2);
+check("the alert is gone", button(210), null);
+drive(1100, placed(1, 2, 60));
+checkButton("the driver sees where the bomb is", 201, /^Lives: [23] \| the bomb is \d+ m ahead$/);
+checkFit("the HUD without it");
+
+// ---- To the end
+typeLine("/i potato");
+check("the menu lists the players", tableRows().length, 3);
+check("with who has the bomb", tableRows(), /^\d Bob bomb [23] \d+ 0$/);
+checkFit("Potato");
+messages({ clear: true });
+check("the game ends", driveUntil(() => /wins$/.test(hud()), 600));
+const winner = /^Hot Potato: (.*) wins$/.exec(hud())?.[1];
+checkSaid("the winner is told", `${winner} wins Hot Potato`);
+check("two are out", plain(messages()).filter((text) => / is out: P[23] of 3$/.test(text)).length, 2);
+check("the winner is first in the menu", tableRows()[0], new RegExp(`^1 ${winner} winner \\d+ 1$`));
+checkButton("the driver sees the result", 201, winner === "Me" ? "You win" : /^Out: P[23] of 3$/);
+check("the next game follows", driveUntil(() => /starts in/.test(hud()), 15));
+driveUntil(holder, 20);
+
+// ---- Leaving
+const leaver = holder() === 1 ? 2 : holder();
+if (holder() === 1) drive(2000, placed(1, 2, 8));
+messages({ clear: true });
+playerLeave(leaver);
+checkButton("a carrier who leaves takes the bomb along", 200, /^The next bomb in 5 s \| 2 left$/);
+playerLeave(leaver === 2 ? 3 : 2);
+checkButton("too few before an explosion: no game", 200, "Hot Potato: needs 2 cars driving");
+checkNotSaid("and no winner", /wins/);
+playerJoin(2, 4, NAMES[2]);
+playerJoin(3, 0, NAMES[3], { ai: true });
+driveUntil(holder, 30);
+const carrier = holder();
+const target = carrier === 2 ? 3 : 2;
+drive(1000, placed(carrier, target, 8));
+playerLeave(target);
+checkButton("one who leaves while the bomb is passed to them", 200, /^Bomb: .* \| 2 left$/);
+check("does not get it", holder(), carrier);
+
+// ---- The settings
+click(/^Lives:/);
+checkShown("the lives", "Lives: 4");
+click(/^Lives:/);
+click(/^Lives:/);
+checkShown("go round", "Lives: 1");
+click(/^Active:/);
+checkButton("it can be off", 200, "Hot Potato: off");
+click(/^Active:/);
+
+// ================= Run 2: host mode, a guest; one life each
+settings({ FUSES: [[30, 30], [30, 30], [30, 30]] });
+startLfs({ host: true });
+connectionJoin(0, "me", "Me");
+connectionJoin(5, "bob", NAMES[2], { remote: true });
+connectionJoin(7, "eve", "Eve", { remote: true });
+playerJoin(1, 0, "Me");
+playerJoin(2, 5, NAMES[2]);
+check("the settings are kept", getGlobal("lives"), "Lives: 1");
+check("and the wins", loadData("wins"), JSON.stringify({ [winner === "Bob" ? NAMES[2] : winner]: 1 }));
+typeLine("/i potato", 5);
+click(/^Lives:/, { ucid: 5 });
+check("a guest cannot change them", getGlobal("lives"), "Lives: 1");
+checkButton("and is told", 9, "Only the host or an admin can do this", 5);
+const TWO = { 1: 0, 2: 200 };
+for (let i = 0; i < 20 && !holder(); i++) drive(1000, TWO);
+if (holder() === 1) drive(2000, { 1: 0, 2: 8 });
+check("the guest has the bomb", holder(), 2);
+drive(1100, TWO);
+checkButton("and the alert", 210, /^BOMB \d+$/, 5);
+check("the host has none", button(210), null);
+checkButton("a spectator can join later", 201, "You can join the next game", 7);
+for (let i = 0; i < 40 && holder(); i++) drive(1000, TWO);
+checkButton("the last one with a life wins", 200, "Hot Potato: Me wins");
+checkButton("the guest sees the boom", 210, "BOOM!", 5);
+checkButton("and the place", 201, "Out: P2 of 2", 5);
+raceStart("race", 5);
+checkButton("a race start begins again", 200, "Hot Potato: needs 2 cars driving");
+check("the boom is gone", button(210, 5), null);
+
+// ================= Run 3: AI drivers by themselves
+settings({});
+startLfs();
+joinMe();
+aiDrive(1, 3);
+aiDrivers(1, 1);
+aiDrivers(2, 5);
+raceStart("race", 40);
+check("AI drivers play to a winner", waitFor(() => /wins$/.test(hud()), 600000));
+checkSaid("the bomb was passed on among them", / passes the bomb to /);
+
+// ================= Run 4: cars that leave at the wrong moment, and the script loaded again; three lives, short fuses
+settings({ FUSES: [[5, 5], [5, 5], [5, 5]] });
+startLfs();
+joinMe();
+connectionJoin(4, "bob", NAMES[2], { remote: true });
+playerJoin(2, 4, NAMES[2]);
+typeLine("/i potato");
+click(/^Lives:/);
+click(/^Lives:/);
+click("Close");
+check("the end of the countdown", driveUntil(() => /starts in 1 s/.test(hud()), 30));
+playerLeave(2);
+drive(2000, { 1: 0 });
+checkButton("one left at its end is no game", 200, "Hot Potato: needs 2 cars driving");
+playerJoin(2, 4, NAMES[2]);
+playerJoin(3, 0, NAMES[3], { ai: true });
+check("the driver's bomb goes off", driveUntil(() => plain(button(210)) === "BOOM!", 400));
+driveUntil(holder, 8);
+check("the next bomb ends the boom", button(210), null);
+const gone = holder();
+playerLeave(gone);
+check("which does not come back as its carrier leaves", button(210), null);
+reload();
+const still = { 1: 0, [gone === 2 ? 3 : 2]: 200 };
+for (let i = 0; i < 40 && holder() !== 1; i++) drive(1000, still);
+drive(1100, still);
+checkButton("after a reload the driver still has an alert", 210, /^BOMB \d$/);
+checkButton("and a line of their own", 201, /^Yours! /);
+]]>
+  </test>
+</project>

@@ -1,0 +1,94 @@
+/* warm retro colours on dark brown */
+
+/* Window: an outer border on its edges, a gap, and an inner border in which the page scrolls */
+html {
+    background: #f0f0f0;
+    height: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+    border: 1px solid #828790;
+}
+body {
+    font: 10.5pt/1.55 'Segoe UI',Tahoma,Arial,sans-serif;
+    color: #ebdbb2;
+    background: #282828;
+    margin: 0;
+    position: absolute;
+    top: 11px;
+    right: 11px;
+    bottom: 11px;
+    left: 11px;
+    overflow: auto;
+    border: 1px solid #828790;
+}
+
+/* Page: padding between the inner border and the text */
+.page { margin: 0 auto; padding: 20px 26px 28px; box-sizing: border-box; }
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    font-family: inherit;
+    color: #fabd2f;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 1.4em 0 .6em;
+}
+h1 { font-size: 1.8em; margin-top: .2em; padding-bottom: .25em; border-bottom: 1px solid #504945; }
+h2 { font-size: 1.4em; padding-bottom: .2em; border-bottom: 1px solid #504945; }
+h3 { font-size: 1.17em; }
+h4 { font-size: 1em; }
+h5 { font-size: .9em; }
+h6 { font-size: .85em; color: #bdae93; }
+
+/* Text and links */
+p, ul, ol, pre, table, blockquote { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li p { margin-bottom: .4em; }
+a { color: #83a598; text-decoration: none; }
+a:hover { border-bottom: 1px solid; }  /* the viewer draws a real underline across letters such as g */
+
+/* Code */
+code, pre, kbd, samp { font-family: Consolas,'Courier New',monospace; font-size: .92em; }
+code { background: #3c3836; padding: .15em .35em; border-radius: 4px; }
+pre { background: #1d2021; padding: 10px 12px; border-radius: 5px; overflow: auto; line-height: 1.4; }
+pre code { background: none; padding: 0; font-size: 1em; }
+
+/* Quotes, tables, lines, images */
+blockquote { padding: 0 1em; color: #bdae93; border-left: 4px solid #504945; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #504945; padding: 5px 11px; vertical-align: top; }
+th { background: #1d2021; font-weight: 600; }
+hr { border: 0; border-top: 2px solid #504945; margin: 1.6em 0; }
+img { max-width: 100%; border: 0; }
+
+/* Task lists */
+.task-list-item { list-style: none; }
+.task-list-item-checkbox { margin: 0 .4em 0 -1.4em; vertical-align: middle; }
+
+/* What sets this style apart; overrides the rules above */
+h1 { border-bottom: 2px solid #fe8019; }
+h2 { border: 0; color: #fe8019; }
+h3, h4, h5 { color: #b8bb26; }
+ul { list-style: square; }
+code, pre { border-radius: 0; }
+pre { border-left: 4px solid #fe8019; }
+blockquote { border-color: #b8bb26; }
+
+/* Syntax highlighting */
+.hk { color: #8ab8ff; }  /* keywords */
+.ht { color: #5fd0c5; }  /* types, built-in names, keys, attributes */
+.hs { color: #f4a896; }  /* strings */
+.hc { color: #96c987; }  /* comments */
+.hn { color: #e6b878; }  /* numbers */
+.hp { color: #d4a9ee; }  /* directives, variables, decorators */
+.hf { color: #e0d080; }  /* functions */
+.hi { color: #7ee787; }  /* added lines of a diff */
+.hd { color: #ffa9a1; }  /* removed lines of a diff */
+
+/* Printing: everything black on white, without borders */
+@media print {
+    html, body { height: auto; overflow: visible; position: static; border: 0; }
+    .page { padding: 0; }
+    pre { white-space: pre-wrap; }
+    html, body, body * { color: #000!important; background: none!important; }
+}

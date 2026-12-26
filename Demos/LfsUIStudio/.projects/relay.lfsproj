@@ -1,0 +1,775 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="phase" value="^3SIGN-UP"/>
+  <value name="line" value="^6RELAY  ^7/  Two teams of two"/>
+  <value name="cue" value="Choose a team on the relay board"/>
+  <value name="zone" value="Exchange zone pending"/>
+  <value name="a1" value="Open"/>
+  <value name="a2" value="Open"/>
+  <value name="b1" value="Open"/>
+  <value name="b2" value="Open"/>
+  <value name="aStatus" value="0 / 2 staged"/>
+  <value name="bStatus" value="0 / 2 staged"/>
+  <value name="aLabel" value="Join Ember"/>
+  <value name="bLabel" value="Join Tide"/>
+  <value name="info" value="Join in driving order. Each driver runs one circuit."/>
+  <value name="action" value="Leave team"/>
+  <value name="hint" value="Park together in the zone for a 3 s handoff."/>
+  <value name="control" value="Race control"/>
+  <value name="mode" value="^6HOST MODE"/>
+  <value name="mark" value="Mark zone"/>
+  <value name="start" value="Start relay"/>
+  <value name="reset" value="Reset"/>
+  <value name="rules" value="Stop together within 12 m for 3 seconds."/>
+  <value name="setup" value="Park off the racing line and mark the zone."/>
+  <value name="ready" value="Stage all four cars inside the zone."/>
+  <screen name="Relay" kind="menu" command="relay">
+    <ui>
+      <element type="panel" id="0" left="16" top="36" width="172" height="144" bstyle="32">
+        <element type="text" id="1" left="20" top="40" width="112" height="14" bstyle="83" text="^7RELAY  ^6//  ^7RACING"/>
+        <element type="text" id="2" left="132" top="40" width="52" height="14" bstyle="147" text="{phase}"/>
+        <element type="text" id="3" left="20" top="56" width="164" height="10" bstyle="64" text="{zone}"/>
+        <element type="text" id="4" left="20" top="70" width="80" height="12" bstyle="35" text="^3A   /   EMBER"/>
+        <element type="text" id="5" left="104" top="70" width="80" height="12" bstyle="35" text="^6B   /   TIDE"/>
+        <element type="text" id="6" left="20" top="84" width="80" height="10" bstyle="64" text="^301   ^7{a1}"/>
+        <element type="text" id="7" left="104" top="84" width="80" height="10" bstyle="64" text="^601   ^7{b1}"/>
+        <element type="text" id="8" left="20" top="94" width="80" height="10" bstyle="64" text="^302   ^7{a2}"/>
+        <element type="text" id="9" left="104" top="94" width="80" height="10" bstyle="64" text="^602   ^7{b2}"/>
+        <element type="text" id="10" left="20" top="106" width="80" height="10" bstyle="3" text="{aStatus}"/>
+        <element type="text" id="11" left="104" top="106" width="80" height="10" bstyle="3" text="{bStatus}"/>
+        <element type="button" id="12" left="20" top="120" width="80" height="12" bstyle="43" text="^3{aLabel}" onclick="joinClick"/>
+        <element type="button" id="13" left="104" top="120" width="80" height="12" bstyle="43" text="^6{bLabel}" onclick="joinClick"/>
+        <element type="text" id="14" left="20" top="136" width="164" height="10" bstyle="0" text="{info}"/>
+        <element type="text" id="18" left="20" top="146" width="164" height="10" bstyle="0" text="{hint}"/>
+        <element type="button" id="15" left="20" top="162" width="54" height="14" bstyle="43" text="{action}" onclick="leaveClick"/>
+        <element type="button" id="16" left="76" top="162" width="60" height="14" bstyle="43" text="{control}" onclick="controlClick"/>
+        <element type="button" id="17" left="138" top="162" width="46" height="14" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Control" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="16" top="36" width="172" height="144" bstyle="32">
+        <element type="text" id="1" left="20" top="40" width="104" height="14" bstyle="83" text="^7RELAY  ^6//  ^7CONTROL"/>
+        <element type="text" id="2" left="124" top="40" width="60" height="14" bstyle="147" text="{mode}"/>
+        <element type="text" id="3" left="20" top="58" width="164" height="10" bstyle="64" text="^301   ^7{setup}"/>
+        <element type="text" id="4" left="20" top="70" width="164" height="10" bstyle="64" text="^302   ^7{ready}"/>
+        <element type="text" id="5" left="20" top="82" width="164" height="10" bstyle="64" text="^303   ^7Drive a circuit and return to the zone."/>
+        <element type="text" id="6" left="20" top="94" width="164" height="10" bstyle="64" text="^304   ^7{rules}"/>
+        <element type="text" id="7" left="20" top="106" width="164" height="10" bstyle="64" text="^305   ^7Leg two finishes on entry at any speed."/>
+        <element type="text" id="8" left="20" top="120" width="164" height="10" bstyle="35" text="{zone}"/>
+        <element type="button" id="9" left="20" top="134" width="80" height="14" bstyle="43" text="{mark}" onclick="markClick"/>
+        <element type="button" id="10" left="104" top="134" width="80" height="14" bstyle="44" text="{start}" onclick="startClick"/>
+        <element type="button" id="11" left="20" top="162" width="54" height="14" bstyle="43" text="{reset}" onclick="resetClick"/>
+        <element type="button" id="12" left="76" top="162" width="60" height="14" bstyle="43" text="Teams" onclick="goto:Relay"/>
+        <element type="button" id="13" left="138" top="162" width="46" height="14" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Baton" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="120" top="0" width="132" height="8" bstyle="35" text="{line}"/>
+      <element type="text" id="201" left="120" top="8" width="160" height="8" bstyle="32" text="{cue}"/>
+      <element type="button" id="202" left="252" top="0" width="28" height="8" bstyle="43" text="Relay" onclick="boardClick"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// ---- Settings
+const RADIUS = 24; // m from the host's mark
+const REACH = 12; // m between stopped teammates
+const STILL = 2; // km/h, allow a little creep
+const HOLD = 3000; // ms of continuous contact in the exchange zone
+const COUNTDOWN = 3; // seconds before launch
+const FRESH = 1000; // ms before a position goes stale
+const MAX_STEP = 100; // m along the track, discard discontinuous position changes
+const CONFIRM = 5; // seconds to confirm a reset
+const GOLD = "^3";
+const CYAN = "^6";
+const WHITE = "^7";
+const GREEN = "^2";
+const RED = "^1";
+
+// ---- Round state
+const sessions = new Set();
+const details = {}; // selected team on the timing board
+const cars = {}; // one human car per connection
+const drivers = {}; // reverse lookup by plid
+const teams = [
+  { key: "a", name: "Ember", ink: GOLD, roster: [] },
+  { key: "b", name: "Tide", ink: CYAN, roster: [] },
+];
+let phase = "SIGN-UP";
+let zone = null;
+let goAt = 0;
+let podium = [];
+let confirmUntil = 0;
+
+function field() {
+  return isHost() ? teams : [teams[0]];
+}
+
+function own(id) {
+  return teams.find((team) => team.roster.some((seat) => seat.id === id));
+}
+
+function nick(id) {
+  return (cars[id]?.name || playerName(id) || userName(id) || "Driver " + id).replace(/\^[0-9]/g, "").slice(0, 18);
+}
+
+function active(team) {
+  return team.roster[team.leg]?.id;
+}
+
+function ended(team) {
+  return team.dnf || team.place;
+}
+
+function fresh(car) {
+  return car && car.time !== null && Date.now() - car.time <= FRESH;
+}
+
+function distance(a, b) {
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+function staged(car) {
+  return zone && fresh(car) && car.speed <= STILL && distance(car, zone) <= RADIUS;
+}
+
+function ready(team) {
+  return team.roster.filter((seat) => staged(cars[seat.id])).length;
+}
+
+function gridReady() {
+  return field().every((team) => ready(team) === 2);
+}
+
+function tell(id, text) {
+  sendMessage(id, CYAN + "Relay  /  " + WHITE + text);
+}
+
+function hostOnly(id) {
+  if (id === 0) return true;
+  tell(id, "Only the host can change the race.");
+  return false;
+}
+
+// ---- Team selection and race control
+function controlClick(id) {
+  refresh(id);
+  show(id, "Control");
+}
+
+function onCommand(id, name) {
+  if (name.toLowerCase() !== "relay") return false;
+  boardClick(id);
+  return true;
+}
+
+function boardClick(id) {
+  sessions.add(id);
+  refresh(id);
+  show(id, "Relay");
+}
+
+function joinClick(id, button) {
+  const team = teams[button - 12];
+  if (!isHost() && team === teams[1]) return controlClick(id);
+  if (phase !== "SIGN-UP") {
+    details[id] = team;
+    refresh(id);
+    return;
+  }
+  if (!isHost()) return controlClick(id);
+  if (!cars[id]) return tell(id, "Get in a car before joining.");
+  if (own(id) === team) return tell(id, "Already on " + team.name + ".");
+  if (team.roster.length === 2) return tell(id, team.name + " is full.");
+  removeSeat(id);
+  team.roster.push({ id, name: nick(id) });
+  refreshAll();
+}
+
+function removeSeat(id) {
+  for (const team of teams) team.roster = team.roster.filter((seat) => seat.id !== id);
+}
+
+function leaveClick(id) {
+  if (phase !== "SIGN-UP") {
+    delete details[id];
+    refresh(id);
+    return;
+  }
+  if (!isHost()) return markClick(id);
+  removeSeat(id);
+  refreshAll();
+}
+
+function markClick(id) {
+  if (!hostOnly(id)) return;
+  if (phase !== "SIGN-UP") return tell(id, "Reset before moving the zone.");
+  const car = cars[id];
+  if (!fresh(car) || car.speed > STILL) return tell(id, "Park your car beside the circuit first.");
+  const path = trackPath();
+  const pos = trackPosition(car.x, car.y);
+  if (!path?.lap.length || !pos || path.length < 6 * RADIUS || Math.abs(pos.right) > RADIUS)
+    return tell(id, "Choose a spot near the road on a closed circuit.");
+  zone = { x: car.x, y: car.y, track: trackName(), length: path.length, along: pos.along };
+  if (!isHost()) teams[0].roster = [0, 1].map(() => ({ id, name: nick(id) }));
+  tell(255, "Zone set on " + zone.track + ". Park within " + RADIUS + " m.");
+  refreshAll();
+}
+
+function startClick(id) {
+  if (!hostOnly(id)) return;
+  if (phase !== "SIGN-UP") return tell(id, "Reset before starting again.");
+  if (!zone || zone.track !== trackName()) return tell(id, "Mark the exchange zone first.");
+  if (!isHost() && cars[id]) teams[0].roster = [0, 1].map(() => ({ id, name: nick(id) }));
+  if (!gridReady()) return tell(id, isHost() ? "Fill both teams and park every car in the zone." : "Park in the zone.");
+  for (const id of sessions) delete details[id];
+  phase = "START";
+  confirmUntil = 0;
+  goAt = Date.now() + COUNTDOWN * 1000;
+  for (const team of field()) {
+    Object.assign(team, { leg: 0, progress: 0, hold: null, split: 0, place: 0, dnf: false, elapsed: 0 });
+  }
+  closeMenus(255);
+  refreshAll();
+}
+
+function resetClick(id) {
+  if (!hostOnly(id)) return;
+  if (phase === "SIGN-UP") return tell(id, "Sign-up is open. Mark again to move the zone.");
+  if (Date.now() >= confirmUntil) {
+    confirmUntil = Date.now() + CONFIRM * 1000;
+    refresh(id);
+    return;
+  }
+  resetRound(false);
+}
+
+function resetRound(clearZone) {
+  if (clearZone) zone = null;
+  phase = "SIGN-UP";
+  podium = [];
+  confirmUntil = 0;
+  for (const team of teams) {
+    team.roster = team.roster.filter((seat) => seat.id !== null && cars[seat.id]);
+    team.leg = 0;
+    team.hold = null;
+    team.place = 0;
+    team.dnf = false;
+  }
+  refreshAll();
+}
+
+// ---- Timing and exchanges
+function launch() {
+  if (!gridReady()) {
+    tell(255, "Start cancelled. Park all cars in the zone and try again.");
+    resetRound(false);
+    return;
+  }
+  if (Date.now() < goAt) return;
+  phase = "LIVE";
+  goAt = Date.now();
+  for (const team of field()) beginLeg(team);
+  tell(255, "GO! First drivers away.");
+  refreshAll();
+}
+
+function beginLeg(team) {
+  const car = cars[active(team)];
+  team.hold = null;
+  team.progress = 0;
+  team.last = trackPosition(car.x, car.y)?.along ?? zone.along;
+}
+
+// Unwrap the circuit at the zone. Signed travel makes reversing subtract distance.
+// Each leg begins at the actual parked car, which can be on either side of the mark.
+function advance(team, car) {
+  const pos = trackPosition(car.x, car.y);
+  if (!pos) return;
+  let step = pos.along - team.last;
+  team.last = pos.along;
+  if (step > zone.length / 2) step -= zone.length;
+  if (step < -zone.length / 2) step += zone.length;
+  if (Math.abs(step) <= MAX_STEP) team.progress += step;
+}
+
+function returned(team) {
+  return team.progress >= zone.length - 2 * RADIUS;
+}
+
+function exchangeReady(team) {
+  const first = cars[active(team)];
+  const next = cars[team.roster[1].id];
+  return staged(first) && staged(next) && distance(first, next) <= REACH;
+}
+
+function exchange(team) {
+  const now = Date.now();
+  if (!exchangeReady(team)) {
+    if (team.hold !== null) {
+      team.hold = null;
+      refreshAll();
+    }
+    return;
+  }
+  if (team.hold === null) {
+    team.hold = now;
+    refreshAll();
+  } else if (now - team.hold >= HOLD) {
+    team.split = now - goAt;
+    team.leg = 1;
+    beginLeg(team);
+    tell(255, team.name + " handed over to " + team.roster[1].name + ".");
+    refreshAll();
+  }
+}
+
+function finishTeam(team) {
+  team.elapsed = Date.now() - goAt;
+  team.place = podium.push(team);
+  const title = isHost() ? team.name + (team.place === 1 ? " wins" : " finishes second") : "Practice complete";
+  tell(255, title + " in " + clockText(team.elapsed) + ".");
+  settle();
+}
+
+function retire(id) {
+  const team = own(id);
+  if (!team || phase !== "LIVE" || ended(team)) return;
+  if (!team.roster.slice(team.leg).some((seat) => seat.id === id)) return;
+  team.dnf = true;
+  team.hold = null;
+  tell(255, team.name + " retired.");
+  settle();
+}
+
+function settle() {
+  if (field().every(ended)) {
+    phase = "RESULT";
+    confirmUntil = 0;
+  }
+  refreshAll();
+}
+
+function onCarUpdate(plid, position, lap, speed, x, y, heading) {
+  const id = drivers[plid];
+  const car = cars[id];
+  if (!car) return;
+  const stale = !fresh(car);
+  Object.assign(car, { x, y, speed, heading, time: Date.now() });
+  if (phase === "START") {
+    if (Date.now() >= goAt || (own(id) && !staged(car))) launch();
+    return;
+  }
+  if (phase !== "LIVE") return;
+  const team = own(id);
+  if (!team || ended(team)) return;
+  if (stale && team.hold !== null) {
+    team.hold = null;
+    refreshAll();
+  }
+  if (id === active(team)) advance(team, car);
+  if (!returned(team)) {
+    if (team.hold !== null) team.hold = null;
+    return;
+  }
+  if (team.leg === 0) exchange(team);
+  else if (id === active(team) && distance(car, zone) <= RADIUS) finishTeam(team);
+}
+
+// ---- Connections, car changes and restarts
+function onSessionStart(id) {
+  sessions.add(id);
+  refreshAll();
+}
+
+function onSessionEnd(id) {
+  sessions.delete(id);
+  delete details[id];
+  if (cars[id]) onPlayerLeave(cars[id].plid);
+  for (const seat of own(id)?.roster ?? []) {
+    if (seat.id === id) seat.id = null; // a new connection can reuse this number
+  }
+  refreshAll();
+}
+
+function onPlayerJoin(plid, id, name, model, inRace, ai) {
+  if (ai || id < 0) return;
+  sessions.add(id);
+  if (cars[id]) {
+    retire(id);
+    delete drivers[cars[id].plid];
+  }
+  drivers[plid] = id;
+  cars[id] = { plid, name, time: null };
+  if (phase === "START" && own(id)) resetRound(false);
+  refreshAll();
+}
+
+function onPlayerLeave(plid) {
+  const id = drivers[plid];
+  if (id === undefined) return;
+  const team = own(id);
+  retire(id);
+  delete cars[id];
+  delete drivers[plid];
+  if (team && phase === "START") resetRound(false);
+  if (phase === "SIGN-UP") removeSeat(id);
+  refreshAll();
+}
+
+function onCarReset(plid) {
+  const id = drivers[plid];
+  if (!cars[id]) return;
+  cars[id].time = null;
+  if (phase === "START" && own(id)) resetRound(false);
+  else retire(id);
+}
+
+function onRaceStart() {
+  for (const car of Object.values(cars)) car.time = null;
+  resetRound(zone?.track !== trackName());
+}
+
+function onRaceEnd() {
+  resetRound(true);
+}
+
+function onTimer() {
+  if (zone && zone.track !== trackName()) return resetRound(true);
+  if (phase === "START" && Date.now() >= goAt) launch();
+  if (phase === "LIVE") {
+    for (const team of field()) {
+      if (team.hold !== null && !exchangeReady(team)) team.hold = null;
+    }
+  }
+  refreshAll();
+}
+
+// ---- Timing board and driver prompts
+function clockText(ms) {
+  return Math.floor(ms / 60000) + ":" + ((ms % 60000) / 1000).toFixed(3).padStart(6, "0");
+}
+
+function seconds(end) {
+  return Math.max(0, Math.ceil((end - Date.now()) / 1000)) + " s";
+}
+
+function rank(team) {
+  if (team.dnf) return RED + "DNF";
+  if (team.place) return GREEN + "P" + team.place;
+  const score = (t) => t.leg * zone.length + Math.min(zone.length, Math.max(0, t.progress));
+  const other = field().find((t) => t !== team);
+  if (!other || other.dnf) return "P1";
+  if (other.place || score(other) > score(team)) return "P2";
+  return score(other) === score(team) ? "=" : "P1";
+}
+
+function status(team) {
+  if (phase === "SIGN-UP") return ready(team) + " / 2 staged";
+  if (phase === "START") return GOLD + "Hold  " + seconds(goAt);
+  if (team.dnf) return RED + "Retired";
+  if (team.place) return rank(team) + "   " + clockText(team.elapsed);
+  const percent = Math.max(0, Math.min(100, Math.floor((100 * team.progress) / zone.length)));
+  const state =
+    team.hold !== null ? "Pass " + seconds(team.hold + HOLD) : "Leg " + (team.leg + 1) + "   " + percent + "%";
+  return rank(team) + WHITE + "   " + state;
+}
+
+function zoneText(id) {
+  if (!zone) return "Exchange zone pending";
+  let text = zone.track + "   /   Zone radius " + RADIUS + " m";
+  const car = cars[id];
+  if (!fresh(car)) return text + "   /   Waiting for car";
+  const d = distance(car, zone);
+  if (staged(car)) return text + "   /   " + GREEN + "Staged";
+  if (d <= RADIUS) return text + "   /   " + GOLD + "Stop here";
+  const bearing = Math.atan2(car.x - zone.x, zone.y - car.y) * 180 / Math.PI;
+  const angle = (bearing - car.heading + 540) % 360 - 180;
+  const side = Math.abs(angle) < 25 ? "ahead" : Math.abs(angle) > 155 ? "behind" : angle > 0 ? "left" : "right";
+  return text + "   /   " + Math.ceil(d) + " m " + side;
+}
+
+function promptFor(id, team) {
+  if (phase === "SIGN-UP") {
+    if (!isHost() && !zone) return "Solo practice  /  Relay > Race control > Mark zone";
+    if (isHost() && !team) return "Choose a team on the relay board";
+    if (!zone) return id === 0 ? "Mark a zone in Race control" : "Wait for the host to mark the zone";
+    if (!staged(cars[id])) return zoneText(id);
+    return gridReady() ? "Grid ready  /  Host can start" : "Staged  /  Wait for the other drivers";
+  }
+  if (phase === "START") return GOLD + "STAY PARKED   /   Start in " + seconds(goAt);
+  if (team?.dnf) return RED + "Retired  /  Wait for the next round";
+  if (team?.place) return rank(team) + WHITE + "   /   " + clockText(team.elapsed) + "   /   " + resultText();
+  if (!team) return phase === "RESULT" ? resultText() : summary();
+  if (team.hold !== null) return GOLD + "HOLD STILL   /   Baton passes in " + seconds(team.hold + HOLD);
+  const running = id === active(team);
+  if (team.leg === 1 && !running) return "Leg complete  /  Stay clear of the finish";
+  if (!fresh(cars[id])) return "Waiting for car position";
+  if (team.leg === 0 && returned(team)) {
+    if (!staged(cars[id])) return GOLD + "STOP IN ZONE   /   " + Math.ceil(distance(cars[id], zone)) + " m to centre";
+    if (!staged(cars[team.roster[running ? 1 : 0].id])) return "Stay parked  /  Waiting for teammate";
+    return "Move within " + REACH + " m of your teammate";
+  }
+  if (!running) return staged(cars[id]) ? "Wait in the zone for the baton" : zoneText(id);
+  const goal = team.leg === 0 ? "Stop in zone" : "Drive through zone";
+  const left = Math.max(0, Math.round(zone.length - team.progress));
+  if (left === 0) return goal + "  /  " + Math.ceil(distance(cars[id], zone)) + " m to centre";
+  return GREEN + "GO   " + WHITE + left + " m left   /   " + goal;
+}
+
+function resultText() {
+  if (!podium.length) return "No finishers";
+  return isHost() ? podium[0].name + " wins" : "Practice complete";
+}
+
+function summary() {
+  return field().map((t) => t.ink + t.name + "  " + WHITE + status(t)).join("    /    ");
+}
+
+function headline(team) {
+  if (phase === "SIGN-UP" || phase === "START") {
+    if (!isHost()) return CYAN + "RELAY  " + WHITE + "/  Solo practice";
+    return team
+      ? team.ink + team.name + WHITE + "  /  " + team.roster.map((s) => s.name).join(" > ")
+      : CYAN + "RELAY  " + WHITE + "/  Two teams of two";
+  }
+  if (phase === "RESULT") return CYAN + "RELAY  " + WHITE + "/  " + resultText();
+  if (!team || ended(team)) return CYAN + "RELAY  " + WHITE + "/  " + summary();
+  const next = team.leg === 0 ? " > " + team.roster[1].name : "  /  Final leg";
+  return team.ink + team.name + WHITE + "  " + rank(team) + WHITE + "  /  " + team.roster[team.leg].name + next;
+}
+
+function refresh(id) {
+  const team = own(id);
+  const host = id === 0;
+  const open = phase === "SIGN-UP";
+  const solo = !isHost();
+  setValue(id, "line", headline(team));
+  setValue(id, "cue", promptFor(id, team));
+  setValue(id, "zone", zoneText(id));
+  setValue(id, "control", host ? "Race control" : "Rules");
+  setValue(id, "mode", solo ? CYAN + "PRACTICE" : host ? CYAN + "HOST MODE" : GOLD + "RULES");
+  setValue(id, "mark", host ? "Mark zone" : "Host sets zone");
+  setValue(id, "start", host ? (solo ? "Start practice" : "Start relay") : "Host starts");
+  setValue(id, "reset", !host ? "Host only" : Date.now() < confirmUntil ? RED + "Confirm?" : "Reset");
+  setValue(id, "action", open ? (solo ? "Mark zone" : "Leave team") : "Overview");
+  const selected = details[id];
+  let info = solo
+    ? "Solo practice. Use Race control to mark a zone."
+    : "Join in driving order. Each driver runs one circuit.";
+  let hint = solo
+    ? "Enable host mode for two teams of two."
+    : "Stop within " + REACH + " m of each other for " + HOLD / 1000 + " seconds.";
+  if (!open) {
+    info = phase === "RESULT" ? resultText() : "Baton holders are marked with >";
+    hint = "Select a team for leg times. Host resets in Race control.";
+    if (selected) {
+      const first = selected.split ? clockText(selected.split) : "--";
+      const second = selected.place ? clockText(selected.elapsed - selected.split) : "--";
+      info = selected.ink + selected.name + WHITE + "   /   Leg 1   " + first + "   /   Leg 2   " + second;
+      hint = "Leg 1 includes the exchange.";
+    }
+  }
+  setValue(id, "info", info);
+  setValue(id, "hint", hint);
+  for (const t of teams) {
+    let label = t === team ? "Your team" : "Join " + t.name;
+    if (!open) label = t.name + " times";
+    if (solo && (open || t === teams[1])) label = t === teams[0] ? "Practice setup" : "Rules";
+    setValue(id, t.key + "Label", label);
+  }
+}
+
+function refreshAll() {
+  const solo = !isHost();
+  const open = phase === "SIGN-UP";
+  setGlobal("phase", (phase === "LIVE" ? GREEN : GOLD) + phase);
+  setGlobal("setup", "Park off the racing line. Host marks the zone.");
+  setGlobal("ready", solo ? "Drive both legs yourself in practice." : "Stage all four cars inside the zone.");
+  const rule = solo ? "Stop in the zone" : "Stop together within " + REACH + " m";
+  setGlobal("rules", rule + " for " + HOLD / 1000 + " seconds.");
+  for (const t of teams) {
+    for (let i = 0; i < 2; i++) {
+      const seat = t.roster[i];
+      const baton = !open && !ended(t) && t.leg === i;
+      const name = seat ? seat.name : solo ? "-" : "Open";
+      setGlobal(t.key + (i + 1), (baton ? GREEN + "> " : "") + name);
+    }
+    setGlobal(t.key + "Status", solo && t === teams[1] ? "Practice" : status(t));
+  }
+  for (const id of sessions) refresh(id);
+}
+]]></script>
+  <test><![CDATA[
+// ---- Four drivers, with a fifth connection as spectator
+fastClock();
+const OVAL = ovalSize().length;
+
+function openBoard(id = 0) {
+  typeLine("!relay", id);
+}
+
+function grid() {
+  startLfs("BL1", true);
+  for (let id = 0; id < 5; id++) {
+    connectionJoin(id, "user" + id, ["Ada", "Ben", "Cleo", "Dan", "Eve"][id], id !== 0);
+    playerJoin(id + 1, id, ["Ada", "Ben", "Cleo", "Dan", "Eve"][id]);
+    openBoard(id);
+    if (id < 4) click(id < 2 ? 12 : 13, { ucid: id });
+  }
+  park(1000);
+}
+
+function parked(plid) {
+  return ovalCar(plid, 0, 0, { right: (plid - 1) * 3 });
+}
+
+function park(ms) {
+  driveFor(ms, () => [1, 2, 3, 4].map(parked), 100);
+}
+
+function go() {
+  click("Race control");
+  click("Mark zone");
+  click("Start relay");
+  park(4000);
+}
+
+function circuit(plid) {
+  driveFor(30000, (ms) => [1, 2, 3, 4].map((p) => p === plid ? ovalCar(p, OVAL * ms / 30000, 70) : parked(p)), 100);
+}
+
+grid();
+checkButton("Ember leads off with Ada", 6, /Ada/);
+checkButton("Tide anchor is Dan", 9, /Dan/);
+checkFit("Sign-up");
+click(13, { ucid: 4 });
+checkSaid("Cannot overfill a team", /Tide is full/);
+click("Rules", { ucid: 1 });
+click(9, { ucid: 1 });
+checkSaid("Only host can set the zone", /Only the host/);
+go();
+checkButton("Own baton", 200, /Ember.*Ada > Ben/);
+checkButton("First leg", 201, /GO/);
+openBoard();
+checkFit("Live standings");
+click("Close");
+checkButton("Ben waits", 201, /Wait in the zone/, 1);
+checkButton("Both teams on spectator HUD", 201, /Ember.*Tide/, 4);
+circuit(1);
+park(1200);
+checkButton("Countdown", 201, /HOLD STILL/);
+checkFit("Handoff");
+park(2100);
+checkButton("Second driver released", 201, /GO/, 1);
+circuit(2);
+checkSaid("Ember wins", /Ember wins/);
+circuit(3);
+park(3200);
+circuit(4);
+openBoard();
+checkButton("Complete", 2, "RESULT");
+checkButton("First", 10, /P1/);
+checkButton("Second", 11, /P2/);
+checkFit("Results");
+openBoard(4);
+click("Ember times");
+checkFit("Team splits");
+checkButton("Leg times", 14, "Ember   /   Leg 1   0:34.000   /   Leg 2   0:29.100");
+checkButton("Selecting times changes only your own board", 14, "Ember wins", 4);
+click("Overview");
+click("Race control");
+click("Reset");
+checkButton("Reset requires confirmation", 11, "Confirm?");
+click(11);
+click("Teams");
+checkButton("Rematch", 2, "SIGN-UP");
+wait(1500);
+click("Race control");
+click("Start relay");
+checkSaid("Fresh positions required for launch", /park every car/);
+click("Teams");
+checkButton("Roster retained", 8, /Ben/);
+
+// ---- False start, wrong driver and broken exchanges
+grid();
+click("Race control");
+click("Start relay");
+checkSaid("No zone yet", /Mark the exchange zone/);
+click("Mark zone");
+click("Start relay");
+carUpdate(ovalCar(3, 5, 15));
+checkSaid("Early movement cancels the start", /Start cancelled/);
+park(1000);
+openBoard();
+go();
+circuit(2);
+park(3400);
+checkButton("Waiting driver's lap ignored", 200, /Ada > Ben/);
+circuit(1);
+park(2000);
+carUpdate(ovalCar(2, 20, 0));
+park(1600);
+checkButton("Separation interrupts the pass", 200, /Ada > Ben/);
+carUpdate(ovalCar(1, 0, 7));
+park(1800);
+checkButton("Movement interrupts the pass", 200, /Ada > Ben/);
+wait(2300);
+park(1500);
+checkButton("Stale data cannot complete a pass", 200, /Ada > Ben/);
+park(1700);
+checkButton("Unbroken hold completes it", 200, /Ben.*Final leg/);
+playerLeave(1);
+checkButton("Outgoing driver can spectate", 200, /Ben.*Final leg/);
+connectionLeave(1);
+openBoard(4);
+checkButton("Disconnect retires the team", 10, "Retired", 4);
+connectionJoin(1, "new", "New", true);
+playerJoin(7, 1, "New");
+checkButton("Reused connection does not inherit a seat", 201, /Ember.*Retired.*Tide/, 1);
+carReset(3);
+checkButton("Both retired", 2, "RESULT", 4);
+raceStart("practice");
+checkButton("Restart opens sign-up", 2, "SIGN-UP", 4);
+setTrack("SO1");
+wait(1200);
+checkButton("Track change clears the zone", 3, /pending/, 4);
+
+// ---- A single driver without host mode
+startLfs("BL1");
+joinMe();
+playerJoin(8, 0, "AI", { ai: true });
+carUpdate(parked(1), ovalCar(8, 100, 50));
+openBoard();
+checkFit("Practice board");
+click("Race control");
+checkButton("Practice", 2, "PRACTICE");
+checkFit("Practice controls");
+click("Mark zone");
+click("Start practice");
+driveFor(4000, () => parked(1), 100);
+checkButton("Practice starts", 201, /GO/);
+driveFor(30000, (ms) => ovalCar(1, -OVAL * ms / 30000, 70), 100);
+driveFor(4000, () => parked(1), 100);
+checkButton("Reverse lap is not a pass", 200, /Me > Me/);
+raceStart("practice");
+carUpdate(parked(1));
+openBoard();
+click("Race control");
+click("Start practice");
+driveFor(4000, () => parked(1), 100);
+function soloLap() {
+  driveFor(30000, (ms) => ovalCar(1, OVAL * ms / 30000, 70), 100);
+}
+soloLap();
+driveFor(3300, () => parked(1), 100);
+checkButton("Solo exchange", 200, /Final leg/);
+soloLap();
+checkButton("Solo result", 200, /Practice complete/);
+openBoard();
+checkFit("Solo results");
+]]></test>
+</project>

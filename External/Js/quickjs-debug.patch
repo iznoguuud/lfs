@@ -1,0 +1,162 @@
+diff --git a/quickjs-opcode.h b/quickjs-opcode.h
+index ec2a5ad..dd42748 100644
+--- a/quickjs-opcode.h
++++ b/quickjs-opcode.h
+@@ -269,6 +269,7 @@ DEF(using_dispose_async, 3, 0, 1, loc)
+ DEF(using_dispose_merge, 1, 2, 1, none)
+ DEF(  using_dispose_end, 1, 1, 0, none)
+ DEF(        using_check, 2, 1, 2, u8)
++DEF(       debugger, 1, 0, 0, none) /* LfsInSim's debugger: a 'debugger' statement */
+ /* must be the last non short and non temporary opcode */
+ DEF(            nop, 1, 0, 0, none)
+ 
+diff --git a/quickjs.c b/quickjs.c
+index 8cbc85e..c09d7cc 100644
+--- a/quickjs.c
++++ b/quickjs.c
+@@ -382,6 +382,14 @@ struct JSRuntime {
+     JSInterruptHandler *interrupt_handler;
+     void *interrupt_opaque;
+ 
++    /* LfsInSim's debugger (External/Js/quickjs-debug.patch): called before each opcode, at a 'debugger'
++       statement and where an exception is thrown, only while it is set; non-zero: an exception
++       was thrown (the debugger stops the script) */
++    int (*lfs_debug_hook)(JSContext *ctx, void *opaque, struct JSFunctionBytecode *b,
++                          const uint8_t *pc, int reason);
++    void *lfs_debug_opaque;
++    int lfs_debug_thrown; /* an exception thrown, not yet told to the hook */
++
+     JSPromiseHook *promise_hook;
+     void *promise_hook_opaque;
+     // for smuggling the parent promise from js_promise_then
+@@ -8004,6 +8012,7 @@ JSValue JS_Throw(JSContext *ctx, JSValue obj)
+     JSRuntime *rt = ctx->rt;
+     JS_FreeValue(ctx, rt->current_exception);
+     rt->current_exception = obj;
++    rt->lfs_debug_thrown = 1; /* LfsInSim's debugger: told where it is thrown */
+     return JS_EXCEPTION;
+ }
+ 
+@@ -18073,8 +18082,20 @@ static JSValue JS_CallInternal(JSContext *caller_ctx, JSValueConst func_obj,
+ #define DUMP_BYTECODE_OR_DONT(pc)
+ #endif
+ 
++/* LfsInSim's debugger: before each opcode, while it is set. The frame's pc is kept as after the
++   opcode, and a stop goes on from there, as if the opcode threw: a backtrace reads the opcode
++   before cur_pc, which is then this one */
++#define LFS_DEBUG_STEP(pc)                                                      \
++    if (unlikely(rt->lfs_debug_hook)) {                                         \
++        sf->cur_pc = pc + 1;                                                    \
++        if (rt->lfs_debug_hook(ctx, rt->lfs_debug_opaque, b, pc, 0)) {          \
++            pc++;                                                               \
++            goto exception;                                                     \
++        }                                                                       \
++    }
++
+ #if !DIRECT_DISPATCH
+-#define SWITCH(pc)      DUMP_BYTECODE_OR_DONT(pc) switch (opcode = *pc++)
++#define SWITCH(pc)      DUMP_BYTECODE_OR_DONT(pc) LFS_DEBUG_STEP(pc) switch (opcode = *pc++)
+ #define CASE(op)        case op
+ #define DEFAULT         default
+ #define BREAK           break
+@@ -18085,7 +18106,13 @@ static JSValue JS_CallInternal(JSContext *caller_ctx, JSValueConst func_obj,
+ #include "quickjs-opcode.h"
+         [ OP_COUNT ... 255 ] = &&case_default
+     };
+-#define SWITCH(pc)      DUMP_BYTECODE_OR_DONT(pc) __extension__ ({ goto *dispatch_table[opcode = *pc++]; });
++    /* LfsInSim's debugger: a frame that begins while it is set goes by this table, each opcode by way of
++       lfs_debug_step; the others pay nothing for it */
++    __extension__ static const void * const debug_dispatch_table[256] = {
++        [ 0 ... 255 ] = &&lfs_debug_step
++    };
++    const void * const *dispatch = unlikely(rt->lfs_debug_hook) ? debug_dispatch_table : dispatch_table;
++#define SWITCH(pc)      DUMP_BYTECODE_OR_DONT(pc) __extension__ ({ goto *dispatch[opcode = *pc++]; });
+ #define CASE(op)        case_ ## op
+ #define DEFAULT         case_default
+ #define BREAK           SWITCH(pc)
+@@ -18194,6 +18221,12 @@ static JSValue JS_CallInternal(JSContext *caller_ctx, JSValueConst func_obj,
+         JSValue *call_argv;
+ 
+         SWITCH(pc) {
++#if DIRECT_DISPATCH
++        lfs_debug_step:
++            pc--;
++            LFS_DEBUG_STEP(pc);
++            __extension__ ({ goto *dispatch_table[opcode = *pc++]; });
++#endif
+         CASE(OP_push_i32):
+             *sp++ = js_int32(get_u32(pc));
+             pc += 4;
+@@ -20885,6 +20918,14 @@ static JSValue JS_CallInternal(JSContext *caller_ctx, JSValueConst func_obj,
+ 
+         CASE(OP_nop):
+             BREAK;
++        CASE(OP_debugger):
++            /* LfsInSim's debugger: a 'debugger' statement pauses */
++            if (unlikely(rt->lfs_debug_hook)) {
++                sf->cur_pc = pc;
++                if (rt->lfs_debug_hook(ctx, rt->lfs_debug_opaque, b, pc - 1, 1))
++                    goto exception;
++            }
++            BREAK;
+         CASE(OP_is_undefined_or_null):
+             if (JS_VALUE_GET_TAG(sp[-1]) == JS_TAG_UNDEFINED ||
+                 JS_VALUE_GET_TAG(sp[-1]) == JS_TAG_NULL) {
+@@ -20941,6 +20982,16 @@ static JSValue JS_CallInternal(JSContext *caller_ctx, JSValueConst func_obj,
+         build_backtrace(ctx, rt->current_exception, JS_UNDEFINED,
+                         NULL, 0, 0, 0);
+     }
++    /* LfsInSim's debugger: an exception thrown (a throw statement or an error of the engine), once,
++       in the frame it is thrown in, before a catch takes it */
++    if (unlikely(rt->lfs_debug_hook) && rt->lfs_debug_thrown) {
++        rt->lfs_debug_thrown = 0;
++        if (!JS_IsUncatchableError(rt->current_exception)) {
++            sf->cur_pc = pc;
++            /* pc is past the opcode that threw (as build_backtrace reads it) */
++            rt->lfs_debug_hook(ctx, rt->lfs_debug_opaque, b, pc - 1, 2);
++        }
++    }
+     if (!JS_IsUncatchableError(rt->current_exception)) {
+         while (sp > stack_buf) {
+             JSValue val = *--sp;
+@@ -28826,6 +28877,7 @@ static __exception int js_parse_var(JSParseState *s, int parse_flags, int tok,
+     JSAtom name = JS_ATOM_NULL;
+ 
+     for (;;) {
++        emit_source_loc(s); /* LfsInSim's debugger: each name of a list has its line */
+         if (s->token.val == TOK_IDENT) {
+             if (s->token.u.ident.is_reserved) {
+                 return js_parse_error_reserved_identifier(s);
+@@ -29328,6 +29380,8 @@ static __exception int js_parse_for_in_of(JSParseState *s, int label_name,
+     close_scopes(s, s->cur_func->scope_level, block_scope_level);
+ 
+     emit_label(s, label_cont);
++    /* LfsInSim's debugger: the next value is taken at the line of the for, not at the last of the body */
++    emit_source_loc_at(s, source_line_num, source_col_num);
+     if (is_for_of) {
+         if (is_async) {
+             /* call the next method */
+@@ -29425,6 +29479,12 @@ static __exception int js_parse_statement_or_decl(JSParseState *s,
+         }
+     }
+ 
++    /* LfsInSim's debugger: every statement has its line, to stop at; quickjs-ng gives one to
++       operations only, so 'const a = 1;' or 'return true;' had none. Not a block, an empty statement
++       or a function declared, which run nothing here */
++    if (s->token.val != '{' && s->token.val != ';' && s->token.val != TOK_FUNCTION)
++        emit_source_loc(s);
++
+     switch(tok = s->token.val) {
+     case '{':
+         if (js_parse_block(s))
+@@ -30247,7 +30307,9 @@ static __exception int js_parse_statement_or_decl(JSParseState *s,
+         break;
+ 
+     case TOK_DEBUGGER:
+-        /* currently no debugger, so just skip the keyword */
++        /* LfsInSim's debugger: OP_debugger, at the statement's line */
++        emit_source_loc(s);
++        emit_op(s, OP_debugger);
+         if (next_token(s))
+             goto fail;
+         if (js_parse_expect_semi(s))

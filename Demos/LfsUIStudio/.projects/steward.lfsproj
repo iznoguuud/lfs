@@ -1,0 +1,532 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="licence" value="^7Rookie"/>
+  <value name="points" value="0"/>
+  <value name="incidents" value="0"/>
+  <value name="km" value="0.0"/>
+  <value name="drivers" value="0"/>
+  <value name="s1n" value=""/>
+  <value name="s1l" value=""/>
+  <value name="s1k" value=""/>
+  <value name="s1i" value=""/>
+  <value name="s1p" value=""/>
+  <value name="s2n" value=""/>
+  <value name="s2l" value=""/>
+  <value name="s2k" value=""/>
+  <value name="s2i" value=""/>
+  <value name="s2p" value=""/>
+  <value name="s3n" value=""/>
+  <value name="s3l" value=""/>
+  <value name="s3k" value=""/>
+  <value name="s3i" value=""/>
+  <value name="s3p" value=""/>
+  <value name="s4n" value=""/>
+  <value name="s4l" value=""/>
+  <value name="s4k" value=""/>
+  <value name="s4i" value=""/>
+  <value name="s4p" value=""/>
+  <value name="s5n" value=""/>
+  <value name="s5l" value=""/>
+  <value name="s5k" value=""/>
+  <value name="s5i" value=""/>
+  <value name="s5p" value=""/>
+  <value name="s6n" value=""/>
+  <value name="s6l" value=""/>
+  <value name="s6k" value=""/>
+  <value name="s6i" value=""/>
+  <value name="s6p" value=""/>
+  <value name="s7n" value=""/>
+  <value name="s7l" value=""/>
+  <value name="s7k" value=""/>
+  <value name="s7i" value=""/>
+  <value name="s7p" value=""/>
+  <value name="s8n" value=""/>
+  <value name="s8l" value=""/>
+  <value name="s8k" value=""/>
+  <value name="s8i" value=""/>
+  <value name="s8p" value=""/>
+  <value name="s9n" value=""/>
+  <value name="s9l" value=""/>
+  <value name="s9k" value=""/>
+  <value name="s9i" value=""/>
+  <value name="s9p" value=""/>
+  <value name="s10n" value=""/>
+  <value name="s10l" value=""/>
+  <value name="s10k" value=""/>
+  <value name="s10i" value=""/>
+  <value name="s10p" value=""/>
+  <value name="inc1" value=""/>
+  <value name="inc2" value=""/>
+  <value name="inc3" value=""/>
+  <value name="inc4" value=""/>
+  <value name="inc5" value=""/>
+  <value name="inc6" value=""/>
+  <value name="inc7" value=""/>
+  <value name="inc8" value=""/>
+  <screen name="Standings" kind="menu" command="steward">
+    <ui>
+      <element type="panel" id="0" left="10" top="40" width="180" height="150" bstyle="32">
+        <element type="text" id="1" left="14" top="44" width="172" height="14" bstyle="17" text="Steward: drivers by points"/>
+        <element type="text" id="2" left="14" top="60" width="72" height="8" bstyle="64" text="^8Driver"/>
+        <element type="text" id="3" left="88" top="60" width="20" height="8" bstyle="64" text="^8Licence"/>
+        <element type="text" id="4" left="110" top="60" width="22" height="8" bstyle="128" text="^8km"/>
+        <element type="text" id="5" left="134" top="60" width="22" height="8" bstyle="128" text="^8Incid."/>
+        <element type="text" id="6" left="158" top="60" width="28" height="8" bstyle="128" text="^8Points"/>
+        <element type="text" id="7" left="14" top="70" width="72" height="8" bstyle="64" text="{s1n}"/>
+        <element type="text" id="8" left="88" top="70" width="20" height="8" bstyle="64" text="{s1l}"/>
+        <element type="text" id="9" left="110" top="70" width="22" height="8" bstyle="128" text="{s1k}"/>
+        <element type="text" id="10" left="134" top="70" width="22" height="8" bstyle="128" text="{s1i}"/>
+        <element type="text" id="11" left="158" top="70" width="28" height="8" bstyle="128" text="{s1p}"/>
+        <element type="text" id="12" left="14" top="78" width="72" height="8" bstyle="64" text="{s2n}"/>
+        <element type="text" id="13" left="88" top="78" width="20" height="8" bstyle="64" text="{s2l}"/>
+        <element type="text" id="14" left="110" top="78" width="22" height="8" bstyle="128" text="{s2k}"/>
+        <element type="text" id="15" left="134" top="78" width="22" height="8" bstyle="128" text="{s2i}"/>
+        <element type="text" id="16" left="158" top="78" width="28" height="8" bstyle="128" text="{s2p}"/>
+        <element type="text" id="17" left="14" top="88" width="72" height="8" bstyle="64" text="{s3n}"/>
+        <element type="text" id="18" left="88" top="88" width="20" height="8" bstyle="64" text="{s3l}"/>
+        <element type="text" id="19" left="110" top="88" width="22" height="8" bstyle="128" text="{s3k}"/>
+        <element type="text" id="20" left="134" top="88" width="22" height="8" bstyle="128" text="{s3i}"/>
+        <element type="text" id="21" left="158" top="88" width="28" height="8" bstyle="128" text="{s3p}"/>
+        <element type="text" id="22" left="14" top="96" width="72" height="8" bstyle="64" text="{s4n}"/>
+        <element type="text" id="23" left="88" top="96" width="20" height="8" bstyle="64" text="{s4l}"/>
+        <element type="text" id="24" left="110" top="96" width="22" height="8" bstyle="128" text="{s4k}"/>
+        <element type="text" id="25" left="134" top="96" width="22" height="8" bstyle="128" text="{s4i}"/>
+        <element type="text" id="26" left="158" top="96" width="28" height="8" bstyle="128" text="{s4p}"/>
+        <element type="text" id="27" left="14" top="106" width="72" height="8" bstyle="64" text="{s5n}"/>
+        <element type="text" id="28" left="88" top="106" width="20" height="8" bstyle="64" text="{s5l}"/>
+        <element type="text" id="29" left="110" top="106" width="22" height="8" bstyle="128" text="{s5k}"/>
+        <element type="text" id="30" left="134" top="106" width="22" height="8" bstyle="128" text="{s5i}"/>
+        <element type="text" id="31" left="158" top="106" width="28" height="8" bstyle="128" text="{s5p}"/>
+        <element type="text" id="32" left="14" top="114" width="72" height="8" bstyle="64" text="{s6n}"/>
+        <element type="text" id="33" left="88" top="114" width="20" height="8" bstyle="64" text="{s6l}"/>
+        <element type="text" id="34" left="110" top="114" width="22" height="8" bstyle="128" text="{s6k}"/>
+        <element type="text" id="35" left="134" top="114" width="22" height="8" bstyle="128" text="{s6i}"/>
+        <element type="text" id="36" left="158" top="114" width="28" height="8" bstyle="128" text="{s6p}"/>
+        <element type="text" id="37" left="14" top="124" width="72" height="8" bstyle="64" text="{s7n}"/>
+        <element type="text" id="38" left="88" top="124" width="20" height="8" bstyle="64" text="{s7l}"/>
+        <element type="text" id="39" left="110" top="124" width="22" height="8" bstyle="128" text="{s7k}"/>
+        <element type="text" id="40" left="134" top="124" width="22" height="8" bstyle="128" text="{s7i}"/>
+        <element type="text" id="41" left="158" top="124" width="28" height="8" bstyle="128" text="{s7p}"/>
+        <element type="text" id="42" left="14" top="132" width="72" height="8" bstyle="64" text="{s8n}"/>
+        <element type="text" id="43" left="88" top="132" width="20" height="8" bstyle="64" text="{s8l}"/>
+        <element type="text" id="44" left="110" top="132" width="22" height="8" bstyle="128" text="{s8k}"/>
+        <element type="text" id="45" left="134" top="132" width="22" height="8" bstyle="128" text="{s8i}"/>
+        <element type="text" id="46" left="158" top="132" width="28" height="8" bstyle="128" text="{s8p}"/>
+        <element type="text" id="47" left="14" top="142" width="72" height="8" bstyle="64" text="{s9n}"/>
+        <element type="text" id="48" left="88" top="142" width="20" height="8" bstyle="64" text="{s9l}"/>
+        <element type="text" id="49" left="110" top="142" width="22" height="8" bstyle="128" text="{s9k}"/>
+        <element type="text" id="50" left="134" top="142" width="22" height="8" bstyle="128" text="{s9i}"/>
+        <element type="text" id="51" left="158" top="142" width="28" height="8" bstyle="128" text="{s9p}"/>
+        <element type="text" id="52" left="14" top="150" width="72" height="8" bstyle="64" text="{s10n}"/>
+        <element type="text" id="53" left="88" top="150" width="20" height="8" bstyle="64" text="{s10l}"/>
+        <element type="text" id="54" left="110" top="150" width="22" height="8" bstyle="128" text="{s10k}"/>
+        <element type="text" id="55" left="134" top="150" width="22" height="8" bstyle="128" text="{s10i}"/>
+        <element type="text" id="56" left="158" top="150" width="28" height="8" bstyle="128" text="{s10p}"/>
+        <element type="text" id="57" left="14" top="162" width="172" height="8" bstyle="64" text="^8{drivers} drivers; ^7/i incidents^8: yours"/>
+        <element type="button" id="58" left="14" top="172" width="70" height="12" bstyle="43" text="My incidents" onclick="goto:Incidents"/>
+        <element type="button" id="59" left="126" top="172" width="60" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Incidents" kind="menu" command="incidents">
+    <ui>
+      <element type="panel" id="0" left="10" top="40" width="180" height="130" bstyle="32">
+        <element type="text" id="1" left="14" top="44" width="172" height="14" bstyle="17" text="Steward: your incidents, latest first"/>
+        <element type="text" id="2" left="14" top="60" width="172" height="8" bstyle="64" text="^7Licence {licence} ^8| ^7{points} ^8points | ^7{incidents} ^8incidents | ^7{km} ^8km"/>
+        <element type="text" id="3" left="14" top="70" width="172" height="8" bstyle="64" text="{inc1}"/>
+        <element type="text" id="4" left="14" top="80" width="172" height="8" bstyle="64" text="{inc2}"/>
+        <element type="text" id="5" left="14" top="90" width="172" height="8" bstyle="64" text="{inc3}"/>
+        <element type="text" id="6" left="14" top="100" width="172" height="8" bstyle="64" text="{inc4}"/>
+        <element type="text" id="7" left="14" top="110" width="172" height="8" bstyle="64" text="{inc5}"/>
+        <element type="text" id="8" left="14" top="120" width="172" height="8" bstyle="64" text="{inc6}"/>
+        <element type="text" id="9" left="14" top="130" width="172" height="8" bstyle="64" text="{inc7}"/>
+        <element type="text" id="10" left="14" top="140" width="172" height="8" bstyle="64" text="{inc8}"/>
+        <element type="button" id="11" left="14" top="152" width="70" height="12" bstyle="44" text="Standings" onclick="goto:Standings"/>
+        <element type="button" id="12" left="126" top="152" width="60" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="StewardHud" kind="overlay" command="stewardhud" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="40" top="0" width="112" height="8" bstyle="32" text="^8Steward ^7{licence} ^8| ^7{points} ^8pts | ^7{incidents} ^8inc. | ^7{km} ^8km"/>
+      <element type="button" id="201" left="152" top="0" width="26" height="8" bstyle="43" text="Standings" onclick="goto:Standings"/>
+      <element type="button" id="202" left="178" top="0" width="22" height="8" bstyle="43" text="Mine" onclick="goto:Incidents"/>
+    </ui>
+  </screen>
+  <script>
+    <![CDATA[// Steward: every car contact, hotlap violation (wall, off the track, out of bounds, pit
+// speeding) and object hit is an incident with points for the driver to blame, by the rules of
+// the Steward demo; so is a blue flag not obeyed.
+//
+// - Drivers get a licence from their points per 10 km.
+// - At WARN_POINTS they are warned; every LIMIT_POINTS gets them a drive-through (/p_dt: on a
+//   host, with its rights).
+// - The HUD shows each driver their own; Standings (/i steward) everyone by points; Incidents
+//   (/i incidents) a driver's latest.
+
+// ---- Settings
+
+const TOUCH_SPEED = 2,
+  LIGHT_SPEED = 5,
+  HEAVY_SPEED = 10; // m/s: contact points 0, 1, 2, 4
+const FAULT_SHARE = 0.7; // a car's share of the approach from which a contact is its fault
+const REPEAT_TIME = 3000; // ms: the same incident again within this is not counted
+const WARN_POINTS = 8; // setting: Incident points from which a driver is warned [1 to 1000]
+const LIMIT_POINTS = 15; // setting: Points for a drive-through, and for each more [1 to 1000]
+const ROOKIE_KM = 2; // setting: km before a licence means anything [0.1 to 1000]
+const MAX_STEP = 100; // m between two updates: farther is a reset or a jump to the pits
+const STANDINGS_ROWS = 10;
+const INCIDENTS_ROWS = 8;
+
+// Hotlap violations: what the incident is called and its points
+const VIOLATIONS = {
+  ground: { what: "off track", points: 1 },
+  wall: { what: "wall", points: 2 },
+  speeding: { what: "pit speeding", points: 1 },
+  outOfBounds: { what: "out of bounds", points: 1 },
+};
+const OBJECT_POINTS = 1; // setting: Points for hitting an object [0 to 100]
+const BLUE_TIME = 15000; // setting: ms a car may be in the way of one a lap ahead [1000 to 120000]
+const BLUE_POINTS = 1; // setting: Points for being in the way that long [0 to 100]
+
+// Licences by points per 10 km: each up to (not including) its limit
+const LICENCES = [
+  { name: "A", colour: "^2", below: 1 },
+  { name: "B", colour: "^6", below: 2.5 },
+  { name: "C", colour: "^3", below: 5 },
+  { name: "D", colour: "^1", below: Infinity },
+];
+
+// LFS colour codes (DIM: the button's own text colour)
+const RED = "^1",
+  YELLOW = "^3",
+  WHITE = "^7",
+  DIM = "^8";
+
+// ---- State
+
+const drivers = {}; // player name -> { name, km, incidents, points, warned, penalties, latest, ai, plid, last, speed,
+// blueSince }
+const byPlid = {}; // plid -> the driver of a car in the race
+const lastTime = {}; // incident key -> when it last came
+
+// ---- Text
+
+function pointsText(points) {
+  return String(Math.round(points * 10) / 10);
+}
+
+function licence(d) {
+  if (d.km < ROOKIE_KM) return WHITE + "Rookie";
+  const rate = (d.points * 10) / d.km;
+  const l = LICENCES.find((item) => rate < item.below);
+  return l.colour + l.name;
+}
+
+// ---- The drivers
+
+// The driver of a car: name and ai (an AI driver) from onPlayerJoin, else the race's (a car on the track when the
+// script started: the race knows it once it is on a lap). Drivers are kept by name when they
+// leave and come back.
+function driverOf(plid, name, ai = carDetails(plid)?.ai) {
+  if (byPlid[plid]) return byPlid[plid];
+  name = name || driverName(plid);
+  if (!name) return null;
+  const d =
+    drivers[name] ||
+    (drivers[name] = {
+      name: name,
+      km: 0,
+      incidents: 0,
+      points: 0,
+      warned: false,
+      penalties: 0,
+      latest: [],
+    });
+  d.plid = plid;
+  d.ai = ai;
+  d.last = null;
+  d.blueSince = 0;
+  byPlid[plid] = d;
+  return d;
+}
+
+function onPlayerJoin(plid, ucid, name, car, inRace, ai) {
+  driverOf(plid, name, ai);
+  refresh();
+}
+
+function onPlayerLeave(plid) {
+  delete byPlid[plid];
+  refresh();
+}
+
+// The car's distance driven
+function onCarUpdate(plid, position, lap, speed, x, y) {
+  const d = byPlid[plid];
+  if (!d) return;
+  if (d.last) {
+    const step = Math.hypot(x - d.last.x, y - d.last.y);
+    if (step < MAX_STEP) d.km += step / 1000;
+  }
+  d.last = { x: x, y: y };
+  d.speed = speed;
+}
+
+// The connection of a driver's own car, -1 when it cannot be reached
+function ucidOf(d) {
+  return byPlid[d.plid] === d ? driverUCID(d.plid) : -1;
+}
+
+// ---- Incidents
+
+// True when the incident Key came less than REPEAT_TIME ago (a burst counts once)
+function repeated(key) {
+  const now = Date.now();
+  const again = lastTime[key] !== undefined && now - lastTime[key] < REPEAT_TIME;
+  lastTime[key] = now;
+  return again;
+}
+
+function contactPoints(speed) {
+  if (speed < TOUCH_SPEED) return 0;
+  if (speed < LIGHT_SPEED) return 1;
+  return speed < HEAVY_SPEED ? 2 : 4;
+}
+
+// The car that closed the gap is to blame; when both did, a racing incident shared by both
+function onContact(plid1, plid2, closingSpeed, approach1, approach2) {
+  const a = driverOf(plid1),
+    b = driverOf(plid2);
+  if (!a || !b) return;
+  if (repeated("c" + Math.min(plid1, plid2) + "-" + Math.max(plid1, plid2))) return;
+  const points = contactPoints(closingSpeed);
+  const toA = Math.max(0, approach1),
+    toB = Math.max(0, approach2),
+    total = toA + toB;
+  let pa = 0,
+    pb = 0;
+  if (points > 0) {
+    if (total > 0.5 && toA >= FAULT_SHARE * total) pa = points;
+    else if (total > 0.5 && toB >= FAULT_SHARE * total) pb = points;
+    else pa = pb = points / 2;
+  }
+  record(a, "contact with " + b.name + WHITE, pa, verdict(pa, pb, points, b), closingSpeed);
+  record(b, "contact with " + a.name + WHITE, pb, verdict(pb, pa, points, a), closingSpeed);
+}
+
+// A contact's verdict for a driver: Mine their points of it, Theirs the other's
+function verdict(mine, theirs, points, other) {
+  if (points === 0) return "touch";
+  if (mine === points) return "your fault";
+  if (theirs === points) return other.name + DIM + " at fault";
+  return "racing incident";
+}
+
+function onHotlapViolation(plid, kind, speed, x, y) {
+  const d = driverOf(plid),
+    violation = VIOLATIONS[kind];
+  if (!d || !violation || repeated("h" + plid + kind)) return;
+  record(d, violation.what, violation.points, "", speed);
+}
+
+function onObjectHit(plid, closingSpeed, x, y) {
+  const d = driverOf(plid);
+  if (!d || repeated("o" + plid)) return;
+  if (closingSpeed >= TOUCH_SPEED) record(d, "object", OBJECT_POINTS, "", closingSpeed);
+  else record(d, "object", 0, "touch", closingSpeed);
+}
+
+// LFS's blue flag for a car: since when it is up (0: down)
+function onCarFlag(plid, flag, raised) {
+  const d = driverOf(plid);
+  if (d && flag === "blue") d.blueSince = raised ? Date.now() : 0;
+}
+
+// The blue flags up for longer than BLUE_TIME; the time begins again with each incident
+function judgeBlueFlags() {
+  for (const d of Object.values(byPlid)) {
+    if (!d.blueSince || Date.now() - d.blueSince < BLUE_TIME) continue;
+    d.blueSince = Date.now();
+    record(d, "blue flag ignored", BLUE_POINTS, "", d.speed / 3.6);
+  }
+}
+
+// An incident of a driver: counted, at the top of their latest, warned or penalised when due
+function record(d, what, points, verdict, speed) {
+  d.incidents++;
+  d.points += points;
+  d.latest.unshift(incidentLine(what, points, verdict, speed));
+  d.latest.length = Math.min(d.latest.length, INCIDENTS_ROWS);
+  log(d.name + ": " + what + ", " + pointsText(points) + " points" + (verdict ? " (" + verdict + ")" : ""));
+  judge(d);
+  refresh();
+}
+
+// '14:05:09 wall 72 km/h 2 pts (your fault)'
+function incidentLine(what, points, verdict, speed) {
+  return (
+    DIM +
+    formatDateTime("hh:nn:ss") +
+    " " +
+    WHITE +
+    what +
+    " " +
+    DIM +
+    Math.round(speed * 3.6) +
+    " km/h" +
+    (points > 0 ? " " + YELLOW + pointsText(points) + " pts" : "") +
+    (verdict ? " " + DIM + "(" + verdict + DIM + ")" : "")
+  );
+}
+
+// A warning at WARN_POINTS, a drive-through at each LIMIT_POINTS
+function judge(d) {
+  const ucid = ucidOf(d);
+  if (!d.warned && d.points >= WARN_POINTS) {
+    d.warned = true;
+    if (ucid >= 0)
+      sendMessage(
+        ucid,
+        YELLOW +
+          "Steward: " +
+          pointsText(d.points) +
+          " points. Every " +
+          LIMIT_POINTS +
+          " points brings a drive-through.",
+      );
+  }
+  const level = Math.floor(d.points / LIMIT_POINTS);
+  if (level <= d.penalties) return;
+  d.penalties = level;
+  sendMessage(255, RED + "Steward: " + d.name + RED + " has " + pointsText(d.points) + " points: drive-through");
+  // Only a connection's own driver has a user name to penalise (not an AI driver)
+  if (ucid >= 0 && !d.ai && userName(ucid)) sendCommand("/p_dt " + userName(ucid));
+  else log(d.name + ": no penalty (no user of its own)");
+}
+
+// ---- What the screens show
+
+// Standings: s<row> n (name), l (licence), k (km), i (incidents), p (points), for everyone
+const NO_STANDINGS_ROW = { n: "", l: "", k: "", i: "", p: "" };
+
+function standingsRow(d) {
+  return {
+    n: d.name,
+    l: licence(d),
+    k: d.km.toFixed(1),
+    i: String(d.incidents),
+    p: pointsText(d.points),
+  };
+}
+
+// Every connection's standings, and each connection its own driver's figures and incidents
+function refresh() {
+  const list = Object.values(drivers).sort((a, b) => b.points - a.points || a.name.localeCompare(b.name));
+  setGlobal("drivers", String(list.length));
+  for (let r = 1; r <= STANDINGS_ROWS; r++) {
+    const columns = list[r - 1] ? standingsRow(list[r - 1]) : NO_STANDINGS_ROW;
+    for (const column in columns) setGlobal("s" + r + column, columns[column]);
+  }
+  for (const plid in byPlid) {
+    const d = byPlid[plid],
+      ucid = driverUCID(Number(plid));
+    // A connection this program cannot reach (-1), or an AI driver of a connection
+    if (ucid < 0 || d.ai) continue;
+    setValue(ucid, "licence", licence(d));
+    setValue(ucid, "points", pointsText(d.points));
+    setValue(ucid, "incidents", String(d.incidents));
+    setValue(ucid, "km", d.km.toFixed(1));
+    for (let r = 1; r <= INCIDENTS_ROWS; r++) setValue(ucid, "inc" + r, d.latest[r - 1] || "");
+  }
+}
+
+// The km and licences as cars drive
+function onTimer() {
+  judgeBlueFlags();
+  refresh();
+}
+]]>
+  </script>
+  <test><![CDATA[
+// The test of steward.lfsproj: three cars driving 2.4 km, incidents of this computer's driver (contacts it caused,
+// a repeat within 3 s not counted, every hotlap violation, an object hit), the warning at 8 points, the drive-through
+// at 15 (/p_dt), the HUD, the Standings (/i steward) and Incidents (/i incidents) menus and their buttons, and blue
+// flags.
+// Run it: LfsUIRunnerCon.exe steward.lfsproj test=1
+
+// A guest on a server: this computer is connection 3 (Driver 1), another computer's is 1 (Driver 2), the host's 0
+fastClock(); // what it waits for passes at once
+settings({ BLUE_TIME: 1500 });
+startLfs("BL1");
+connectionJoin(0, "host", "Host Driver");
+connectionJoin(1, "user1", "Driver 2", { remote: true });
+connectionJoin(3, "user3", "Driver 1");
+playerJoin(1, 3, "Driver 1");
+playerJoin(2, 1, "Driver 2");
+playerJoin(3, 0, "Host Driver");
+check("HUD at start: a rookie", button(200), "^8Steward ^7^7Rookie ^8| ^70 ^8pts | ^70 ^8inc. | ^70.0 ^8km");
+
+// ---- 80 updates of the three cars driving north side by side, 30 m apart: 2.4 km each
+for (let step = 0; step < 80; step++) {
+  const car = (plid) => ({ plid, x: plid * 10, y: step * 30, speed: 108 });
+  carUpdate(car(1), car(2), car(3));
+}
+
+// ---- Driver 1's incidents: 4 + 2 + 1 + 1 = 8 points, the warning; then 1 and 1
+messages({ clear: true });
+contact(1, 2); // 12 m/s, Driver 1 closed the gap: 4
+contact(1, 2); // again at once: not counted
+hotlapViolation(1, "wall"); // 2
+hotlapViolation(1, "ground"); // 1
+hotlapViolation(1, "outOfBounds");
+hotlapViolation(1, "speeding");
+objectHit(1, 5); // 1
+check("warning at 8 points", messages(), "^3Steward: 8 points. Every 15 points brings a drive-through.");
+checkNotSaid("no drive-through yet", /p_dt/);
+
+// ---- After the 3 s for repeats: a contact (4) and a wall (2): 16 points, a drive-through
+messages({ clear: true });
+wait(3100);
+contact(1, 2);
+hotlapViolation(1, "wall");
+check("drive-through told to everyone", messages(), "^1Steward: Driver 1^1 has 16 points: drive-through");
+check("drive-through given (/p_dt)", messages(), "/p_dt user3");
+const hud = "^8Steward ^7^1D ^8| ^716 ^8pts | ^78 ^8inc. | ^72.4 ^8km";
+waitFor(() => button(200) === hud);
+check("HUD: licence D, 16 points, 8 incidents, 2.4 km", button(200), hud);
+
+// ---- Standings: by points; the other drivers' contacts counted as incidents without points
+const row = (first) => [0, 1, 2, 3, 4].map((i) => button(first + i)).join(" | ");
+typeLine("/i steward");
+check("Standings row 1", row(7), "Driver 1 | ^1D | 2.4 | 8 | 16");
+check("Standings row 2", row(12), "Driver 2 | ^2A | 2.4 | 2 | 0");
+check("Standings footer", button(57), "^83 drivers; ^7/i incidents^8: yours");
+
+// ---- Incidents, opened by the Standings' button: the latest first, with the verdicts
+click(58);
+check("Incidents header", button(2), "^7Licence ^1D ^8| ^716 ^8points | ^78 ^8incidents | ^72.4 ^8km");
+check("latest incident first", button(3), /\^7wall \^872 km\/h \^32 pts$/);
+check("a contact with its verdict", button(4), /contact with Driver 2\^7 \^843 km\/h \^34 pts \^8\(your fault\^8\)$/);
+check("eight incidents listed", [3, 4, 5, 6, 7, 8, 9, 10].filter((id) => button(id)).length, 8);
+click(12);
+check("Close: menu gone", button(1), null);
+check("Close: the HUD stays", button(200));
+click(202);
+check("the HUD's Mine button opens Incidents", button(2), /^\^7Licence/);
+
+// ---- A blue flag: obeyed in time by Driver 2, ignored by the AI driver, who gets no penalty of the connection's
+click(12);
+playerJoin(9, 3, "Robot", { ai: true });
+carUpdate({ plid: 2, speed: 108, flags: "blue" }, { plid: 9, speed: 90, flags: "blue" });
+wait(700);
+carUpdate({ plid: 2, speed: 108 }, { plid: 9, speed: 90, flags: "blue" });
+check("no incident while there is time", !runLog().some((line) => /blue flag/.test(line)));
+check(
+  "a blue flag ignored",
+  waitFor(() => runLog().some((line) => /^Robot: blue flag ignored, 1 points$/.test(line))),
+);
+check("but not one obeyed", !runLog().some((line) => /^Driver 2: blue/.test(line)));
+check("nor anything of it on Driver 1's HUD", button(200), hud);
+]]></test>
+</project>

@@ -1,0 +1,720 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="detail" value="Slide to score"/>
+  <value name="driftTitle" value="Drift"/>
+  <value name="page" value="1/1"/>
+  <value name="d1place" value=""/>
+  <value name="d1name" value=""/>
+  <value name="d1car" value=""/>
+  <value name="d1points" value=""/>
+  <value name="d1drifts" value=""/>
+  <value name="d1angle" value=""/>
+  <value name="d1time" value=""/>
+  <value name="d2place" value=""/>
+  <value name="d2name" value=""/>
+  <value name="d2car" value=""/>
+  <value name="d2points" value=""/>
+  <value name="d2drifts" value=""/>
+  <value name="d2angle" value=""/>
+  <value name="d2time" value=""/>
+  <value name="d3place" value=""/>
+  <value name="d3name" value=""/>
+  <value name="d3car" value=""/>
+  <value name="d3points" value=""/>
+  <value name="d3drifts" value=""/>
+  <value name="d3angle" value=""/>
+  <value name="d3time" value=""/>
+  <value name="d4place" value=""/>
+  <value name="d4name" value=""/>
+  <value name="d4car" value=""/>
+  <value name="d4points" value=""/>
+  <value name="d4drifts" value=""/>
+  <value name="d4angle" value=""/>
+  <value name="d4time" value=""/>
+  <value name="d5place" value=""/>
+  <value name="d5name" value=""/>
+  <value name="d5car" value=""/>
+  <value name="d5points" value=""/>
+  <value name="d5drifts" value=""/>
+  <value name="d5angle" value=""/>
+  <value name="d5time" value=""/>
+  <value name="d6place" value=""/>
+  <value name="d6name" value=""/>
+  <value name="d6car" value=""/>
+  <value name="d6points" value=""/>
+  <value name="d6drifts" value=""/>
+  <value name="d6angle" value=""/>
+  <value name="d6time" value=""/>
+  <value name="d7place" value=""/>
+  <value name="d7name" value=""/>
+  <value name="d7car" value=""/>
+  <value name="d7points" value=""/>
+  <value name="d7drifts" value=""/>
+  <value name="d7angle" value=""/>
+  <value name="d7time" value=""/>
+  <value name="d8place" value=""/>
+  <value name="d8name" value=""/>
+  <value name="d8car" value=""/>
+  <value name="d8points" value=""/>
+  <value name="d8drifts" value=""/>
+  <value name="d8angle" value=""/>
+  <value name="d8time" value=""/>
+  <value name="status" value=""/>
+  <value name="score" value=""/>
+  <screen name="Drift" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="14" top="34" width="172" height="144" bstyle="32">
+        <element type="text" id="1" left="16" top="36" width="168" height="14" bstyle="17" text="{driftTitle}"/>
+        <element type="text" id="2" left="32" top="52" width="56" height="8" bstyle="65" text="Driver"/>
+        <element type="text" id="3" left="88" top="52" width="20" height="8" bstyle="65" text="Car"/>
+        <element type="text" id="4" left="108" top="52" width="22" height="8" bstyle="129" text="Points"/>
+        <element type="text" id="5" left="130" top="52" width="16" height="8" bstyle="129" text="Drifts"/>
+        <element type="text" id="6" left="146" top="52" width="16" height="8" bstyle="129" text="Angle"/>
+        <element type="text" id="7" left="162" top="52" width="20" height="8" bstyle="129" text="Time"/>
+        <element type="text" id="100" left="18" top="62" width="12" height="8" bstyle="128" text="{d1place}"/>
+        <element type="text" id="102" left="32" top="62" width="56" height="8" bstyle="64" text="{d1name}"/>
+        <element type="text" id="103" left="88" top="62" width="20" height="8" bstyle="64" text="{d1car}"/>
+        <element type="text" id="104" left="108" top="62" width="22" height="8" bstyle="128" text="{d1points}"/>
+        <element type="text" id="105" left="130" top="62" width="16" height="8" bstyle="128" text="{d1drifts}"/>
+        <element type="text" id="106" left="146" top="62" width="16" height="8" bstyle="128" text="{d1angle}"/>
+        <element type="text" id="107" left="162" top="62" width="20" height="8" bstyle="128" text="{d1time}"/>
+        <element type="text" id="110" left="18" top="72" width="12" height="8" bstyle="128" text="{d2place}"/>
+        <element type="text" id="112" left="32" top="72" width="56" height="8" bstyle="64" text="{d2name}"/>
+        <element type="text" id="113" left="88" top="72" width="20" height="8" bstyle="64" text="{d2car}"/>
+        <element type="text" id="114" left="108" top="72" width="22" height="8" bstyle="128" text="{d2points}"/>
+        <element type="text" id="115" left="130" top="72" width="16" height="8" bstyle="128" text="{d2drifts}"/>
+        <element type="text" id="116" left="146" top="72" width="16" height="8" bstyle="128" text="{d2angle}"/>
+        <element type="text" id="117" left="162" top="72" width="20" height="8" bstyle="128" text="{d2time}"/>
+        <element type="text" id="120" left="18" top="82" width="12" height="8" bstyle="128" text="{d3place}"/>
+        <element type="text" id="122" left="32" top="82" width="56" height="8" bstyle="64" text="{d3name}"/>
+        <element type="text" id="123" left="88" top="82" width="20" height="8" bstyle="64" text="{d3car}"/>
+        <element type="text" id="124" left="108" top="82" width="22" height="8" bstyle="128" text="{d3points}"/>
+        <element type="text" id="125" left="130" top="82" width="16" height="8" bstyle="128" text="{d3drifts}"/>
+        <element type="text" id="126" left="146" top="82" width="16" height="8" bstyle="128" text="{d3angle}"/>
+        <element type="text" id="127" left="162" top="82" width="20" height="8" bstyle="128" text="{d3time}"/>
+        <element type="text" id="130" left="18" top="92" width="12" height="8" bstyle="128" text="{d4place}"/>
+        <element type="text" id="132" left="32" top="92" width="56" height="8" bstyle="64" text="{d4name}"/>
+        <element type="text" id="133" left="88" top="92" width="20" height="8" bstyle="64" text="{d4car}"/>
+        <element type="text" id="134" left="108" top="92" width="22" height="8" bstyle="128" text="{d4points}"/>
+        <element type="text" id="135" left="130" top="92" width="16" height="8" bstyle="128" text="{d4drifts}"/>
+        <element type="text" id="136" left="146" top="92" width="16" height="8" bstyle="128" text="{d4angle}"/>
+        <element type="text" id="137" left="162" top="92" width="20" height="8" bstyle="128" text="{d4time}"/>
+        <element type="text" id="140" left="18" top="102" width="12" height="8" bstyle="128" text="{d5place}"/>
+        <element type="text" id="142" left="32" top="102" width="56" height="8" bstyle="64" text="{d5name}"/>
+        <element type="text" id="143" left="88" top="102" width="20" height="8" bstyle="64" text="{d5car}"/>
+        <element type="text" id="144" left="108" top="102" width="22" height="8" bstyle="128" text="{d5points}"/>
+        <element type="text" id="145" left="130" top="102" width="16" height="8" bstyle="128" text="{d5drifts}"/>
+        <element type="text" id="146" left="146" top="102" width="16" height="8" bstyle="128" text="{d5angle}"/>
+        <element type="text" id="147" left="162" top="102" width="20" height="8" bstyle="128" text="{d5time}"/>
+        <element type="text" id="150" left="18" top="112" width="12" height="8" bstyle="128" text="{d6place}"/>
+        <element type="text" id="152" left="32" top="112" width="56" height="8" bstyle="64" text="{d6name}"/>
+        <element type="text" id="153" left="88" top="112" width="20" height="8" bstyle="64" text="{d6car}"/>
+        <element type="text" id="154" left="108" top="112" width="22" height="8" bstyle="128" text="{d6points}"/>
+        <element type="text" id="155" left="130" top="112" width="16" height="8" bstyle="128" text="{d6drifts}"/>
+        <element type="text" id="156" left="146" top="112" width="16" height="8" bstyle="128" text="{d6angle}"/>
+        <element type="text" id="157" left="162" top="112" width="20" height="8" bstyle="128" text="{d6time}"/>
+        <element type="text" id="160" left="18" top="122" width="12" height="8" bstyle="128" text="{d7place}"/>
+        <element type="text" id="162" left="32" top="122" width="56" height="8" bstyle="64" text="{d7name}"/>
+        <element type="text" id="163" left="88" top="122" width="20" height="8" bstyle="64" text="{d7car}"/>
+        <element type="text" id="164" left="108" top="122" width="22" height="8" bstyle="128" text="{d7points}"/>
+        <element type="text" id="165" left="130" top="122" width="16" height="8" bstyle="128" text="{d7drifts}"/>
+        <element type="text" id="166" left="146" top="122" width="16" height="8" bstyle="128" text="{d7angle}"/>
+        <element type="text" id="167" left="162" top="122" width="20" height="8" bstyle="128" text="{d7time}"/>
+        <element type="text" id="170" left="18" top="132" width="12" height="8" bstyle="128" text="{d8place}"/>
+        <element type="text" id="172" left="32" top="132" width="56" height="8" bstyle="64" text="{d8name}"/>
+        <element type="text" id="173" left="88" top="132" width="20" height="8" bstyle="64" text="{d8car}"/>
+        <element type="text" id="174" left="108" top="132" width="22" height="8" bstyle="128" text="{d8points}"/>
+        <element type="text" id="175" left="130" top="132" width="16" height="8" bstyle="128" text="{d8drifts}"/>
+        <element type="text" id="176" left="146" top="132" width="16" height="8" bstyle="128" text="{d8angle}"/>
+        <element type="text" id="177" left="162" top="132" width="20" height="8" bstyle="128" text="{d8time}"/>
+        <element type="text" id="8" left="18" top="154" width="164" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="9" left="18" top="164" width="24" height="10" bstyle="44" text="Combos" onclick="combosClick"/>
+        <element type="button" id="10" left="44" top="164" width="20" height="10" bstyle="44" text="Drifts" onclick="driftsClick"/>
+        <element type="button" id="11" left="66" top="164" width="16" height="10" bstyle="44" text="Laps" onclick="lapsClick"/>
+        <element type="button" id="12" left="84" top="164" width="22" height="10" bstyle="43" text="Forget" onclick="forgetClick"/>
+        <element type="button" id="13" left="108" top="164" width="8" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="14" left="118" top="164" width="14" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="15" left="134" top="164" width="8" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="16" left="160" top="164" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="DriftHud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="138" top="0" width="100" height="14" bstyle="32" text="{score}"/>
+      <element type="text" id="201" left="138" top="14" width="100" height="8" bstyle="32" text="{detail}"/>
+      <element type="button" id="202" left="239" top="0" width="24" height="8" bstyle="43" text="Drift" onclick="openDrift"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// drift: scores drifts by angle, speed and duration, chains them into combos, and keeps every driver's bests. In host mode
+// each player of the server has their own score and board
+
+const UPDATE_INTERVAL = 50; // ms between car updates
+const HUD_INTERVAL = 200; // ms between two changes of the running score
+const MIN_ANGLE = 12; // degrees between where a car points and moves from which it drifts
+const SPIN_ANGLE = 110; // degrees from which it has spun
+const MIN_SPEED = 35; // km/h below which nothing counts
+const MIN_TIME = 500; // ms from which a drift counts
+const POINT_RATE = 0.05; // points a second for each degree and km/h: 40 degrees at 80 km/h give 160
+const GROWTH = 0.1; // of the rate that is added for each second a drift lasts
+const GROWTH_LIMIT = 2; // times the rate it grows to at most
+const COMBO_TIME = 2000; // ms without drifting after which a combo is over
+const COMBO_STEP = 0.5; // added to the multiplier for each further drift of a combo
+const COMBO_LIMIT = 5; // the multiplier at most
+const GAP_LIMIT = 500; // ms between two updates that still count as driven
+const SHOWN_TIME = 4000; // ms the last combo stays on the HUD
+const LIST_ROWS = 8;
+const CONFIRM_TIME = 5000; // ms in which a second click acts
+const MENUS = ["Drift"];
+const KINDS = { combo: "Combos", drift: "Single drifts", lap: "Laps" };
+
+// ---- Database
+
+dbExec(`CREATE TABLE IF NOT EXISTS bests (track TEXT, kind TEXT, driver TEXT, car TEXT, points INTEGER, drifts INTEGER,
+  angle INTEGER, ms INTEGER, at TEXT, PRIMARY KEY (track, kind, driver, car))`);
+
+const SQL = {
+  // Tells by its changes whether the points are a new best
+  best: `INSERT INTO bests VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?) ON CONFLICT (track, kind, driver, car) DO UPDATE SET
+    points = excluded.points, drifts = excluded.drifts, angle = excluded.angle, ms = excluded.ms, at = excluded.at
+    WHERE excluded.points > points`,
+  board: "SELECT * FROM bests WHERE track = ? AND kind = ? ORDER BY points DESC, driver",
+  mine: "SELECT max(points) AS points FROM bests WHERE track = ? AND kind = ? AND driver = ?",
+  forget: "DELETE FROM bests WHERE track = ?",
+};
+
+// ---- The cars
+
+const cars = {}; // the cars in the race, by plid
+
+// A car joined, or an update of one known (it left its garage, maybe in another model)
+function addCar(plid, ucid, name, model) {
+  cars[plid] = {
+    plid,
+    ucid,
+    name,
+    model,
+    x: 0,
+    y: 0,
+    speed: 0,
+    heading: 0,
+    direction: 0,
+    position: 0,
+    lap: 0,
+    seen: 0, // Date.now() of its last position, 0 for none
+    inPits: false,
+  };
+  return cars[plid];
+}
+
+// The car of a plid, made from what LFS tells when its joining was not seen
+function carAt(plid) {
+  return cars[plid] || addCar(plid, driverUCID(plid), driverName(plid), carModel(plid));
+}
+
+// Keeps a car's place from onCarUpdate's arguments
+function moveCar(plid, position, lap, speed, x, y, heading, direction) {
+  return Object.assign(carAt(plid), { position, lap, speed, x, y, heading, direction, seen: Date.now() });
+}
+
+// What each player sees, by ucid: kind and page of their board, result (how their last combo ended: text, until), hudAt
+// (when their running score was last shown), best (their best combo: track, driver, points), asked (what to confirm: what, at)
+const sessions = {};
+
+// The session of the player who drives a car, undefined for an AI driver and for one the project does not reach
+function driverOf(car) {
+  return car.name === playerName(car.ucid) ? sessions[car.ucid] : undefined;
+}
+
+function carOf(ucid) {
+  return Object.values(cars).find((car) => car.ucid === ucid && driverOf(car));
+}
+
+// The difference of two angles in degrees, -180 to 180
+function angleBetween(a, b) {
+  return ((((a - b) % 360) + 540) % 360) - 180;
+}
+
+// ---- Texts
+
+// A name without its colour codes, cut to `length` characters
+function plainName(name, length = 24) {
+  return name.replace(/\^\d/g, "").slice(0, length);
+}
+
+// ---- Tables
+
+// Fills the rows 1 to `count` of a table, the values <prefix><row><column>: toRow gives an item's columns, the rows
+// past the items are emptied
+function fillRows(ucid, prefix, count, columns, items, toRow) {
+  for (let r = 1; r <= count; r++) {
+    const row = r <= items.length ? toRow(items[r - 1], r) : {};
+    for (const column of columns) setValue(ucid, prefix + r + column, String(row[column] ?? ""));
+  }
+}
+
+// Shows a player's page of the items: its rows, the values <prefix><row><column>, and its number, {page}
+function showPage(ucid, items, size, prefix, columns, toRow) {
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  const page = Math.min(Math.max(0, sessions[ucid].page), pages - 1);
+  sessions[ucid].page = page;
+  setValue(ucid, "page", `${page + 1}/${pages}`);
+  const shown = items.slice(page * size, (page + 1) * size);
+  fillRows(ucid, prefix, size, columns, shown, (item, r) => toRow(item, page * size + r));
+}
+
+function previousClick(ucid) {
+  sessions[ucid].page--;
+  refreshList(ucid);
+}
+
+function nextClick(ucid) {
+  sessions[ucid].page++;
+  refreshList(ucid);
+}
+
+// Tells a player in the status line of the menu that is open (MENUS), else by a message
+function tell(ucid, text) {
+  setValue(ucid, "status", text);
+  if (!MENUS.some((menu) => showing(ucid, menu))) sendMessage(ucid, text);
+}
+
+// Whether a click repeats the player's one before within CONFIRM_TIME; the first one asks for it. `what` tells what is done
+function confirmed(ucid, what) {
+  const { asked } = sessions[ucid];
+  const again = asked.what === what && Date.now() - asked.at <= CONFIRM_TIME;
+  sessions[ucid].asked = again ? { what: "", at: 0 } : { what, at: Date.now() };
+  if (!again) tell(ucid, `Click again to ${what}`);
+  return again;
+}
+
+// ---- Drifts and combos
+// car.drift is the drift going on: { side, points, ms, angle (its largest), last (when it was last seen) }
+// car.combo is the chain of those done: { points, drifts, ms, angle, last }; car.sum the combos of the lap, alike
+
+function multiplier(drifts) {
+  return Math.min(COMBO_LIMIT, 1 + COMBO_STEP * Math.max(0, drifts - 1));
+}
+
+// Two drifts, combos or sums of them as one, either may be null: { points, drifts, ms, angle }, the angle the larger
+function addUp(a, b) {
+  const none = { points: 0, drifts: 0, ms: 0, angle: 0 };
+  const [first, second] = [a || none, b || none];
+  return {
+    points: first.points + second.points,
+    drifts: first.drifts + second.drifts,
+    ms: first.ms + second.ms,
+    angle: Math.max(first.angle, second.angle),
+  };
+}
+
+// What the combo and the drift going on are worth together: { points, drifts, ms, angle }
+function running(car) {
+  const now = car.drift && car.drift.ms >= MIN_TIME ? { ...car.drift, drifts: 1 } : null;
+  const total = addUp(car.combo, now);
+  total.points = Math.round(total.points * multiplier(total.drifts));
+  return total;
+}
+
+// Goes on with a car's drift over the ms since its last update; a change of side ends it and begins the next one
+function drift(car, angle, ms) {
+  const side = Math.sign(angle);
+  if (car.drift && car.drift.side !== side) endDrift(car);
+  car.drift ??= { side, points: 0, ms: 0, angle: 0, last: 0 };
+  const seconds = ms / 1000;
+  const grown = Math.min(GROWTH_LIMIT, 1 + (GROWTH * car.drift.ms) / 1000);
+  car.drift.points += Math.abs(angle) * car.speed * POINT_RATE * grown * seconds;
+  car.drift.ms += ms;
+  car.drift.angle = Math.max(car.drift.angle, Math.abs(angle));
+  car.drift.last = car.seen;
+}
+
+// A drift is over: long enough, it joins the combo
+function endDrift(car) {
+  const done = car.drift;
+  car.drift = null;
+  if (!done || done.ms < MIN_TIME) return;
+  keepBest(car, "drift", { ...done, drifts: 1, points: Math.round(done.points) });
+  car.combo = { ...addUp(car.combo, { ...done, drifts: 1 }), last: done.last };
+}
+
+// The combo is over and counts
+function bankCombo(car) {
+  const total = running(car);
+  car.combo = null;
+  if (!total.points) return;
+  car.sum = addUp(car.sum, total);
+  const best = keepBest(car, "combo", total);
+  const drifts = `${total.drifts} drift${total.drifts === 1 ? "" : "s"}`;
+  showResult(car, `${best ? "^2New best: " : ""}${total.points}^8 for ${drifts}`);
+}
+
+// The combo is lost: what it had does not count
+function loseCombo(car, why) {
+  const lost = running(car).points;
+  car.drift = null;
+  car.combo = null;
+  if (lost) showResult(car, `^1${why}: ${lost} lost`);
+}
+
+function losePlid(plid, why) {
+  if (cars[plid]) loseCombo(cars[plid], why);
+}
+
+// A player's best combo on this track, read again when it may be another one
+const UNREAD = { track: "", driver: "", points: 0 };
+
+function bestCombo(ucid) {
+  const session = sessions[ucid];
+  const track = trackName();
+  const driver = playerName(ucid); // '' until LFS has sent the names, after the session's start
+  if (session.best.track !== track || session.best.driver !== driver) {
+    session.best = { track, driver, points: dbQuery(SQL.mine, track, "combo", driver)[0].points };
+  }
+  return session.best.points;
+}
+
+// Saves points that beat the driver's best of a kind on this track in this car; tells whether they did
+function keepBest(car, kind, { points, drifts, angle, ms }) {
+  const at = formatDateTime("yyyy-mm-dd");
+  const values = [car.name, car.model, points, drifts, Math.round(angle), Math.round(ms), at];
+  const isBest = dbExec(SQL.best, trackName(), kind, ...values) > 0;
+  if (isBest) {
+    if (driverOf(car)) driverOf(car).best = UNREAD;
+    refreshLists();
+  }
+  return isBest;
+}
+
+// Follows a car from one update to the next
+function follow(car, before) {
+  const ms = car.seen - before;
+  if (!before || ms > GAP_LIMIT) return;
+  const angle = angleBetween(car.heading, car.direction);
+  if (car.speed >= MIN_SPEED && Math.abs(angle) >= SPIN_ANGLE) return loseCombo(car, "Spun");
+  if (car.speed >= MIN_SPEED && Math.abs(angle) >= MIN_ANGLE) return drift(car, angle, ms);
+  if (car.drift) endDrift(car);
+  if (car.combo && car.seen - car.combo.last > COMBO_TIME) bankCombo(car);
+}
+
+// ---- Screens
+
+const COLUMNS = ["place", "name", "car", "points", "drifts", "angle", "time"];
+
+function showResult(car, text) {
+  const session = driverOf(car);
+  if (session) session.result = { text, until: Date.now() + SHOWN_TIME };
+}
+
+function refreshHud(ucid) {
+  const car = carOf(ucid);
+  const { result } = sessions[ucid];
+  let score = "";
+  let detail = "";
+  const total = car ? running(car) : { points: 0 };
+  if (total.points) {
+    const angle = Math.round(Math.abs(angleBetween(car.heading, car.direction)));
+    score = `${car.drift ? "^3" : "^7"}${total.points}`;
+    detail = `x${multiplier(total.drifts)}  ${car.drift ? `${angle} degrees  ` : ""}${(total.ms / 1000).toFixed(1)} s`;
+  } else if (result.until > Date.now()) score = result.text;
+  else {
+    const best = bestCombo(ucid);
+    detail = best ? `Best combo ${best}` : "Slide to score";
+  }
+  setValue(ucid, "score", score);
+  setValue(ucid, "detail", detail);
+}
+
+const everybody = () => Object.keys(sessions).map(Number);
+
+function refreshLists() {
+  everybody().forEach(refreshList);
+}
+
+function refreshList(ucid) {
+  if (!showing(ucid, "Drift")) return;
+  const { kind } = sessions[ucid];
+  setValue(ucid, "driftTitle", `${KINDS[kind]} on ${trackName()}`);
+  showPage(ucid, dbQuery(SQL.board, trackName(), kind), LIST_ROWS, "d", COLUMNS, (best, place) => ({
+    place,
+    name: (best.driver === playerName(ucid) ? "^3" : "") + plainName(best.driver, 20),
+    car: best.car,
+    points: best.points,
+    drifts: best.drifts,
+    angle: best.angle,
+    time: `${(best.ms / 1000).toFixed(1)} s`,
+  }));
+}
+
+function openBoard(ucid, kind) {
+  Object.assign(sessions[ucid], { kind, page: 0 });
+  show(ucid, "Drift");
+  setValue(ucid, "status", "The best of each driver and car");
+  refreshList(ucid);
+}
+
+function openDrift(ucid) {
+  openBoard(ucid, sessions[ucid].kind);
+}
+
+function combosClick(ucid) {
+  openBoard(ucid, "combo");
+}
+
+function driftsClick(ucid) {
+  openBoard(ucid, "drift");
+}
+
+function lapsClick(ucid) {
+  openBoard(ucid, "lap");
+}
+
+function forgetClick(ucid) {
+  if (ucid !== 0 && !isAdmin(ucid)) return tell(ucid, "^1Only the host or an admin can do this");
+  if (!confirmed(ucid, `forget all bests on ${trackName()}`)) return;
+  dbExec(SQL.forget, trackName());
+  for (const session of Object.values(sessions)) session.best = UNREAD;
+  tell(ucid, "Forgotten");
+  refreshLists();
+}
+
+// ---- Events
+
+setCarUpdateInterval(UPDATE_INTERVAL);
+
+function onSessionStart(ucid) {
+  const [result, asked] = [
+    { text: "", until: 0 },
+    { what: "", at: 0 },
+  ];
+  sessions[ucid] = { kind: "combo", page: 0, result, hudAt: 0, best: UNREAD, asked };
+  refreshHud(ucid);
+}
+
+function onSessionEnd(ucid) {
+  delete sessions[ucid];
+}
+
+function onCommand(ucid, name) {
+  if (name.toLowerCase() !== "drift") return false;
+  openDrift(ucid);
+  return true;
+}
+
+function onTimer() {
+  everybody().forEach(refreshHud);
+}
+
+function onPlayerJoin(plid, ucid, name, model) {
+  addCar(plid, ucid, name, model);
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+}
+
+// The cars are put on the grid: what they were doing does not count
+function onRaceStart() {
+  for (const car of Object.values(cars))
+    Object.assign(car, { drift: null, combo: null, sum: null, lapSeen: false, seen: 0 });
+}
+
+// The lap's points are those of the combos that ended in it; the first lap seen begins with this event
+function onLap(plid) {
+  const car = cars[plid];
+  if (!car) return;
+  const { sum, lapSeen } = car;
+  Object.assign(car, { sum: null, lapSeen: true });
+  if (!lapSeen || !sum) return;
+  const best = keepBest(car, "lap", sum);
+  if (driverOf(car)) sendMessage(car.ucid, `^3Drift^8: ${sum.points} on this lap${best ? ", ^2your best" : ""}`);
+}
+
+function onContact(plid1, plid2) {
+  losePlid(plid1, "Contact");
+  losePlid(plid2, "Contact");
+}
+
+function onObjectHit(plid) {
+  losePlid(plid, "Hit");
+}
+
+function onHotlapViolation(plid, what) {
+  if (what === "wall") losePlid(plid, "Wall");
+}
+
+function onCarReset(plid) {
+  losePlid(plid, "Reset");
+}
+
+function onCarUpdate(...place) {
+  const before = carAt(place[0]).seen;
+  const car = moveCar(...place);
+  follow(car, before);
+  if (!car.drift && !car.combo) return;
+  const session = driverOf(car);
+  if (!session || car.seen - session.hudAt < HUD_INTERVAL) return;
+  session.hudAt = car.seen;
+  refreshHud(car.ucid);
+}
+]]></script>
+  <test><![CDATA[
+// The test of drift.lfsproj: cars slid at a known angle and speed, and the points compared with what the rules give
+// for the time shown: a drift, a change of side, the multiplier, a combo counted and combos lost, laps, the bests of
+// two drivers, and what is kept for the second run.
+// Run it: LfsUIRunnerCon.exe drift.lfsproj test=1
+
+fastClock(); // what it waits for passes at once
+
+// A car driven north, pointing angle degrees to the left of its way
+function slide(ms, angle, speed = 80, plid = 1) {
+  driveFor(ms, (gone) => ({ plid, x: 0, y: (gone * speed) / 3600, speed, direction: 0, heading: angle }));
+}
+
+// The points and the seconds of drifting on the HUD. The pauses between two slides belong to the drift, so what a score
+// should be is worked out from the time shown
+const score = () => Number(/\d+/.exec(plain(button(200)))?.[0] ?? 0);
+const driftTime = () => Number(/(\d+\.\d) s$/.exec(button(201))?.[1] ?? 0);
+// 40 degrees at 80 km/h are 160 points a second, a tenth more for each second a drift lasts
+const worth = (seconds) => 160 * (seconds + 0.05 * seconds * seconds);
+function checkPoints(name, points) {
+  checkNear(name, score(), Math.round(points), points * 0.06);
+}
+
+// ================= Run 1
+startLfs();
+joinMe({ car: "XRG" });
+connectionJoin(4, "bob", "^1Bob", { remote: true });
+playerJoin(2, 4, "^1Bob", "FZ5");
+checkShown("the HUD waits", /Slide to score/);
+slide(600, 8);
+slide(600, 40, 25);
+check("a small angle and a slow slide give nothing", !button(200));
+
+// ---- A combo
+slide(2000, 40);
+wait(100);
+checkPoints("points for angle, speed and duration", worth(driftTime()));
+checkShown("with the multiplier and the angle", /^x1  40 degrees  [12]\.\d s$/);
+checkFit("Hud");
+// To the other side for a second, and the pause after it: both drifts times 1.5
+slide(1000, -40);
+checkPoints("a change of side is the next drift of the combo", 1.5 * (worth(driftTime() - 1.1) + worth(1.1)));
+checkShown("the multiplier grows", /^x1\.5  /);
+slide(1200, 0);
+const combo = score();
+checkPoints("the combo waits while the car grips", 1.5 * (worth(driftTime() - 1.1) + worth(1.1)));
+slide(1200, 0);
+checkShown("then it counts", `New best: ${combo} for 2 drifts`);
+
+// ---- A smaller one is no best; one that ends at a wall or in a spin is lost
+slide(1000, 40);
+slide(2400, 0);
+checkShown("a smaller combo is no best", /^\d{3} for 1 drift$/);
+slide(1000, 40);
+hotlapViolation(1, "wall");
+checkShown("a wall takes it", /^Wall: \d{3} lost$/);
+slide(1000, 40);
+hotlapViolation(1, "ground");
+slide(100, 40);
+slide(200, 150);
+checkShown("leaving the track does not, a spin does", /^Spun: \d{3} lost$/);
+
+// ---- A lap: the first seen from its start. Bob drifts too, faster
+lap(1, 60000);
+slide(1000, 40);
+slide(2300, 0);
+lap(1, 60000);
+checkSaid("the lap has the points of its combos", /Drift: \d{3} on this lap, your best/);
+slide(2000, 60, 200, 2);
+slide(2300, 0, 80, 2);
+typeLine("/i drift");
+check("the board has every driver, the best first", plain([button(102), button(112)]).join(", "), "Bob, Me");
+check("with the drifts and the largest angle", `${button(115)}, ${button(106)}`, "2, 60");
+checkFit("Drift");
+click("Drifts");
+checkShown("single drifts have their own", "Single drifts on BL1");
+checkNear("whose best is the long one, without a multiplier", Number(button(114)), 420, 80);
+click("Laps");
+check("and laps", `${plain(button(102))}, ${button(112) ?? ""}`, "Me, ");
+
+// ================= Run 2, on the same data
+startLfs();
+connectionJoin(0, "me", "Me");
+checkShown("the bests are kept", `Best combo ${combo}`);
+typeLine("/i drift");
+click("Forget");
+click("Forget");
+checkNotShown("and can be forgotten", "Bob");
+
+// ================= Run 3, host mode: a host and two guests, each with their own score and board
+startLfs({ host: true });
+joinMe({ car: "XRG" });
+connectionJoin(4, "bob", "^1Bob", { remote: true });
+connectionJoin(5, "cem", "Cem", { remote: true });
+playerJoin(2, 4, "^1Bob", "FZ5");
+playerJoin(3, 5, "Cem", "XRT");
+playerJoin(6, 5, "AI 1", "XRT", { ai: true });
+checkShown("a guest has the HUD too", /Slide to score/, 4);
+slide(1000, 40, 80, 2);
+checkShown("the one who drifts sees their score", /^x1  40 degrees/, 4);
+check("the others do not", [0, 5].map((ucid) => button(200, ucid) ?? "").join("|"), "|");
+slide(1000, 60, 100, 3);
+slide(2400, 0, 80, 2);
+checkShown("their combo counts", /^New best: \d{3} for 1 drift$/, 4);
+checkNotShown("on their screen alone", /New best/, 0);
+slide(1000, 40, 80, 3);
+contact(3, 6);
+checkShown("a combo is lost for its driver", /^Contact: \d{3} lost$/, 5);
+checkNotShown("for nobody else", /lost/, 4);
+slide(1000, 50, 120, 6);
+slide(2400, 0, 80, 6);
+checkNotShown("an AI driver's score is not shown to its player", /New best|for 1 drift/, 5);
+lap(2, 60000);
+slide(1000, 40, 80, 2);
+slide(2300, 0, 80, 2);
+lap(2, 60000);
+checkSaid("a lap is told its driver", /^4: .*Drift.*\d{3} on this lap, .*your best/);
+checkNotSaid("and nobody else", /^[05]: .*on this lap/);
+
+typeLine("/i drift", 4);
+click("Laps", { ucid: 4 });
+typeLine("/i drift", 5);
+checkShown("each has a board of their own", "Laps on BL1", 4);
+checkShown("with its own kind", "Combos on BL1", 5);
+check(
+  "the list is everybody's",
+  plain([button(102, 5), button(112, 5)])
+    .sort()
+    .join(", "),
+  "AI 1, Bob",
+);
+check("one's own name is marked", button(102, 4), "^3Bob");
+check(
+  "not to others",
+  [button(102, 5), button(112, 5)].some((name) => name.includes("^3")),
+  false,
+);
+slide(2000, 60, 120, 3);
+slide(2400, 0, 80, 3);
+checkShown("a new best is on every board open", /^Cem$/, 5);
+checkFit("the board", 5);
+click("Forget", { ucid: 5 });
+checkShown("a guest cannot forget them", "Only the host or an admin can do this", 5);
+click("Forget", { ucid: 5 });
+checkShown("not by a second click either", /^Cem$/, 5);
+adminChange(5, true);
+wait(6000);
+click("Forget", { ucid: 5 });
+typeLine("/i drift");
+click("Forget");
+checkShown("one's click does not confirm another's", /^Cem$/, 5);
+click("Forget");
+checkNotShown("the host can", /^Cem$/, 5);
+checkShown("and nobody has a best any more", "Slide to score", 4);
+connectionLeave(4);
+slide(1000, 40, 80, 3);
+checkShown("the others go on when one leaves", /^x1  40 degrees/, 5);
+]]></test>
+</project>

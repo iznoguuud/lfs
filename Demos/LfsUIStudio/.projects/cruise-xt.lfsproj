@@ -1,0 +1,2089 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="hudCash" value=""/>
+  <value name="hudCar" value=""/>
+  <value name="hudSpeed" value=""/>
+  <value name="hudFuel" value=""/>
+  <value name="hudDamage" value=""/>
+  <value name="hudInfo" value="Cruise: /i menu, /i help"/>
+  <value name="mainName" value=""/>
+  <value name="mainCash" value=""/>
+  <value name="mainCar" value=""/>
+  <value name="mainKm" value=""/>
+  <value name="mainOwned" value=""/>
+  <value name="mainStatus" value=""/>
+  <value name="shopCash" value=""/>
+  <value name="shopStatus" value=""/>
+  <value name="shopPage" value="1/1"/>
+  <value name="s1n" value=""/><value name="s1p" value=""/><value name="s1s" value=""/><value name="s1a" value=""/>
+  <value name="s2n" value=""/><value name="s2p" value=""/><value name="s2s" value=""/><value name="s2a" value=""/>
+  <value name="s3n" value=""/><value name="s3p" value=""/><value name="s3s" value=""/><value name="s3a" value=""/>
+  <value name="s4n" value=""/><value name="s4p" value=""/><value name="s4s" value=""/><value name="s4a" value=""/>
+  <value name="s5n" value=""/><value name="s5p" value=""/><value name="s5s" value=""/><value name="s5a" value=""/>
+  <value name="s6n" value=""/><value name="s6p" value=""/><value name="s6s" value=""/><value name="s6a" value=""/>
+  <value name="s7n" value=""/><value name="s7p" value=""/><value name="s7s" value=""/><value name="s7a" value=""/>
+  <value name="s8n" value=""/><value name="s8p" value=""/><value name="s8s" value=""/><value name="s8a" value=""/>
+  <value name="garCar" value=""/>
+  <value name="garFuel" value=""/>
+  <value name="garDamage" value=""/>
+  <value name="garPrices" value=""/>
+  <value name="garCost" value=""/>
+  <value name="garOwned" value=""/>
+  <value name="garTrack" value=""/>
+  <value name="gar1" value=""/><value name="gar2" value=""/><value name="gar3" value=""/><value name="gar4" value=""/>
+  <value name="garStatus" value=""/>
+  <value name="jobTrack" value=""/>
+  <value name="jobNow" value=""/>
+  <value name="jobTime" value=""/>
+  <value name="jo1" value=""/><value name="jt1" value=""/>
+  <value name="jo2" value=""/><value name="jt2" value=""/>
+  <value name="jo3" value=""/><value name="jt3" value=""/>
+  <value name="jobStatus" value=""/>
+  <value name="bankCash" value=""/>
+  <value name="payTo" value=""/>
+  <value name="payAmount" value=""/>
+  <value name="bankStatus" value=""/>
+  <value name="h1t" value=""/><value name="h1k" value=""/><value name="h1a" value=""/>
+  <value name="h2t" value=""/><value name="h2k" value=""/><value name="h2a" value=""/>
+  <value name="h3t" value=""/><value name="h3k" value=""/><value name="h3a" value=""/>
+  <value name="h4t" value=""/><value name="h4k" value=""/><value name="h4a" value=""/>
+  <value name="h5t" value=""/><value name="h5k" value=""/><value name="h5a" value=""/>
+  <value name="h6t" value=""/><value name="h6k" value=""/><value name="h6a" value=""/>
+  <value name="stName" value=""/>
+  <value name="stCash" value=""/>
+  <value name="stKm" value=""/>
+  <value name="stEarned" value=""/>
+  <value name="stFines" value=""/>
+  <value name="stCrashes" value=""/>
+  <value name="stJobs" value=""/>
+  <value name="stPolice" value=""/>
+  <value name="stCars" value=""/>
+  <value name="stSince" value=""/>
+  <value name="t1r" value=""/><value name="t1n" value=""/><value name="t1c" value=""/><value name="t1k" value=""/>
+  <value name="t2r" value=""/><value name="t2n" value=""/><value name="t2c" value=""/><value name="t2k" value=""/>
+  <value name="t3r" value=""/><value name="t3n" value=""/><value name="t3c" value=""/><value name="t3k" value=""/>
+  <value name="t4r" value=""/><value name="t4n" value=""/><value name="t4c" value=""/><value name="t4k" value=""/>
+  <value name="t5r" value=""/><value name="t5n" value=""/><value name="t5c" value=""/><value name="t5k" value=""/>
+  <value name="t6r" value=""/><value name="t6n" value=""/><value name="t6c" value=""/><value name="t6k" value=""/>
+  <value name="t7r" value=""/><value name="t7n" value=""/><value name="t7c" value=""/><value name="t7k" value=""/>
+  <value name="t8r" value=""/><value name="t8n" value=""/><value name="t8c" value=""/><value name="t8k" value=""/>
+  <value name="help1" value=""/><value name="help2" value=""/><value name="help3" value=""/><value name="help4" value=""/>
+  <value name="help5" value=""/><value name="help6" value=""/><value name="help7" value=""/><value name="help8" value=""/>
+  <value name="help9" value=""/><value name="help10" value=""/><value name="help11" value=""/>
+  <screen name="Hud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="26" top="0" width="30" height="8" bstyle="32" text="{hudCash}"/>
+      <element type="text" id="201" left="56" top="0" width="20" height="8" bstyle="32" text="{hudCar}"/>
+      <element type="text" id="202" left="76" top="0" width="30" height="8" bstyle="32" text="{hudSpeed}"/>
+      <element type="text" id="203" left="106" top="0" width="26" height="8" bstyle="32" text="{hudFuel}"/>
+      <element type="text" id="204" left="132" top="0" width="22" height="8" bstyle="32" text="{hudDamage}"/>
+      <element type="button" id="205" left="154" top="0" width="20" height="8" bstyle="43" text="Menu" onclick="menuClick"/>
+      <element type="text" id="206" left="26" top="8" width="148" height="8" bstyle="32" text="{hudInfo}"/>
+    </ui>
+  </screen>
+  <screen name="Main" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="25" top="35" width="150" height="130" bstyle="32">
+        <element type="text" id="1" left="29" top="39" width="142" height="14" bstyle="17" text="Cruise ^8| {mainName}"/>
+        <element type="text" id="2" left="29" top="56" width="40" height="10" bstyle="64" text="Cash"/>
+        <element type="text" id="3" left="70" top="56" width="101" height="10" bstyle="64" text="{mainCash}"/>
+        <element type="text" id="4" left="29" top="66" width="40" height="10" bstyle="64" text="Car"/>
+        <element type="text" id="5" left="70" top="66" width="101" height="10" bstyle="64" text="{mainCar}"/>
+        <element type="text" id="6" left="29" top="76" width="40" height="10" bstyle="64" text="Driven"/>
+        <element type="text" id="7" left="70" top="76" width="101" height="10" bstyle="64" text="{mainKm}"/>
+        <element type="text" id="8" left="29" top="86" width="40" height="10" bstyle="64" text="Cars owned"/>
+        <element type="text" id="9" left="70" top="86" width="101" height="10" bstyle="64" text="{mainOwned}"/>
+        <element type="text" id="10" left="29" top="96" width="40" height="10" bstyle="64" text="Status"/>
+        <element type="text" id="11" left="70" top="96" width="101" height="10" bstyle="64" text="{mainStatus}"/>
+        <element type="button" id="12" left="29" top="110" width="34" height="12" bstyle="43" text="Shop" onclick="shopClick"/>
+        <element type="button" id="13" left="65" top="110" width="34" height="12" bstyle="43" text="Garage" onclick="garageClick"/>
+        <element type="button" id="14" left="101" top="110" width="34" height="12" bstyle="43" text="Jobs" onclick="jobsClick"/>
+        <element type="button" id="15" left="137" top="110" width="34" height="12" bstyle="43" text="Bank" onclick="bankClick"/>
+        <element type="button" id="16" left="29" top="124" width="34" height="12" bstyle="43" text="Stats" onclick="statsClick"/>
+        <element type="button" id="17" left="65" top="124" width="34" height="12" bstyle="43" text="Top" onclick="topClick"/>
+        <element type="button" id="18" left="101" top="124" width="34" height="12" bstyle="43" text="Help" onclick="goto:Help"/>
+        <element type="button" id="19" left="131" top="148" width="40" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Shop" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="20" top="30" width="160" height="150" bstyle="32">
+        <element type="text" id="1" left="24" top="34" width="152" height="14" bstyle="17" text="Car shop ^8| {shopCash}"/>
+        <element type="text" id="10" left="24" top="52" width="62" height="10" bstyle="64" text="{s1n}"/>
+        <element type="text" id="11" left="86" top="52" width="32" height="10" bstyle="128" text="{s1p}"/>
+        <element type="text" id="12" left="120" top="52" width="26" height="10" bstyle="64" text="{s1s}"/>
+        <element type="button" id="13" left="148" top="52" width="28" height="10" bstyle="43" text="{s1a}" onclick="shopRowClick"/>
+        <element type="text" id="14" left="24" top="63" width="62" height="10" bstyle="64" text="{s2n}"/>
+        <element type="text" id="15" left="86" top="63" width="32" height="10" bstyle="128" text="{s2p}"/>
+        <element type="text" id="16" left="120" top="63" width="26" height="10" bstyle="64" text="{s2s}"/>
+        <element type="button" id="17" left="148" top="63" width="28" height="10" bstyle="43" text="{s2a}" onclick="shopRowClick"/>
+        <element type="text" id="18" left="24" top="74" width="62" height="10" bstyle="64" text="{s3n}"/>
+        <element type="text" id="19" left="86" top="74" width="32" height="10" bstyle="128" text="{s3p}"/>
+        <element type="text" id="20" left="120" top="74" width="26" height="10" bstyle="64" text="{s3s}"/>
+        <element type="button" id="21" left="148" top="74" width="28" height="10" bstyle="43" text="{s3a}" onclick="shopRowClick"/>
+        <element type="text" id="22" left="24" top="85" width="62" height="10" bstyle="64" text="{s4n}"/>
+        <element type="text" id="23" left="86" top="85" width="32" height="10" bstyle="128" text="{s4p}"/>
+        <element type="text" id="24" left="120" top="85" width="26" height="10" bstyle="64" text="{s4s}"/>
+        <element type="button" id="25" left="148" top="85" width="28" height="10" bstyle="43" text="{s4a}" onclick="shopRowClick"/>
+        <element type="text" id="26" left="24" top="96" width="62" height="10" bstyle="64" text="{s5n}"/>
+        <element type="text" id="27" left="86" top="96" width="32" height="10" bstyle="128" text="{s5p}"/>
+        <element type="text" id="28" left="120" top="96" width="26" height="10" bstyle="64" text="{s5s}"/>
+        <element type="button" id="29" left="148" top="96" width="28" height="10" bstyle="43" text="{s5a}" onclick="shopRowClick"/>
+        <element type="text" id="30" left="24" top="107" width="62" height="10" bstyle="64" text="{s6n}"/>
+        <element type="text" id="31" left="86" top="107" width="32" height="10" bstyle="128" text="{s6p}"/>
+        <element type="text" id="32" left="120" top="107" width="26" height="10" bstyle="64" text="{s6s}"/>
+        <element type="button" id="33" left="148" top="107" width="28" height="10" bstyle="43" text="{s6a}" onclick="shopRowClick"/>
+        <element type="text" id="34" left="24" top="118" width="62" height="10" bstyle="64" text="{s7n}"/>
+        <element type="text" id="35" left="86" top="118" width="32" height="10" bstyle="128" text="{s7p}"/>
+        <element type="text" id="36" left="120" top="118" width="26" height="10" bstyle="64" text="{s7s}"/>
+        <element type="button" id="37" left="148" top="118" width="28" height="10" bstyle="43" text="{s7a}" onclick="shopRowClick"/>
+        <element type="text" id="38" left="24" top="129" width="62" height="10" bstyle="64" text="{s8n}"/>
+        <element type="text" id="39" left="86" top="129" width="32" height="10" bstyle="128" text="{s8p}"/>
+        <element type="text" id="40" left="120" top="129" width="26" height="10" bstyle="64" text="{s8s}"/>
+        <element type="button" id="41" left="148" top="129" width="28" height="10" bstyle="43" text="{s8a}" onclick="shopRowClick"/>
+        <element type="text" id="2" left="24" top="142" width="152" height="10" bstyle="64" text="{shopStatus}"/>
+        <element type="button" id="3" left="24" top="162" width="26" height="12" bstyle="43" text="Prev" onclick="shopPrevClick"/>
+        <element type="text" id="4" left="52" top="162" width="28" height="12" bstyle="0" text="{shopPage}"/>
+        <element type="button" id="5" left="82" top="162" width="26" height="12" bstyle="43" text="Next" onclick="shopNextClick"/>
+        <element type="button" id="6" left="112" top="162" width="30" height="12" bstyle="43" text="Back" onclick="back"/>
+        <element type="button" id="7" left="146" top="162" width="30" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Garage" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="25" top="30" width="150" height="160" bstyle="32">
+        <element type="text" id="1" left="29" top="34" width="142" height="14" bstyle="17" text="Garage ^8| {garCar}"/>
+        <element type="text" id="2" left="29" top="52" width="40" height="10" bstyle="64" text="Fuel"/>
+        <element type="text" id="3" left="70" top="52" width="101" height="10" bstyle="64" text="{garFuel}"/>
+        <element type="text" id="4" left="29" top="62" width="40" height="10" bstyle="64" text="Damage"/>
+        <element type="text" id="5" left="70" top="62" width="101" height="10" bstyle="64" text="{garDamage}"/>
+        <element type="text" id="6" left="29" top="72" width="40" height="10" bstyle="64" text="Prices"/>
+        <element type="text" id="7" left="70" top="72" width="101" height="10" bstyle="64" text="{garPrices}"/>
+        <element type="text" id="8" left="29" top="82" width="40" height="10" bstyle="64" text="Cost now"/>
+        <element type="text" id="9" left="70" top="82" width="101" height="10" bstyle="64" text="{garCost}"/>
+        <element type="text" id="10" left="29" top="92" width="40" height="10" bstyle="64" text="Owned"/>
+        <element type="text" id="11" left="70" top="92" width="101" height="10" bstyle="64" text="{garOwned}"/>
+        <element type="text" id="12" left="29" top="104" width="142" height="9" bstyle="65" text="Stations on {garTrack}"/>
+        <element type="text" id="13" left="29" top="114" width="142" height="8" bstyle="64" text="{gar1}"/>
+        <element type="text" id="14" left="29" top="123" width="142" height="8" bstyle="64" text="{gar2}"/>
+        <element type="text" id="15" left="29" top="132" width="142" height="8" bstyle="64" text="{gar3}"/>
+        <element type="text" id="16" left="29" top="141" width="142" height="8" bstyle="64" text="{gar4}"/>
+        <element type="text" id="17" left="29" top="152" width="142" height="10" bstyle="64" text="{garStatus}"/>
+        <element type="button" id="18" left="105" top="172" width="32" height="12" bstyle="43" text="Back" onclick="back"/>
+        <element type="button" id="19" left="139" top="172" width="32" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Jobs" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="25" top="35" width="150" height="140" bstyle="32">
+        <element type="text" id="1" left="29" top="39" width="142" height="14" bstyle="17" text="Delivery jobs ^8| {jobTrack}"/>
+        <element type="text" id="2" left="29" top="54" width="142" height="10" bstyle="64" text="{jobNow}"/>
+        <element type="text" id="3" left="29" top="64" width="142" height="10" bstyle="64" text="{jobTime}"/>
+        <element type="text" id="4" left="29" top="78" width="112" height="10" bstyle="64" text="{jo1}"/>
+        <element type="button" id="5" left="143" top="78" width="28" height="10" bstyle="43" text="{jt1}" onclick="jobTakeClick"/>
+        <element type="text" id="6" left="29" top="90" width="112" height="10" bstyle="64" text="{jo2}"/>
+        <element type="button" id="7" left="143" top="90" width="28" height="10" bstyle="43" text="{jt2}" onclick="jobTakeClick"/>
+        <element type="text" id="8" left="29" top="102" width="112" height="10" bstyle="64" text="{jo3}"/>
+        <element type="button" id="9" left="143" top="102" width="28" height="10" bstyle="43" text="{jt3}" onclick="jobTakeClick"/>
+        <element type="text" id="10" left="29" top="116" width="142" height="10" bstyle="64" text="{jobStatus}"/>
+        <element type="button" id="11" left="29" top="158" width="38" height="12" bstyle="43" text="New offers" onclick="jobRefreshClick"/>
+        <element type="button" id="12" left="69" top="158" width="38" height="12" bstyle="43" text="Cancel job" onclick="jobCancelClick"/>
+        <element type="button" id="13" left="109" top="158" width="30" height="12" bstyle="43" text="Back" onclick="back"/>
+        <element type="button" id="14" left="141" top="158" width="30" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Bank" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="25" top="35" width="150" height="150" bstyle="32">
+        <element type="text" id="1" left="29" top="39" width="142" height="14" bstyle="17" text="Bank ^8| {bankCash}"/>
+        <element type="button" id="2" left="29" top="54" width="96" height="10" bstyle="43" typein="24" caption="Pay to: user name" text="To: {payTo}" ontype="payToType"/>
+        <element type="button" id="3" left="29" top="66" width="96" height="10" bstyle="43" typein="9" caption="Amount in $" text="Amount: {payAmount}" ontype="payAmountType"/>
+        <element type="button" id="4" left="129" top="54" width="42" height="22" bstyle="44" text="Send" onclick="payClick"/>
+        <element type="text" id="5" left="29" top="80" width="142" height="10" bstyle="64" text="{bankStatus}"/>
+        <element type="text" id="6" left="29" top="92" width="142" height="9" bstyle="65" text="Last transactions"/>
+        <element type="text" id="7" left="29" top="102" width="34" height="8" bstyle="64" text="{h1t}"/>
+        <element type="text" id="8" left="63" top="102" width="70" height="8" bstyle="64" text="{h1k}"/>
+        <element type="text" id="9" left="133" top="102" width="38" height="8" bstyle="128" text="{h1a}"/>
+        <element type="text" id="10" left="29" top="111" width="34" height="8" bstyle="64" text="{h2t}"/>
+        <element type="text" id="11" left="63" top="111" width="70" height="8" bstyle="64" text="{h2k}"/>
+        <element type="text" id="12" left="133" top="111" width="38" height="8" bstyle="128" text="{h2a}"/>
+        <element type="text" id="13" left="29" top="120" width="34" height="8" bstyle="64" text="{h3t}"/>
+        <element type="text" id="14" left="63" top="120" width="70" height="8" bstyle="64" text="{h3k}"/>
+        <element type="text" id="15" left="133" top="120" width="38" height="8" bstyle="128" text="{h3a}"/>
+        <element type="text" id="16" left="29" top="129" width="34" height="8" bstyle="64" text="{h4t}"/>
+        <element type="text" id="17" left="63" top="129" width="70" height="8" bstyle="64" text="{h4k}"/>
+        <element type="text" id="18" left="133" top="129" width="38" height="8" bstyle="128" text="{h4a}"/>
+        <element type="text" id="19" left="29" top="138" width="34" height="8" bstyle="64" text="{h5t}"/>
+        <element type="text" id="20" left="63" top="138" width="70" height="8" bstyle="64" text="{h5k}"/>
+        <element type="text" id="21" left="133" top="138" width="38" height="8" bstyle="128" text="{h5a}"/>
+        <element type="text" id="22" left="29" top="147" width="34" height="8" bstyle="64" text="{h6t}"/>
+        <element type="text" id="23" left="63" top="147" width="70" height="8" bstyle="64" text="{h6k}"/>
+        <element type="text" id="24" left="133" top="147" width="38" height="8" bstyle="128" text="{h6a}"/>
+        <element type="button" id="25" left="105" top="168" width="32" height="12" bstyle="43" text="Back" onclick="back"/>
+        <element type="button" id="26" left="139" top="168" width="32" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Stats" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="25" top="35" width="150" height="140" bstyle="32">
+        <element type="text" id="1" left="29" top="39" width="142" height="14" bstyle="17" text="Stats ^8| {stName}"/>
+        <element type="text" id="2" left="29" top="54" width="40" height="10" bstyle="64" text="Cash"/>
+        <element type="text" id="3" left="70" top="54" width="101" height="10" bstyle="64" text="{stCash}"/>
+        <element type="text" id="4" left="29" top="64" width="40" height="10" bstyle="64" text="Driven"/>
+        <element type="text" id="5" left="70" top="64" width="101" height="10" bstyle="64" text="{stKm}"/>
+        <element type="text" id="6" left="29" top="74" width="40" height="10" bstyle="64" text="Earned"/>
+        <element type="text" id="7" left="70" top="74" width="101" height="10" bstyle="64" text="{stEarned}"/>
+        <element type="text" id="8" left="29" top="84" width="40" height="10" bstyle="64" text="Fines"/>
+        <element type="text" id="9" left="70" top="84" width="101" height="10" bstyle="64" text="{stFines}"/>
+        <element type="text" id="10" left="29" top="94" width="40" height="10" bstyle="64" text="Crashes"/>
+        <element type="text" id="11" left="70" top="94" width="101" height="10" bstyle="64" text="{stCrashes}"/>
+        <element type="text" id="12" left="29" top="104" width="40" height="10" bstyle="64" text="Jobs"/>
+        <element type="text" id="13" left="70" top="104" width="101" height="10" bstyle="64" text="{stJobs}"/>
+        <element type="text" id="14" left="29" top="114" width="40" height="10" bstyle="64" text="Police"/>
+        <element type="text" id="15" left="70" top="114" width="101" height="10" bstyle="64" text="{stPolice}"/>
+        <element type="text" id="16" left="29" top="124" width="40" height="10" bstyle="64" text="Cars"/>
+        <element type="text" id="17" left="70" top="124" width="101" height="10" bstyle="64" text="{stCars}"/>
+        <element type="text" id="18" left="29" top="134" width="40" height="10" bstyle="64" text="Since"/>
+        <element type="text" id="19" left="70" top="134" width="101" height="10" bstyle="64" text="{stSince}"/>
+        <element type="button" id="20" left="105" top="158" width="32" height="12" bstyle="43" text="Back" onclick="back"/>
+        <element type="button" id="21" left="139" top="158" width="32" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Top" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="25" top="35" width="150" height="140" bstyle="32">
+        <element type="text" id="1" left="29" top="39" width="142" height="14" bstyle="17" text="Richest drivers"/>
+        <element type="text" id="2" left="29" top="54" width="10" height="8" bstyle="65" text="#"/>
+        <element type="text" id="3" left="41" top="54" width="70" height="8" bstyle="65" text="Driver"/>
+        <element type="text" id="4" left="111" top="54" width="32" height="8" bstyle="129" text="Cash"/>
+        <element type="text" id="5" left="143" top="54" width="28" height="8" bstyle="129" text="Driven"/>
+        <element type="text" id="6" left="29" top="63" width="10" height="9" bstyle="64" text="{t1r}"/>
+        <element type="text" id="7" left="41" top="63" width="70" height="9" bstyle="64" text="{t1n}"/>
+        <element type="text" id="8" left="111" top="63" width="32" height="9" bstyle="128" text="{t1c}"/>
+        <element type="text" id="9" left="143" top="63" width="28" height="9" bstyle="128" text="{t1k}"/>
+        <element type="text" id="10" left="29" top="73" width="10" height="9" bstyle="64" text="{t2r}"/>
+        <element type="text" id="11" left="41" top="73" width="70" height="9" bstyle="64" text="{t2n}"/>
+        <element type="text" id="12" left="111" top="73" width="32" height="9" bstyle="128" text="{t2c}"/>
+        <element type="text" id="13" left="143" top="73" width="28" height="9" bstyle="128" text="{t2k}"/>
+        <element type="text" id="14" left="29" top="83" width="10" height="9" bstyle="64" text="{t3r}"/>
+        <element type="text" id="15" left="41" top="83" width="70" height="9" bstyle="64" text="{t3n}"/>
+        <element type="text" id="16" left="111" top="83" width="32" height="9" bstyle="128" text="{t3c}"/>
+        <element type="text" id="17" left="143" top="83" width="28" height="9" bstyle="128" text="{t3k}"/>
+        <element type="text" id="18" left="29" top="93" width="10" height="9" bstyle="64" text="{t4r}"/>
+        <element type="text" id="19" left="41" top="93" width="70" height="9" bstyle="64" text="{t4n}"/>
+        <element type="text" id="20" left="111" top="93" width="32" height="9" bstyle="128" text="{t4c}"/>
+        <element type="text" id="21" left="143" top="93" width="28" height="9" bstyle="128" text="{t4k}"/>
+        <element type="text" id="22" left="29" top="103" width="10" height="9" bstyle="64" text="{t5r}"/>
+        <element type="text" id="23" left="41" top="103" width="70" height="9" bstyle="64" text="{t5n}"/>
+        <element type="text" id="24" left="111" top="103" width="32" height="9" bstyle="128" text="{t5c}"/>
+        <element type="text" id="25" left="143" top="103" width="28" height="9" bstyle="128" text="{t5k}"/>
+        <element type="text" id="26" left="29" top="113" width="10" height="9" bstyle="64" text="{t6r}"/>
+        <element type="text" id="27" left="41" top="113" width="70" height="9" bstyle="64" text="{t6n}"/>
+        <element type="text" id="28" left="111" top="113" width="32" height="9" bstyle="128" text="{t6c}"/>
+        <element type="text" id="29" left="143" top="113" width="28" height="9" bstyle="128" text="{t6k}"/>
+        <element type="text" id="30" left="29" top="123" width="10" height="9" bstyle="64" text="{t7r}"/>
+        <element type="text" id="31" left="41" top="123" width="70" height="9" bstyle="64" text="{t7n}"/>
+        <element type="text" id="32" left="111" top="123" width="32" height="9" bstyle="128" text="{t7c}"/>
+        <element type="text" id="33" left="143" top="123" width="28" height="9" bstyle="128" text="{t7k}"/>
+        <element type="text" id="34" left="29" top="133" width="10" height="9" bstyle="64" text="{t8r}"/>
+        <element type="text" id="35" left="41" top="133" width="70" height="9" bstyle="64" text="{t8n}"/>
+        <element type="text" id="36" left="111" top="133" width="32" height="9" bstyle="128" text="{t8c}"/>
+        <element type="text" id="37" left="143" top="133" width="28" height="9" bstyle="128" text="{t8k}"/>
+        <element type="button" id="38" left="105" top="158" width="32" height="12" bstyle="43" text="Back" onclick="back"/>
+        <element type="button" id="39" left="139" top="158" width="32" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Help" kind="menu" command="help">
+    <ui>
+      <element type="panel" id="0" left="20" top="30" width="160" height="150" bstyle="32">
+        <element type="text" id="1" left="24" top="34" width="152" height="14" bstyle="17" text="Cruise help"/>
+        <element type="text" id="2" left="24" top="50" width="152" height="9" bstyle="64" text="{help1}"/>
+        <element type="text" id="3" left="24" top="59" width="152" height="9" bstyle="64" text="{help2}"/>
+        <element type="text" id="4" left="24" top="68" width="152" height="9" bstyle="64" text="{help3}"/>
+        <element type="text" id="5" left="24" top="77" width="152" height="9" bstyle="64" text="{help4}"/>
+        <element type="text" id="6" left="24" top="86" width="152" height="9" bstyle="64" text="{help5}"/>
+        <element type="text" id="7" left="24" top="95" width="152" height="9" bstyle="64" text="{help6}"/>
+        <element type="text" id="8" left="24" top="104" width="152" height="9" bstyle="64" text="{help7}"/>
+        <element type="text" id="9" left="24" top="113" width="152" height="9" bstyle="64" text="{help8}"/>
+        <element type="text" id="10" left="24" top="122" width="152" height="9" bstyle="64" text="{help9}"/>
+        <element type="text" id="11" left="24" top="131" width="152" height="9" bstyle="64" text="{help10}"/>
+        <element type="text" id="12" left="24" top="140" width="152" height="9" bstyle="64" text="{help11}"/>
+        <element type="button" id="13" left="112" top="162" width="30" height="12" bstyle="43" text="Back" onclick="back"/>
+        <element type="button" id="14" left="146" top="162" width="30" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <script><![CDATA[// cruise-xt: a cruise server. Money for distance, a car shop, speed cameras, fines, police
+// pursuits, delivery jobs, transfers, fuel and repairs. Every lasting fact (accounts, owned cars
+// with their fuel and damage, statistics, fines, transactions, deliveries, roles, added cameras)
+// lives in the project's SQLite database and is written as it changes.
+
+// ---- Settings: money
+const START_CASH = 5000; // setting: $ a new account starts with [0 to 1000000]
+const CASH_PER_KM = 120; // setting: $ per km driven in an owned car [0 to 10000]
+const SELL_SHARE = 0.6; // share of a car's price paid back when it is sold
+const MAX_TRANSFER = 1000000; // $ at most in one transfer
+
+// ---- Settings: driving
+const STARTER_CARS = ["UF1", "XFG"]; // cars every account owns from the start; they cannot be sold
+const MAX_STEP = 150; // m between two car updates still counted as driven (more: a jump)
+const DEFAULT_LIMIT = 80; // km/h shown on the HUD on a track without its own limit
+
+// ---- Settings: cameras, fines and damage
+const CAMERA_TOLERANCE = 5; // setting: km/h over a camera's limit before it flashes [0 to 50]
+const CAMERA_FINE = 200; // setting: $ for a flash [0 to 10000]
+const CAMERA_FINE_PER_KMH = 15; // $ more per km/h over the limit
+const CAMERA_PAUSE = 10; // s before the same camera flashes the same car again
+const CRASH_MIN_SPEED = 3; // m/s: slower contacts and object hits are ignored
+const CRASH_FINE = 300; // setting: $ for causing a crash [0 to 10000]
+const CRASH_FINE_PER_MS = 20; // $ more per m/s of closing speed
+const BLAME_SHARE = 0.7; // share of the approach speed that puts the whole blame on one car
+const OBJECT_FINE = 50; // setting: $ for hitting an object [0 to 10000]
+const WALL_FINE = 100; // setting: $ for hitting a wall [0 to 10000]
+const PIT_SPEEDING_FINE = 250; // setting: $ for speeding in the pit lane [0 to 10000]
+const RESET_FEE = 150; // setting: $ for a car reset, which repairs the car [0 to 10000]
+const DAMAGE_PER_MS = 1.5; // % damage per m/s of closing speed (objects and walls: half)
+const REPEAT_TIME = 3000; // ms in which the same contact or hit counts once
+
+// ---- Settings: fuel, repairs and towing
+const FUEL_PRICE = 2; // setting: Fuel, $ per litre [0 to 100]
+const REPAIR_PRICE = 30; // setting: Repair, $ per % of damage [0 to 1000]
+const TOW_FEE = 500; // setting: $ for a tow, plus the repair of a wreck [0 to 10000]
+const TOW_FUEL = 10; // litres in the tank after a tow for an empty one
+const SERVICE_KMH = 5; // km/h a car must be under to be served at a station
+
+// ---- Settings: police
+const WANTED_TIME = 300; // s a wanted level lasts after the last offence
+const MAX_WANTED = 5; // highest wanted level
+const BOUNTY_PER_LEVEL = 1000; // setting: $ an arrest costs per wanted level [0 to 100000]
+const COP_SHARE = 0.5; // share of the bounty the arresting cop gets
+const CHASE_RADIUS = 150; // m: a cop on duty this near a wanted car starts a pursuit
+const ARREST_RADIUS = 15; // m: the cop this near ...
+const ARREST_KMH = 10; // ... and the suspect under this speed ...
+const ARREST_TIME = 3; // ... for this many seconds: arrested
+const ESCAPE_RADIUS = 400; // m: the suspect this far from the cop ...
+const ESCAPE_TIME = 10; // ... for this many seconds: escaped
+
+// ---- Settings: delivery jobs
+const JOB_OFFERS = 3; // offers shown at once
+const JOB_RADIUS = 20; // m from a stop that counts as there
+const JOB_KMH = 10; // km/h a car must be under to load or unload
+const JOB_BASE = 300; // setting: $ per job [0 to 10000]
+const JOB_PER_M = 0.8; // $ more per metre from pick-up to drop-off
+const JOB_FAST_KMH = 40; // km/h average from pick-up to drop-off that earns the bonus
+const JOB_BONUS = 0.5; // share of the pay added as the bonus
+const JOB_TIME = 600; // s from taking a job to deliver it
+
+// ---- Settings: screens and saving
+const ADMINS = []; // LFS user names always admins; with none here and none in the
+// database, the first user of this computer to use an admin command becomes one
+const FLUSH_TICKS = 10; // s between writes of the cars' fuel and damage
+const SHOP_ROWS = 8,
+  HISTORY_ROWS = 6,
+  TOP_ROWS = 8,
+  STATION_ROWS = 4;
+
+const RED = "^1",
+  GREEN = "^2",
+  YELLOW = "^3",
+  BLUE = "^4",
+  CYAN = "^6",
+  WHITE = "^7",
+  PLAIN = "^8";
+
+// ---- Settings: cars (price $, tank litres, use litres per km)
+const CARS = [
+  { code: "UF1", name: "UF 1000", price: 0, tank: 35, use: 0.05 },
+  { code: "XFG", name: "XF GTI", price: 0, tank: 45, use: 0.07 },
+  { code: "XRG", name: "XR GT", price: 6000, tank: 65, use: 0.09 },
+  { code: "LX4", name: "LX4", price: 12000, tank: 40, use: 0.08 },
+  { code: "MRT", name: "MRT5", price: 15000, tank: 20, use: 0.04 },
+  { code: "LX6", name: "LX6", price: 18000, tank: 40, use: 0.1 },
+  { code: "RB4", name: "RB4 GT", price: 22000, tank: 75, use: 0.11 },
+  { code: "FXO", name: "FXO Turbo", price: 25000, tank: 75, use: 0.11 },
+  { code: "XRT", name: "XR GT Turbo", price: 28000, tank: 75, use: 0.12 },
+  { code: "RAC", name: "Raceabout", price: 32000, tank: 42, use: 0.1 },
+  { code: "FZ5", name: "FZ50", price: 40000, tank: 90, use: 0.14 },
+  { code: "UFR", name: "UF GTR", price: 45000, tank: 60, use: 0.1 },
+  { code: "XFR", name: "XF GTR", price: 48000, tank: 70, use: 0.11 },
+  { code: "FBM", name: "Formula BMW", price: 60000, tank: 42, use: 0.1 },
+  { code: "FOX", name: "Formula XR", price: 70000, tank: 38, use: 0.12 },
+  { code: "FXR", name: "FXO GTR", price: 80000, tank: 100, use: 0.16 },
+  { code: "XRR", name: "XR GTR", price: 85000, tank: 100, use: 0.17 },
+  { code: "FZR", name: "FZ50 GTR", price: 90000, tank: 100, use: 0.18 },
+  { code: "FO8", name: "Formula V8", price: 120000, tank: 125, use: 0.2 },
+  { code: "BF1", name: "BMW Sauber", price: 200000, tank: 95, use: 0.25 },
+];
+const CAR_BY_CODE = {};
+for (const c of CARS) CAR_BY_CODE[c.code] = c;
+
+// ---- Settings: places per track, keyed by the track name's first two letters. Places in metres
+// (x, y as /i where tells them); r is a radius in metres. Services: 'fuel', 'repair' or both. More
+// cameras can be added in the game with /i addcam (kept in the database).
+const TRACKS = {
+  SO: {
+    name: "South City",
+    limit: 80,
+    cameras: [
+      { name: "Town hall", x: 200, y: 0, r: 30, limit: 60 },
+      { name: "Harbour road", x: -300, y: 400, r: 30, limit: 80 },
+    ],
+    services: [
+      { name: "City fuel", kind: "fuel", x: 0, y: 300, r: 25 },
+      { name: "Bodyshop", kind: "repair", x: 100, y: 300, r: 25 },
+    ],
+    stops: [
+      { name: "Harbour", x: -400, y: 200 },
+      { name: "Station", x: 400, y: -200 },
+      { name: "Mall", x: 0, y: -400 },
+      { name: "Docks", x: -400, y: -300 },
+    ],
+  },
+  BL: {
+    name: "Blackwood",
+    limit: 90,
+    cameras: [{ name: "Pit straight", x: -50, y: -400, r: 30, limit: 90 }],
+    services: [{ name: "Pit garage", kind: "fuel repair", x: -60, y: -440, r: 30 }],
+    stops: [
+      { name: "Paddock", x: -80, y: -460 },
+      { name: "Hairpin", x: 300, y: 200 },
+      { name: "Bridge", x: -250, y: 150 },
+    ],
+  },
+  FE: {
+    name: "Fern Bay",
+    limit: 90,
+    cameras: [{ name: "Bay road", x: 0, y: 0, r: 30, limit: 90 }],
+    services: [{ name: "Bay garage", kind: "fuel repair", x: 100, y: -200, r: 30 }],
+    stops: [
+      { name: "Marina", x: 300, y: 300 },
+      { name: "Lighthouse", x: -350, y: 250 },
+      { name: "Quarry", x: -200, y: -350 },
+    ],
+  },
+  KY: {
+    name: "Kyoto Ring",
+    limit: 100,
+    cameras: [{ name: "Oval bend", x: 0, y: 500, r: 35, limit: 100 }],
+    services: [{ name: "Ring garage", kind: "fuel repair", x: 50, y: -50, r: 30 }],
+    stops: [
+      { name: "Gate", x: 0, y: 0 },
+      { name: "Tunnel", x: 600, y: 300 },
+      { name: "Lake", x: -500, y: -200 },
+    ],
+  },
+  WE: {
+    name: "Westhill",
+    limit: 100,
+    cameras: [{ name: "Valley", x: 0, y: 0, r: 30, limit: 100 }],
+    services: [{ name: "Hill garage", kind: "fuel repair", x: -100, y: 200, r: 30 }],
+    stops: [
+      { name: "Village", x: 300, y: 100 },
+      { name: "Summit", x: -400, y: 400 },
+      { name: "Farm", x: 200, y: -500 },
+    ],
+  },
+  AS: {
+    name: "Aston",
+    limit: 110,
+    cameras: [{ name: "Long straight", x: 0, y: 0, r: 35, limit: 110 }],
+    services: [{ name: "Aston garage", kind: "fuel repair", x: 200, y: 100, r: 30 }],
+    stops: [
+      { name: "Village", x: -600, y: 400 },
+      { name: "Woods", x: 800, y: -300 },
+      { name: "Club", x: 100, y: 700 },
+    ],
+  },
+};
+
+// ---- State
+const sessions = {}; // by ucid: { shopPage, offerSeed, offers }
+const cars = {}; // by plid: the car and its driver's account name (key)
+const accounts = {}; // by account name: { name, cash, owned: Set of car codes }, from the database
+const roles = new Set(); // 'name:role' (role 'admin' or 'cop'), from the database
+const wanted = {}; // by account name: { level, until (Date.now() ms) }
+const onDuty = new Set(); // account names of cops on duty
+const jobs = {}; // by account name: the delivery job taken
+const lastTime = {}; // by event key: the last time it happened (repeated())
+let place = null; // the track now: TRACKS' entry with its key, full name and cameras
+let ticks = 0;
+let menusDirty = false; // money or data changed: refresh the menus shown at the next tick
+let txDepth = 0;
+
+// ---- Database
+const SQL = {
+  setup: `
+    CREATE TABLE IF NOT EXISTS accounts (
+      name TEXT PRIMARY KEY, cash INTEGER NOT NULL,
+      metres INTEGER NOT NULL DEFAULT 0, earned INTEGER NOT NULL DEFAULT 0,
+      fines INTEGER NOT NULL DEFAULT 0, fined INTEGER NOT NULL DEFAULT 0,
+      crashes INTEGER NOT NULL DEFAULT 0, jobs INTEGER NOT NULL DEFAULT 0,
+      arrests INTEGER NOT NULL DEFAULT 0, arrested INTEGER NOT NULL DEFAULT 0,
+      created TEXT NOT NULL DEFAULT (datetime('now', 'localtime')),
+      seen TEXT NOT NULL DEFAULT (datetime('now', 'localtime')));
+    CREATE INDEX IF NOT EXISTS accounts_cash ON accounts (cash DESC);
+    CREATE TABLE IF NOT EXISTS owned (
+      name TEXT NOT NULL, car TEXT NOT NULL, fuel REAL NOT NULL, damage REAL NOT NULL DEFAULT 0,
+      bought TEXT NOT NULL DEFAULT (datetime('now', 'localtime')), PRIMARY KEY (name, car));
+    CREATE TABLE IF NOT EXISTS transactions (
+      id INTEGER PRIMARY KEY, name TEXT NOT NULL, amount INTEGER NOT NULL, balance INTEGER NOT NULL,
+      kind TEXT NOT NULL, other TEXT, note TEXT,
+      time TEXT NOT NULL DEFAULT (datetime('now', 'localtime')));
+    CREATE INDEX IF NOT EXISTS transactions_name ON transactions (name, id);
+    CREATE TABLE IF NOT EXISTS fines (
+      id INTEGER PRIMARY KEY, name TEXT NOT NULL, kind TEXT NOT NULL, amount INTEGER NOT NULL,
+      track TEXT, detail TEXT, time TEXT NOT NULL DEFAULT (datetime('now', 'localtime')));
+    CREATE INDEX IF NOT EXISTS fines_name ON fines (name, id);
+    CREATE TABLE IF NOT EXISTS deliveries (
+      id INTEGER PRIMARY KEY, name TEXT NOT NULL, track TEXT NOT NULL, origin TEXT NOT NULL,
+      destination TEXT NOT NULL, metres INTEGER NOT NULL, pay INTEGER NOT NULL, seconds INTEGER NOT NULL,
+      time TEXT NOT NULL DEFAULT (datetime('now', 'localtime')));
+    CREATE TABLE IF NOT EXISTS roles (name TEXT NOT NULL, role TEXT NOT NULL, PRIMARY KEY (name, role));
+    CREATE TABLE IF NOT EXISTS cameras (
+      id INTEGER PRIMARY KEY, track TEXT NOT NULL, name TEXT NOT NULL, x REAL NOT NULL, y REAL NOT NULL,
+      radius REAL NOT NULL, speed_limit INTEGER NOT NULL);`,
+  account: "SELECT name, cash FROM accounts WHERE name = ?",
+  findAccount: "SELECT name FROM accounts WHERE name = ? COLLATE NOCASE",
+  newAccount: "INSERT INTO accounts (name, cash) VALUES (?, ?)",
+  cash: "SELECT cash FROM accounts WHERE name = ?",
+  addCash: "UPDATE accounts SET cash = cash + ?, seen = datetime('now', 'localtime') WHERE name = ? RETURNING cash",
+  addTransaction: "INSERT INTO transactions (name, amount, balance, kind, other, note) VALUES (?, ?, ?, ?, ?, ?)",
+  history:
+    "SELECT substr(time, 6, 11) AS time, kind, other, amount FROM transactions WHERE name = ? ORDER BY id DESC LIMIT ?",
+  owned: "SELECT car FROM owned WHERE name = ?",
+  carState: "SELECT fuel, damage FROM owned WHERE name = ? AND car = ?",
+  addOwned: "INSERT INTO owned (name, car, fuel) VALUES (?, ?, ?)",
+  removeOwned: "DELETE FROM owned WHERE name = ? AND car = ?",
+  saveCar: "UPDATE owned SET fuel = ?, damage = ? WHERE name = ? AND car = ?",
+  addDistance: "UPDATE accounts SET metres = metres + ?, earned = earned + ? WHERE name = ?",
+  addFine: "INSERT INTO fines (name, kind, amount, track, detail) VALUES (?, ?, ?, ?, ?)",
+  countFine: "UPDATE accounts SET fines = fines + 1, fined = fined + ? WHERE name = ?",
+  countCrash: "UPDATE accounts SET crashes = crashes + 1 WHERE name = ?",
+  countArrest: "UPDATE accounts SET arrests = arrests + 1 WHERE name = ?",
+  countArrested: "UPDATE accounts SET arrested = arrested + 1 WHERE name = ?",
+  addDelivery:
+    "INSERT INTO deliveries (name, track, origin, destination, metres, pay, seconds) VALUES (?, ?, ?, ?, ?, ?, ?)",
+  countJob: "UPDATE accounts SET jobs = jobs + 1 WHERE name = ?",
+  roles: "SELECT name, role FROM roles",
+  addRole: "INSERT OR IGNORE INTO roles (name, role) VALUES (?, ?)",
+  removeRole: "DELETE FROM roles WHERE name = ? AND role = ?",
+  cameras: "SELECT id, name, x, y, radius, speed_limit FROM cameras WHERE track = ? ORDER BY id",
+  addCamera: "INSERT INTO cameras (track, name, x, y, radius, speed_limit) VALUES (?, ?, ?, ?, ?, ?) RETURNING id",
+  removeCamera: "DELETE FROM cameras WHERE id = ? AND track = ?",
+  stats: `SELECT a.*, (SELECT COUNT(*) FROM owned o WHERE o.name = a.name) AS cars,
+            (SELECT COALESCE(SUM(pay), 0) FROM deliveries d WHERE d.name = a.name) AS jobPay
+          FROM accounts a WHERE a.name = ?`,
+  top: "SELECT name, cash, metres FROM accounts ORDER BY cash DESC, name LIMIT ?",
+};
+
+// Runs fn in one database transaction (all or nothing); nested calls join the outer one. On an
+// error the cached balances are read again, as the rolled back changes had updated them.
+function inTransaction(fn) {
+  if (txDepth > 0) return fn();
+  txDepth++;
+  dbExec("BEGIN");
+  try {
+    const result = fn();
+    dbExec("COMMIT");
+    return result;
+  } catch (e) {
+    try {
+      dbExec("ROLLBACK");
+    } catch (e2) {}
+    for (const n in accounts) accounts[n].cash = dbQuery(SQL.cash, n)[0].cash;
+    throw e;
+  } finally {
+    txDepth--;
+  }
+}
+
+// ---- Helpers
+function money(n) {
+  n = Math.round(n);
+  return (n < 0 ? "-$" : "$") + String(Math.abs(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+}
+function km(metres) {
+  return (metres / 1000).toFixed(1) + " km";
+}
+function dist(a, b) {
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
+function near(car, p, r) {
+  return car.x !== null && dist(car, p) <= r;
+}
+function repeated(key, ms = REPEAT_TIME) {
+  const now = Date.now(),
+    again = lastTime[key] !== undefined && now - lastTime[key] < ms;
+  lastTime[key] = now;
+  return again;
+}
+function setRow(ucid, prefix, r, columns) {
+  for (const c in columns) setValue(ucid, prefix + r + c, columns[c]);
+}
+function carInfo(code) {
+  return CAR_BY_CODE[code] || null;
+}
+let ownUser = loadData("user"); // this computer's LFS user name when it was last online
+
+// A connection's LFS user name. In single player LFS gives none, only the player name: then the one kept from the last
+// time online, so that a driver is the same in both; '' for none, and until LFS has sent the names
+function userOf(ucid) {
+  const user = userName(ucid);
+  if (ucid !== 0) return user;
+  if (user && user !== ownUser) {
+    ownUser = user;
+    saveData("user", user);
+  }
+  return playerName(0) ? ownUser : "";
+}
+// A connection's account name: its LFS user name, else its player name; '' until the names are known
+function keyOf(ucid) {
+  return userOf(ucid) || playerName(ucid);
+}
+function localName() {
+  return keyOf(0);
+}
+
+// A message to a driver: on this computer's screen for its own user, in the log for everyone
+function tell(name, text) {
+  log(name + ": " + text);
+  if (name && name === localName()) sendMessage(0, text);
+}
+// News for this computer's screen (police, transfers between others)
+function announce(text) {
+  log(text);
+  sendMessage(255, text);
+}
+
+// ---- Accounts and money
+// The account of name, made with the starting cash and the starter cars at its first use
+function account(name) {
+  if (accounts[name]) return accounts[name];
+  let row = dbQuery(SQL.account, name)[0];
+  if (!row) {
+    inTransaction(() => {
+      dbExec(SQL.newAccount, name, START_CASH);
+      dbExec(SQL.addTransaction, name, START_CASH, START_CASH, "start", null, "new account");
+      for (const code of STARTER_CARS) dbExec(SQL.addOwned, name, code, carInfo(code).tank);
+    });
+    log("New account: " + name);
+    row = dbQuery(SQL.account, name)[0];
+  }
+  const a = {
+    name: row.name,
+    cash: row.cash,
+    owned: new Set(dbQuery(SQL.owned, name).map((r) => r.car)),
+  };
+  accounts[name] = a;
+  return a;
+}
+// An existing account by name, any case; null for none
+function findAccount(name) {
+  const row = dbQuery(SQL.findAccount, name)[0];
+  return row ? account(row.name) : null;
+}
+// Adds amount (negative: takes) to name's cash, with a row in the history; gives the new balance
+function addMoney(name, amount, kind, other, note) {
+  const balance = dbQuery(SQL.addCash, amount, name)[0].cash;
+  dbExec(SQL.addTransaction, name, amount, balance, kind, other || null, note || null);
+  account(name).cash = balance;
+  menusDirty = true;
+  return balance;
+}
+// A fine: taken from the cash (debt allowed), kept in the fines table and the account's counts
+function fine(name, kind, amount, detail) {
+  inTransaction(() => {
+    addMoney(name, -amount, "fine", null, kind);
+    dbExec(SQL.addFine, name, kind, amount, place ? place.full : trackName(), detail);
+    dbExec(SQL.countFine, amount, name);
+  });
+}
+// Money from one account to another
+function transfer(from, toName, amount) {
+  if (!toName) return RED + "Name who gets the money";
+  const to = findAccount(toName);
+  if (!to) return RED + "No account " + toName;
+  if (to.name === from) return RED + "You cannot pay yourself";
+  if (!Number.isInteger(amount) || amount < 1 || amount > MAX_TRANSFER)
+    return RED + "Amount: $1 to " + money(MAX_TRANSFER);
+  if (account(from).cash < amount) return RED + "Not enough money";
+  inTransaction(() => {
+    addMoney(from, -amount, "transfer", to.name, "sent");
+    addMoney(to.name, amount, "transfer", from, "received");
+  });
+  tell(to.name, `${GREEN}${from}${WHITE} paid you ${money(amount)}`);
+  return `${GREEN}Paid ${money(amount)} to ${to.name}`;
+}
+
+// ---- Roles
+function hasRole(name, role) {
+  return roles.has(name + ":" + role);
+}
+function setRole(name, role, on) {
+  dbExec(on ? SQL.addRole : SQL.removeRole, name, role);
+  if (on) roles.add(name + ":" + role);
+  else {
+    roles.delete(name + ":" + role);
+    if (role === "cop") onDuty.delete(name);
+  }
+}
+// Admins: ADMINS and the roles table; with none at all, the first to ask becomes one
+function isAdmin(name) {
+  if (!name) return false;
+  if (ADMINS.includes(name) || hasRole(name, "admin")) return true;
+  if (ADMINS.length || [...roles].some((r) => r.endsWith(":admin"))) return false;
+  setRole(name, "admin", true);
+  log("First admin: " + name);
+  return true;
+}
+
+// ---- Cars
+function newCar(plid, ucid, name, code) {
+  const car = {
+    plid,
+    ucid,
+    name,
+    code,
+    key: null,
+    ai: false,
+    unowned: false,
+    info: carInfo(code),
+    x: null,
+    y: null,
+    kmh: 0,
+    dist: 0,
+    fuel: 0,
+    damage: 0,
+    dirty: false,
+    servedAt: null,
+    pursuit: null,
+  };
+  cars[plid] = car;
+  return car;
+}
+// A car the script did not see join, from what the race functions know
+function carFromRace(plid) {
+  const name = driverName(plid);
+  return name ? newCar(plid, driverUCID(plid), name, carModel(plid)) : null;
+}
+// Gives the car its account once the driver's names are known: this computer's driver by LFS user
+// name (keyOf), others by player name; AI drivers of this computer have none. A car not owned is sent to
+// spectate (on a host). True when the car has its account.
+function ready(car) {
+  if (car.key) return true;
+  if (car.ai) return false;
+  if (car.ucid >= 0) {
+    const player = playerName(car.ucid);
+    if (!player) return false;
+    if (player !== car.name) {
+      car.ai = true;
+      return false;
+    }
+    car.key = keyOf(car.ucid);
+  } else {
+    car.key = car.name;
+  }
+  const a = account(car.key);
+  if (!car.info || !a.owned.has(car.code)) {
+    car.unowned = true;
+    const why = car.info
+      ? `You do not own the ${car.info.name}: buy it in /i shop`
+      : `The ${car.code} is not sold here`;
+    if (car.ucid >= 0) sendCommand("/spec " + car.key);
+    tell(car.key, RED + why);
+    return true;
+  }
+  const s = dbQuery(SQL.carState, car.key, car.code)[0];
+  car.fuel = s.fuel;
+  car.damage = s.damage;
+  return true;
+}
+// The car when it has an account and is owned, else null
+function ownCar(plid) {
+  const car = cars[plid];
+  return car && ready(car) && !car.unowned ? car : null;
+}
+function localCar() {
+  for (const plid in cars) {
+    const c = cars[plid];
+    if (c.ucid === 0 && c.key && !c.ai) return c;
+  }
+  return null;
+}
+function carOf(name) {
+  for (const plid in cars) {
+    const c = cars[plid];
+    if (c.key === name && !c.unowned) return c;
+  }
+  return null;
+}
+// Writes the car's fuel and damage when they changed
+function flushCar(car) {
+  if (!car.dirty || !car.key || car.unowned) return;
+  dbExec(SQL.saveCar, Math.round(car.fuel * 100) / 100, Math.round(car.damage * 10) / 10, car.key, car.code);
+  car.dirty = false;
+}
+function flushAll() {
+  for (const plid in cars) flushCar(cars[plid]);
+}
+
+// ---- Driving: distance, money and fuel
+function drive(car, metres) {
+  car.dist += metres;
+  car.fuel = Math.max(0, car.fuel - (metres / 1000) * car.info.use);
+  car.dirty = true;
+  if (car.dist >= 1000) {
+    const whole = Math.floor(car.dist / 1000),
+      pay = whole * CASH_PER_KM;
+    car.dist -= whole * 1000;
+    inTransaction(() => {
+      addMoney(car.key, pay, "drive", null, whole + " km");
+      dbExec(SQL.addDistance, whole * 1000, pay, car.key);
+      flushCar(car);
+    });
+  }
+  if (car.fuel <= 0) tow(car, "out of fuel");
+}
+// Towed to the pits: the fee, a wreck repaired at the repair price, an empty tank given TOW_FUEL
+function tow(car, why) {
+  let cost = TOW_FEE;
+  if (car.damage >= 100) {
+    cost += Math.ceil(car.damage * REPAIR_PRICE);
+    car.damage = 0;
+  }
+  if (car.fuel <= 0) car.fuel = Math.min(TOW_FUEL, car.info.tank);
+  car.dirty = true;
+  inTransaction(() => {
+    addMoney(car.key, -cost, "tow", null, why);
+    flushCar(car);
+  });
+  if (car.ucid >= 0) sendCommand("/pitlane " + car.key);
+  tell(car.key, `${YELLOW}Towed${PLAIN} (${why}): ${money(cost)}`);
+}
+function addDamage(car, pct) {
+  car.damage = Math.min(100, car.damage + pct);
+  car.dirty = true;
+  if (car.damage >= 100) tow(car, "wrecked");
+}
+
+// ---- Places: the track's cameras, services and stops
+function checkPlace() {
+  const full = trackName();
+  if (!full || (place && place.full === full)) return;
+  loadPlace(full);
+}
+function loadPlace(full) {
+  const key = full.slice(0, 2).toUpperCase();
+  const base = TRACKS[key] || {
+    name: full,
+    limit: DEFAULT_LIMIT,
+    cameras: [],
+    services: [],
+    stops: [],
+  };
+  place = Object.assign({}, base, { key, full });
+  place.cameras = base.cameras
+    .map((c, i) => ({
+      id: "s" + (i + 1),
+      name: c.name,
+      x: c.x,
+      y: c.y,
+      radius: c.r,
+      limit: c.limit,
+    }))
+    .concat(
+      dbQuery(SQL.cameras, key).map((c) => ({
+        id: String(c.id),
+        name: c.name,
+        x: c.x,
+        y: c.y,
+        radius: c.radius,
+        limit: c.speed_limit,
+        added: true,
+      })),
+    );
+  place.services = base.services.map((s) => ({
+    name: s.name,
+    kind: s.kind,
+    x: s.x,
+    y: s.y,
+    radius: s.r,
+  }));
+  log(
+    `Track ${full}: ${place.name}, ${place.cameras.length} cameras, ${place.services.length} stations, ${place.stops.length} stops`,
+  );
+}
+
+// ---- Speed cameras
+function checkCameras(car) {
+  if (onDuty.has(car.key)) return;
+  for (const cam of place.cameras) {
+    if (!near(car, cam, cam.radius) || car.kmh <= cam.limit + CAMERA_TOLERANCE) continue;
+    if (repeated("cam" + car.plid + "/" + cam.id, CAMERA_PAUSE * 1000)) continue;
+    const kmh = Math.round(car.kmh),
+      amount = CAMERA_FINE + (kmh - cam.limit) * CAMERA_FINE_PER_KMH;
+    fine(car.key, "speeding", amount, `${cam.name}: ${kmh} km/h in ${cam.limit}`);
+    tell(car.key, `${RED}Speed camera${PLAIN} ${cam.name}: ${kmh} km/h in ${cam.limit}, fined ${money(amount)}`);
+    raiseWanted(car.key, "speeding");
+  }
+}
+
+// ---- Crashes and fines
+function onContact(plid1, plid2, closingSpeed, approach1, approach2) {
+  if (closingSpeed < CRASH_MIN_SPEED) return;
+  if (repeated("con" + Math.min(plid1, plid2) + "/" + Math.max(plid1, plid2))) return;
+  const c1 = ownCar(plid1),
+    c2 = ownCar(plid2);
+  const s1 = Math.max(approach1, 0),
+    s2 = Math.max(approach2, 0),
+    sum = s1 + s2;
+  // The car that closed most of the gap pays it all; else both pay half
+  let blamed;
+  if (sum > 0 && s1 / sum >= BLAME_SHARE) blamed = [[c1, c2, 1]];
+  else if (sum > 0 && s2 / sum >= BLAME_SHARE) blamed = [[c2, c1, 1]];
+  else
+    blamed = [
+      [c1, c2, 0.5],
+      [c2, c1, 0.5],
+    ];
+  const amount = CRASH_FINE + closingSpeed * CRASH_FINE_PER_MS;
+  for (const [car, other, share] of blamed) {
+    if (!car) continue;
+    const due = Math.round(amount * share),
+      victim = other ? other.key : driverName(car.plid === plid1 ? plid2 : plid1);
+    inTransaction(() => {
+      fine(car.key, "crash", due, `hit ${victim} at ${closingSpeed.toFixed(0)} m/s`);
+      dbExec(SQL.countCrash, car.key);
+    });
+    tell(car.key, `${RED}Crash${PLAIN} with ${victim}${WHITE}: fined ${money(due)}`);
+    if (other && onDuty.has(other.key)) raiseWanted(car.key, "hit a police car");
+  }
+  for (const car of [c1, c2]) if (car) addDamage(car, closingSpeed * DAMAGE_PER_MS);
+}
+function onObjectHit(plid, closingSpeed, x, y) {
+  const car = ownCar(plid);
+  if (!car || closingSpeed < CRASH_MIN_SPEED || repeated("obj" + plid)) return;
+  fine(car.key, "object", OBJECT_FINE, `object at ${Math.round(x)}, ${Math.round(y)}`);
+  tell(car.key, `${RED}Object hit${PLAIN}: fined ${money(OBJECT_FINE)}`);
+  addDamage(car, (closingSpeed * DAMAGE_PER_MS) / 2);
+}
+function onHotlapViolation(plid, kind, speed, x, y) {
+  const car = ownCar(plid);
+  if (!car || repeated("hlv" + plid + kind)) return;
+  if (kind === "wall") {
+    fine(car.key, "wall", WALL_FINE, `wall at ${Math.round(speed)} m/s`);
+    tell(car.key, `${RED}Wall hit${PLAIN}: fined ${money(WALL_FINE)}`);
+    addDamage(car, (speed * DAMAGE_PER_MS) / 2);
+  } else if (kind === "speeding") {
+    fine(car.key, "pit speeding", PIT_SPEEDING_FINE, "pit lane");
+    tell(car.key, `${RED}Pit lane speeding${PLAIN}: fined ${money(PIT_SPEEDING_FINE)}`);
+  }
+}
+function onCarReset(plid) {
+  const car = ownCar(plid);
+  if (!car) return;
+  car.damage = 0;
+  car.dirty = true;
+  inTransaction(() => {
+    addMoney(car.key, -RESET_FEE, "reset", null, "car reset");
+    flushCar(car);
+  });
+  tell(car.key, `${YELLOW}Car reset${PLAIN}: ${money(RESET_FEE)}`);
+}
+
+// ---- Fuel and repairs: stations on the track and the pit stop
+function checkServices(car) {
+  const s = place.services.find((st) => near(car, st, st.radius));
+  if (!s) {
+    car.servedAt = null;
+    return;
+  }
+  if (car.servedAt === s.name || car.kmh >= SERVICE_KMH) return;
+  car.servedAt = s.name;
+  serve(car, s.kind, s.name);
+}
+// Fills the tank and repairs as far as the cash goes (kinds: 'fuel', 'repair' or both)
+function serve(car, kinds, where) {
+  let budget = Math.max(0, account(car.key).cash),
+    cost = 0;
+  const done = [];
+  if (kinds.includes("fuel")) {
+    const litres = Math.min(car.info.tank - car.fuel, Math.floor((budget / FUEL_PRICE) * 10) / 10);
+    if (litres >= 0.1) {
+      const c = Math.ceil(litres * FUEL_PRICE);
+      car.fuel += litres;
+      cost += c;
+      budget -= c;
+      done.push(litres.toFixed(1) + " l");
+    }
+  }
+  if (kinds.includes("repair")) {
+    const pct = Math.min(car.damage, Math.floor((budget / REPAIR_PRICE) * 10) / 10);
+    if (pct >= 0.1) {
+      const c = Math.ceil(pct * REPAIR_PRICE);
+      car.damage -= pct;
+      cost += c;
+      done.push(pct.toFixed(1) + "% repaired");
+    }
+  }
+  if (!done.length) {
+    tell(car.key, `${where}: ` + (budget <= 0 ? RED + "no money" : "nothing to do"));
+    return;
+  }
+  car.dirty = true;
+  inTransaction(() => {
+    addMoney(car.key, -cost, "service", null, where + ": " + done.join(", "));
+    flushCar(car);
+  });
+  tell(car.key, `${GREEN}${where}${PLAIN}: ${done.join(", ")} for ${money(cost)}`);
+}
+function onPit(plid, lapsDone, stops) {
+  const car = ownCar(plid);
+  if (car) serve(car, "fuel repair", "Pit stop");
+}
+
+// ---- Police and pursuits
+function raiseWanted(name, why) {
+  const w = wanted[name] || { level: 0, until: 0 };
+  w.level = Math.min(MAX_WANTED, w.level + 1);
+  w.until = Date.now() + WANTED_TIME * 1000;
+  wanted[name] = w;
+  tell(name, `${RED}Wanted${PLAIN} level ${w.level} (${why})`);
+}
+function policeTick() {
+  const now = Date.now();
+  for (const name in wanted) {
+    if (wanted[name].until < now) {
+      delete wanted[name];
+      tell(name, GREEN + "No longer wanted");
+    }
+  }
+  const cops = Object.values(cars).filter((c) => c.key && !c.unowned && onDuty.has(c.key) && c.x !== null);
+  for (const plid in cars) {
+    const car = cars[plid];
+    if (!car.key || car.unowned || car.x === null || !wanted[car.key]) {
+      car.pursuit = null;
+      continue;
+    }
+    if (!car.pursuit) {
+      let best = null;
+      for (const cop of cops)
+        if (cop !== car && dist(cop, car) <= CHASE_RADIUS && (!best || dist(cop, car) < dist(best, car))) best = cop;
+      if (best) {
+        car.pursuit = { cop: best.plid, close: 0, far: 0 };
+        announce(`${BLUE}Police pursuit${PLAIN}: ${best.key}${WHITE} chases ${car.key}${WHITE}`);
+      }
+      continue;
+    }
+    const cop = cars[car.pursuit.cop];
+    if (!cop || !onDuty.has(cop.key)) {
+      car.pursuit = null;
+      continue;
+    }
+    const d = dist(car, cop);
+    car.pursuit.close = d <= ARREST_RADIUS && car.kmh <= ARREST_KMH ? car.pursuit.close + 1 : 0;
+    car.pursuit.far = d > ESCAPE_RADIUS ? car.pursuit.far + 1 : 0;
+    if (car.pursuit.close >= ARREST_TIME) arrest(car, cop);
+    else if (car.pursuit.far >= ESCAPE_TIME) {
+      car.pursuit = null;
+      announce(`${YELLOW}Escaped${PLAIN}: ${car.key}${WHITE} got away from ${cop.key}${WHITE}`);
+    }
+  }
+}
+function arrest(car, cop) {
+  const level = wanted[car.key].level,
+    bounty = BOUNTY_PER_LEVEL * level,
+    reward = Math.round(bounty * COP_SHARE);
+  inTransaction(() => {
+    fine(car.key, "arrest", bounty, `arrested by ${cop.key} at wanted level ${level}`);
+    dbExec(SQL.countArrested, car.key);
+    addMoney(cop.key, reward, "reward", car.key, "arrest");
+    dbExec(SQL.countArrest, cop.key);
+  });
+  delete wanted[car.key];
+  car.pursuit = null;
+  if (car.ucid >= 0) sendCommand("/pitlane " + car.key);
+  announce(`${BLUE}Arrested${PLAIN}: ${car.key}${WHITE} by ${cop.key}${WHITE}, fined ${money(bounty)}`);
+  tell(cop.key, `${GREEN}Arrest reward${PLAIN}: ${money(reward)}`);
+}
+
+// ---- Delivery jobs
+// Offers from the track's stops, the same for the same seed
+function makeOffers(seed) {
+  const stops = place ? place.stops : [],
+    n = stops.length,
+    offers = [];
+  if (n < 2) return offers;
+  for (let k = 0; k < JOB_OFFERS; k++) {
+    const i = (seed * JOB_OFFERS + k) % n,
+      j = (i + 1 + ((seed + k) % (n - 1))) % n;
+    const metres = Math.round(dist(stops[i], stops[j]));
+    offers.push({
+      from: stops[i],
+      to: stops[j],
+      metres,
+      pay: Math.round(JOB_BASE + metres * JOB_PER_M),
+    });
+  }
+  return offers;
+}
+function takeJob(name, offer) {
+  const car = carOf(name);
+  if (!car) return RED + "Drive a car you own first";
+  if (jobs[name]) return RED + "Finish or cancel your job first";
+  jobs[name] = Object.assign({ track: place.key, stage: "pickup", taken: Date.now(), started: 0 }, offer);
+  tell(name, `${CYAN}Job${PLAIN}: pick up at ${offer.from.name}, deliver to ${offer.to.name} for ${money(offer.pay)}`);
+  return GREEN + "Job taken: go to " + offer.from.name;
+}
+function cancelJob(name, why) {
+  if (!jobs[name]) return RED + "You have no job";
+  delete jobs[name];
+  tell(name, `${YELLOW}Job ${why}`);
+  return YELLOW + "Job " + why;
+}
+function checkJob(car) {
+  const job = jobs[car.key];
+  if (!job || job.track !== place.key) return;
+  const target = job.stage === "pickup" ? job.from : job.to;
+  if (car.kmh > JOB_KMH || !near(car, target, JOB_RADIUS)) return;
+  if (job.stage === "pickup") {
+    job.stage = "deliver";
+    job.started = Date.now();
+    tell(car.key, `${CYAN}Loaded${PLAIN} at ${job.from.name}: deliver to ${job.to.name} (${job.metres} m)`);
+    return;
+  }
+  const seconds = Math.max(1, Math.round((Date.now() - job.started) / 1000));
+  const bonus = (job.metres / seconds) * 3.6 >= JOB_FAST_KMH ? Math.round(job.pay * JOB_BONUS) : 0,
+    pay = job.pay + bonus;
+  inTransaction(() => {
+    addMoney(car.key, pay, "job", null, `${job.from.name} > ${job.to.name}`);
+    dbExec(SQL.addDelivery, car.key, place.full, job.from.name, job.to.name, job.metres, pay, seconds);
+    dbExec(SQL.countJob, car.key);
+  });
+  delete jobs[car.key];
+  tell(
+    car.key,
+    `${GREEN}Delivered${PLAIN} to ${job.to.name}: ${money(pay)}` + (bonus ? ` (fast: +${money(bonus)})` : ""),
+  );
+}
+function jobsTick() {
+  const now = Date.now();
+  for (const name in jobs) {
+    if (place && jobs[name].track !== place.key) cancelJob(name, "cancelled: the track changed");
+    else if (now - jobs[name].taken > JOB_TIME * 1000) cancelJob(name, "failed: out of time");
+  }
+}
+
+// ---- Car shop
+function buyCar(name, code) {
+  const c = carInfo(code),
+    a = account(name);
+  if (!c) return RED + "No car " + code;
+  if (a.owned.has(c.code)) return "You own the " + c.name;
+  if (a.cash < c.price) return RED + `The ${c.name} costs ${money(c.price)}`;
+  inTransaction(() => {
+    addMoney(name, -c.price, "buy", null, c.code);
+    dbExec(SQL.addOwned, name, c.code, c.tank);
+  });
+  a.owned.add(c.code);
+  tell(name, `${GREEN}Bought${PLAIN} the ${c.name} for ${money(c.price)}`);
+  return GREEN + "Bought the " + c.name;
+}
+function sellCar(name, code) {
+  const c = carInfo(code),
+    a = account(name);
+  if (!c || !a.owned.has(c.code)) return RED + "You do not own " + code;
+  if (STARTER_CARS.includes(c.code)) return RED + "Starter cars cannot be sold";
+  const driving = carOf(name);
+  if (driving && driving.code === c.code) return RED + "You are driving it";
+  const price = Math.round(c.price * SELL_SHARE);
+  inTransaction(() => {
+    dbExec(SQL.removeOwned, name, c.code);
+    addMoney(name, price, "sell", null, c.code);
+  });
+  a.owned.delete(c.code);
+  tell(name, `${YELLOW}Sold${PLAIN} the ${c.name} for ${money(price)}`);
+  return YELLOW + "Sold the " + c.name;
+}
+
+// ---- HUD
+function hudInfo(me, car) {
+  const w = wanted[me],
+    job = jobs[me];
+  if (car && car.pursuit) return `${RED}POLICE PURSUIT${PLAIN}: stop for the police`;
+  if (w) return `${RED}WANTED${PLAIN} level ${w.level}, ${Math.ceil((w.until - Date.now()) / 1000)} s`;
+  if (car && car.unowned) return `${RED}Car not owned${PLAIN}: /i shop`;
+  if (job) {
+    const target = job.stage === "pickup" ? job.from : job.to;
+    const d = car && car.x !== null ? ` (${Math.round(dist(car, target))} m)` : "";
+    return `${CYAN}Job${PLAIN}: ${job.stage === "pickup" ? "pick up at" : "deliver to"} ${target.name}${d}`;
+  }
+  if (onDuty.has(me)) return `${BLUE}On duty${PLAIN}: police`;
+  return `${place ? place.name : "Cruise"} | /i menu, /i help`;
+}
+function refreshHud() {
+  if (!sessions[0]) return;
+  const me = localName(),
+    car = localCar(),
+    owned = car && !car.unowned;
+  const limit = place ? place.limit : DEFAULT_LIMIT;
+  setValue(0, "hudCash", me ? money(account(me).cash) : "");
+  setValue(0, "hudCar", car ? car.code : "no car");
+  setValue(0, "hudSpeed", car ? (car.kmh > limit ? RED : "") + Math.round(car.kmh) + " km/h" : "");
+  setValue(0, "hudFuel", owned ? (car.fuel < car.info.tank * 0.1 ? RED : "") + car.fuel.toFixed(1) + " l" : "");
+  setValue(0, "hudDamage", owned ? (car.damage >= 50 ? RED : "") + Math.round(car.damage) + "% dmg" : "");
+  setValue(0, "hudInfo", me ? hudInfo(me, car) : "Cruise");
+}
+
+// ---- Menus: each filled when it opens and again while shown after a change
+const MENUS = {
+  Main: { fill: fillMain },
+  Shop: { fill: fillShop, status: "shopStatus" },
+  Garage: { fill: fillGarage, status: "garStatus" },
+  Jobs: { fill: fillJobs, status: "jobStatus" },
+  Bank: { fill: fillBank, status: "bankStatus" },
+  Stats: { fill: fillStats },
+  Top: { fill: fillTop },
+};
+function openMenu(ucid, name) {
+  if (!localName()) {
+    sendMessage(ucid, "Your name is not known yet");
+    return;
+  }
+  if (MENUS[name].status) setValue(ucid, MENUS[name].status, "");
+  MENUS[name].fill(ucid);
+  show(ucid, name);
+}
+function refreshShowing(ucid) {
+  for (const name in MENUS) if (showing(ucid, name)) MENUS[name].fill(ucid);
+}
+function fillMain(ucid) {
+  const me = keyOf(ucid),
+    a = account(me),
+    car = localCar(),
+    row = dbQuery(SQL.stats, me)[0],
+    w = wanted[me];
+  setValue(ucid, "mainName", me);
+  setValue(ucid, "mainCash", money(a.cash));
+  setValue(
+    ucid,
+    "mainCar",
+    car
+      ? `${car.info ? car.info.name : car.code} (${car.code})` + (car.unowned ? RED + " not owned" : "")
+      : "not driving",
+  );
+  setValue(ucid, "mainKm", km(row.metres));
+  setValue(ucid, "mainOwned", String(a.owned.size));
+  const status = [];
+  if (isAdminQuiet(me)) status.push("admin");
+  if (hasRole(me, "cop")) status.push(onDuty.has(me) ? BLUE + "cop on duty" + PLAIN : "cop");
+  if (w) status.push(RED + "wanted " + w.level + PLAIN);
+  setValue(ucid, "mainStatus", status.join(", ") || "driver");
+}
+function isAdminQuiet(name) {
+  return ADMINS.includes(name) || hasRole(name, "admin");
+}
+function fillShop(ucid) {
+  const s = sessions[ucid],
+    a = account(keyOf(ucid)),
+    pages = Math.ceil(CARS.length / SHOP_ROWS);
+  s.shopPage = Math.min(Math.max(s.shopPage, 0), pages - 1);
+  setValue(ucid, "shopCash", money(a.cash));
+  setValue(ucid, "shopPage", `${s.shopPage + 1}/${pages}`);
+  for (let r = 1; r <= SHOP_ROWS; r++) {
+    const c = CARS[s.shopPage * SHOP_ROWS + r - 1];
+    if (!c) {
+      setRow(ucid, "s", r, { n: "", p: "", s: "", a: "" });
+      continue;
+    }
+    const starter = STARTER_CARS.includes(c.code),
+      owned = a.owned.has(c.code);
+    setRow(ucid, "s", r, {
+      n: `${c.name} (${c.code})`,
+      p: starter ? "free" : money(c.price),
+      s: starter ? GREEN + "Starter" : owned ? GREEN + "Owned" : "",
+      a: starter ? "" : owned ? "Sell" : "Buy",
+    });
+  }
+}
+function fillGarage(ucid) {
+  const me = keyOf(ucid),
+    a = account(me),
+    car = localCar(),
+    owned = car && !car.unowned;
+  setValue(ucid, "garCar", car ? (car.info ? car.info.name : car.code) : "not driving");
+  setValue(
+    ucid,
+    "garFuel",
+    owned ? `${car.fuel.toFixed(1)} of ${car.info.tank} l, ${(car.info.use * 100).toFixed(0)} l/100 km` : "",
+  );
+  setValue(ucid, "garDamage", owned ? Math.round(car.damage) + "%" : "");
+  setValue(ucid, "garPrices", `fuel ${money(FUEL_PRICE)}/l, repair ${money(REPAIR_PRICE)}/%`);
+  setValue(
+    ucid,
+    "garCost",
+    owned
+      ? `fill ${money(Math.ceil((car.info.tank - car.fuel) * FUEL_PRICE))}, repair ${money(Math.ceil(car.damage * REPAIR_PRICE))}`
+      : "",
+  );
+  const codes = [...a.owned];
+  setValue(ucid, "garOwned", codes.slice(0, 8).join(" ") + (codes.length > 8 ? " ..." : ""));
+  setValue(ucid, "garTrack", place ? place.name : "?");
+  const stations = place ? place.services.slice() : [];
+  if (car && car.x !== null) stations.sort((p, q) => dist(car, p) - dist(car, q));
+  for (let r = 1; r <= STATION_ROWS; r++) {
+    const st = stations[r - 1];
+    setValue(
+      ucid,
+      "gar" + r,
+      st
+        ? `${st.name}: ${st.kind.replace(" ", " and ")}` +
+            (car && car.x !== null ? `, ${Math.round(dist(car, st))} m` : "")
+        : "",
+    );
+  }
+}
+function fillJobs(ucid) {
+  const s = sessions[ucid],
+    me = keyOf(ucid),
+    job = jobs[me],
+    car = localCar();
+  setValue(ucid, "jobTrack", place ? place.name : "?");
+  if (job) {
+    const target = job.stage === "pickup" ? job.from : job.to;
+    setValue(
+      ucid,
+      "jobNow",
+      `${job.stage === "pickup" ? "Pick up at" : "Deliver to"} ${target.name}` +
+        (car && car.x !== null ? ` (${Math.round(dist(car, target))} m)` : ""),
+    );
+    setValue(
+      ucid,
+      "jobTime",
+      `${money(job.pay)}, ${Math.max(0, Math.ceil((job.taken + JOB_TIME * 1000 - Date.now()) / 1000))} s left`,
+    );
+  } else {
+    setValue(ucid, "jobNow", "No job taken");
+    setValue(
+      ucid,
+      "jobTime",
+      `Fast deliveries (${JOB_FAST_KMH} km/h average) earn ${Math.round(JOB_BONUS * 100)}% more`,
+    );
+  }
+  s.offers = makeOffers(s.offerSeed);
+  for (let r = 1; r <= JOB_OFFERS; r++) {
+    const o = s.offers[r - 1];
+    setValue(
+      ucid,
+      "jo" + r,
+      o
+        ? `${o.from.name} > ${o.to.name}, ${km(o.metres)}, ${money(o.pay)}`
+        : r === 1
+          ? "No delivery stops on this track"
+          : "",
+    );
+    setValue(ucid, "jt" + r, o ? "Take" : "");
+  }
+}
+function fillBank(ucid) {
+  const me = keyOf(ucid),
+    rows = dbQuery(SQL.history, me, HISTORY_ROWS);
+  setValue(ucid, "bankCash", money(account(me).cash));
+  for (let r = 1; r <= HISTORY_ROWS; r++) {
+    const h = rows[r - 1];
+    setRow(
+      ucid,
+      "h",
+      r,
+      h
+        ? {
+            t: h.time,
+            k: h.kind + (h.other ? " " + h.other : ""),
+            a: (h.amount < 0 ? RED : GREEN) + money(h.amount),
+          }
+        : { t: "", k: "", a: "" },
+    );
+  }
+}
+function fillStats(ucid) {
+  const me = keyOf(ucid);
+  account(me);
+  const s = dbQuery(SQL.stats, me)[0];
+  setValue(ucid, "stName", me);
+  setValue(ucid, "stCash", money(s.cash));
+  setValue(ucid, "stKm", km(s.metres));
+  setValue(ucid, "stEarned", `${money(s.earned)} driving, ${money(s.jobPay)} jobs`);
+  setValue(ucid, "stFines", `${s.fines} for ${money(s.fined)}`);
+  setValue(ucid, "stCrashes", String(s.crashes));
+  setValue(ucid, "stJobs", String(s.jobs));
+  setValue(ucid, "stPolice", `${s.arrests} arrests made, arrested ${s.arrested} times`);
+  setValue(ucid, "stCars", String(s.cars));
+  setValue(ucid, "stSince", s.created);
+}
+function fillTop(ucid) {
+  const rows = dbQuery(SQL.top, TOP_ROWS);
+  for (let r = 1; r <= TOP_ROWS; r++) {
+    const t = rows[r - 1];
+    setRow(
+      ucid,
+      "t",
+      r,
+      t ? { r: String(r), n: t.name + WHITE, c: money(t.cash), k: km(t.metres) } : { r: "", n: "", c: "", k: "" },
+    );
+  }
+}
+
+// ---- Buttons
+function menuClick(ucid) {
+  openMenu(ucid, "Main");
+}
+function shopClick(ucid) {
+  openMenu(ucid, "Shop");
+}
+function garageClick(ucid) {
+  openMenu(ucid, "Garage");
+}
+function jobsClick(ucid) {
+  openMenu(ucid, "Jobs");
+}
+function bankClick(ucid) {
+  openMenu(ucid, "Bank");
+}
+function statsClick(ucid) {
+  openMenu(ucid, "Stats");
+}
+function topClick(ucid) {
+  openMenu(ucid, "Top");
+}
+function shopPrevClick(ucid) {
+  sessions[ucid].shopPage--;
+  fillShop(ucid);
+}
+function shopNextClick(ucid) {
+  sessions[ucid].shopPage++;
+  fillShop(ucid);
+}
+// A row's Buy or Sell: rows start at ClickID 13, four IDs apart
+function shopRowClick(ucid, clickId) {
+  const c = CARS[sessions[ucid].shopPage * SHOP_ROWS + (clickId - 13) / 4];
+  if (!c || STARTER_CARS.includes(c.code)) return;
+  const me = keyOf(ucid);
+  setValue(ucid, "shopStatus", account(me).owned.has(c.code) ? sellCar(me, c.code) : buyCar(me, c.code));
+  fillShop(ucid);
+}
+// A job's Take: rows start at ClickID 5, two IDs apart
+function jobTakeClick(ucid, clickId) {
+  const offer = sessions[ucid].offers[(clickId - 5) / 2];
+  if (!offer) return;
+  setValue(ucid, "jobStatus", takeJob(keyOf(ucid), offer));
+  fillJobs(ucid);
+}
+function jobRefreshClick(ucid) {
+  sessions[ucid].offerSeed++;
+  setValue(ucid, "jobStatus", "");
+  fillJobs(ucid);
+}
+function jobCancelClick(ucid) {
+  setValue(ucid, "jobStatus", cancelJob(keyOf(ucid), "cancelled"));
+  fillJobs(ucid);
+}
+function payToType(ucid, clickId, cflags, text) {
+  setValue(ucid, "payTo", text.trim());
+}
+function payAmountType(ucid, clickId, cflags, text) {
+  setValue(ucid, "payAmount", text.replace(/[^0-9]/g, ""));
+}
+function payClick(ucid) {
+  const msg = transfer(keyOf(ucid), getValue(ucid, "payTo"), parseInt(getValue(ucid, "payAmount"), 10));
+  setValue(ucid, "bankStatus", msg);
+  fillBank(ucid);
+}
+
+// ---- Commands (/i name or !name; only this computer's user types them)
+// 'name amount' as given in a command, the name possibly with spaces
+function nameAndAmount(params) {
+  const m = params.match(/^(.+?)\s+(-?\d+(?:\.\d+)?)$/);
+  return m ? { name: m[1], amount: Number(m[2]) } : { name: params, amount: NaN };
+}
+function reply(ucid, text) {
+  sendMessage(ucid, text);
+}
+const COMMANDS = {
+  menu: (u) => openMenu(u, "Main"),
+  shop: (u) => openMenu(u, "Shop"),
+  garage: (u) => openMenu(u, "Garage"),
+  jobs: (u) => openMenu(u, "Jobs"),
+  bank: (u) => openMenu(u, "Bank"),
+  stats: (u) => openMenu(u, "Stats"),
+  top: (u) => openMenu(u, "Top"),
+  hud: (u) => {
+    if (showing(u, "Hud")) hide(u, "Hud");
+    else show(u, "Hud");
+  },
+  where: (u) => {
+    const car = localCar();
+    if (!car || car.x === null) {
+      reply(u, "No position yet: drive first");
+      return;
+    }
+    const text = `${trackName()}: x ${Math.round(car.x)}, y ${Math.round(car.y)}`;
+    log("Where: " + text);
+    reply(u, text);
+  },
+  buy: (u, p) => reply(u, buyCar(keyOf(u), p.toUpperCase())),
+  sell: (u, p) => reply(u, sellCar(keyOf(u), p.toUpperCase())),
+  pay: (u, p) => {
+    const a = nameAndAmount(p);
+    reply(u, transfer(keyOf(u), a.name, a.amount));
+  },
+  job: (u, p) =>
+    reply(u, p.toLowerCase() === "cancel" ? cancelJob(keyOf(u), "cancelled") : "Delivery jobs: /i jobs; /i job cancel"),
+  duty: (u, p) => {
+    const me = keyOf(u);
+    if (p && !isAdmin(me)) {
+      reply(u, RED + "Admins only");
+      return;
+    }
+    const a = p ? findAccount(p) : account(me);
+    if (!a) {
+      reply(u, RED + "No account " + p);
+      return;
+    }
+    if (!hasRole(a.name, "cop")) {
+      reply(u, RED + a.name + " is not a cop");
+      return;
+    }
+    if (onDuty.has(a.name)) onDuty.delete(a.name);
+    else onDuty.add(a.name);
+    const text = `${BLUE}${a.name}${PLAIN} is ${onDuty.has(a.name) ? "on" : "off"} duty`;
+    log(text);
+    reply(u, text);
+  },
+};
+const ADMIN_COMMANDS = {
+  give: (u, p) => adminMoney(u, p, 1),
+  take: (u, p) => adminMoney(u, p, -1),
+  addcop: (u, p) => adminRole(u, p, "cop", true),
+  delcop: (u, p) => adminRole(u, p, "cop", false),
+  addadmin: (u, p) => adminRole(u, p, "admin", true),
+  deladmin: (u, p) => adminRole(u, p, "admin", false),
+  clearwanted: (u, p) => {
+    const a = findAccount(p);
+    if (!a) {
+      reply(u, RED + "No account " + p);
+      return;
+    }
+    delete wanted[a.name];
+    reply(u, GREEN + a.name + " is no longer wanted");
+  },
+  account: (u, p) => {
+    const a = findAccount(p);
+    if (!a) {
+      reply(u, RED + "No account " + p);
+      return;
+    }
+    const s = dbQuery(SQL.stats, a.name)[0],
+      w = wanted[a.name];
+    reply(
+      u,
+      `${a.name}${WHITE}: ${money(s.cash)}, ${km(s.metres)}, ${s.fines} fines, ${s.cars} cars` +
+        (w ? `, wanted ${w.level}` : ""),
+    );
+  },
+  fuel: (u, p) => {
+    const x = nameAndAmount(p),
+      a = findAccount(x.name),
+      car = a && carOf(a.name);
+    if (!car || !(x.amount >= 0)) {
+      reply(u, RED + "Usage: /i fuel NAME LITRES (a driver in an owned car)");
+      return;
+    }
+    car.fuel = Math.min(car.info.tank, x.amount);
+    car.dirty = true;
+    flushCar(car);
+    reply(u, `${a.name}${WHITE}: fuel ${car.fuel.toFixed(1)} l`);
+  },
+  addcam: (u, p) => {
+    const car = localCar(),
+      [limit, radius] = p.split(/\s+/).map(Number);
+    if (!place || !car || car.x === null || !(limit > 0)) {
+      reply(u, RED + "Usage: /i addcam LIMIT [RADIUS], at your car");
+      return;
+    }
+    const r = radius > 0 ? radius : 30,
+      n = place.cameras.length + 1;
+    const id = dbQuery(
+      SQL.addCamera,
+      place.key,
+      "Camera " + n,
+      Math.round(car.x),
+      Math.round(car.y),
+      r,
+      Math.round(limit),
+    )[0].id;
+    loadPlace(place.full);
+    reply(u, `${GREEN}Camera ${id}${PLAIN} added: ${limit} km/h, ${r} m`);
+  },
+  delcam: (u, p) => {
+    if (!place || !(dbExec(SQL.removeCamera, parseInt(p, 10), place.key) > 0)) {
+      reply(u, RED + "No added camera " + p + " here");
+      return;
+    }
+    loadPlace(place.full);
+    reply(u, YELLOW + "Camera " + p + " removed");
+  },
+  cams: (u) => {
+    if (!place) return;
+    for (const c of place.cameras)
+      reply(u, `${c.added ? c.id : "(script)"} ${c.name}: ${c.limit} km/h at ${Math.round(c.x)}, ${Math.round(c.y)}`);
+  },
+};
+function adminMoney(u, params, sign) {
+  const x = nameAndAmount(params),
+    a = findAccount(x.name);
+  if (!a || !Number.isInteger(x.amount) || x.amount <= 0) {
+    reply(u, RED + "Usage: /i give|take NAME AMOUNT");
+    return;
+  }
+  addMoney(a.name, sign * x.amount, sign > 0 ? "admin give" : "admin take", keyOf(u));
+  reply(u, `${a.name}${WHITE}: ${sign > 0 ? "+" : "-"}${money(x.amount)}, now ${money(a.cash)}`);
+  tell(a.name, `${YELLOW}Admin${PLAIN}: ${sign > 0 ? "gave you" : "took"} ${money(x.amount)}`);
+}
+function adminRole(u, params, role, on) {
+  const a = findAccount(params);
+  if (!a) {
+    reply(u, RED + "No account " + params);
+    return;
+  }
+  setRole(a.name, role, on);
+  reply(u, `${a.name}${WHITE} ${on ? "is now" : "is no longer"} ${role === "cop" ? "a cop" : "an admin"}`);
+}
+function onCommand(ucid, name, params) {
+  const n = name.toLowerCase(),
+    p = (params || "").trim();
+  if (COMMANDS[n]) {
+    COMMANDS[n](ucid, p);
+    return true;
+  }
+  if (ADMIN_COMMANDS[n]) {
+    if (isAdmin(keyOf(ucid))) ADMIN_COMMANDS[n](ucid, p);
+    else reply(ucid, RED + "Admins only");
+    return true;
+  }
+  return false; // 'help' shows the Help screen by its command
+}
+
+// ---- Events
+function onSessionStart(ucid) {
+  sessions[ucid] = { shopPage: 0, offerSeed: 0, offers: [] };
+  refreshHud();
+}
+function onSessionEnd(ucid) {
+  flushAll();
+  delete sessions[ucid];
+}
+function onPlayerJoin(plid, ucid, name, car, inRace) {
+  if (cars[plid]) flushCar(cars[plid]);
+  ready(newCar(plid, ucid, name, car));
+  refreshHud();
+}
+function onPlayerLeave(plid) {
+  const car = cars[plid];
+  if (!car) return;
+  flushCar(car);
+  // Leaving the race during a pursuit is fleeing: fined as an arrest, and still wanted
+  if (car.pursuit && wanted[car.key]) {
+    const bounty = BOUNTY_PER_LEVEL * wanted[car.key].level;
+    fine(car.key, "fled", bounty, "left during a pursuit");
+    announce(`${RED}Fled${PLAIN}: ${car.key}${WHITE} left a pursuit, fined ${money(bounty)}`);
+  }
+  delete cars[plid];
+  refreshHud();
+}
+function onCarUpdate(plid, position, lap, speed, x, y) {
+  const car = cars[plid] || carFromRace(plid);
+  if (!car || !ready(car) || car.unowned) return;
+  const moved = car.x === null ? 0 : Math.hypot(x - car.x, y - car.y);
+  car.x = x;
+  car.y = y;
+  car.kmh = speed;
+  if (moved > 0 && moved <= MAX_STEP) drive(car, moved);
+  if (!place) return;
+  checkCameras(car);
+  checkServices(car);
+  checkJob(car);
+}
+function onTimer() {
+  ticks++;
+  checkPlace();
+  for (const plid in cars) ready(cars[plid]);
+  policeTick();
+  jobsTick();
+  if (ticks % FLUSH_TICKS === 0) flushAll();
+  if (menusDirty && sessions[0]) {
+    menusDirty = false;
+    refreshShowing(0);
+  }
+  refreshHud();
+}
+
+// ---- Start
+dbExec(SQL.setup);
+for (const r of dbQuery(SQL.roles)) roles.add(r.name + ":" + r.role);
+[
+  `Drive a car you own: ${money(CASH_PER_KM)} per km. Others: spectate.`,
+  `Cameras flash over the limit: fines, and you are wanted.`,
+  `Crashes, walls and objects cost fines and damage.`,
+  `Stop at a station or pit for fuel and repairs.`,
+  `Empty tank or wreck: towed for ${money(TOW_FEE)} and more.`,
+  `Cops on duty chase wanted drivers: stop to be arrested.`,
+  `${YELLOW}/i${PLAIN} menu shop garage jobs bank stats top hud where`,
+  `${YELLOW}/i${PLAIN} buy CODE, sell CODE, pay NAME $, job cancel, duty`,
+  `${YELLOW}Admin${PLAIN}: give, take NAME $; addcop, delcop NAME`,
+  `${YELLOW}Admin${PLAIN}: addadmin, deladmin, duty, clearwanted NAME`,
+  `${YELLOW}Admin${PLAIN}: account NAME, fuel NAME L, addcam, delcam, cams`,
+].forEach((text, i) => setGlobal("help" + (i + 1), text));
+log(`cruise-xt: ${CARS.length} cars, ${Object.keys(TRACKS).length} tracks, ${roles.size} roles`);
+]]></script>
+  <test><![CDATA[
+// The test of cruise-xt.lfsproj on South City (SO1): accounts, money per km, fuel, cameras, police pursuits and
+// arrests, crash fines, damage, stations, the pit, towing, the shop, the spectate rule, delivery jobs, transfers, the
+// menus, admin commands; then a second run on the same data shows what the database kept.
+// Run it: LfsUIRunnerCon.exe cruise-xt.lfsproj test=1
+
+// The messages since the last call, as one text; waitNews: once one matches, or after ms
+fastClock(); // what it waits for passes at once
+const news = () => messages({ clear: true }).join("\n");
+function waitNews(pattern, ms = 3000) {
+  waitFor(() => pattern.test(messages().join("\n")), ms);
+  return news();
+}
+// A button's text once it is the text or matches the pattern (the HUD follows every second), or after 1.5 s
+function soon(clickId, wanted) {
+  waitFor(() => (wanted instanceof RegExp ? wanted.test(button(clickId) ?? "") : button(clickId) === wanted), 1500);
+  return button(clickId);
+}
+const move = (plid, x, y, speed = 0) => carUpdate({ plid, x, y, speed });
+
+// ================= Run 1
+startLfs("SO1");
+connectionJoin(0, "me", "Me");
+connectionJoin(1, "bob", "Bob", { remote: true });
+playerJoin(1, 0, "Me", "XFG");
+playerJoin(2, 1, "Bob", "XFG");
+carUpdate({ plid: 1, x: -600, y: -100, speed: 50 }, { plid: 2, x: -600, y: -200, speed: 50 });
+wait(1200);
+check("script loaded", runLog(), /cruise-xt: 20 cars/);
+check("track known", runLog(), /Track SO1: South City, 2 cameras/);
+check("an account made for this computer", runLog(), /New account: me/);
+check("an account made for a remote driver", runLog(), /New account: Bob/);
+check("HUD shows the starting cash", button(200), "$5,000");
+check("HUD shows the car", button(201), "XFG");
+check("HUD has a Menu button", button(205), "Menu");
+checkNotSaid("starter cars need no /spec", /^\/spec/);
+
+// ---- Money per km and fuel (both cars drive 1.2 km)
+for (let i = 1; i <= 12; i++) {
+  const x = -600 + 100 * i;
+  carUpdate({ plid: 1, x, y: -100, speed: 50 }, { plid: 2, x, y: -200, speed: 50 });
+  wait(60);
+}
+check("a km paid $120", soon(200, "$5,120"), "$5,120");
+check("fuel used (1.2 km at 0.07 l/km)", soon(203, "44.9 l"), "44.9 l");
+news();
+typeLine("/i account Bob");
+check("first admin command makes this user admin", runLog(), /First admin: me/);
+check("the remote driver earned too", news(), /Bob.*\$5,120/);
+
+// ---- Speed camera: Town hall (200, 0), 60 km/h
+move(1, 200, 0, 100);
+let said = waitNews(/Wanted/);
+check("camera flashes at 100 in 60", said, /Speed camera.*Town hall.*\$800/);
+check("the driver is wanted", said, /Wanted.*level 1/);
+check("HUD shows wanted", soon(206, /WANTED/), /WANTED/);
+check("fine taken", soon(200, "$4,320"), "$4,320");
+
+// ---- Police: Bob a cop on duty, the pursuit and the arrest
+typeLine("/i addcop Bob");
+typeLine("/i duty Bob");
+said = news();
+check("a cop is made", said, /Bob.*is now.*a cop/);
+check("the cop is put on duty", said, /Bob.*is on duty/);
+move(1, 200, 0);
+move(2, 205, 0);
+said = waitNews(/Arrested/, 8000);
+check("pursuit starts near a wanted car", said, /Police pursuit.*Bob.*chases me/);
+check("stopped next to the cop: arrested", said, /Arrested.*me.*by Bob.*\$1,000/);
+check("the arrested driver goes to the pit lane", said, /^\/pitlane me/m);
+check("bounty paid", soon(200, "$3,320"), "$3,320");
+check("no longer wanted", !/WANTED/.test(soon(206, /^(?!.*WANTED)/)));
+typeLine("/i duty Bob");
+news();
+
+// ---- Fines: reset, crash, object, wall, pit lane speeding
+carReset(1);
+check("a reset costs $150", waitNews(/Car reset/), /Car reset.*\$150/);
+contact(1, 2);
+check("the car that closed the gap is fined", waitNews(/Crash/), /Crash.*Bob.*\$540/);
+contact(1, 2);
+wait(400);
+check("a repeated contact counts once", !/Crash/.test(news()));
+objectHit(1, 6);
+check("object hit fined", waitNews(/Object hit/), /Object hit.*\$50/);
+hotlapViolation(1, "wall", 10);
+check("wall hit fined", waitNews(/Wall hit/), /Wall hit.*\$100/);
+hotlapViolation(1, "speeding", 25);
+check("pit lane speeding fined", waitNews(/Pit lane speeding/), /Pit lane speeding.*\$250/);
+check("damage: crash 18 + object 4.5 + wall 7.5", soon(204, "30% dmg"), "30% dmg");
+check("cash after the fines", soon(200, "$2,230"), "$2,230");
+
+// ---- Fuel station and bodyshop
+typeLine("/i fuel me 20");
+check("admin sets fuel", news(), /fuel 20\.0 l/);
+move(1, 0, 300);
+check("stopped at the fuel station: filled", waitNews(/City fuel/), /City fuel.*25\.0 l for \$50/);
+move(1, 100, 300);
+check("stopped at the bodyshop: repaired", waitNews(/Bodyshop/), /Bodyshop.*30\.0% repaired for \$900/);
+check("HUD after service: fuel", soon(203, "45.0 l"), "45.0 l");
+check("HUD after service: damage", soon(204, "0% dmg"), "0% dmg");
+pit(1);
+check("a pit stop serves the car", runLog(), /Pit stop/);
+
+// ---- Towing: an empty tank, then a wreck
+typeLine("/i fuel me 0.005");
+news();
+move(1, 100, 400, 50);
+said = waitNews(/Towed/);
+check("empty tank: towed", said, /Towed.*out of fuel.*\$500/);
+check("empty tank: to the pit lane", said, /^\/pitlane me/m);
+check("towed with 10 l", soon(203, "10.0 l"), "10.0 l");
+wait(3100); // the same two cars touched before: again within 3 s would count once
+contact(2, 1, 70);
+said = waitNews(/wrecked/);
+check("a wreck is towed and repaired", said, /Towed.*wrecked.*\$3,500/);
+check("the other car is not fined for being hit", !/Crash/.test(said));
+check("no /pitlane for a remote driver", !/^\/pitlane Bob/m.test(said));
+check("debt allowed", soon(200, "-$2,720"), "-$2,720");
+
+// ---- Admin money, the shop
+typeLine("/i give me 100000");
+check("admin gives money", news(), /me.*\+\$100,000, now \$97,280/);
+typeLine("/i shop");
+check("shop shows", button(1), /Car shop.*\$97,280/);
+check("shop row 1", button(10), "UF 1000 (UF1)");
+check("shop row 1 is a starter car", button(12), /Starter/);
+check("shop row 3 for sale", `${button(18)} ${button(19)} ${button(21)}`, "XR GT (XRG) $6,000 Buy");
+click(21);
+check("bought by a click", button(2), /Bought the XR GT/);
+check("bought: owned", button(20), /Owned/);
+check("bought: can be sold", button(21), "Sell");
+typeLine("/i buy LX4");
+check("bought by a command", news(), /Bought the LX4/);
+check("the shown shop follows", soon(24, /Owned/), /Owned/);
+click(25);
+check("sold", button(2), /Sold the LX4/);
+check("sold for 60%", button(1), /\$86,480/);
+click(5);
+check("next page", `${button(4)} ${button(10)}`, "2/3 XR GT Turbo (XRT)");
+click(3);
+check("previous page", button(4), "1/3");
+click(7);
+check("shop closes", button(1), null);
+typeLine("/i sell XFG");
+check("starter cars cannot be sold", news(), /cannot be sold/);
+typeLine("/i buy BF1");
+check("too dear", news(), /costs \$200,000/);
+
+// ---- A car not owned goes to spectate; an owned one does not
+playerLeave(1);
+playerJoin(3, 0, "Me", "FZ5");
+said = waitNews(/do not own/);
+check("car not owned: /spec", said, /^\/spec me/m);
+check("car not owned: told", said, /do not own the FZ50/);
+check("HUD: car not owned", soon(206, /Car not owned/), /Car not owned/);
+playerLeave(3);
+playerJoin(4, 0, "Me", "XRG");
+move(4, -400, 150);
+wait(500);
+check("owned car: no /spec", !/^\/spec/m.test(news()));
+playerJoin(9, 0, "AI 1", "FZ5", { ai: true });
+wait(500);
+check("an AI car is not sent to spectate", !/^\/spec/m.test(news()));
+playerLeave(9);
+
+// ---- Delivery jobs: Harbour > Station
+typeLine("/i jobs");
+check("jobs menu offers", button(4), /Harbour > Station, 0\.9 km, \$1,015/);
+check("jobs menu: Take", button(5), "Take");
+click(5);
+check("a job is taken", button(10), /Job taken/);
+click(12);
+check("a job is cancelled", button(10), /cancelled/);
+click(5);
+check("the job menu shows the job", button(2), /Pick up at Harbour/);
+click(11);
+check("new offers", button(4), /^Docks >/);
+click(14);
+news();
+check("HUD shows the job", soon(206, /pick up at Harbour/), /pick up at Harbour/);
+move(4, -400, 200, 5);
+check("loaded at the pick-up", waitNews(/Loaded/), /Loaded.*Harbour.*Station/);
+move(4, 400, -200);
+check("delivered, with the fast bonus", waitNews(/Delivered/), /Delivered.*Station.*\$1,523.*fast/);
+
+// ---- Transfers: by command and in the bank
+typeLine("/i pay Bob 100");
+check("pay by command", news(), /Paid \$100 to Bob/);
+typeLine("/i pay me 5");
+check("no paying yourself", news(), /cannot pay yourself/);
+typeLine("/i pay nobody 5");
+check("no paying a stranger", news(), /No account nobody/);
+typeLine("/i bank");
+typeIn(2, "bob");
+typeIn(3, "50");
+check("bank type-ins", `${button(2)}, ${button(3)}`, "To: bob, Amount: 50");
+click(4);
+check("bank transfer", button(5), /Paid \$50 to Bob/);
+check("history shows it", button(8), "transfer Bob");
+check("history shows the amount", button(9), /-\$50/);
+click(26);
+
+// ---- Menus: main, stats, top, help, HUD toggle, where
+typeLine("/i menu");
+check("main menu", button(1), /Cruise.*me/);
+check("main menu: distance", button(7), "1.0 km");
+check("main menu: role", button(11), /admin/);
+click(12);
+check("main > shop", button(1), /Car shop/);
+click(6);
+check("shop > back to main", button(1), /Cruise/);
+click(18);
+check("help", button(1), "Cruise help");
+check("help: money per km", button(2), /\$120 per km/);
+click(14);
+check("help closes", button(1), null);
+typeLine("/i stats");
+check("stats: distance", button(5), "1.0 km");
+check("stats: jobs", button(13), "1");
+check("stats: crashes", button(11), "1");
+check("stats: arrests", button(15), /arrested 1 times/);
+check("stats: fines", button(9), /^6 for/);
+check("stats: earnings", button(7), /\$120 driving, \$1,523 jobs/);
+typeLine("/i top");
+check("top list: first", button(7), /^me/);
+check("top list: second", button(11), /ob/);
+check("top list: distance", button(9), "1.0 km");
+click(39);
+typeLine("/i help");
+check("/i help shows the screen", button(1), "Cruise help");
+click(14);
+typeLine("!garage");
+check("!garage", button(1), /Garage.*XR GT/);
+check("!garage: the bodyshop", button(13), /Bodyshop: repair, 583 m/);
+click(19);
+typeLine("/i hud");
+check("HUD off", button(200), null);
+typeLine("/i hud");
+check("HUD on", button(200));
+news();
+typeLine("/i where");
+check("/i where", news(), /SO1: x 400, y -200/);
+
+// ---- Admin cameras, escape and fleeing
+move(4, 500, 500);
+typeLine("/i addcam 50 20");
+check("camera added", news(), /Camera 1.*added: 50 km\/h, 20 m/);
+move(4, 500, 500, 90);
+check("added camera flashes", waitNews(/Speed camera/), /Speed camera.*Camera 3.*90 km\/h in 50/);
+typeLine("/i cams");
+check("cameras listed", news(), /1 Camera 3: 50 km\/h at 500, 500/);
+typeLine("/i duty Bob");
+news();
+move(2, 520, 500);
+check("pursuit of a moving car", waitNews(/Police pursuit/), /Police pursuit/);
+move(4, 1200, 1200, 120);
+check("escaped far away", waitNews(/Escaped/, 14000), /Escaped.*me/);
+move(2, 1210, 1200);
+waitNews(/Police pursuit/);
+wait(1100);
+const fuel = button(203);
+playerLeave(4);
+check("leaving during a pursuit is fined", waitNews(/Fled/), /Fled.*me.*\$1,000/);
+typeLine("/i clearwanted me");
+check("admin clears wanted", news(), /no longer wanted/);
+playerJoin(5, 0, "Me", "XRG");
+
+// ---- Roles: a new admin, this user no longer one
+typeLine("/i addadmin Bob");
+typeLine("/i deladmin me");
+news();
+typeLine("/i give me 1");
+check("admin commands refused to a non-admin", news(), /Admins only/);
+wait(1100);
+const cash = button(200);
+
+// ================= Run 2: the same database
+startLfs("SO1");
+connectionJoin(0, "me", "Me");
+connectionJoin(1, "bob", "Bob", { remote: true });
+playerJoin(1, 0, "Me", "XRG", { inRace: true });
+playerJoin(2, 1, "Bob", "XFG", { inRace: true });
+carUpdate({ plid: 1, x: -600, y: -100, speed: 0 }, { plid: 2, x: -600, y: -200, speed: 0 });
+wait(1200);
+check("run 2: no new accounts", !runLog().some((text) => /New account/.test(text)));
+check("run 2: the cash kept", button(200), cash);
+checkNotSaid("run 2: the bought car kept (no /spec)", /^\/spec/);
+check("run 2: its fuel kept", button(203), fuel);
+check("run 2: the added camera kept", runLog(), /Track SO1: South City, 3 cameras/);
+typeLine("/i stats");
+check("run 2: distance kept", button(5), "1.0 km");
+check("run 2: jobs kept", button(13), "1");
+check("run 2: fines kept", button(9), /^8 for/);
+click(21);
+typeLine("/i bank");
+check("run 2: the history kept", button(8), /fine/);
+click(26);
+typeLine("/i shop");
+check("run 2: the shop knows the car", button(20), /Owned/);
+click(7);
+typeLine("/i top");
+check("run 2: the remote account kept", button(11), /ob/);
+click(39);
+news();
+typeLine("/i give me 1");
+check("run 2: the roles kept", news(), /Admins only/);
+
+// ================= Single player, where LFS gives no user name: the account of the last time online
+function startAlone() {
+  startLfs("SO1");
+  connectionJoin(0, "", "Me");
+  playerJoin(1, 0, "Me", "XFG");
+  for (let i = 0; i <= 12; i++) {
+    carUpdate({ plid: 1, x: -600 + 100 * i, y: -100, speed: 50 });
+    wait(60);
+  }
+}
+const accounts = () => runLog().filter((text) => /New account/.test(text));
+startAlone();
+check("single player: no new account", accounts().length, 0);
+check("single player: the HUD has the car", soon(201, "XFG"), "XFG");
+click("Menu");
+check("single player: the menu opens", texts(), /Cruise \| me/);
+check("single player: the distance goes on", texts(), "2.0 km");
+
+// ================= Never online: an account by the player name
+saveData("user", "");
+startAlone();
+check("never online: a new account", accounts().join(), /New account: Me$/);
+check("never online: it earns", soon(200, "$5,120"), "$5,120");
+click("Menu");
+check("never online: the menu opens", texts(), /Cruise \| Me/);
+]]></test>
+</project>

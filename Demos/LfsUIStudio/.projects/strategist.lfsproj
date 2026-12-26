@@ -1,0 +1,779 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="stint" value="Strategist: not in a race"/>
+  <value name="page" value="1/1"/>
+  <value name="s1no" value=""/>
+  <value name="s1laps" value=""/>
+  <value name="s1mean" value=""/>
+  <value name="s1best" value=""/>
+  <value name="s1fade" value=""/>
+  <value name="s1fuel" value=""/>
+  <value name="s1stood" value=""/>
+  <value name="s2no" value=""/>
+  <value name="s2laps" value=""/>
+  <value name="s2mean" value=""/>
+  <value name="s2best" value=""/>
+  <value name="s2fade" value=""/>
+  <value name="s2fuel" value=""/>
+  <value name="s2stood" value=""/>
+  <value name="s3no" value=""/>
+  <value name="s3laps" value=""/>
+  <value name="s3mean" value=""/>
+  <value name="s3best" value=""/>
+  <value name="s3fade" value=""/>
+  <value name="s3fuel" value=""/>
+  <value name="s3stood" value=""/>
+  <value name="s4no" value=""/>
+  <value name="s4laps" value=""/>
+  <value name="s4mean" value=""/>
+  <value name="s4best" value=""/>
+  <value name="s4fade" value=""/>
+  <value name="s4fuel" value=""/>
+  <value name="s4stood" value=""/>
+  <value name="s5no" value=""/>
+  <value name="s5laps" value=""/>
+  <value name="s5mean" value=""/>
+  <value name="s5best" value=""/>
+  <value name="s5fade" value=""/>
+  <value name="s5fuel" value=""/>
+  <value name="s5stood" value=""/>
+  <value name="s6no" value=""/>
+  <value name="s6laps" value=""/>
+  <value name="s6mean" value=""/>
+  <value name="s6best" value=""/>
+  <value name="s6fade" value=""/>
+  <value name="s6fuel" value=""/>
+  <value name="s6stood" value=""/>
+  <value name="s7no" value=""/>
+  <value name="s7laps" value=""/>
+  <value name="s7mean" value=""/>
+  <value name="s7best" value=""/>
+  <value name="s7fade" value=""/>
+  <value name="s7fuel" value=""/>
+  <value name="s7stood" value=""/>
+  <value name="s8no" value=""/>
+  <value name="s8laps" value=""/>
+  <value name="s8mean" value=""/>
+  <value name="s8best" value=""/>
+  <value name="s8fade" value=""/>
+  <value name="s8fuel" value=""/>
+  <value name="s8stood" value=""/>
+  <value name="status" value=""/>
+  <value name="r1place" value=""/>
+  <value name="r1name" value=""/>
+  <value name="r1gap" value=""/>
+  <value name="r1laps" value=""/>
+  <value name="r1stops" value=""/>
+  <value name="r2place" value=""/>
+  <value name="r2name" value=""/>
+  <value name="r2gap" value=""/>
+  <value name="r2laps" value=""/>
+  <value name="r2stops" value=""/>
+  <value name="r3place" value=""/>
+  <value name="r3name" value=""/>
+  <value name="r3gap" value=""/>
+  <value name="r3laps" value=""/>
+  <value name="r3stops" value=""/>
+  <value name="r4place" value=""/>
+  <value name="r4name" value=""/>
+  <value name="r4gap" value=""/>
+  <value name="r4laps" value=""/>
+  <value name="r4stops" value=""/>
+  <value name="r5place" value=""/>
+  <value name="r5name" value=""/>
+  <value name="r5gap" value=""/>
+  <value name="r5laps" value=""/>
+  <value name="r5stops" value=""/>
+  <value name="r6place" value=""/>
+  <value name="r6name" value=""/>
+  <value name="r6gap" value=""/>
+  <value name="r6laps" value=""/>
+  <value name="r6stops" value=""/>
+  <value name="r7place" value=""/>
+  <value name="r7name" value=""/>
+  <value name="r7gap" value=""/>
+  <value name="r7laps" value=""/>
+  <value name="r7stops" value=""/>
+  <value name="r8place" value=""/>
+  <value name="r8name" value=""/>
+  <value name="r8gap" value=""/>
+  <value name="r8laps" value=""/>
+  <value name="r8stops" value=""/>
+  <value name="fuel" value=""/>
+  <value name="rejoin" value=""/>
+  <value name="around" value=""/>
+  <screen name="Strategy" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="18" top="34" width="164" height="144" bstyle="32">
+        <element type="text" id="1" left="20" top="36" width="160" height="14" bstyle="17" text="Your stints"/>
+        <element type="text" id="2" left="22" top="52" width="16" height="8" bstyle="1" text="Stint"/>
+        <element type="text" id="3" left="38" top="52" width="16" height="8" bstyle="129" text="Laps"/>
+        <element type="text" id="4" left="54" top="52" width="28" height="8" bstyle="129" text="Mean"/>
+        <element type="text" id="5" left="82" top="52" width="28" height="8" bstyle="129" text="Best"/>
+        <element type="text" id="6" left="110" top="52" width="24" height="8" bstyle="129" text="Last lap"/>
+        <element type="text" id="7" left="134" top="52" width="22" height="8" bstyle="129" text="Fuel/lap"/>
+        <element type="text" id="8" left="156" top="52" width="22" height="8" bstyle="129" text="Stop s"/>
+        <element type="text" id="100" left="22" top="62" width="16" height="8" bstyle="0" text="{s1no}"/>
+        <element type="text" id="101" left="38" top="62" width="16" height="8" bstyle="128" text="{s1laps}"/>
+        <element type="text" id="102" left="54" top="62" width="28" height="8" bstyle="128" text="{s1mean}"/>
+        <element type="text" id="103" left="82" top="62" width="28" height="8" bstyle="128" text="{s1best}"/>
+        <element type="text" id="104" left="110" top="62" width="24" height="8" bstyle="128" text="{s1fade}"/>
+        <element type="text" id="105" left="134" top="62" width="22" height="8" bstyle="128" text="{s1fuel}"/>
+        <element type="text" id="106" left="156" top="62" width="22" height="8" bstyle="128" text="{s1stood}"/>
+        <element type="text" id="110" left="22" top="72" width="16" height="8" bstyle="0" text="{s2no}"/>
+        <element type="text" id="111" left="38" top="72" width="16" height="8" bstyle="128" text="{s2laps}"/>
+        <element type="text" id="112" left="54" top="72" width="28" height="8" bstyle="128" text="{s2mean}"/>
+        <element type="text" id="113" left="82" top="72" width="28" height="8" bstyle="128" text="{s2best}"/>
+        <element type="text" id="114" left="110" top="72" width="24" height="8" bstyle="128" text="{s2fade}"/>
+        <element type="text" id="115" left="134" top="72" width="22" height="8" bstyle="128" text="{s2fuel}"/>
+        <element type="text" id="116" left="156" top="72" width="22" height="8" bstyle="128" text="{s2stood}"/>
+        <element type="text" id="120" left="22" top="82" width="16" height="8" bstyle="0" text="{s3no}"/>
+        <element type="text" id="121" left="38" top="82" width="16" height="8" bstyle="128" text="{s3laps}"/>
+        <element type="text" id="122" left="54" top="82" width="28" height="8" bstyle="128" text="{s3mean}"/>
+        <element type="text" id="123" left="82" top="82" width="28" height="8" bstyle="128" text="{s3best}"/>
+        <element type="text" id="124" left="110" top="82" width="24" height="8" bstyle="128" text="{s3fade}"/>
+        <element type="text" id="125" left="134" top="82" width="22" height="8" bstyle="128" text="{s3fuel}"/>
+        <element type="text" id="126" left="156" top="82" width="22" height="8" bstyle="128" text="{s3stood}"/>
+        <element type="text" id="130" left="22" top="92" width="16" height="8" bstyle="0" text="{s4no}"/>
+        <element type="text" id="131" left="38" top="92" width="16" height="8" bstyle="128" text="{s4laps}"/>
+        <element type="text" id="132" left="54" top="92" width="28" height="8" bstyle="128" text="{s4mean}"/>
+        <element type="text" id="133" left="82" top="92" width="28" height="8" bstyle="128" text="{s4best}"/>
+        <element type="text" id="134" left="110" top="92" width="24" height="8" bstyle="128" text="{s4fade}"/>
+        <element type="text" id="135" left="134" top="92" width="22" height="8" bstyle="128" text="{s4fuel}"/>
+        <element type="text" id="136" left="156" top="92" width="22" height="8" bstyle="128" text="{s4stood}"/>
+        <element type="text" id="140" left="22" top="102" width="16" height="8" bstyle="0" text="{s5no}"/>
+        <element type="text" id="141" left="38" top="102" width="16" height="8" bstyle="128" text="{s5laps}"/>
+        <element type="text" id="142" left="54" top="102" width="28" height="8" bstyle="128" text="{s5mean}"/>
+        <element type="text" id="143" left="82" top="102" width="28" height="8" bstyle="128" text="{s5best}"/>
+        <element type="text" id="144" left="110" top="102" width="24" height="8" bstyle="128" text="{s5fade}"/>
+        <element type="text" id="145" left="134" top="102" width="22" height="8" bstyle="128" text="{s5fuel}"/>
+        <element type="text" id="146" left="156" top="102" width="22" height="8" bstyle="128" text="{s5stood}"/>
+        <element type="text" id="150" left="22" top="112" width="16" height="8" bstyle="0" text="{s6no}"/>
+        <element type="text" id="151" left="38" top="112" width="16" height="8" bstyle="128" text="{s6laps}"/>
+        <element type="text" id="152" left="54" top="112" width="28" height="8" bstyle="128" text="{s6mean}"/>
+        <element type="text" id="153" left="82" top="112" width="28" height="8" bstyle="128" text="{s6best}"/>
+        <element type="text" id="154" left="110" top="112" width="24" height="8" bstyle="128" text="{s6fade}"/>
+        <element type="text" id="155" left="134" top="112" width="22" height="8" bstyle="128" text="{s6fuel}"/>
+        <element type="text" id="156" left="156" top="112" width="22" height="8" bstyle="128" text="{s6stood}"/>
+        <element type="text" id="160" left="22" top="122" width="16" height="8" bstyle="0" text="{s7no}"/>
+        <element type="text" id="161" left="38" top="122" width="16" height="8" bstyle="128" text="{s7laps}"/>
+        <element type="text" id="162" left="54" top="122" width="28" height="8" bstyle="128" text="{s7mean}"/>
+        <element type="text" id="163" left="82" top="122" width="28" height="8" bstyle="128" text="{s7best}"/>
+        <element type="text" id="164" left="110" top="122" width="24" height="8" bstyle="128" text="{s7fade}"/>
+        <element type="text" id="165" left="134" top="122" width="22" height="8" bstyle="128" text="{s7fuel}"/>
+        <element type="text" id="166" left="156" top="122" width="22" height="8" bstyle="128" text="{s7stood}"/>
+        <element type="text" id="170" left="22" top="132" width="16" height="8" bstyle="0" text="{s8no}"/>
+        <element type="text" id="171" left="38" top="132" width="16" height="8" bstyle="128" text="{s8laps}"/>
+        <element type="text" id="172" left="54" top="132" width="28" height="8" bstyle="128" text="{s8mean}"/>
+        <element type="text" id="173" left="82" top="132" width="28" height="8" bstyle="128" text="{s8best}"/>
+        <element type="text" id="174" left="110" top="132" width="24" height="8" bstyle="128" text="{s8fade}"/>
+        <element type="text" id="175" left="134" top="132" width="22" height="8" bstyle="128" text="{s8fuel}"/>
+        <element type="text" id="176" left="156" top="132" width="22" height="8" bstyle="128" text="{s8stood}"/>
+        <element type="text" id="9" left="22" top="154" width="156" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="10" left="22" top="164" width="24" height="10" bstyle="44" text="Rejoin" onclick="openRejoin"/>
+        <element type="button" id="11" left="48" top="164" width="38" height="10" bstyle="43" text="Forget stops" onclick="forgetClick"/>
+        <element type="button" id="12" left="88" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="13" left="100" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="14" left="120" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="15" left="156" top="164" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Rejoin" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="30" top="34" width="140" height="144" bstyle="32">
+        <element type="text" id="1" left="32" top="36" width="136" height="14" bstyle="17" text="After a stop now"/>
+        <element type="text" id="2" left="49" top="52" width="62" height="8" bstyle="65" text="Driver"/>
+        <element type="text" id="3" left="111" top="52" width="23" height="8" bstyle="129" text="To you"/>
+        <element type="text" id="4" left="134" top="52" width="16" height="8" bstyle="129" text="Laps"/>
+        <element type="text" id="5" left="150" top="52" width="16" height="8" bstyle="129" text="Stops"/>
+        <element type="text" id="100" left="34" top="62" width="12" height="8" bstyle="128" text="{r1place}"/>
+        <element type="text" id="102" left="49" top="62" width="62" height="8" bstyle="64" text="{r1name}"/>
+        <element type="text" id="103" left="111" top="62" width="23" height="8" bstyle="128" text="{r1gap}"/>
+        <element type="text" id="104" left="134" top="62" width="16" height="8" bstyle="128" text="{r1laps}"/>
+        <element type="text" id="105" left="150" top="62" width="16" height="8" bstyle="128" text="{r1stops}"/>
+        <element type="text" id="110" left="34" top="72" width="12" height="8" bstyle="128" text="{r2place}"/>
+        <element type="text" id="112" left="49" top="72" width="62" height="8" bstyle="64" text="{r2name}"/>
+        <element type="text" id="113" left="111" top="72" width="23" height="8" bstyle="128" text="{r2gap}"/>
+        <element type="text" id="114" left="134" top="72" width="16" height="8" bstyle="128" text="{r2laps}"/>
+        <element type="text" id="115" left="150" top="72" width="16" height="8" bstyle="128" text="{r2stops}"/>
+        <element type="text" id="120" left="34" top="82" width="12" height="8" bstyle="128" text="{r3place}"/>
+        <element type="text" id="122" left="49" top="82" width="62" height="8" bstyle="64" text="{r3name}"/>
+        <element type="text" id="123" left="111" top="82" width="23" height="8" bstyle="128" text="{r3gap}"/>
+        <element type="text" id="124" left="134" top="82" width="16" height="8" bstyle="128" text="{r3laps}"/>
+        <element type="text" id="125" left="150" top="82" width="16" height="8" bstyle="128" text="{r3stops}"/>
+        <element type="text" id="130" left="34" top="92" width="12" height="8" bstyle="128" text="{r4place}"/>
+        <element type="text" id="132" left="49" top="92" width="62" height="8" bstyle="64" text="{r4name}"/>
+        <element type="text" id="133" left="111" top="92" width="23" height="8" bstyle="128" text="{r4gap}"/>
+        <element type="text" id="134" left="134" top="92" width="16" height="8" bstyle="128" text="{r4laps}"/>
+        <element type="text" id="135" left="150" top="92" width="16" height="8" bstyle="128" text="{r4stops}"/>
+        <element type="text" id="140" left="34" top="102" width="12" height="8" bstyle="128" text="{r5place}"/>
+        <element type="text" id="142" left="49" top="102" width="62" height="8" bstyle="64" text="{r5name}"/>
+        <element type="text" id="143" left="111" top="102" width="23" height="8" bstyle="128" text="{r5gap}"/>
+        <element type="text" id="144" left="134" top="102" width="16" height="8" bstyle="128" text="{r5laps}"/>
+        <element type="text" id="145" left="150" top="102" width="16" height="8" bstyle="128" text="{r5stops}"/>
+        <element type="text" id="150" left="34" top="112" width="12" height="8" bstyle="128" text="{r6place}"/>
+        <element type="text" id="152" left="49" top="112" width="62" height="8" bstyle="64" text="{r6name}"/>
+        <element type="text" id="153" left="111" top="112" width="23" height="8" bstyle="128" text="{r6gap}"/>
+        <element type="text" id="154" left="134" top="112" width="16" height="8" bstyle="128" text="{r6laps}"/>
+        <element type="text" id="155" left="150" top="112" width="16" height="8" bstyle="128" text="{r6stops}"/>
+        <element type="text" id="160" left="34" top="122" width="12" height="8" bstyle="128" text="{r7place}"/>
+        <element type="text" id="162" left="49" top="122" width="62" height="8" bstyle="64" text="{r7name}"/>
+        <element type="text" id="163" left="111" top="122" width="23" height="8" bstyle="128" text="{r7gap}"/>
+        <element type="text" id="164" left="134" top="122" width="16" height="8" bstyle="128" text="{r7laps}"/>
+        <element type="text" id="165" left="150" top="122" width="16" height="8" bstyle="128" text="{r7stops}"/>
+        <element type="text" id="170" left="34" top="132" width="12" height="8" bstyle="128" text="{r8place}"/>
+        <element type="text" id="172" left="49" top="132" width="62" height="8" bstyle="64" text="{r8name}"/>
+        <element type="text" id="173" left="111" top="132" width="23" height="8" bstyle="128" text="{r8gap}"/>
+        <element type="text" id="174" left="134" top="132" width="16" height="8" bstyle="128" text="{r8laps}"/>
+        <element type="text" id="175" left="150" top="132" width="16" height="8" bstyle="128" text="{r8stops}"/>
+        <element type="text" id="6" left="34" top="154" width="132" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="7" left="34" top="164" width="20" height="10" bstyle="43" text="Back" onclick="openStrategy"/>
+        <element type="button" id="8" left="56" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="9" left="68" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="10" left="88" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="11" left="144" top="164" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="StrategyHud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="124" top="0" width="128" height="8" bstyle="32" text="{stint}"/>
+      <element type="text" id="201" left="124" top="8" width="128" height="8" bstyle="32" text="{fuel}"/>
+      <element type="text" id="202" left="124" top="16" width="128" height="8" bstyle="32" text="{rejoin}"/>
+      <element type="text" id="203" left="124" top="24" width="128" height="8" bstyle="32" text="{around}"/>
+      <element type="button" id="204" left="253" top="0" width="24" height="8" bstyle="43" text="Strategy" onclick="openStrategy"/>
+      <element type="button" id="205" left="253" top="8" width="24" height="8" bstyle="43" text="Rejoin" onclick="openRejoin"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// strategist: follows the stint's pace and the fuel, learns what a pit stop costs, and tells where the driver would
+// come back after one
+
+const PIT_COST = 30000; // ms a stop is taken to cost on a track where none was measured
+const COST_MIN = 5000; // ms: a stop measured outside these limits was something else, such as a long repair
+const COST_MAX = 180000;
+const COST_STOPS = 10; // the newest stops on a track whose median is the cost
+const BASE_LAPS = 5; // laps before a stop whose mean it is measured against
+const SLOW_LAP = 1.1; // of the stint's best lap: a slower one does not count for its pace
+const FUEL_LAPS = 5; // the newest laps the consumption is worked out from
+const FUEL_MARGIN = 0.5; // laps of fuel to have left at the finish
+const GAUGE_TIME = 3000; // ms a fuel reading of the dashboard stays good
+const LIST_ROWS = 8;
+const CONFIRM_TIME = 5000; // ms in which a second click acts
+const MENUS = ["Strategy", "Rejoin"];
+
+// ---- Database
+
+dbExec(
+  "CREATE TABLE IF NOT EXISTS stops (id INTEGER PRIMARY KEY, track TEXT, driver TEXT, cost INTEGER, stood INTEGER, at TEXT)",
+);
+
+const SQL = {
+  add: "INSERT INTO stops (track, driver, cost, stood, at) VALUES (?, ?, ?, ?, ?)",
+  costs: "SELECT cost FROM stops WHERE track = ? ORDER BY id DESC LIMIT ?",
+  forget: "DELETE FROM stops WHERE track = ?",
+};
+
+// ---- The cars
+
+const cars = {}; // the cars in the race, by plid
+
+// A car joined, or an update of one known (it left its garage, maybe in another model)
+function addCar(plid, ucid, name, model) {
+  cars[plid] = {
+    plid,
+    ucid,
+    name,
+    model,
+    x: 0,
+    y: 0,
+    speed: 0,
+    heading: 0,
+    direction: 0,
+    position: 0,
+    lap: 0,
+    seen: 0, // Date.now() of its last position, 0 for none
+    inPits: false,
+  };
+  return cars[plid];
+}
+
+// Whether a car is driven by this computer's driver, not by one of their AI drivers
+function isMine(car) {
+  return car.ucid === 0 && car.name === playerName(0);
+}
+
+function myCar() {
+  return Object.values(cars).find(isMine);
+}
+
+// Whether a plid is the driver's own car
+function isMyPlid(plid) {
+  return cars[plid] !== undefined && isMine(cars[plid]);
+}
+
+// ---- Texts
+
+// A time in ms as m:ss.mmm
+function formatTime(ms) {
+  const time = Math.max(0, Math.round(ms));
+  return `${Math.floor(time / 60000)}:${((time % 60000) / 1000).toFixed(3).padStart(6, "0")}`;
+}
+
+// A difference in ms as seconds with its sign
+function formatGap(ms, digits = 2) {
+  return (ms < 0 ? "-" : "+") + (Math.abs(ms) / 1000).toFixed(digits);
+}
+
+// A name without its colour codes, cut to `length` characters
+function plainName(name, length = 24) {
+  return name.replace(/\^\d/g, "").slice(0, length);
+}
+
+// ---- Tables
+
+// Fills the rows 1 to `count` of a table, the values <prefix><row><column>: toRow gives an item's columns, the rows
+// past the items are emptied
+function fillRows(ucid, prefix, count, columns, items, toRow) {
+  for (let r = 1; r <= count; r++) {
+    const row = r <= items.length ? toRow(items[r - 1], r) : {};
+    for (const column of columns) setValue(ucid, prefix + r + column, String(row[column] ?? ""));
+  }
+}
+
+// Pages of a list that fills a menu's table; the script's refreshList() shows it
+let page = 0;
+let listed = []; // the items on the page shown
+
+// Shows the page of the items: its rows, the values <prefix><row><column>, and its number, {page}
+function showPage(items, size, prefix, columns, toRow) {
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  page = Math.min(Math.max(0, page), pages - 1);
+  listed = items.slice(page * size, (page + 1) * size);
+  setValue(0, "page", `${page + 1}/${pages}`);
+  fillRows(0, prefix, size, columns, listed, (item, r) => toRow(item, page * size + r));
+}
+
+function previousClick() {
+  page--;
+  refreshList();
+}
+
+function nextClick() {
+  page++;
+  refreshList();
+}
+
+// Tells the driver in the status line of the menu that is open (MENUS), else by a message
+function tell(text) {
+  setValue(0, "status", text);
+  if (!MENUS.some((menu) => showing(0, menu))) sendMessage(0, text);
+}
+
+// Whether a click repeats the one before within CONFIRM_TIME; the first one asks for it. `what` tells what is done
+let asked = { what: "", at: 0 };
+function confirmed(what) {
+  const again = asked.what === what && Date.now() - asked.at <= CONFIRM_TIME;
+  asked = again ? { what: "", at: 0 } : { what, at: Date.now() };
+  if (!again) tell(`Click again to ${what}`);
+  return again;
+}
+
+// ---- Laps and stints
+// A car's race is { totals, laps, stints, stops, stopping }: totals[n] the race time after lap n, laps the laps done.
+// A stint is { laps, fuel, stood }: its lap times, the fuel at the end of each, and the ms of the stop that ended it
+
+let race = { laps: 0, minutes: 0 }; // what the race goes over, both 0 when LFS did not say
+
+function clearRace(car) {
+  Object.assign(car, { totals: [0], laps: 0, stints: [newStint()], stops: 0, stopping: null });
+}
+
+function newStint() {
+  return { laps: [], fuel: [], stood: 0 };
+}
+
+function currentStint(car) {
+  return car.stints[car.stints.length - 1];
+}
+
+function mean(numbers) {
+  return numbers.length ? numbers.reduce((sum, n) => sum + n, 0) / numbers.length : null;
+}
+
+// The laps of a stint driven at pace: without the slow ones, such as the one out of the pits
+function cleanLaps(stint) {
+  const best = Math.min(...stint.laps);
+  return stint.laps.filter((ms) => ms <= best * SLOW_LAP);
+}
+
+// The ms by which the stint's newest lap is slower than its best
+function fade(stint) {
+  return stint.laps.length ? stint.laps[stint.laps.length - 1] - Math.min(...stint.laps) : 0;
+}
+
+// The pace to go on with: the mean of the newest laps at pace, of this stint, else of the one before; null for none
+function pace(car) {
+  for (const stint of [...car.stints].reverse()) {
+    const laps = cleanLaps(stint);
+    if (laps.length) return mean(laps.slice(-BASE_LAPS));
+  }
+  return null;
+}
+
+// ---- What a stop costs
+
+let costs = { track: "", list: [] }; // the stops measured on the track, the newest first
+
+// The median of the newest stops on this track, or the guess: { ms, measured }
+function pitCost() {
+  const track = trackName();
+  if (costs.track !== track) costs = { track, list: dbQuery(SQL.costs, track, COST_STOPS).map((row) => row.cost) };
+  const sorted = [...costs.list].sort((a, b) => a - b);
+  return sorted.length ? { ms: sorted[sorted.length >> 1], measured: sorted.length } : { ms: PIT_COST, measured: 0 };
+}
+
+// Measures a stop from the lap into the pits and the one out of them, both against the pace before: with the finish
+// line beside the pits the stop falls into either
+function measureStop(car, ms) {
+  const stopping = car.stopping;
+  stopping.cost += ms - stopping.base;
+  stopping.laps++;
+  if (stopping.laps < 2) return;
+  car.stopping = null;
+  const cost = Math.round(stopping.cost);
+  if (cost < COST_MIN || cost > COST_MAX) return;
+  dbExec(SQL.add, trackName(), car.name, cost, stopping.stood, formatDateTime("yyyy-mm-dd hh:nn"));
+  costs.track = "";
+  log(`${car.name} stopped: ${cost} ms lost`);
+}
+
+// ---- Coming back
+
+// Every other car's time behind the driver's at the last lap both have done, in ms (below 0: ahead)
+function gaps(me) {
+  const found = [];
+  for (const car of Object.values(cars)) {
+    const lap = Math.min(car.laps, me.laps);
+    if (car === me || lap < 1 || car.totals[lap] === undefined || me.totals[lap] === undefined) continue;
+    found.push({ car, gap: car.totals[lap] - me.totals[lap] });
+  }
+  return found.sort((a, b) => a.gap - b.gap);
+}
+
+// Where the driver would be after a stop now: { place, ahead, behind }, the cars around with their gap to the driver then
+function rejoin(me) {
+  const cost = pitCost().ms;
+  const after = gaps(me).map(({ car, gap }) => ({ car, gap: gap - cost }));
+  const ahead = after.filter((other) => other.gap < 0);
+  return { place: ahead.length + 1, ahead: ahead[ahead.length - 1], behind: after[ahead.length], after };
+}
+
+// ---- Fuel
+
+let gauge = { fuel: null, at: 0 }; // the dashboard's fuel of the driver's car
+
+// The fuel in %: a dashboard's reading, else what LFS told at the last lap; null when neither did
+function fuelNow(me) {
+  if (gauge.fuel !== null && Date.now() - gauge.at <= GAUGE_TIME) return gauge.fuel;
+  const { fuel } = currentStint(me);
+  return fuel.length ? fuel[fuel.length - 1] : null;
+}
+
+// The % a lap takes: the mean over the newest laps between two readings, of this stint, else of the one before
+function fuelPerLap(me) {
+  for (const { fuel } of [...me.stints].reverse()) {
+    const known = fuel.slice(-FUEL_LAPS - 1);
+    if (known.length > 1) return (known[0] - known[known.length - 1]) / (known.length - 1);
+  }
+  return null;
+}
+
+// The laps still to go; null when LFS did not say, or the race goes by time and there is no pace yet
+function lapsToGo(me) {
+  if (race.laps) return Math.max(0, race.laps - me.laps);
+  const lap = pace(me);
+  if (!race.minutes || !lap) return null;
+  return Math.max(0, Math.ceil((race.minutes * 60000 - me.totals[me.laps]) / lap));
+}
+
+// The fuel's outlook: { fuel, perLap, laps, toGo, add }: the whole laps it lasts and the % to add for the finish
+function fuelPlan(me) {
+  const fuel = fuelNow(me);
+  const perLap = fuelPerLap(me);
+  const toGo = lapsToGo(me);
+  if (fuel === null || !perLap || perLap <= 0) return { fuel, perLap: null, laps: null, toGo, add: 0 };
+  const add = toGo === null ? 0 : Math.max(0, Math.ceil((toGo + FUEL_MARGIN) * perLap - fuel));
+  return { fuel, perLap, laps: Math.floor(fuel / perLap), toGo, add };
+}
+
+// ---- Screens
+
+const STINT_COLUMNS = ["no", "laps", "mean", "best", "fade", "fuel", "stood"];
+const REJOIN_COLUMNS = ["place", "name", "gap", "laps", "stops"];
+
+function stintText(me) {
+  const stint = currentStint(me);
+  if (!stint.laps.length) return `Stint ${me.stints.length}: no lap yet`;
+  const slower = fade(stint);
+  const now = slower ? `  now ${slower > 1000 ? "^1" : ""}${formatGap(slower)}` : "  ^2now the best";
+  return `Stint ${me.stints.length}: ${stint.laps.length} laps  mean ${formatTime(mean(cleanLaps(stint)))}${now}`;
+}
+
+function fuelText(me) {
+  const { fuel, perLap, laps, toGo, add } = fuelPlan(me);
+  if (fuel === null) return "Fuel: not told";
+  if (perLap === null) return `Fuel ${fuel.toFixed(0)}%`;
+  const text = `Fuel ${fuel.toFixed(0)}%, ${perLap.toFixed(1)} a lap: ${laps} laps`;
+  if (toGo === null) return text;
+  return add ? `${text} of ${toGo}  ^1add ${add}% by lap ${me.laps + laps}` : `${text}  ^2enough for ${toGo}`;
+}
+
+// The place after a stop, and the cars around it
+function rejoinText(me) {
+  const cost = pitCost();
+  const text = `Stop ${cost.measured ? "" : "about "}${(cost.ms / 1000).toFixed(1)} s`;
+  if (!me.laps) return { text, around: "" };
+  const { place, ahead, behind } = rejoin(me);
+  const around = [];
+  if (ahead) around.push(`${(-ahead.gap / 1000).toFixed(1)} after ${plainName(ahead.car.name, 14)}`);
+  if (behind) around.push(`${(behind.gap / 1000).toFixed(1)} before ${plainName(behind.car.name, 14)}`);
+  return { text: `${text}: back ^3P${place}`, around: around.join(", ") };
+}
+
+function refreshHud() {
+  const me = myCar();
+  setValue(0, "stint", me ? stintText(me) : "Strategist: not in a race");
+  setValue(0, "fuel", me ? fuelText(me) : "");
+  const { text, around } = me ? rejoinText(me) : { text: "", around: "" };
+  setValue(0, "rejoin", text);
+  setValue(0, "around", around);
+}
+
+// The table of the menu that is open
+function refreshList() {
+  const me = myCar();
+  if (showing(0, "Strategy")) {
+    showPage(me ? me.stints : [], LIST_ROWS, "s", STINT_COLUMNS, (stint, no) => {
+      const { laps, fuel, stood } = stint;
+      if (!laps.length) return { no, laps: 0 };
+      const used = fuel.length > 1 ? ((fuel[0] - fuel[fuel.length - 1]) / (fuel.length - 1)).toFixed(1) : "";
+      const row = {
+        no,
+        laps: laps.length,
+        mean: formatTime(mean(cleanLaps(stint))),
+        best: formatTime(Math.min(...laps)),
+      };
+      return { ...row, fade: formatGap(fade(stint)), fuel: used, stood: stood ? (stood / 1000).toFixed(1) : "" };
+    });
+  } else if (showing(0, "Rejoin")) {
+    const back = me && me.laps ? rejoin(me) : null;
+    const rows = back ? back.after.map(({ car, gap }) => ({ car, gap })) : [];
+    if (back) rows.splice(back.place - 1, 0, { car: me, gap: null });
+    showPage(rows, LIST_ROWS, "r", REJOIN_COLUMNS, ({ car, gap }, place) => ({
+      place,
+      name: (gap === null ? "^3" : "") + plainName(car.name),
+      gap: gap === null ? "" : formatGap(gap, 1),
+      laps: car.laps,
+      stops: car.stops,
+    }));
+  }
+}
+
+function openStrategy() {
+  const { ms, measured } = pitCost();
+  page = 0;
+  show(0, "Strategy");
+  const from = measured ? `from ${measured} stop${measured === 1 ? "" : "s"} here` : "a guess: none was measured here";
+  setValue(0, "status", `A stop costs ${(ms / 1000).toFixed(1)} s, ${from}`);
+  refreshList();
+}
+
+function openRejoin() {
+  page = 0;
+  show(0, "Rejoin");
+  setValue(0, "status", "The order if you stopped now, at the last lap's gaps");
+  refreshList();
+}
+
+function forgetClick() {
+  if (!confirmed("forget the stops measured here")) return;
+  dbExec(SQL.forget, trackName());
+  costs.track = "";
+  openStrategy();
+}
+
+// ---- Events
+
+function onSessionStart() {
+  refreshHud();
+}
+
+// /i pit opens the strategy, /i pit rejoin the order after a stop
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "pit") return false;
+  if (params.trim().toLowerCase() === "rejoin") openRejoin();
+  else openStrategy();
+  return true;
+}
+
+function onTimer() {
+  refreshHud();
+}
+
+// A car known comes out of its garage: it keeps its race
+function onPlayerJoin(plid, ucid, name, model) {
+  const known = cars[plid];
+  const car = addCar(plid, ucid, name, model);
+  clearRace(car);
+  if (known) for (const key of ["totals", "laps", "stints", "stops", "stopping"]) car[key] = known[key];
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+}
+
+function onRaceStart(kind, laps, minutes) {
+  race = kind === "race" ? { laps, minutes } : { laps: 0, minutes: 0 };
+  for (const car of Object.values(cars)) clearRace(car);
+  refreshHud();
+}
+
+function onLap(plid, ms, total, lapsDone, fuel) {
+  const car = cars[plid];
+  if (!car) return;
+  car.totals[lapsDone] = total;
+  car.laps = lapsDone;
+  if (car.stopping) measureStop(car, ms);
+  const stint = currentStint(car);
+  stint.laps.push(ms);
+  const told = fuel ?? (isMine(car) && Date.now() - gauge.at <= GAUGE_TIME ? gauge.fuel : null);
+  if (told !== null) stint.fuel.push(told);
+  refreshHud();
+  refreshList();
+}
+
+function onPit(plid, lapsDone, stops) {
+  const car = cars[plid];
+  if (!car) return;
+  const base = pace(car);
+  car.stops = stops;
+  car.stopping = base === null ? null : { base, cost: 0, laps: 0, stood: 0 };
+  car.stints.push(newStint());
+}
+
+function onPitEnd(plid, stood) {
+  const car = cars[plid];
+  if (!car || car.stints.length < 2) return;
+  car.stints[car.stints.length - 2].stood = stood;
+  if (car.stopping) car.stopping.stood = stood;
+}
+
+// The dashboard's fuel, when LFS sends it, is finer than the laps' and comes on servers that do not tell it
+function onGauges(plid, gear, speed, rpm, throttle, brake, clutch, fuel) {
+  if (isMyPlid(plid)) gauge = { fuel, at: Date.now() };
+}
+]]></script>
+  <test><![CDATA[
+// The test of strategist.lfsproj: a race of 20 laps with known lap times, fuel and stops, and each line compared: the
+// stint, the fuel to add, the measured cost of two stops, the place after one, a race by time, and what is kept for the
+// second run.
+// Run it: LfsUIRunnerCon.exe strategist.lfsproj test=1
+
+fastClock(); // what it waits for passes at once
+
+// A lap of a car: its race time adds up
+let totals = {};
+function drive(plid, lapsDone, lapTime, fuel) {
+  totals[plid] = (totals[plid] ?? 0) + lapTime;
+  lap(plid, lapTime, { totalTime: totals[plid], lapsDone, fuel });
+}
+
+function stop(plid, lapsDone, stopTime, fuelAdded) {
+  pitLane(plid, "enter");
+  pit(plid, { lapsDone, fuelAdded });
+  pitEnd(plid, stopTime);
+  pitLane(plid, "exit");
+}
+
+// ================= Run 1
+startLfs();
+joinMe();
+connectionJoin(4, "bob", "^1Bob", { remote: true });
+playerJoin(2, 4, "^1Bob");
+playerJoin(3, 4, "Al");
+playerJoin(4, 0, "AI 1", { ai: true });
+raceStart("race", 20);
+checkButton("before the first lap", 200, "Stint 1: no lap yet");
+checkButton("a stop's cost is a guess at first", 202, "Stop about 30.0 s");
+
+// ---- Four laps: 60 s for me with 4% of fuel each, Bob 2 s a lap faster, Al 5 s a lap slower, the AI driver 20 s
+for (const lapsDone of [1, 2, 3, 4]) {
+  drive(2, lapsDone, 58000);
+  drive(1, lapsDone, lapsDone === 4 ? 60600 : 60000, 50 - 4 * lapsDone);
+  drive(3, lapsDone, 65000);
+  if (lapsDone < 4) drive(4, lapsDone, 80000);
+}
+checkButton("the stint's pace, and how the last lap was", 200, "Stint 1: 4 laps  mean 1:00.150  now +0.60");
+// 34% are 8 laps; 16 to go and half a lap more need 66
+checkButton("the fuel against the laps to go", 201, "Fuel 34%, 4.0 a lap: 8 laps of 16  add 32% by lap 12");
+// A stop of 30 s: Al, 19.4 s behind, comes past; the AI driver, 60 s behind after 3 laps, does not
+checkButton("the place after a stop", 202, "Stop about 30.0 s: back P3");
+checkButton("between the cars there then", 203, "10.6 after Al, 30.0 before AI 1");
+checkFit("Hud");
+
+// ---- Bob stops: his lap in takes 10 s more, the one out 14 s
+stop(2, 4, 9000);
+drive(2, 5, 68000);
+drive(1, 5, 60000, 30);
+drive(2, 6, 72000);
+drive(1, 6, 60000, 26);
+checkButton("a stop of any car is measured", 202, /^Stop 24\.0 s: back P/);
+typeLine("/i pit");
+checkShown("and told in the menu", /A stop costs 24\.0 s, from 1 stop here/);
+
+// ---- My own stop, for 40% of fuel: a new stint, whose lap out does not count for its pace
+stop(1, 6, 12000, 40);
+drive(1, 7, 86000, 62);
+drive(1, 8, 60100, 58);
+drive(1, 9, 59000, 54);
+checkButton("a stop begins a stint", 200, "Stint 2: 3 laps  mean 0:59.550  now the best");
+checkButton("the fuel is enough now", 201, "Fuel 54%, 4.0 a lap: 13 laps  enough for 11");
+check("the stints are listed with the stop", `${button(101)} laps, ${button(106)} s`, "6 laps, 12.0 s");
+checkFit("Strategy");
+// My stop cost 86.0 + 60.1 less twice the pace before: 25.9; the median of two is the larger
+check("my stop is measured against my own pace", runLog(), /Me stopped: 25\d\d\d ms lost/);
+click("Rejoin");
+checkShown("the order after a stop", "After a stop now");
+check("has everyone", ["Me", "Bob", "Al", "AI 1"].filter((name) => find(name) === null).join(", "), "");
+checkFit("Rejoin");
+
+// ---- The dashboard's fuel, finer than the laps'
+for (let i = 0; i < 3; i++) {
+  gauges(1, { fuel: 52.4 });
+  wait(100);
+}
+wait(1100);
+checkButton("the dashboard's fuel is used", 201, /^Fuel 52%/);
+
+// ---- A race by time: an hour less 9 laps of a minute
+raceStart("race", 0, 60);
+totals = {};
+checkButton("a new race begins anew", 200, "Stint 1: no lap yet");
+wait(3000); // the dashboard's fuel is too old by then
+for (const lapsDone of [1, 2, 3]) drive(1, lapsDone, 60000, 90 - lapsDone);
+checkButton("the laps of a race by time come from the pace", 201, "Fuel 87%, 1.0 a lap: 87 laps  enough for 57");
+
+// ================= Run 2, on the same data
+startLfs();
+joinMe({ inRace: true });
+wait(1200);
+checkButton("the cost of a stop is kept", 202, /^Stop 2[45]\.\d s/);
+drive(1, 7, 60000);
+checkButton("without fuel told there is no plan", 201, "Fuel: not told");
+setTrack("SO1");
+wait(1200);
+checkButton("each track has its own", 202, /^Stop about 30/);
+]]></test>
+</project>

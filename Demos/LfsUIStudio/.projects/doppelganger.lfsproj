@@ -1,0 +1,1736 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="gap" value="Doppelgänger"/>
+  <value name="state" value=""/>
+  <value name="where" value=""/>
+  <value name="best" value=""/>
+  <value name="twin" value=""/>
+  <value name="pace" value="90"/>
+  <value name="mode" value="Fixed pace"/>
+  <value name="last" value=""/>
+  <value name="accuracy" value=""/>
+  <value name="status" value=""/>
+  <screen name="Twin" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="20" top="40" width="172" height="124" bstyle="32">
+        <element type="text" id="1" left="24" top="44" width="164" height="14" bstyle="17" text="Doppelgänger"/>
+        <element type="text" id="2" left="24" top="62" width="40" height="10" bstyle="64" text="Track"/>
+        <element type="text" id="3" left="64" top="62" width="124" height="10" bstyle="64" text="{where}"/>
+        <element type="text" id="4" left="24" top="74" width="40" height="10" bstyle="64" text="Your lap"/>
+        <element type="text" id="5" left="64" top="74" width="124" height="10" bstyle="64" text="{best}"/>
+        <element type="text" id="6" left="24" top="86" width="40" height="10" bstyle="64" text="Twin"/>
+        <element type="text" id="7" left="64" top="86" width="124" height="10" bstyle="64" text="{twin}"/>
+        <element type="text" id="8" left="24" top="98" width="40" height="10" bstyle="64" text="Its lap"/>
+        <element type="text" id="9" left="64" top="98" width="124" height="10" bstyle="64" text="{last}"/>
+        <element type="text" id="10" left="24" top="110" width="40" height="10" bstyle="64" text="Its line"/>
+        <element type="text" id="11" left="64" top="110" width="124" height="10" bstyle="64" text="{accuracy}"/>
+        <element type="text" id="12" left="24" top="124" width="40" height="10" bstyle="64" text="Pace"/>
+        <element type="button" id="13" left="64" top="124" width="14" height="10" bstyle="43" text="-" onclick="slowerClick"/>
+        <element type="button" id="14" left="80" top="124" width="26" height="10" bstyle="43" text="{pace}%" typein="3" caption="Pace in % of your speed" ontype="paceTyped"/>
+        <element type="button" id="15" left="108" top="124" width="14" height="10" bstyle="43" text="+" onclick="fasterClick"/>
+        <element type="button" id="20" left="126" top="124" width="62" height="10" bstyle="43" text="{mode}" onclick="modeClick"/>
+        <element type="text" id="16" left="24" top="136" width="164" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="17" left="24" top="148" width="56" height="12" bstyle="43" text="Forget lap" onclick="forgetClick"/>
+        <element type="button" id="18" left="84" top="148" width="28" height="12" bstyle="43" text="HUD" onclick="overlay:Hud"/>
+        <element type="button" id="19" left="144" top="148" width="44" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Hud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="130" top="0" width="112" height="8" bstyle="32" text="{gap}"/>
+      <element type="button" id="201" left="242" top="0" width="26" height="8" bstyle="43" text="{pace}%" onclick="twinClick"/>
+      <element type="text" id="202" left="130" top="8" width="138" height="8" bstyle="32" text="{state}"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// doppelganger: records the driver's best clean lap of a track and car, and has an AI car drive it: along the same
+// line, at a share of the same speeds. LFS's own AI driver makes the start; the script takes the car once it rolls
+
+// The recorded lap
+const UPDATE_TIME = 20; // ms between two updates of a car: the step of the recording and of the controller
+const LINE_STEP = 2; // m between two points of a kept line
+const MAX_JUMP = 40; // m between two updates: a car that moved further was put elsewhere
+const MAX_LAP = 3600000; // ms; LFS gives an hour for a lap without a time
+
+// The pace, % of the recorded speed
+const FIRST_PACE = 90;
+const MIN_PACE = 60;
+const MAX_PACE = 103;
+
+// Sparring: the pace that keeps the twin just ahead of my car, or just behind
+const MODES = { fixed: "Fixed pace", ahead: "Stays ahead", behind: "Stays behind" };
+const SPAR_TIME = 0.4; // s of the lap between the cars
+const SPAR_METRES = 8; // m between their middles at least in the slowest place ahead: a gap in time shrinks there
+const SPAR_SIGHT = 5; // s of driving looked ahead for it, so that the gap opens before a corner
+const SPAR_CLOSING = 3; // s in which a wrong gap is made good
+const SPAR_DEFENDING = 1; // s in which one too short before me is
+const HOLDING_UP = 1.5; // s before me within which the twin may be what makes me slow
+const LET_CLOSE = 5; // % slower than me at most there, for me to close up
+const LET_BY = 15; // % slower than me on a straight, for me to pass
+const STRAIGHT_LENGTH = 60; // m ahead that turn by less than STRAIGHT_ANGLE are a straight
+const STRAIGHT_ANGLE = 8; // degrees
+const UP_TO_SPEED = 75; // % of the line's speed from which my pace is measured after a start
+const PICKING_UP = 0.5; // m/s²; a slower car that gains less for SETTLED_TIME is not on its way there: that is its pace
+const SETTLED_TIME = 2500; // ms; a gear change is shorter
+const PACE_RATE = 15; // % the pace falls in a second at most
+const PACE_RISE = 50; // % it rises in a second at most: only the throttle follows it
+const PACE_EASE = 5; // % it falls in a second where the line does not brake and I am less than HOLDING_UP behind
+const MY_SMOOTHING = 0.01; // share of a new value in the average of my pace: it is that of some 2 s
+
+// Taking the car from LFS's AI driver
+const TAKE_AFTER = 2000; // ms after a start or a join: what comes before may still tell of the race before
+const TAKE_SPEED = 30; // km/h
+const TAKE_OFFSET = 5; // m from the line
+const TAKE_ANGLE = 40; // degrees from the line's direction
+const GRID_TIME = 15000; // ms after a start by which every car has left the grid; the lights are green after some 10 s
+const HELD_TIME = 5000; // ms since it was noted that a car held before the script was loaded again is still held
+
+// Steering
+const WHEELBASE = 2.5; // m
+const FULL_LOCK = 36; // degrees of the front wheels at full steer; bends learn the difference to the car's own
+const STEER_LAG = 0.3; // s from a steer sent to the car turning: the steering looks from where the car is by then
+const LOOK_TIME = 0.8; // s of driving to the point of the line steered at
+const LOOK_MIN = 6; // m
+const LOOK_MAX = 60; // m
+const FREE_DRIFT = 5; // degrees of drift left alone; the rest is countersteered
+const ROLLING = 5; // m/s; below it the direction of movement says little
+const BEND_BAND = 10; // m/s of each speed band with a steering factor of its own
+const BEND_BANDS = 9;
+const BEND_MIN = 0.6;
+const BEND_MAX = 4;
+const BEND_RATE = 0.01; // share of the difference learned in an update
+const BEND_TELLING = 2; // m/s² to the side; a car pulled less tells nothing about the steering
+const SMOOTHING = 0.05; // share of a new value in the averages compared for it
+
+// Speed
+const PREVIEW = 0.15; // s ahead the wanted speed is read, for the delay of the pedals
+const SPEED_GAIN = 1.5; // m/s² for each m/s missing
+const TRIM_RATE = 0.4; // m/s² a second for each m/s missing: hills and drag
+const TRIM_MAX = 2.5; // m/s²
+const FULL_THROTTLE = 3; // m/s² of a full throttle
+const FULL_BRAKE = 10; // m/s² of a full brake
+const COASTING = 0.7; // m/s² lost with both pedals up
+const FREE_OFFSET = 1.5; // m from the line without slowing down
+const OFFSET_COST = 0.06; // share of the speed taken for each m more
+const SLOWEST = 0.4; // share of the speed left, however far the car is
+const LEAST_SPEED = 5; // m/s wanted at least
+
+// Cars ahead
+const STALE_TIME = 2000; // ms without a position after which a car is not on the track
+const FOLLOW_GAP = 7; // m kept between the middles of the cars
+const FOLLOW_BRAKE = 5; // m/s² of the braking behind them
+const FOLLOW_DELAY = 0.5; // s of driving looked further ahead than that braking takes
+const CHANGE_SMOOTHING = 0.2; // share of a new value in the average of how fast a car's speed changes
+const ALONGSIDE = 5; // m ahead or behind within which a car overlaps the twin
+const ASIDE = 1.8; // m to the side of the twin, a car's width, from which that car is beside it, not before it
+const CAR_WIDTH = 2.2; // m to the side of the way to the line within which a car is in the way
+const STAY_SPEED = 0.5; // m/s; a speed wanted below it is a stop
+const STAY_BRAKE = 0.3; // the brake then, 0 to 1
+
+// Getting free
+const STUCK_TIME = 3000; // ms standing
+const BACK_TIME = 2000; // ms driven backwards
+
+// Sending
+const HOLD_TIME = 500; // ms a control lasts unless sent again: a program that crashes leaves no pedal down
+const RESEND_TIME = 200; // ms
+const CONTROL_STEP = 0.004; // smallest change sent
+const INFO_TIME = 200; // ms between two onAiInfo
+const LEVER_TIME = 100; // ms a shift lever is held
+
+const STATE_TEXT = { waiting: "LFS drives until it rolls", driving: "drives your lap", backing: "gets itself free" };
+const MENUS = ["Twin"];
+const CONFIRM_TIME = 5000; // ms in which a second click acts
+
+setCarUpdateInterval(UPDATE_TIME);
+
+// ---- Helpers
+
+const DEGREE = Math.PI / 180;
+
+function clamp(value, low, high) {
+  return Math.min(high, Math.max(low, value));
+}
+
+function ticks(ms) {
+  return Math.round(ms / UPDATE_TIME);
+}
+
+// A difference on a round of this length, the shorter way: between minus and plus half of it
+function shorterWay(difference, round) {
+  return (((difference % round) + 1.5 * round) % round) - round / 2;
+}
+
+// The difference of two angles in degrees, -180 to 180
+function angleBetween(a, b) {
+  return shorterWay(a - b, 360);
+}
+
+// How far a place is ahead of another one that has a heading, and to its right, in metres
+function beside(from, place) {
+  const a = from.heading * DEGREE;
+  const dx = place.x - from.x;
+  const dy = place.y - from.y;
+  return { right: dx * Math.cos(a) + dy * Math.sin(a), ahead: dy * Math.cos(a) - dx * Math.sin(a) };
+}
+
+// A time in ms as m:ss.mmm
+function formatTime(ms) {
+  const time = Math.max(0, Math.round(ms));
+  return `${Math.floor(time / 60000)}:${((time % 60000) / 1000).toFixed(3).padStart(6, "0")}`;
+}
+
+// ---- Lines: a lap as points LINE_STEP or so apart, its last one a step before its first: x, y in m, v the speed in
+// m/s, t the time since the line in ms
+
+// The line of a lap's updates [x, y, speed]; null when they do not close
+function buildLine(updates, ms) {
+  const count = updates.length;
+  if (count < 10) return null;
+  const at = [0]; // the distance of each update, that of the first one again at the end
+  for (let i = 1; i <= count; i++) {
+    const [x, y] = updates[i % count];
+    at.push(at[i - 1] + Math.hypot(x - updates[i - 1][0], y - updates[i - 1][1]));
+  }
+  const length = at[count];
+  if (at[count] - at[count - 1] > MAX_JUMP || length < 100) return null;
+  const points = Math.round(length / LINE_STEP);
+  const line = { ms, step: length / points, x: [], y: [], v: [], t: [] };
+  for (let p = 0, i = 0; p < points; p++) {
+    while (at[i + 1] <= p * line.step) i++;
+    const part = (p * line.step - at[i]) / (at[i + 1] - at[i]);
+    const [from, to] = [updates[i], updates[(i + 1) % count]];
+    const between = (k) => from[k] + part * (to[k] - from[k]);
+    line.x.push(Number(between(0).toFixed(2)));
+    line.y.push(Number(between(1).toFixed(2)));
+    line.v.push(Number(between(2).toFixed(2)));
+    line.t.push(Math.round(((i + part) / count) * ms));
+  }
+  return line;
+}
+
+// A value of the line at a distance; after its last point comes `end`, the first one unless given
+function valueAt(line, name, metres, end = line[name][0]) {
+  const values = line[name];
+  const at = (((metres / line.step) % values.length) + values.length) % values.length;
+  const i = Math.floor(at) % values.length;
+  const next = i + 1 < values.length ? values[i + 1] : end;
+  return values[i] + (at - Math.floor(at)) * (next - values[i]);
+}
+
+function placeAt(line, metres) {
+  return { x: valueAt(line, "x", metres), y: valueAt(line, "y", metres) };
+}
+
+// Where a place is on the line: along it and to the right of it in m, and the line's direction there. `near`, a
+// distance along the line, keeps the search `around` m of it: a track may pass the same place twice
+function locate(line, place, near = null, around = MAX_JUMP) {
+  const count = line.x.length;
+  const reach = near === null ? count : Math.min(count, Math.ceil((2 * around) / line.step));
+  const first = near === null ? 0 : Math.round(near / line.step) - Math.floor(reach / 2);
+  let best = 0;
+  let least = Infinity;
+  for (let k = first; k < first + reach; k++) {
+    const i = ((k % count) + count) % count;
+    const far = (line.x[i] - place.x) ** 2 + (line.y[i] - place.y) ** 2;
+    if (far < least) [best, least] = [i, far];
+  }
+  const direction = directionAt(line, best * line.step);
+  const { right, ahead } = beside({ x: line.x[best], y: line.y[best], heading: direction }, place);
+  return { along: best * line.step + clamp(ahead, -line.step, line.step), right, direction };
+}
+
+// The same for a car that was `near`, wherever it is now
+function follow(line, place, near) {
+  const close = locate(line, place, near);
+  return Math.abs(close.right) > MAX_JUMP / 2 ? locate(line, place) : close;
+}
+
+function lengthOf(line) {
+  return line.x.length * line.step;
+}
+
+// How far the first place is ahead of the second one, in ms of the lap
+function timeBetween(line, first, second) {
+  return shorterWay(valueAt(line, "t", first, line.ms) - valueAt(line, "t", second, line.ms), line.ms);
+}
+
+function directionAt(line, metres) {
+  const from = placeAt(line, metres);
+  const to = placeAt(line, metres + line.step);
+  return Math.atan2(from.x - to.x, to.y - from.y) / DEGREE;
+}
+
+function isStraight(line, metres) {
+  const turn = angleBetween(directionAt(line, metres + STRAIGHT_LENGTH), directionAt(line, metres));
+  return Math.abs(turn) < STRAIGHT_ANGLE;
+}
+
+// How fast the line's speed changes at a distance, m/s²
+function changeAt(line, metres) {
+  const reach = 2 * line.step;
+  return (valueAt(line, "v", metres + reach) ** 2 - valueAt(line, "v", metres - reach) ** 2) / (4 * reach);
+}
+
+// ---- Kept laps
+
+dbExec("CREATE TABLE IF NOT EXISTS laps (track TEXT, car TEXT, ms INTEGER, line TEXT, PRIMARY KEY (track, car))");
+dbExec("CREATE TABLE IF NOT EXISTS steering (car TEXT PRIMARY KEY, bends TEXT)");
+dbExec("CREATE TABLE IF NOT EXISTS settings (name TEXT PRIMARY KEY, value)");
+
+const lines = {}; // the lines read so far by track and car, null for none
+
+function lineOf(car) {
+  const track = trackName();
+  if (!track || !car) return null;
+  const key = `${track} ${car}`;
+  if (lines[key] === undefined) {
+    const row = dbQuery("SELECT line FROM laps WHERE track = ? AND car = ?", track, car)[0];
+    lines[key] = row ? JSON.parse(row.line) : null;
+  }
+  return lines[key];
+}
+
+function keepLine(car, line) {
+  dbExec("INSERT OR REPLACE INTO laps VALUES (?, ?, ?, ?)", trackName(), car, line.ms, JSON.stringify(line));
+  lines[`${trackName()} ${car}`] = line;
+}
+
+function forgetLine(car) {
+  dbExec("DELETE FROM laps WHERE track = ? AND car = ?", trackName(), car);
+  lines[`${trackName()} ${car}`] = null;
+}
+
+function setting(name) {
+  return dbQuery("SELECT value FROM settings WHERE name = ?", name)[0]?.value;
+}
+
+function keepSetting(name, value) {
+  dbExec("INSERT OR REPLACE INTO settings VALUES (?, ?)", name, value);
+}
+
+let pace = setting("pace") ?? FIRST_PACE; // the fixed one
+let mode = setting("mode") ?? "fixed"; // one of MODES
+
+function setMode(name) {
+  mode = name;
+  if (twin?.lap) Object.assign(twin.lap, { gap: 0, gaps: 0 });
+  keepSetting("mode", mode);
+  refresh();
+}
+
+function setPace(percent) {
+  pace = clamp(Math.round(percent), MIN_PACE, MAX_PACE);
+  keepSetting("pace", pace);
+  setMode("fixed");
+}
+
+// ---- Cars
+
+const cars = {}; // by plid; the speed in m/s
+
+function addCar(plid, ucid, name, model, ai, inRace) {
+  cars[plid] = {
+    plid,
+    ucid,
+    name,
+    model,
+    ai,
+    inRace, // it was driving already when the script loaded
+    x: 0,
+    y: 0,
+    speed: 0,
+    change: 0,
+    heading: 0,
+    direction: 0,
+    seen: 0, // Date.now() of its last position, 0 for none
+    inPits: !inRace, // until it has left them: a car joins in its garage
+    garageAt: 0, // Date.now() when it went back there; leaving it is a new join
+    along: null, // m along the twin's line, null off it, and `rates`, my pace: % of its speed there, null until known;
+    rates: null, // both of my car while the twin spars, and `settled`, the updates it has gained no speed
+    settled: 0,
+    held: Boolean(inRace) && wasHeld(plid, name), // taken from LFS's driver, who gets it back at a race start
+  };
+  return cars[plid];
+}
+
+// The car of a plid, made from what LFS tells when its joining was not seen: a script loaded again may not be told,
+// nor by carDetails whether an AI drives
+function carAt(plid) {
+  if (cars[plid]) return cars[plid];
+  const name = driverName(plid);
+  return addCar(plid, driverUCID(plid), name, carModel(plid), carDetails(plid)?.ai ?? name !== playerName(0), true);
+}
+
+// Keeps a car's place, and how fast its speed changes, m/s²
+function moveCar(plid, speed, x, y, heading, direction) {
+  const car = carAt(plid);
+  const change = isDriving(car) ? ((speed - car.speed) * 1000) / UPDATE_TIME : 0;
+  car.change += CHANGE_SMOOTHING * (change - car.change);
+  return Object.assign(car, { speed, x, y, heading, direction, seen: Date.now() });
+}
+
+// Whether a car is driven by this computer's driver, not by one of their AI drivers
+function isMine(car) {
+  return car.ucid === 0 && !car.ai;
+}
+
+function myCar() {
+  return Object.values(cars).find(isMine);
+}
+
+// Whether a car is on the track now
+function isDriving(car) {
+  return !car.garageAt && car.seen > Date.now() - STALE_TIME;
+}
+
+// ---- Recording my lap
+
+let updates = null; // of the lap being driven, [x, y, speed]; null while it is not a whole, clean one
+
+function record(car) {
+  const last = updates.at(-1);
+  if (last && Math.hypot(car.x - last[0], car.y - last[1]) > MAX_JUMP) updates = null;
+  else updates.push([car.x, car.y, car.speed]);
+}
+
+function spoilLap(plid) {
+  if (cars[plid] && isMine(cars[plid])) updates = null;
+}
+
+function endMyLap(car, ms) {
+  const line = updates && ms > 0 && ms < MAX_LAP ? buildLine(updates, ms) : null;
+  updates = [];
+  const before = lineOf(car.model);
+  if (!line || (before && before.ms <= ms)) return;
+  keepLine(car.model, line);
+  sendMessage(0, `^6Doppelgänger^8 learned your lap of ${formatTime(ms)}`);
+  log(`Kept a lap of ${formatTime(ms)}, ${Math.round(lengthOf(line))} m, on ${trackName()} in ${car.model}`);
+}
+
+// ---- The twin: the AI car that drives the lap
+
+// { car, bends, state, clock and since (in updates: now, and the state's start), sent (controls, at), lap }, and once
+// taken { along, right (its place on the line), pace (%), lead (s ahead of my car, null unless it spars), heading,
+// turning (degrees a second), trim, sentBend, drivenBend, standing }
+let twin = null;
+let lastLap = null; // of the twin: { ms, wanted, mean, most, mostAt }
+
+function newTwin(car) {
+  const row = dbQuery("SELECT bends FROM steering WHERE car = ?", car.model)[0];
+  const bends = row ? JSON.parse(row.bends) : Array(BEND_BANDS).fill(1);
+  twin = { car, bends, state: "waiting", clock: 0, since: 0, sent: null, lap: null, lead: null, stalls: false };
+}
+
+// The AI car of this computer that has a lap to drive: a held one, which nobody else drives, else the first
+function pickTwin() {
+  if (twin && lineOf(twin.car.model)) return;
+  const able = Object.values(cars).filter(({ ucid, ai, model }) => ucid === 0 && ai && lineOf(model));
+  if (!able.length) return;
+  if (twin && twin.state !== "waiting") stopTwin();
+  newTwin(able.find((car) => car.held) || able[0]);
+}
+
+function setState(state) {
+  twin.state = state;
+  twin.since = twin.clock;
+  twin.lead = null;
+}
+
+// Whether the twin's state has lasted this long
+function lasted(ms) {
+  return twin.clock - twin.since >= ticks(ms);
+}
+
+// Sends the wheel and the pedals together when one changed, and again before they run out
+function drive(controls) {
+  const { sent, clock, car } = twin;
+  const changed = (name) => Math.abs(controls[name] - sent.controls[name]) >= CONTROL_STEP;
+  if (sent && clock - sent.at < ticks(RESEND_TIME) && !Object.keys(controls).some(changed)) return;
+  twin.sent = { controls, at: clock };
+  aiControl(car.plid, controls, HOLD_TIME);
+}
+
+// Whether the car stands on the grid for want of a driver: a control on its way during the start takes it again from
+// LFS's. Its own driver would have left with the others
+function isLeft(car) {
+  if (!twin.stalls || car.speed > 1 || !lasted(TAKE_AFTER)) return false;
+  return lasted(GRID_TIME) || Object.values(cars).some((other) => isDriving(other) && other.speed > ROLLING);
+}
+
+// Whether LFS's driver has the car rolling along the line. The pit lane may be as near to it, behind a wall
+function rollsAlong(car, line) {
+  if (car.inPits || !lasted(TAKE_AFTER) || car.speed * 3.6 < TAKE_SPEED) return false;
+  const { right, direction } = locate(line, car);
+  return Math.abs(right) <= TAKE_OFFSET && Math.abs(angleBetween(car.heading, direction)) <= TAKE_ANGLE;
+}
+
+// A script loaded again is not told which cars it had taken: they are noted while they are held
+function noteHeld() {
+  const held = Object.values(cars).filter((car) => car.held);
+  keepSetting("held", JSON.stringify({ at: Date.now(), cars: held.map(({ plid, name }) => ({ plid, name })) }));
+}
+
+function wasHeld(plid, name) {
+  const note = JSON.parse(setting("held") ?? "{}");
+  if (!note.cars || Math.abs(Date.now() - note.at) >= HELD_TIME) return false;
+  return note.cars.some((car) => car.plid === plid && car.name === name);
+}
+
+function takeTwin(line) {
+  const { car } = twin;
+  if (!car.held && !isLeft(car) && !rollsAlong(car, line)) return;
+  const place = locate(line, car);
+  aiHelp(car.plid, true, true, true);
+  setAiInfoInterval(car.plid, INFO_TIME);
+  Object.assign(twin, { along: place.along, pace, lead: null, trim: 0, sentBend: 0, drivenBend: 0, standing: 0 });
+  car.held = true;
+  startDriving();
+  log(`Took ${car.name} at ${Math.round(car.speed * 3.6)} km/h, ${place.right.toFixed(1)} m off the line`);
+}
+
+// The turning is measured from one update to the next: not over the time the script did not drive
+function startDriving() {
+  Object.assign(twin, { heading: twin.car.heading, turning: 0 });
+  setState("driving");
+}
+
+// Stops a car whose lap is gone. It stays held: with a new lap it is taken as it stands
+function stopTwin() {
+  aiControl(twin.car.plid, "stop");
+  Object.assign(twin, { sent: null, lap: null });
+  setState("waiting");
+}
+
+// The factor of the steering at a speed, between those of the two nearest bands
+function bendFactor(speed) {
+  const at = clamp(speed / BEND_BAND - 0.5, 0, BEND_BANDS - 1);
+  const i = Math.min(Math.floor(at), BEND_BANDS - 2);
+  return twin.bends[i] + (at - i) * (twin.bends[i + 1] - twin.bends[i]);
+}
+
+// Learns how much more the wheels must turn than the path asks: compares the bend steered with the one driven, both
+// averaged, for the car follows late
+function learnBend(steer) {
+  const { car } = twin;
+  if (car.speed < ROLLING) return;
+  const driven = (-twin.turning * DEGREE) / car.speed;
+  const steered = Math.tan(steer * FULL_LOCK * DEGREE) / WHEELBASE;
+  twin.sentBend += SMOOTHING * (steered - twin.sentBend);
+  twin.drivenBend += SMOOTHING * (driven - twin.drivenBend);
+  const least = Math.min(Math.abs(twin.drivenBend), Math.abs(twin.sentBend));
+  if (least * car.speed ** 2 < BEND_TELLING || twin.sentBend * twin.drivenBend < 0) return;
+  if (Math.abs(angleBetween(car.heading, car.direction)) > FREE_DRIFT) return;
+  const factor = clamp(twin.sentBend / twin.drivenBend, BEND_MIN, BEND_MAX);
+  const band = clamp(Math.floor(car.speed / BEND_BAND), 0, BEND_BANDS - 1);
+  twin.bends[band] += BEND_RATE * (factor - twin.bends[band]);
+}
+
+// The part of the lap a place is in. My pace is measured in each by itself: who is slow in corners is not so on the way
+// out of them, where every driver of the car has the same engine
+function partOf(line, metres) {
+  return changeAt(line, metres) > PICKING_UP ? "gaining" : "other";
+}
+
+// My place on the twin's line and my pace there. While I pick up speed after a start that is not yet my pace
+function measureMe(me) {
+  const line = twin && lineOf(twin.car.model);
+  if (!line || mode === "fixed") return Object.assign(me, { along: null, rates: null });
+  const place = follow(line, me, me.along);
+  me.along = Math.abs(place.right) > MAX_JUMP / 2 ? null : place.along;
+  if (me.along === null) return;
+  const rate = (100 * me.speed) / Math.max(LEAST_SPEED, valueAt(line, "v", me.along));
+  me.settled = me.speed > ROLLING && me.change < PICKING_UP ? me.settled + 1 : 0;
+  const part = partOf(line, me.along);
+  // Else the twin would slow down for a driver who cannot go faster behind it, who then is slower still
+  const heldUp = mode === "ahead" && twin.lead > 0 && twin.lead < HOLDING_UP;
+  if (me.rates && heldUp && rate < me.rates[part]) return;
+  if (me.rates) me.rates[part] += MY_SMOOTHING * (rate - me.rates[part]);
+  else if (rate >= UP_TO_SPEED || me.settled >= ticks(SETTLED_TIME)) me.rates = { gaining: 100, other: 100 };
+}
+
+// The gap wanted, s: enough for SPAR_METRES at the slowest place soon to come
+function wantedGap(line) {
+  let slowest = Infinity;
+  for (let metres = -SPAR_METRES; metres < SPAR_SIGHT * twin.car.speed; metres += 2 * line.step) {
+    slowest = Math.min(slowest, valueAt(line, "v", twin.along + metres));
+  }
+  return Math.max(SPAR_TIME, SPAR_METRES / Math.max(LEAST_SPEED, slowest));
+}
+
+// The pace wanted, %: the fixed one, or mine and what brings the gap to the one wanted. It is a share of the line's
+// speeds, so the twin brakes where the line does, not where I do
+function wantedPace(line) {
+  const me = myCar();
+  twin.lead = null;
+  if (mode === "fixed" || !me || !isDriving(me) || me.inPits || me.along === null) return pace;
+  twin.lead = timeBetween(line, twin.along, me.along) / 1000;
+  const mine = me.rates ? me.rates[partOf(line, twin.along)] : 100;
+  if (mode === "behind" && twin.lead > 0) return mine - (isStraight(line, twin.along) ? LET_BY : 0);
+  const gap = wantedGap(line);
+  if (mode === "behind") return mine - (100 * (gap + twin.lead)) / SPAR_CLOSING;
+  if (twin.lead < gap) return mine + (100 * (gap - twin.lead)) / SPAR_DEFENDING;
+  const waiting = (100 * (twin.lead - gap)) / SPAR_CLOSING;
+  return mine - (twin.lead < HOLDING_UP ? Math.min(LET_CLOSE, waiting) : waiting);
+}
+
+// Brings the pace nearer to the one wanted
+function changePace(line) {
+  const change = clamp(wantedPace(line), MIN_PACE, MAX_PACE) - twin.pace;
+  const eased = twin.lead > 0 && twin.lead < HOLDING_UP && changeAt(line, twin.along) > -COASTING;
+  const step = UPDATE_TIME / 1000;
+  twin.pace += clamp(change, -(eased ? PACE_EASE : PACE_RATE) * step, PACE_RISE * step);
+}
+
+// Where the car is and moves to once a steer sent now turns it
+function carSoon() {
+  const { car, turning } = twin;
+  const way = car.speed > ROLLING ? car.direction : car.heading;
+  const middle = (way + (turning * STEER_LAG) / 2) * DEGREE;
+  const metres = car.speed * STEER_LAG;
+  const x = car.x - metres * Math.sin(middle);
+  const y = car.y + metres * Math.cos(middle);
+  return { x, y, heading: way + turning * STEER_LAG, metres };
+}
+
+// The steer, -1 left to 1 right: the arc from there to a point of the line ahead, and against a drift
+function steerAlong(line) {
+  const { car, along } = twin;
+  const rolling = car.speed > ROLLING;
+  const soon = carSoon();
+  const place = placeAt(line, along + soon.metres + clamp(LOOK_TIME * car.speed, LOOK_MIN, LOOK_MAX));
+  const { right, ahead } = beside(soon, place);
+  if (ahead <= 0) return right < 0 ? -1 : 1;
+  const bend = (2 * right) / (right * right + ahead * ahead);
+  const drift = rolling ? angleBetween(car.heading, car.direction) : 0; // above 0 the nose is to the left
+  const against = Math.sign(drift) * Math.max(0, Math.abs(drift) - FREE_DRIFT);
+  return clamp((Math.atan(WHEELBASE * bend * bendFactor(car.speed)) / DEGREE + against) / FULL_LOCK, -1, 1);
+}
+
+// The change of speed that a wanted speed, and how fast it changes, ask of a car: of several the least counts
+function demand({ speed, change }) {
+  return change + SPEED_GAIN * speed;
+}
+
+// The speed the cars in the way leave, m/s, and how fast it changes, m/s²: what a steady braking brings down to theirs.
+// In the way is a car on the line, or between it and the twin
+function speedBehind(line) {
+  const { car, along, right } = twin;
+  const sight = FOLLOW_GAP + FOLLOW_DELAY * car.speed + car.speed ** 2 / (2 * FOLLOW_BRAKE);
+  let least = { speed: Infinity, change: 0 };
+  for (const other of Object.values(cars)) {
+    if (other === car || !isDriving(other) || Math.hypot(other.x - car.x, other.y - car.y) > sight) continue;
+    const place = locate(line, other, along + sight / 2, sight / 2 + line.step);
+    const ahead = shorterWay(place.along - along, lengthOf(line));
+    const beyond = Math.max(place.right - Math.max(0, right), Math.min(0, right) - place.right);
+    const beside = Math.abs(ahead) < ALONGSIDE && Math.abs(place.right - right) > ASIDE;
+    if ((ahead <= 0 && !beside) || beyond > CAR_WIDTH) continue;
+    const away = Math.max(0, other.speed * Math.cos(angleBetween(other.direction, place.direction) * DEGREE));
+    const room = ahead - FOLLOW_GAP;
+    const speed = room > 0 ? Math.sqrt(away ** 2 + 2 * FOLLOW_BRAKE * room) : Math.max(0, away + room);
+    const closing = room > 0 ? Math.max(0, car.speed - away) / Math.max(speed, 1) : 0;
+    const change = Math.max(-FULL_BRAKE, Math.min(0, other.change) - FOLLOW_BRAKE * closing);
+    // Beside a car on its way to the line the twin lifts and lets it go first, without braking hard
+    const next = beside ? { speed: Math.max(away, car.speed) - 1, change: 0 } : { speed, change };
+    if (demand(next) < demand(least)) least = next;
+  }
+  return least;
+}
+
+// The speed wanted, m/s, and how fast it changes there, m/s²
+function wantedSpeed(line) {
+  const { car, along, right } = twin;
+  const at = along + PREVIEW * car.speed;
+  const off = clamp(1 - OFFSET_COST * (Math.abs(right) - FREE_OFFSET), SLOWEST, 1);
+  const share = (twin.pace / 100) * off;
+  const speed = Math.max(LEAST_SPEED, share * valueAt(line, "v", at));
+  const free = speedBehind(line);
+  const own = { speed, change: changeAt(line, at) * share * share };
+  return demand(free) < demand(own) ? free : own;
+}
+
+// The throttle and the brake for a speed
+function pedals({ speed, change }) {
+  if (speed < STAY_SPEED) twin.trim = 0;
+  const missing = speed - twin.car.speed;
+  // The trim holds the speed against drag, which helps where the line brakes
+  const push = change + SPEED_GAIN * missing + (change < -COASTING ? 0 : twin.trim);
+  const step = (TRIM_RATE * UPDATE_TIME) / 1000;
+  // Not learned while a pedal is at its end or the car slows for a corner: neither tells of hills or drag
+  if (push > -COASTING && push < FULL_THROTTLE) twin.trim = clamp(twin.trim + step * missing, 0, TRIM_MAX);
+  const brake = clamp((-COASTING - push) / FULL_BRAKE, 0, 1);
+  if (speed < STAY_SPEED) return { throttle: 0, brake: Math.max(STAY_BRAKE, brake) };
+  return { throttle: clamp(push / FULL_THROTTLE, 0, 1), brake };
+}
+
+function measureLine() {
+  const { lap, right, along } = twin;
+  if (!lap) return;
+  const off = Math.abs(right);
+  lap.sum += off;
+  lap.count++;
+  if (off > lap.most) [lap.most, lap.mostAt] = [off, along];
+  if (twin.lead === null) return;
+  lap.gap += Math.abs(twin.lead);
+  lap.gaps++;
+}
+
+function driveTwin(line) {
+  const { car } = twin;
+  const { along, right } = follow(line, car, twin.along);
+  Object.assign(twin, { along, right });
+  changePace(line);
+  twin.turning = (angleBetween(car.heading, twin.heading) * 1000) / UPDATE_TIME;
+  twin.heading = car.heading;
+  measureLine();
+  const steer = steerAlong(line);
+  const wanted = wantedSpeed(line);
+  drive({ steer, ...pedals(wanted) });
+  learnBend(steer);
+  twin.standing = car.speed < 1 && wanted.speed >= LEAST_SPEED ? twin.standing + 1 : 0;
+  if (twin.standing < ticks(STUCK_TIME)) return;
+  aiControl(car.plid, "gear", -1);
+  twin.turning = 0;
+  setState("backing");
+}
+
+// Backwards with the wheels turned the other way, which turns the nose to the line
+function backTwin(line) {
+  if (!lasted(BACK_TIME)) {
+    drive({ steer: -Math.sign(steerAlong(line)) * 0.7, throttle: 0.5, brake: 0 });
+    return;
+  }
+  aiControl(twin.car.plid, "gear"); // the levers again: onAiInfo leads them back to the first gear
+  twin.standing = 0;
+  startDriving();
+}
+
+function moveTwin() {
+  const line = lineOf(twin.car.model);
+  twin.clock++;
+  if (!line) {
+    if (twin.state !== "waiting") stopTwin();
+  } else if (twin.state === "waiting") takeTwin(line);
+  else if (twin.state === "driving") driveTwin(line);
+  else backTwin(line);
+}
+
+function endTwinLap(ms) {
+  const { lap, car } = twin;
+  const line = lineOf(car.model);
+  if (lap?.count && line) {
+    // Without a fixed pace all the lap long there is no time wanted, but a gap
+    const wanted = formatTime((line.ms * 100) / pace);
+    const aim = lap.gaps ? `${(lap.gap / lap.gaps).toFixed(2)} s from you` : `wanted ${wanted}`;
+    lastLap = { ms, aim, mean: lap.sum / lap.count, most: lap.most, mostAt: lap.mostAt };
+    const times = `${formatTime(ms)}, ${aim} (${MODES[mode]}, ${Math.round(twin.pace)}%)`;
+    log(`The twin's lap: ${times}, off the line ${lineText(lastLap)}`);
+    log(`Its steering factors: ${twin.bends.map((bend) => bend.toFixed(2)).join(" ")}`);
+    dbExec("INSERT OR REPLACE INTO steering VALUES (?, ?)", car.model, JSON.stringify(twin.bends));
+  }
+  twin.lap = twin.state === "waiting" ? null : { sum: 0, count: 0, most: 0, mostAt: 0, gap: 0, gaps: 0 };
+}
+
+function lineText({ mean, most, mostAt }) {
+  return `${mean.toFixed(1)} m, ${most.toFixed(1)} m at ${Math.round(mostAt)} m`;
+}
+
+// ---- Screens
+
+// How far the twin is ahead of my car, in ms of the recorded lap; null while either is not on the track
+function twinLead() {
+  const me = myCar();
+  const line = twin && lineOf(twin.car.model);
+  if (!line || !me || !isDriving(me) || !isDriving(twin.car)) return null;
+  return timeBetween(line, locate(line, twin.car).along, locate(line, me).along);
+}
+
+function gapText() {
+  const lead = twinLead();
+  if (lead === null) return "^6Doppelgänger";
+  return `${lead > 0 ? "^3Twin" : "^2You"} ahead by ${(Math.abs(lead) / 1000).toFixed(2)} s`;
+}
+
+function twinText() {
+  if (!lineOf(twin.car.model)) return "has no lap to drive";
+  if (twin.state === "waiting" && twin.car.inPits) return "LFS drives it out of the pits";
+  if (twin.state !== "driving" || twin.lead === null) return STATE_TEXT[twin.state];
+  return mode === "ahead" ? "stays ahead of you" : "stays behind you";
+}
+
+function stateText() {
+  const me = myCar();
+  if (twin) return `${twin.car.name}^8 ${twinText()}`;
+  if (!me) return "Join the race to begin";
+  if (lineOf(me.model)) return `Add an AI driver in ${me.model}`;
+  return updates ? "Learning this lap: keep it clean" : "Drive a clean lap from line to line";
+}
+
+// The car whose lap the menu shows: the twin's, else mine
+function shownModel() {
+  return twin?.car.model ?? myCar()?.model;
+}
+
+function refresh() {
+  const model = shownModel();
+  const line = lineOf(model);
+  setValue(0, "gap", gapText());
+  setValue(0, "state", stateText());
+  setValue(0, "pace", String(twin && twin.lead !== null ? Math.round(twin.pace) : pace));
+  setValue(0, "mode", MODES[mode]);
+  setValue(0, "where", model ? `${trackName()} in ${model}` : trackName());
+  setValue(0, "best", line ? formatTime(line.ms) : "none yet");
+  setValue(0, "twin", twin ? twinText() : "no AI car with your lap");
+  setValue(0, "last", lastLap ? `${formatTime(lastLap.ms)}, ${lastLap.aim}` : "-");
+  setValue(0, "accuracy", lastLap ? `off by ${lineText(lastLap)}` : "-");
+}
+
+// Tells the driver in the status line of the menu that is open (MENUS), else by a message
+function tell(text) {
+  setValue(0, "status", text);
+  if (!MENUS.some((menu) => showing(0, menu))) sendMessage(0, text);
+}
+
+// Whether a click repeats the one before within CONFIRM_TIME; the first one asks for it. `what` tells what is done
+let asked = { what: "", at: 0 };
+function confirmed(what) {
+  const again = asked.what === what && Date.now() - asked.at <= CONFIRM_TIME;
+  asked = again ? { what: "", at: 0 } : { what, at: Date.now() };
+  if (!again) tell(`Click again to ${what}`);
+  return again;
+}
+
+function twinClick() {
+  setValue(0, "status", "");
+  refresh();
+  show(0, "Twin");
+}
+
+function slowerClick() {
+  setPace(pace - 1);
+}
+
+function fasterClick() {
+  setPace(pace + 1);
+}
+
+function modeClick() {
+  const names = Object.keys(MODES);
+  setMode(names[(names.indexOf(mode) + 1) % names.length]);
+}
+
+function paceTyped(ucid, clickId, cflags, text) {
+  const percent = parseFloat(text);
+  if (Number.isFinite(percent)) setPace(percent);
+  else tell(`Type a number from ${MIN_PACE} to ${MAX_PACE}, ahead or behind`);
+}
+
+function forgetClick() {
+  const model = shownModel();
+  if (!lineOf(model)) return tell("There is no lap to forget");
+  if (!confirmed("forget this lap")) return;
+  forgetLine(model);
+  tell("Forgotten: drive a new one");
+  refresh();
+}
+
+// ---- Events
+
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "twin") return false;
+  if (ucid !== 0) return true;
+  const what = params.trim().toLowerCase();
+  if (!what) twinClick();
+  else if (Object.keys(MODES).includes(what)) setMode(what);
+  else paceTyped(ucid, 0, 0, what);
+  return true;
+}
+
+function onTimer() {
+  pickTwin();
+  noteHeld();
+  refresh();
+}
+
+// The note of the cars held before the script was loaded is read as each joins `inRace`: only a later join changes it
+function onPlayerJoin(plid, ucid, name, car, inRace, ai) {
+  if (twin?.car.plid === plid) twin = null;
+  addCar(plid, ucid, name, car, ai, inRace);
+  if (!inRace) noteHeld();
+  spoilLap(plid);
+}
+
+function onPlayerLeave(plid) {
+  if (twin?.car.plid === plid) twin = null;
+  spoilLap(plid);
+  delete cars[plid];
+  noteHeld();
+}
+
+// A start gives every AI car back to LFS's driver, and its lap begins on the grid, not at the line
+function onRaceStart() {
+  setCarUpdateInterval(UPDATE_TIME); // LFS sends none in a race when the program connected in its setup screen
+  updates = null;
+  lastLap = null;
+  for (const car of Object.values(cars)) Object.assign(car, { inPits: false, held: false, rates: null });
+  noteHeld();
+  if (!twin) return;
+  const stalls = twin.state !== "waiting";
+  newTwin(twin.car);
+  twin.stalls = stalls;
+}
+
+function onCarUpdate(plid, position, lap, speed, x, y, heading, direction) {
+  const car = moveCar(plid, speed / 3.6, x, y, heading, direction);
+  if (car.garageAt) tellMoving(car);
+  if (isMine(car)) {
+    if (updates) record(car);
+    measureMe(car);
+  }
+  if (twin?.car === car) moveTwin();
+}
+
+// The splits are on the track: a car whose way out of the pits was not told has left them
+function onSplit(plid) {
+  carAt(plid).inPits = false;
+}
+
+function onLap(plid, lapTime) {
+  const car = carAt(plid);
+  if (isMine(car)) endMyLap(car, lapTime);
+  if (twin?.car === car) endTwinLap(lapTime);
+}
+
+// The shift lever leads a taken car out of neutral or reverse, and the ignition starts a stalled engine
+function onAiInfo(plid, gear, speed, rpm) {
+  if (twin?.car.plid !== plid || twin.state !== "driving") return;
+  if (rpm < 100) aiControl(plid, "ignition", true);
+  if (gear < 1) aiControl(plid, "shiftUp", 1, LEVER_TIME);
+}
+
+function onHotlapViolation(plid) {
+  spoilLap(plid);
+}
+
+function onObjectHit(plid) {
+  spoilLap(plid);
+}
+
+function onContact(plid1, plid2) {
+  spoilLap(plid1);
+  spoilLap(plid2);
+}
+
+function onCarReset(plid) {
+  carAt(plid).rates = null;
+  spoilLap(plid);
+}
+
+function onPitLane(plid, what) {
+  carAt(plid).inPits = what !== "exit";
+  log(`Pits: ${carAt(plid).name}: ${what}`);
+  spoilLap(plid);
+}
+
+// ---- The garage. LFS's documentation leaves open what it tells of a car there, so the log keeps it
+
+const IN_PITS = 0x100; // of a player's flags
+
+// PLP: a player went to the garage, which is no other event. NPL: one joined, or is told of again when the program asks
+// (ReqI, byte 2, is not 0 then); its flags are the bytes 6 and 7. Without cars in the race (NumP, byte 73) it only asks
+// to join
+function onPacket(type, data) {
+  if (type === "PLP") {
+    const car = carAt(data[3]);
+    car.garageAt = Date.now();
+    spoilLap(car.plid);
+    log(`Pits: ${car.name}: in the garage`);
+  } else if (type === "NPL" && data[73]) {
+    const marked = (data[6] + data[7] * 256) & IN_PITS ? "marked" : "not marked";
+    log(`Pits: car ${data[3]} ${data[2] ? "is there" : "joined"}, ${marked} as in the pits`);
+  }
+}
+
+// Once for a car whose positions go on in the garage; those of the first second may have been on their way
+function tellMoving(car) {
+  if (car.movesThere || Date.now() - car.garageAt < 1000) return;
+  car.movesThere = true;
+  log(`Pits: ${car.name}: positions still come from the garage`);
+}
+]]></script>
+  <test><![CDATA[
+// The test of doppelganger.lfsproj: a lap is learned, and an AI car drives it by what the project gives its controls:
+// the emulator's own, and one of this test, whose controls act late, on courses the emulator does not have.
+// Run it: LfsUIRunnerCon.exe doppelganger.lfsproj test=1
+
+fastClock();
+
+const STEP = 0.02; // s between two car updates
+const ME = 1;
+const TWIN = 2;
+const CAR_LENGTH = 4.5; // m: two middles nearer than this on one line are a contact
+
+// ---- The course: the test circuit, `size` times as large, its turns to the right when mirrored
+
+const { length: OVAL, straight: STRAIGHT, radius: RADIUS } = ovalSize();
+const HALF_LAP = OVAL / 2;
+let size = 1;
+let mirrored = false;
+
+function coursePlace(metres, right = 0) {
+  const side = mirrored ? -1 : 1;
+  const { x, y, direction } = ovalPlace(metres / size, (side * right) / size);
+  return { x: side * size * x, y: size * y, direction: (side * direction + 720) % 360 };
+}
+
+// The metres along the course nearest to a place
+function courseMetres({ x, y }) {
+  const nearest = (from, to, step) => {
+    let [best, least] = [0, Infinity];
+    for (let metres = from; metres < to; metres += step) {
+      const place = coursePlace(metres);
+      const far = Math.hypot(place.x - x, place.y - y);
+      if (far < least) [best, least] = [metres, far];
+    }
+    return best;
+  };
+  const about = nearest(0, OVAL * size, 20);
+  return nearest(about - 20, about + 21, 1);
+}
+
+// My speed at a place, m/s: 8.5 m/s² through the turns, 7 braking before them, after them what the AI car's engine can
+function mySpeed(metres) {
+  const along = (metres / size + OVAL) % HALF_LAP;
+  const turn = Math.sqrt(8.5 * RADIUS * size);
+  if (along >= STRAIGHT) return turn;
+  const out = Math.sqrt(turn * turn + 2 * 1.4 * along * size);
+  const into = Math.sqrt(turn * turn + 2 * 7 * (STRAIGHT - along) * size);
+  return Math.min(out, into, 40);
+}
+
+// A car update, and the time to the next one
+function update(...states) {
+  carUpdate(...states);
+  wait(STEP * 1000);
+}
+
+// Drives my car for a lap from line to line, at a share of its speed; gives the lap's time in ms. midway() happens half
+// way round, `skip` metres are jumped over there
+function driveMyLap({ share = 1, midway = null, skip = 0 } = {}) {
+  let time = 0;
+  let half = false;
+  for (let metres = 0; metres < OVAL * size; time += STEP) {
+    if (!half && metres > (OVAL * size) / 2) {
+      half = true;
+      metres += skip;
+      if (midway) midway();
+    }
+    const speed = share * mySpeed(metres);
+    update({ plid: ME, speed: speed * 3.6, ...coursePlace(metres) });
+    metres += speed * STEP;
+  }
+  const ms = Math.round(time * 1000);
+  lap(ME, ms);
+  return ms;
+}
+
+// ---- A front driven car: two wheels, tyres that slide, controls that act late
+
+const MASS = 1000;
+const INERTIA = 1400;
+const FRONT = 1.05; // m from the middle to the axles
+const REAR = 1.4;
+const LOCK = 30 * (Math.PI / 180);
+const FRICTION = 1.1;
+const DELAY = 5; // updates
+
+function newCar(metres, speed, right = 0) {
+  const { x, y, direction } = coursePlace(metres, right);
+  return { x, y, h: (direction * Math.PI) / 180, vx: speed, vy: 0, r: 0, steer: 0, queue: [] };
+}
+
+// The side force of an axle with this slip angle, load and force along it
+function sideForce(slip, load, along) {
+  const most = Math.sqrt(Math.max(0, (FRICTION * load) ** 2 - along ** 2));
+  return -most * Math.sin(1.4 * Math.atan(9 * slip));
+}
+
+// vx forwards, vy and the turn r to the left; steer is right above 0
+function moveCar(car) {
+  car.queue.push(["steer", "throttle", "brake"].map((name) => aiInput(TWIN, name) || 0));
+  if (car.queue.length <= DELAY) return;
+  const [steer, throttle, brake] = car.queue.shift();
+  const front = (MASS * 9.81 * REAR) / (FRONT + REAR);
+  const rear = MASS * 9.81 - front;
+  const dt = STEP / 5;
+  for (let i = 0; i < 5; i++) {
+    car.steer += (dt / 0.06) * (-steer * LOCK - car.steer);
+    const v = Math.max(car.vx, 3);
+    const drive = throttle * Math.min(5000, 85000 / v) - 0.65 * brake * 10500;
+    const frontAlong = Math.max(-FRICTION * front, Math.min(FRICTION * front, drive));
+    const rearAlong = -0.35 * brake * 10500;
+    const f = sideForce(Math.atan2(car.vy + FRONT * car.r, v) - car.steer, front, frontAlong);
+    const b = sideForce(Math.atan2(car.vy - REAR * car.r, v), rear, rearAlong);
+    const drag = 150 + 0.45 * car.vx ** 2;
+    car.vx += dt * ((frontAlong + rearAlong - drag - f * Math.sin(car.steer)) / MASS + car.vy * car.r);
+    car.vx = Math.max(0, car.vx);
+    car.vy += dt * ((f * Math.cos(car.steer) + b) / MASS - car.vx * car.r);
+    car.r += (dt * (FRONT * f * Math.cos(car.steer) - REAR * b)) / INERTIA;
+    car.h += dt * car.r;
+    car.x += dt * (-Math.sin(car.h) * car.vx - Math.cos(car.h) * car.vy);
+    car.y += dt * (Math.cos(car.h) * car.vx - Math.sin(car.h) * car.vy);
+  }
+}
+
+function carState(car) {
+  const heading = (car.h * 180) / Math.PI;
+  const slip = (Math.atan2(car.vy, Math.max(car.vx, 0.1)) * 180) / Math.PI;
+  const round = (a) => ((a % 360) + 360) % 360;
+  return {
+    plid: TWIN,
+    x: car.x,
+    y: car.y,
+    speed: Math.hypot(car.vx, car.vy) * 3.6,
+    heading: round(heading),
+    direction: round(heading + slip),
+  };
+}
+
+// Lets the car drive for `seconds`: gives, for each lap over the line, its time in ms. mine(time) gives my car
+function driveTwinFor(car, seconds, mine) {
+  const times = [];
+  let start = null;
+  let before = car.y;
+  for (let time = 0; time < seconds; time += STEP) {
+    moveCar(car);
+    update(...(mine ? [mine(time)] : []), carState(car));
+    const onFirstStraight = Math.abs(car.x) < 20 * size;
+    if (onFirstStraight && before < 0 && car.y >= 0) {
+      const ms = start === null ? 60000 : Math.round((time - start) * 1000);
+      if (start !== null) times.push(ms);
+      start = time;
+      lap(TWIN, ms);
+    }
+    before = car.y;
+  }
+  return times;
+}
+
+// Lets the car drive with mine at place(time): gives how near the two came, middle to middle
+function nearestTo(car, seconds, place) {
+  let nearest = Infinity;
+  driveTwinFor(car, seconds, (time) => {
+    const me = { plid: ME, ...place(time) };
+    nearest = Math.min(nearest, Math.hypot(me.x - car.x, me.y - car.y));
+    return me;
+  });
+  return nearest;
+}
+
+// ---- Starts
+
+// A place on the straight before the last turn: a car has a whole lap behind it soon after the first one, and is not
+// left alone in a turn before the project takes it
+const beforeLine = () => -(Math.PI * RADIUS * size + 60);
+
+const twinState = () => getValue(0, "twin");
+const waiting = () => /^LFS drives/.test(twinState());
+
+// The AI car joins, chosen as the twin; out of the pits unless told
+function joinTwin({ inRace = false, name = "AI 1", plid = TWIN, exit = true } = {}) {
+  playerJoin(plid, 0, name, { car: "XFG", ai: true, inRace });
+  if (exit && !inRace) pitLane(plid, "exit");
+  waitFor(waiting, 3000);
+}
+
+// LFS starts on the track, my lap is driven and the AI car joins; gives the lap's time in ms
+function startCourse(track, options = {}) {
+  size = options.size || 1;
+  mirrored = Boolean(options.mirrored);
+  startLfs(track);
+  joinMe();
+  pitLane(ME, "exit");
+  lap(ME, 60000);
+  const ms = driveMyLap();
+  joinTwin();
+  return ms;
+}
+
+// My car driven along the course from a place, at share(time, metres) of my speed: gives its update for driveTwinFor
+function meFrom(metres, share) {
+  return (time) => {
+    const speed = share(time, metres) * mySpeed(metres);
+    metres += speed * STEP;
+    return { plid: ME, speed: speed * 3.6, ...coursePlace(metres) };
+  };
+}
+
+// How far the car is ahead of mine along the course, in m
+function leadOf(car, me) {
+  const round = OVAL * size;
+  return ((((courseMetres(car) - courseMetres(me)) % round) + 1.5 * round) % round) - round / 2;
+}
+
+// Lets the car spar with mine for `seconds`; from `after` on, the least and the most it was ahead, in m
+function sparFor(car, me, seconds, after) {
+  let [least, most] = [Infinity, -Infinity];
+  driveTwinFor(car, seconds, (time) => {
+    const mine = me(time);
+    if (time >= after && Math.round(time / STEP) % 10 === 0) {
+      const lead = leadOf(car, mine);
+      [least, most] = [Math.min(least, lead), Math.max(most, lead)];
+    }
+    return mine;
+  });
+  return { least, most, told: `${least.toFixed(1)} to ${most.toFixed(1)} m` };
+}
+
+// The AI car rolls along the course for `seconds`, driven by LFS: `right` m off its line, turned by `turn` degrees
+function rollTwin(seconds, { right = 0, turn = 0, speed = 43, from = 20, plid = TWIN } = {}) {
+  for (let time = 0; time < seconds; time += STEP) {
+    const { x, y, direction } = coursePlace(from + (speed / 3.6) * time, right);
+    update({ plid, x, y, speed, direction: (direction + turn) % 360 });
+  }
+}
+
+const count = (pattern) => runLog().filter((line) => pattern.test(line)).length;
+const taken = () => count(/Took AI/);
+const seconds = (ms) => Math.ceil(ms / 1000);
+const lapOf = (ms) => `0:${(ms / 1000).toFixed(3)}`;
+const lapsKept = () => dbQuery("SELECT ms FROM laps").map((row) => row.ms);
+
+// ---- Learning a lap: a whole one is driven each time, so that only what happens in it can spoil it
+
+startLfs("BL1");
+joinMe();
+checkShown("without a lap it asks for one", /Drive a clean lap/);
+driveMyLap();
+check("a lap not begun at the line is not kept", lapsKept().length, 0);
+for (const [name, midway, skip] of [
+  ["off the track", () => hotlapViolation(ME, "ground")],
+  ["that hit an object", () => objectHit(ME)],
+  ["that hit a car", () => contact(ME, 9)],
+  ["hit by a car", () => contact(9, ME)],
+  ["through the pit lane", () => pitLane(ME, "enter")],
+  ["with a car reset", () => carReset(ME)],
+  ["with a race start in it", () => raceStart("race", 5)],
+  ["from the garage", () => playerJoin(ME, 0, "Me", "XFG")],
+  ["with a jump", null, 60],
+]) {
+  driveMyLap({ midway, skip });
+  check(`a lap ${name} is not kept`, lapsKept().length, 0);
+}
+const slower = driveMyLap({ share: 0.97 });
+check("a clean lap is kept", lapsKept()[0], slower);
+const mine = driveMyLap();
+check("a faster one replaces it", lapsKept()[0], mine);
+checkSaid("and is told", `Doppelgänger learned your lap of ${lapOf(mine)}`);
+driveMyLap({ share: 0.98 });
+check("a slower one does not", lapsKept()[0], mine);
+const kept = JSON.parse(dbQuery("SELECT line FROM laps WHERE track = 'BL1' AND car = 'XFG'")[0].line);
+checkNear("its line is as long as the course", kept.x.length * kept.step, OVAL, 3);
+check("its time is the lap's", kept.ms, mine);
+checkShown("then it asks for an AI driver", /Add an AI driver in XFG/);
+
+// ---- Taking the car
+
+joinTwin({ exit: false });
+rollTwin(3);
+check("a car in the pit lane is left to LFS", taken(), 0);
+checkShown("and told", /AI 1 LFS drives it out of the pits/);
+split(TWIN, 1, 20000);
+checkShown("past a split it is out of it", /AI 1 LFS drives until it rolls/);
+rollTwin(3, { speed: 0 });
+check("a standing car is left to LFS", taken(), 0);
+rollTwin(1, { right: 7 });
+check("one beside the line too", taken(), 0);
+rollTwin(1, { turn: 90 });
+check("and one across it", taken(), 0);
+pitLane(TWIN, "enter");
+rollTwin(3);
+check("and one that went into the pits", taken(), 0);
+raceStart("race", 3);
+rollTwin(1);
+check("and one just after a start", taken(), 0);
+rollTwin(2);
+check("a rolling one is taken", taken(), 1);
+check("with automatic gears, the brake and the clutch helped", aiInput(TWIN, "aiHelp"), 8 + 64 + 512);
+aiInfo(TWIN, 0, 0, 900);
+check("neutral: the shift lever is pulled", aiInput(TWIN, "shiftUp"), 1);
+check("a running engine is left alone", aiInput(TWIN, "ignition"), null);
+aiInfo(TWIN, 1, 0, 0);
+check("a stalled engine is started", aiInput(TWIN, "ignition"), true);
+
+// ---- What the controls do about a place, a speed and a drift: 80 m along the first straight
+
+const wanted = 0.9 * mySpeed(80);
+function controlsAt({ right = 0, drift = 0 } = {}) {
+  const { x, y, direction } = coursePlace(80, right);
+  const heading = (direction + drift + 360) % 360;
+  for (let n = 0; n < 3; n++) update({ plid: TWIN, x, y, speed: wanted * 3.6, heading, direction });
+  return { steer: aiInput(TWIN, "steer"), throttle: aiInput(TWIN, "throttle"), brake: aiInput(TWIN, "brake") };
+}
+
+const onLine = controlsAt();
+check("on the line at its speed it drives on", onLine.throttle > 0 && onLine.brake === 0);
+checkNear("straight", onLine.steer, 0, 0.02);
+check("right of the line it steers left", controlsAt({ right: 2 }).steer < -0.02);
+check("left of it, right", controlsAt({ right: -2 }).steer > 0.02);
+check("far from it, it slows down", controlsAt({ right: 6 }).brake > 0);
+check("with its nose to the left it steers right", controlsAt({ drift: 25 }).steer > 0.4);
+check("and the other way round", controlsAt({ drift: -25 }).steer < -0.4);
+const aside = controlsAt({ right: 4 }).brake;
+carUpdate({ plid: ME, speed: 0, ...coursePlace(100, 4) });
+check("it brakes for a car between it and the line", controlsAt({ right: 4 }).brake > aside + 0.1);
+const { direction: ahead, ...near } = coursePlace(110);
+carUpdate({ plid: ME, speed: 60, ...near, direction: ahead });
+check("not for one that drives away", controlsAt().brake, 0);
+carUpdate({ plid: ME, speed: 60, ...near, direction: ahead + 180 });
+check("but for one that comes towards it", controlsAt().brake > 0);
+for (const [where, metres] of [["just behind", 78], ["just before", 83]]) {
+  carUpdate({ plid: ME, speed: wanted * 3.6, ...coursePlace(metres, 2) });
+  const { throttle, brake } = controlsAt();
+  check(`beside a car ${where} it lifts and does not brake hard`, throttle === 0 && brake < 0.15);
+}
+for (let n = 0; n < 3; n++) {
+  const speed = 0.9 * 3.6 * mySpeed(190);
+  update({ plid: ME, speed, ...coursePlace(188, 2) }, { plid: TWIN, speed, ...coursePlace(190) });
+}
+check("but brakes for the corner beside it", aiInput(TWIN, "brake") > 0.3);
+carUpdate({ plid: ME, speed: 60, ...near, direction: ahead + 180 });
+packet("PLP", [0, 0, 0, ME]);
+check("and for none that went to the garage", controlsAt().brake, 0);
+playerJoin(ME, 0, "Me", "XFG");
+
+// ---- Driving my lap at 90%
+
+const twinCar = newCar(20, 12, 2);
+const laps = driveTwinFor(twinCar, seconds(2.4 * (mine / 0.9)));
+checkNear("its lap takes the time wanted", laps.at(-1), mine / 0.9, 400);
+const { bends } = dbQuery("SELECT bends FROM steering WHERE car = 'XFG'")[0];
+check("it learned to steer more than the path asks", Math.max(...JSON.parse(bends)) > 1.05);
+carUpdate({ plid: ME, ...coursePlace(0) });
+checkShown("the HUD tells who is ahead", /(Twin|You) ahead by \d+\.\d\d s/);
+typeLine("/i twin");
+checkShown("the menu shows my lap", lapOf(mine));
+checkShown("and how near the line it was", /off by 0\.\d m, 0\.\d m at/);
+checkFit("the menu");
+click("+");
+checkShown("+ raises the pace", "91%");
+typeIn("91%", "200");
+checkShown("a pace typed is held to the most", "103%");
+typeIn("103%", "fast");
+checkShown("a text is refused", /Type a number/);
+click("Close");
+typeLine("/i twin fast");
+checkSaid("by a message while the menu is closed", /Type a number/);
+typeLine("/i twin 90");
+
+// ---- Stuck against something
+
+const straight = { plid: TWIN, speed: 0, ...coursePlace(80) };
+for (let n = 0; n < 160; n++) update({ ...straight, heading: straight.direction + 40 });
+check("a car standing 3 s drives backwards", aiInput(TWIN, "gear"), -1);
+const steers = [];
+for (let n = 0; n < 110; n++) {
+  update(straight);
+  steers.push(Math.abs(aiInput(TWIN, "steer")));
+}
+const wild = steers.filter((steer) => steer > 0.1 && steer !== 0.7); // 0.7 is the steer backwards
+check("its turn meanwhile is not taken for a quick one", wild.length, 0);
+checkShown("then on again", /AI 1 drives your lap/);
+
+// ---- A race start, and the twin leaving
+
+raceStart("race", 3);
+checkShown("a race start gives it back to LFS", /AI 1 LFS drives until it rolls/);
+playerLeave(TWIN);
+checkShown("without the AI car there is no twin", /Add an AI driver in XFG/);
+
+// ---- The next run
+
+startLfs("BL1");
+joinMe();
+checkShown("the lap is kept for the next run", /Add an AI driver in XFG/);
+typeLine("/i twin");
+click("Forget lap");
+check("forgetting asks first", lapsKept().length, 1);
+wait(6000);
+click("Forget lap");
+check("and again when the click is long ago", lapsKept().length, 1);
+click("Forget lap");
+check("a second click forgets", lapsKept().length, 0);
+
+// ---- Cars in the way, on a slow course and a fast one
+
+for (const [track, name, options] of [
+  ["BL2", "slow course", { size: 1 }],
+  ["BL3", "fast course", { size: 3 }],
+]) {
+  startCourse(track, options);
+  const car = newCar(20, 12);
+  driveTwinFor(car, options.size * 8 + 2);
+  const fast = car.vx * 3.6;
+  const from = courseMetres(car);
+  const standing = nearestTo(car, 14, () => ({ speed: 0, ...coursePlace(from + 60 * options.size) }));
+  check(`${name}: at ${fast.toFixed(0)} km/h it stops behind a standing car`, standing > CAR_LENGTH && car.vx < 0.5);
+  check(`${name}: not far from it (${standing.toFixed(1)} m)`, standing < 10);
+  check(`${name}: with the brake held`, aiInput(TWIN, "brake") >= 0.3);
+  const there = coursePlace(from + 60 * options.size, 7);
+  driveTwinFor(car, 4, () => ({ plid: ME, speed: 0, ...there }));
+  check(`${name}: it drives on when the car is off the road`, car.vx > 4);
+  // 90 m ahead at 40 km/h, through a turn
+  const ahead = courseMetres(car) + 90;
+  const slow = (time) => ({ speed: 40, ...coursePlace(ahead + (40 / 3.6) * time) });
+  const following = nearestTo(car, 25 + 8 * options.size, slow);
+  check(`${name}: it stays behind a slow car (${following.toFixed(1)} m)`, following > CAR_LENGTH);
+  checkNear(`${name}: at its speed`, car.vx * 3.6, 40, 4);
+  // My car stops on the line and its positions end, as when I go to the garage
+  carUpdate({ plid: ME, speed: 0, ...coursePlace(courseMetres(car) + 40) });
+  driveTwinFor(car, 12);
+  check(`${name}: a car gone to the garage is not in the way`, car.vx * 3.6 > 40);
+}
+
+// ---- Sparring
+
+startCourse("BL10");
+typeLine("/i twin");
+checkShown("the twin drives at a fixed pace at first", "Fixed pace");
+click("Fixed pace");
+checkShown("a click has it stay ahead", "Stays ahead");
+checkFit("the menu with it");
+const sparrer = newCar(beforeLine(), 14);
+const steady = meFrom(beforeLine() - 80, () => 0.92);
+const leading = sparFor(sparrer, steady, 52, 22);
+check(`ahead: it stays just ahead of me (${leading.told})`, leading.least > 6 && leading.most < 18);
+checkShown("and the HUD tells", /AI 1 stays ahead of you/);
+checkNear("at my pace", Number(getValue(0, "pace")), 92, 6);
+check("its lap tells the gap", getValue(0, "last"), /^0:3\d\.\d{3}, 0\.\d\d s from you$/);
+const paceNow = () => Number(getValue(0, "pace"));
+
+// Both held at a place, at 80 % of the line's speed there, for `seconds`: gives the pace
+function paceAt(metres, mine, seconds, right = 0) {
+  for (let time = 0; time < seconds; time += STEP) {
+    const [me, its] = [mine, metres].map((at) => ({ speed: 0.8 * 3.6 * mySpeed(at), ...coursePlace(at) }));
+    update({ plid: ME, ...me, ...coursePlace(mine, right) }, { plid: TWIN, ...its });
+  }
+  return paceNow();
+}
+
+carReset(ME);
+checkNear("a little too far before me it is a little slower than me", paceAt(240, 224, 4), 95, 1);
+typeLine("/i twin behind");
+const paceBefore = paceNow();
+paceAt(60, 44, 2);
+const eased = paceBefore - paceNow();
+check(`to let me by it only eases off (by ${eased} % in 2 s)`, eased > 5 && eased < 13);
+typeLine("/i twin ahead");
+
+const slowly = meFrom(courseMetres(sparrer) - 12, () => 0.72);
+
+const waited = sparFor(sparrer, slowly, 42, 26);
+check(`it waits for a slow me (${waited.told})`, waited.least > 6 && waited.most < 34);
+
+
+// Slow in the turns and just before them, but not on the way out: it is not caught there
+const uneven = meFrom(courseMetres(sparrer) - 12, (time, metres) => {
+  const along = (metres + OVAL) % HALF_LAP;
+  return along > STRAIGHT - 40 ? 0.78 : Math.min(1, 0.78 + along / 25);
+});
+const uncaught = sparFor(sparrer, uneven, 45, 15);
+check(`it is not passed on the way out of a turn (${uncaught.told})`, uncaught.least > 5);
+
+// A driver faster than the twin who cannot pass: its own slowness behind the twin does not slow the twin
+let [heldAt, heldSpeed] = [courseMetres(sparrer) - 12, sparrer.vx];
+const blockedMe = () => { // 12 m behind it at the nearest
+  const room = Math.hypot(coursePlace(heldAt).x - sparrer.x, coursePlace(heldAt).y - sparrer.y) - 12;
+  const allowed = Math.max(0, sparrer.vx + 0.5 * room);
+  heldSpeed = Math.min(0.97 * mySpeed(heldAt), allowed, heldSpeed + 4 * STEP);
+  heldAt += heldSpeed * STEP;
+  return { plid: ME, speed: heldSpeed * 3.6, ...coursePlace(heldAt) };
+};
+let droppedTo = 200;
+carReset(ME); // my pace is measured anew: not that of the slow drivers before
+driveTwinFor(sparrer, 6, blockedMe);
+for (let n = 0; n < 30; n++) {
+  driveTwinFor(sparrer, 1, blockedMe);
+  droppedTo = Math.min(droppedTo, paceNow());
+}
+check(`it does not slow down for a driver it holds up (${droppedTo} %)`, droppedTo > 85);
+
+typeLine("/i twin behind");
+checkShown("a command has it stay behind", "Stays behind");
+const wavy = meFrom(courseMetres(sparrer) - 40, (time) => 0.86 + 0.08 * Math.sin(time / 3));
+const chasing = sparFor(sparrer, wavy, 75, 54);
+check(`behind: it lets me by and stays just behind (${chasing.told})`, chasing.most < -5.5 && chasing.least > -20);
+checkShown("and the HUD tells that too", /AI 1 stays behind you/);
+checkNear("behind it on a straight I am let by", paceAt(60, 35, 12), 65, 3);
+checkNear("in a turn it does not hold me up", paceAt(240, 215, 12), 80, 3);
+paceAt(60, 80, 2, 30);
+checkShown("with me far off the road it drives at the fixed pace", /AI 1 drives your lap/);
+paceAt(60, 80, 2);
+checkShown("back on it, it spars again", /AI 1 stays behind you/);
+pitLane(ME, "enter");
+paceAt(60, 80, 2);
+checkShown("not with me in the pits", /AI 1 drives your lap/);
+pitLane(ME, "exit");
+
+raceStart("race", 5);
+rollTwin(3);
+let leastPace = 100;
+let speedNow = 0; // km/h, held for 0.4 s at each gear change
+for (let n = 0; n < 230; n++) {
+  if (n % 90 < 70) speedNow += 0.3;
+  const mine = { plid: ME, speed: speedNow, ...coursePlace(80 + n / 6) };
+  update(mine, { plid: TWIN, speed: 40, ...coursePlace(70 + n / 6) });
+  if (n > 50) leastPace = Math.min(leastPace, paceNow());
+}
+check(`gaining speed after a start is not a slow pace of mine (${leastPace} %)`, leastPace > 85);
+
+driveTwinFor(sparrer, 4);
+checkShown("with me in the garage it drives at the fixed pace", /AI 1 drives your lap/);
+check("the one set", getValue(0, "pace"), "90");
+
+// The lap ends at a fixed pace, then is forgotten while it spars
+lap(TWIN, 30000);
+paceAt(60, 80, 1);
+typeLine("/i twin 88");
+rollTwin(0.1);
+lap(TWIN, 33000);
+checkShown("a lap ended at a fixed pace tells the time wanted", /^0:33\.000, wanted/);
+typeLine("/i twin behind");
+paceAt(60, 80, 3);
+check("sparring again", paceNow() !== 88);
+click("Forget lap");
+click("Forget lap");
+paceAt(60, 80, 1.1);
+check("with its lap forgotten the menu shows the pace set", getValue(0, "pace"), "88");
+
+startLfs("BL10");
+joinMe();
+typeLine("/i twin");
+checkShown("the mode is kept for the next run", "Stays behind");
+click("+");
+checkShown("a pace chosen ends it", "Fixed pace");
+typeLine("/i twin AHEAD");
+checkShown("a command in capitals does too", "Stays ahead");
+typeLine("/i twin 90");
+
+// ---- I brake where the lap does not, on the fast course, with the twin just behind
+
+for (const braking of [6, 9]) {
+  startCourse("BL11", { size: 3 });
+  typeLine("/i twin behind");
+  const chaser = newCar(30, 27);
+  const before = meFrom(48, () => 0.92);
+  let [slow, at, nearest] = [null, 0, Infinity];
+  driveTwinFor(chaser, 22, (time) => {
+    let me = before(time);
+    if (slow === null && time > 9) [slow, at] = [me.speed / 3.6, courseMetres(me)];
+    if (slow !== null) {
+      slow = Math.max(0, slow - braking * STEP);
+      at += slow * STEP;
+      me = { plid: ME, speed: slow * 3.6, ...coursePlace(at) };
+    }
+    nearest = Math.min(nearest, Math.hypot(me.x - chaser.x, me.y - chaser.y));
+    return me;
+  });
+  const safe = nearest > CAR_LENGTH && chaser.vx < 0.5;
+  check(`it does not hit me when I brake at ${braking} m/s² (${nearest.toFixed(1)} m)`, safe);
+}
+
+// ---- The script loaded again: the car stands and is not LFS's to drive, unless a race started
+
+function standAfter({ pause = 0, ...options } = {}) {
+  stopLfs();
+  wait(pause);
+  startLfs("BL5");
+  joinMe({ inRace: true });
+  const before = taken();
+  joinTwin({ inRace: true, ...options });
+  for (let n = 0; n < 60; n++) update({ plid: options.plid || TWIN, ...coursePlace(100) });
+  return taken() - before;
+}
+
+function driveAndHold() {
+  startLfs("BL5");
+  joinMe({ inRace: true });
+  joinTwin();
+  rollTwin(4);
+}
+
+startCourse("BL5");
+rollTwin(4);
+check("a car held before is taken again as it stands", standAfter(), 1);
+check("held still, it is once more", standAfter(), 1);
+check("one held long ago is left to LFS", standAfter({ pause: 20000 }), 0);
+driveAndHold();
+check("one of another name too", standAfter({ name: "AI 2" }), 0);
+driveAndHold();
+check("and one of another number", standAfter({ plid: 5 }), 0);
+driveAndHold();
+raceStart("race", 3);
+wait(1500);
+check("and one on the grid of a race started since", standAfter(), 0);
+driveAndHold();
+playerLeave(TWIN);
+check("and one that left", standAfter(), 0);
+
+// The same by a reload while LFS runs on: the cars are told of again
+driveAndHold();
+rollTwin(1.1);
+const held = taken();
+reload();
+rollTwin(1.5, { speed: 0 });
+check("a car held at a reload is taken again", taken() - held, 1);
+aiInfo(TWIN, 0, 0, 900);
+check("and driven", aiInput(TWIN, "throttle") > 0.5 && aiInput(TWIN, "shiftUp") === 1);
+check("my car is still mine", getValue(0, "state"), /AI 1/);
+driveMyLap({ share: 0.9 });
+const slowest = Math.min(...lapsKept());
+driveMyLap({ share: 1.02 });
+check("and its laps are learned", Math.min(...lapsKept()) < slowest);
+raceStart("race", 3);
+reload();
+const after = taken();
+rollTwin(1.5, { speed: 0 });
+check("a car on the grid at a reload is left to LFS", taken() - after, 0);
+
+// Two AI cars, the one held with the higher number
+startLfs("BL5");
+joinMe({ inRace: true });
+joinTwin({ name: "AI 5", plid: 5 });
+rollTwin(4, { plid: 5 });
+stopLfs();
+startLfs("BL5");
+joinMe({ inRace: true });
+playerJoin(TWIN, 0, "AI 1", { car: "XFG", ai: true, inRace: true });
+joinTwin({ name: "AI 5", plid: 5, inRace: true });
+rollTwin(1, { plid: 5, speed: 0 });
+check("of two cars the held one is taken", count(/Took AI 5/), 1);
+
+// ---- The lap forgotten while it is driven
+
+startCourse("BL6");
+rollTwin(4);
+check("the car is driven", aiInput(TWIN, "stop"), null);
+typeLine("/i twin");
+click("Forget lap");
+click("Forget lap");
+rollTwin(0.1);
+check("without its lap the car is stopped", aiInput(TWIN, "stop") !== null);
+checkShown("and the HUD tells why", /AI 1 has no lap to drive/);
+const once = taken();
+lap(ME, 60000);
+driveMyLap();
+rollTwin(1, { speed: 0 });
+check("with a new lap it is taken from where it stands", taken() - once, 1);
+
+// Its lap forgotten again, the script loaded again long after, and a new lap
+click("Forget lap");
+click("Forget lap");
+rollTwin(8, { speed: 0 });
+stopLfs();
+startLfs("BL6");
+joinMe({ inRace: true });
+playerJoin(TWIN, 0, "AI 1", { car: "XFG", ai: true, inRace: true });
+lap(ME, 60000);
+driveMyLap();
+waitFor(waiting, 3000);
+rollTwin(1, { speed: 0 });
+check("a stopped car is still known after the script was loaded again", taken(), 1);
+
+// Another car has a lap: the twin without one gives way
+dbExec("INSERT INTO laps SELECT track, 'FXO', ms, line FROM laps WHERE track = 'BL6'");
+typeLine("/i twin");
+click("Forget lap");
+click("Forget lap");
+playerJoin(3, 0, "AI 3", { car: "FXO", ai: true });
+pitLane(3, "exit");
+rollTwin(5, { plid: 3 });
+check("a car without a lap does not keep another from being taken", count(/Took AI 3/), 1);
+
+// ---- A race start while the car is driven: the last control may take it again, and it stands
+
+startCourse("BL5");
+rollTwin(4);
+raceStart("race", 3);
+const before = taken();
+rollTwin(5, { speed: 0 });
+check("a car standing before the green light is left to LFS", taken() - before, 0);
+rollTwin(11, { speed: 0 });
+check("one still standing long after the start is taken", taken() - before, 1);
+raceStart("race", 3);
+rollTwin(3, { speed: 0 });
+carUpdate({ plid: ME, speed: 40, ...coursePlace(200) });
+rollTwin(0.1, { speed: 0 });
+check("or as soon as another car has left", taken() - before, 2);
+
+// ---- What the log keeps of the pits
+
+startLfs("BL1");
+connectionJoin(0, "me", "Me");
+function playerPacket({ asked = 0, plid = 7, flags = 0, cars = 1 }) {
+  const data = Array(76).fill(0);
+  [data[2], data[3], data[6], data[7], data[73]] = [asked, plid, flags % 256, Math.floor(flags / 256), cars];
+  packet("NPL", data);
+}
+playerPacket({ flags: 0x109 });
+check("a car that joins in the pits", runLog(), /Pits: car 7 joined, marked as in the pits/);
+playerPacket({ asked: 1, plid: 8, flags: 9 });
+check("one that was there, on the track", runLog(), /Pits: car 8 is there, not marked as in the pits/);
+playerPacket({ plid: 9, cars: 0 });
+check("not one that asks to join", count(/Pits: car 9/), 0);
+packet("PLP", [0, 0, 0, 7]);
+carUpdate({ plid: 7 });
+check("positions still on their way to the garage are not told", count(/positions still come/), 0);
+wait(1500);
+carUpdate({ plid: 7 });
+carUpdate({ plid: 7 });
+check("later ones are, once", count(/positions still come/), 1);
+
+// ---- The emulator's car: a lap of mine, then a race in which the twin starts with LFS's driver
+
+startLfs("BL4");
+joinMe();
+aiDrive(ME, 3);
+check("my lap is learned", waitFor(() => plain(messages()).some((text) => /learned your lap/.test(text)), 120000));
+const [racer] = aiDrivers(1);
+raceStart("race", 5);
+check("the twin is taken after the start", waitFor(() => taken() === 1, 30000));
+playerLeave(ME);
+const twinLaps = () => runLog().filter((line) => /The twin's lap/.test(line));
+waitFor(() => twinLaps().length === 3, 200000);
+print(twinLaps().join("\n"));
+check("it drives whole laps", twinLaps().length, 3);
+check("near the line", twinLaps().at(-1), /off the line 0\.\d m/);
+check("with the wheel and the pedals set", aiInput(racer, "steer") !== null && aiInput(racer, "brake") !== null);
+raceStart("race", 5);
+check("a new start gives it back, and it is taken again", waitFor(() => taken() === 2, 30000));
+
+// ---- Other courses: turns to the right, and one three times as large and fast
+
+for (const [track, name, options] of [
+  ["BL7", "turns to the right", { mirrored: true }],
+  ["BL8", "a fast course", { size: 3 }],
+]) {
+  const best = startCourse(track, options) / 0.9;
+  const times = driveTwinFor(newCar(beforeLine(), 12, 2), seconds(1.4 * best) + 5);
+  checkNear(`${name}: the time wanted`, times.at(-1), best, 600);
+  waitFor(() => getValue(0, "accuracy") !== "-", 1500);
+  check(`${name}: near the line`, getValue(0, "accuracy"), /off by 0\.\d m/);
+}
+
+// ---- A bend so wide that only the speed makes it one: 300 m, at 36 m/s
+
+startCourse("BL9", { size: 10 });
+const wide = newCar(1850, 34);
+driveTwinFor(wide, 2);
+lap(TWIN, 60000);
+driveTwinFor(wide, 20);
+lap(TWIN, 60000);
+const learned = JSON.parse(dbQuery("SELECT bends FROM steering WHERE car = 'XFG'")[0].bends);
+check(`the steering is learned in it too (${learned[3].toFixed(2)})`, learned[3] > 1.05);
+]]></test>
+</project>

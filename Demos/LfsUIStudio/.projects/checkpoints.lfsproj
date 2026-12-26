@@ -1,0 +1,1017 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="cpTop" value="Checkpoints"/>
+  <value name="page" value="1/1"/>
+  <value name="coursesTitle" value="Courses"/>
+  <value name="runsTitle" value="Runs"/>
+  <value name="c1name" value=""/>
+  <value name="c1gates" value=""/>
+  <value name="c1best" value=""/>
+  <value name="c1medal" value=""/>
+  <value name="c1gold" value=""/>
+  <value name="c1by" value=""/>
+  <value name="c2name" value=""/>
+  <value name="c2gates" value=""/>
+  <value name="c2best" value=""/>
+  <value name="c2medal" value=""/>
+  <value name="c2gold" value=""/>
+  <value name="c2by" value=""/>
+  <value name="c3name" value=""/>
+  <value name="c3gates" value=""/>
+  <value name="c3best" value=""/>
+  <value name="c3medal" value=""/>
+  <value name="c3gold" value=""/>
+  <value name="c3by" value=""/>
+  <value name="c4name" value=""/>
+  <value name="c4gates" value=""/>
+  <value name="c4best" value=""/>
+  <value name="c4medal" value=""/>
+  <value name="c4gold" value=""/>
+  <value name="c4by" value=""/>
+  <value name="c5name" value=""/>
+  <value name="c5gates" value=""/>
+  <value name="c5best" value=""/>
+  <value name="c5medal" value=""/>
+  <value name="c5gold" value=""/>
+  <value name="c5by" value=""/>
+  <value name="c6name" value=""/>
+  <value name="c6gates" value=""/>
+  <value name="c6best" value=""/>
+  <value name="c6medal" value=""/>
+  <value name="c6gold" value=""/>
+  <value name="c6by" value=""/>
+  <value name="c7name" value=""/>
+  <value name="c7gates" value=""/>
+  <value name="c7best" value=""/>
+  <value name="c7medal" value=""/>
+  <value name="c7gold" value=""/>
+  <value name="c7by" value=""/>
+  <value name="c8name" value=""/>
+  <value name="c8gates" value=""/>
+  <value name="c8best" value=""/>
+  <value name="c8medal" value=""/>
+  <value name="c8gold" value=""/>
+  <value name="c8by" value=""/>
+  <value name="status" value=""/>
+  <value name="r1rank" value=""/>
+  <value name="r1time" value=""/>
+  <value name="r1gap" value=""/>
+  <value name="r1car" value=""/>
+  <value name="r1medal" value=""/>
+  <value name="r1at" value=""/>
+  <value name="r2rank" value=""/>
+  <value name="r2time" value=""/>
+  <value name="r2gap" value=""/>
+  <value name="r2car" value=""/>
+  <value name="r2medal" value=""/>
+  <value name="r2at" value=""/>
+  <value name="r3rank" value=""/>
+  <value name="r3time" value=""/>
+  <value name="r3gap" value=""/>
+  <value name="r3car" value=""/>
+  <value name="r3medal" value=""/>
+  <value name="r3at" value=""/>
+  <value name="r4rank" value=""/>
+  <value name="r4time" value=""/>
+  <value name="r4gap" value=""/>
+  <value name="r4car" value=""/>
+  <value name="r4medal" value=""/>
+  <value name="r4at" value=""/>
+  <value name="r5rank" value=""/>
+  <value name="r5time" value=""/>
+  <value name="r5gap" value=""/>
+  <value name="r5car" value=""/>
+  <value name="r5medal" value=""/>
+  <value name="r5at" value=""/>
+  <value name="r6rank" value=""/>
+  <value name="r6time" value=""/>
+  <value name="r6gap" value=""/>
+  <value name="r6car" value=""/>
+  <value name="r6medal" value=""/>
+  <value name="r6at" value=""/>
+  <value name="r7rank" value=""/>
+  <value name="r7time" value=""/>
+  <value name="r7gap" value=""/>
+  <value name="r7car" value=""/>
+  <value name="r7medal" value=""/>
+  <value name="r7at" value=""/>
+  <value name="r8rank" value=""/>
+  <value name="r8time" value=""/>
+  <value name="r8gap" value=""/>
+  <value name="r8car" value=""/>
+  <value name="r8medal" value=""/>
+  <value name="r8at" value=""/>
+  <value name="cpUnder" value=""/>
+  <screen name="Courses" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="8" top="34" width="184" height="144" bstyle="32">
+        <element type="text" id="1" left="10" top="36" width="180" height="14" bstyle="17" text="{coursesTitle}"/>
+        <element type="button" id="2" left="130" top="144" width="58" height="8" bstyle="43" text="New course..." typein="24" caption="Name of the new course" ontype="newTyped"/>
+        <element type="text" id="3" left="12" top="52" width="62" height="8" bstyle="65" text="Course"/>
+        <element type="text" id="4" left="74" top="52" width="16" height="8" bstyle="129" text="Gates"/>
+        <element type="text" id="5" left="90" top="52" width="26" height="8" bstyle="129" text="Best"/>
+        <element type="text" id="6" left="116" top="52" width="20" height="8" bstyle="1" text="Medal"/>
+        <element type="text" id="7" left="136" top="52" width="24" height="8" bstyle="129" text="Gold"/>
+        <element type="text" id="8" left="162" top="52" width="26" height="8" bstyle="65" text="By"/>
+        <element type="button" id="100" left="12" top="62" width="62" height="8" bstyle="107" text="{c1name}" onclick="courseClick"/>
+        <element type="text" id="101" left="74" top="62" width="16" height="8" bstyle="128" text="{c1gates}"/>
+        <element type="text" id="102" left="90" top="62" width="26" height="8" bstyle="128" text="{c1best}"/>
+        <element type="text" id="103" left="116" top="62" width="20" height="8" bstyle="0" text="{c1medal}"/>
+        <element type="text" id="104" left="136" top="62" width="24" height="8" bstyle="128" text="{c1gold}"/>
+        <element type="text" id="106" left="162" top="62" width="26" height="8" bstyle="64" text="{c1by}"/>
+        <element type="button" id="110" left="12" top="72" width="62" height="8" bstyle="107" text="{c2name}" onclick="courseClick"/>
+        <element type="text" id="111" left="74" top="72" width="16" height="8" bstyle="128" text="{c2gates}"/>
+        <element type="text" id="112" left="90" top="72" width="26" height="8" bstyle="128" text="{c2best}"/>
+        <element type="text" id="113" left="116" top="72" width="20" height="8" bstyle="0" text="{c2medal}"/>
+        <element type="text" id="114" left="136" top="72" width="24" height="8" bstyle="128" text="{c2gold}"/>
+        <element type="text" id="116" left="162" top="72" width="26" height="8" bstyle="64" text="{c2by}"/>
+        <element type="button" id="120" left="12" top="82" width="62" height="8" bstyle="107" text="{c3name}" onclick="courseClick"/>
+        <element type="text" id="121" left="74" top="82" width="16" height="8" bstyle="128" text="{c3gates}"/>
+        <element type="text" id="122" left="90" top="82" width="26" height="8" bstyle="128" text="{c3best}"/>
+        <element type="text" id="123" left="116" top="82" width="20" height="8" bstyle="0" text="{c3medal}"/>
+        <element type="text" id="124" left="136" top="82" width="24" height="8" bstyle="128" text="{c3gold}"/>
+        <element type="text" id="126" left="162" top="82" width="26" height="8" bstyle="64" text="{c3by}"/>
+        <element type="button" id="130" left="12" top="92" width="62" height="8" bstyle="107" text="{c4name}" onclick="courseClick"/>
+        <element type="text" id="131" left="74" top="92" width="16" height="8" bstyle="128" text="{c4gates}"/>
+        <element type="text" id="132" left="90" top="92" width="26" height="8" bstyle="128" text="{c4best}"/>
+        <element type="text" id="133" left="116" top="92" width="20" height="8" bstyle="0" text="{c4medal}"/>
+        <element type="text" id="134" left="136" top="92" width="24" height="8" bstyle="128" text="{c4gold}"/>
+        <element type="text" id="136" left="162" top="92" width="26" height="8" bstyle="64" text="{c4by}"/>
+        <element type="button" id="140" left="12" top="102" width="62" height="8" bstyle="107" text="{c5name}" onclick="courseClick"/>
+        <element type="text" id="141" left="74" top="102" width="16" height="8" bstyle="128" text="{c5gates}"/>
+        <element type="text" id="142" left="90" top="102" width="26" height="8" bstyle="128" text="{c5best}"/>
+        <element type="text" id="143" left="116" top="102" width="20" height="8" bstyle="0" text="{c5medal}"/>
+        <element type="text" id="144" left="136" top="102" width="24" height="8" bstyle="128" text="{c5gold}"/>
+        <element type="text" id="146" left="162" top="102" width="26" height="8" bstyle="64" text="{c5by}"/>
+        <element type="button" id="150" left="12" top="112" width="62" height="8" bstyle="107" text="{c6name}" onclick="courseClick"/>
+        <element type="text" id="151" left="74" top="112" width="16" height="8" bstyle="128" text="{c6gates}"/>
+        <element type="text" id="152" left="90" top="112" width="26" height="8" bstyle="128" text="{c6best}"/>
+        <element type="text" id="153" left="116" top="112" width="20" height="8" bstyle="0" text="{c6medal}"/>
+        <element type="text" id="154" left="136" top="112" width="24" height="8" bstyle="128" text="{c6gold}"/>
+        <element type="text" id="156" left="162" top="112" width="26" height="8" bstyle="64" text="{c6by}"/>
+        <element type="button" id="160" left="12" top="122" width="62" height="8" bstyle="107" text="{c7name}" onclick="courseClick"/>
+        <element type="text" id="161" left="74" top="122" width="16" height="8" bstyle="128" text="{c7gates}"/>
+        <element type="text" id="162" left="90" top="122" width="26" height="8" bstyle="128" text="{c7best}"/>
+        <element type="text" id="163" left="116" top="122" width="20" height="8" bstyle="0" text="{c7medal}"/>
+        <element type="text" id="164" left="136" top="122" width="24" height="8" bstyle="128" text="{c7gold}"/>
+        <element type="text" id="166" left="162" top="122" width="26" height="8" bstyle="64" text="{c7by}"/>
+        <element type="button" id="170" left="12" top="132" width="62" height="8" bstyle="107" text="{c8name}" onclick="courseClick"/>
+        <element type="text" id="171" left="74" top="132" width="16" height="8" bstyle="128" text="{c8gates}"/>
+        <element type="text" id="172" left="90" top="132" width="26" height="8" bstyle="128" text="{c8best}"/>
+        <element type="text" id="173" left="116" top="132" width="20" height="8" bstyle="0" text="{c8medal}"/>
+        <element type="text" id="174" left="136" top="132" width="24" height="8" bstyle="128" text="{c8gold}"/>
+        <element type="text" id="176" left="162" top="132" width="26" height="8" bstyle="64" text="{c8by}"/>
+        <element type="text" id="9" left="12" top="154" width="176" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="10" left="12" top="164" width="20" height="10" bstyle="44" text="Runs" onclick="openRuns"/>
+        <element type="button" id="11" left="34" top="164" width="30" height="10" bstyle="43" text="Set medals" onclick="medalsClick"/>
+        <element type="button" id="12" left="66" top="164" width="22" height="10" bstyle="43" text="Delete" onclick="deleteClick"/>
+        <element type="button" id="13" left="90" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="14" left="102" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="15" left="122" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="16" left="166" top="164" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Runs" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="18" top="34" width="164" height="144" bstyle="32">
+        <element type="text" id="1" left="20" top="36" width="160" height="14" bstyle="17" text="{runsTitle}"/>
+        <element type="text" id="2" left="32" top="52" width="32" height="8" bstyle="129" text="Time"/>
+        <element type="text" id="3" left="64" top="52" width="24" height="8" bstyle="129" text="Gap"/>
+        <element type="text" id="4" left="88" top="52" width="22" height="8" bstyle="1" text="Car"/>
+        <element type="text" id="5" left="110" top="52" width="24" height="8" bstyle="1" text="Medal"/>
+        <element type="text" id="6" left="134" top="52" width="44" height="8" bstyle="65" text="Date"/>
+        <element type="text" id="100" left="22" top="62" width="10" height="8" bstyle="128" text="{r1rank}"/>
+        <element type="text" id="101" left="32" top="62" width="32" height="8" bstyle="128" text="{r1time}"/>
+        <element type="text" id="102" left="64" top="62" width="24" height="8" bstyle="128" text="{r1gap}"/>
+        <element type="text" id="103" left="88" top="62" width="22" height="8" bstyle="0" text="{r1car}"/>
+        <element type="text" id="104" left="110" top="62" width="24" height="8" bstyle="0" text="{r1medal}"/>
+        <element type="text" id="105" left="134" top="62" width="44" height="8" bstyle="64" text="{r1at}"/>
+        <element type="text" id="110" left="22" top="72" width="10" height="8" bstyle="128" text="{r2rank}"/>
+        <element type="text" id="111" left="32" top="72" width="32" height="8" bstyle="128" text="{r2time}"/>
+        <element type="text" id="112" left="64" top="72" width="24" height="8" bstyle="128" text="{r2gap}"/>
+        <element type="text" id="113" left="88" top="72" width="22" height="8" bstyle="0" text="{r2car}"/>
+        <element type="text" id="114" left="110" top="72" width="24" height="8" bstyle="0" text="{r2medal}"/>
+        <element type="text" id="115" left="134" top="72" width="44" height="8" bstyle="64" text="{r2at}"/>
+        <element type="text" id="120" left="22" top="82" width="10" height="8" bstyle="128" text="{r3rank}"/>
+        <element type="text" id="121" left="32" top="82" width="32" height="8" bstyle="128" text="{r3time}"/>
+        <element type="text" id="122" left="64" top="82" width="24" height="8" bstyle="128" text="{r3gap}"/>
+        <element type="text" id="123" left="88" top="82" width="22" height="8" bstyle="0" text="{r3car}"/>
+        <element type="text" id="124" left="110" top="82" width="24" height="8" bstyle="0" text="{r3medal}"/>
+        <element type="text" id="125" left="134" top="82" width="44" height="8" bstyle="64" text="{r3at}"/>
+        <element type="text" id="130" left="22" top="92" width="10" height="8" bstyle="128" text="{r4rank}"/>
+        <element type="text" id="131" left="32" top="92" width="32" height="8" bstyle="128" text="{r4time}"/>
+        <element type="text" id="132" left="64" top="92" width="24" height="8" bstyle="128" text="{r4gap}"/>
+        <element type="text" id="133" left="88" top="92" width="22" height="8" bstyle="0" text="{r4car}"/>
+        <element type="text" id="134" left="110" top="92" width="24" height="8" bstyle="0" text="{r4medal}"/>
+        <element type="text" id="135" left="134" top="92" width="44" height="8" bstyle="64" text="{r4at}"/>
+        <element type="text" id="140" left="22" top="102" width="10" height="8" bstyle="128" text="{r5rank}"/>
+        <element type="text" id="141" left="32" top="102" width="32" height="8" bstyle="128" text="{r5time}"/>
+        <element type="text" id="142" left="64" top="102" width="24" height="8" bstyle="128" text="{r5gap}"/>
+        <element type="text" id="143" left="88" top="102" width="22" height="8" bstyle="0" text="{r5car}"/>
+        <element type="text" id="144" left="110" top="102" width="24" height="8" bstyle="0" text="{r5medal}"/>
+        <element type="text" id="145" left="134" top="102" width="44" height="8" bstyle="64" text="{r5at}"/>
+        <element type="text" id="150" left="22" top="112" width="10" height="8" bstyle="128" text="{r6rank}"/>
+        <element type="text" id="151" left="32" top="112" width="32" height="8" bstyle="128" text="{r6time}"/>
+        <element type="text" id="152" left="64" top="112" width="24" height="8" bstyle="128" text="{r6gap}"/>
+        <element type="text" id="153" left="88" top="112" width="22" height="8" bstyle="0" text="{r6car}"/>
+        <element type="text" id="154" left="110" top="112" width="24" height="8" bstyle="0" text="{r6medal}"/>
+        <element type="text" id="155" left="134" top="112" width="44" height="8" bstyle="64" text="{r6at}"/>
+        <element type="text" id="160" left="22" top="122" width="10" height="8" bstyle="128" text="{r7rank}"/>
+        <element type="text" id="161" left="32" top="122" width="32" height="8" bstyle="128" text="{r7time}"/>
+        <element type="text" id="162" left="64" top="122" width="24" height="8" bstyle="128" text="{r7gap}"/>
+        <element type="text" id="163" left="88" top="122" width="22" height="8" bstyle="0" text="{r7car}"/>
+        <element type="text" id="164" left="110" top="122" width="24" height="8" bstyle="0" text="{r7medal}"/>
+        <element type="text" id="165" left="134" top="122" width="44" height="8" bstyle="64" text="{r7at}"/>
+        <element type="text" id="170" left="22" top="132" width="10" height="8" bstyle="128" text="{r8rank}"/>
+        <element type="text" id="171" left="32" top="132" width="32" height="8" bstyle="128" text="{r8time}"/>
+        <element type="text" id="172" left="64" top="132" width="24" height="8" bstyle="128" text="{r8gap}"/>
+        <element type="text" id="173" left="88" top="132" width="22" height="8" bstyle="0" text="{r8car}"/>
+        <element type="text" id="174" left="110" top="132" width="24" height="8" bstyle="0" text="{r8medal}"/>
+        <element type="text" id="175" left="134" top="132" width="44" height="8" bstyle="64" text="{r8at}"/>
+        <element type="text" id="7" left="22" top="154" width="156" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="8" left="22" top="164" width="20" height="10" bstyle="43" text="Back" onclick="back"/>
+        <element type="button" id="9" left="156" top="164" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="CpHud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="132" top="0" width="110" height="8" bstyle="32" text="{cpTop}"/>
+      <element type="button" id="201" left="243" top="0" width="24" height="8" bstyle="43" text="Courses" onclick="openCourses"/>
+      <element type="text" id="202" left="132" top="8" width="110" height="8" bstyle="32" text="{cpUnder}"/>
+    </ui>
+  </screen>
+  <screen name="Placing" kind="overlay">
+    <ui>
+      <element type="button" id="210" left="132" top="16" width="22" height="8" bstyle="44" text="Gate" onclick="gateClick"/>
+      <element type="button" id="211" left="154" top="16" width="22" height="8" bstyle="43" text="Undo" onclick="undoClick"/>
+      <element type="button" id="212" left="176" top="16" width="22" height="8" bstyle="43" text="Done" onclick="doneClick"/>
+      <element type="button" id="213" left="198" top="16" width="22" height="8" bstyle="43" text="Loop" onclick="loopClick"/>
+      <element type="button" id="214" left="220" top="16" width="22" height="8" bstyle="45" text="Cancel" onclick="cancelClick"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// checkpoints: courses of gates placed while driving, timed runs through them saved in the database, medals, and a
+// live difference to the best run
+
+const GATE_WIDTH = 16; // metres, across the way the car drove when it placed the gate
+const GATE_DISTANCE = 15; // metres: a gate nearer to the last one is refused
+const MAX_GATES = 40;
+const MEDALS = [
+  // each medal's time, as a part of the author's best
+  { name: "gold", colour: "^3", part: 1.02 },
+  { name: "silver", colour: "^7", part: 1.07 },
+  { name: "bronze", colour: "^1", part: 1.15 },
+];
+const UPDATE_INTERVAL = 50; // ms between car updates: gates are timed between two of them
+const HUD_INTERVAL = 200; // ms between two changes of the live difference
+const GATE_SHOWN = 4000; // ms a gate's time stays on the HUD
+const PATH_STEP = 4; // metres between two points of a run's path
+const OFF_PATH = 40; // metres beside the best run's path at which there is nothing to compare
+const JUMP = 60; // metres between two updates: the car was moved, not driven
+const LAYOUT_MOST = 600; // objects of a layout that are placed: a project may have no more
+const LIST_ROWS = 8;
+const CONFIRM_TIME = 5000; // ms in which a second click deletes
+const MENUS = ["Courses", "Runs"];
+
+// ---- Database
+
+dbExec(`
+  CREATE TABLE IF NOT EXISTS courses (id INTEGER PRIMARY KEY, track TEXT, name TEXT, gates TEXT, loop INTEGER,
+    author TEXT, author_ms INTEGER, created TEXT);
+  CREATE TABLE IF NOT EXISTS runs (id INTEGER PRIMARY KEY, course INTEGER, driver TEXT, car TEXT, ms INTEGER,
+    splits TEXT, path TEXT, at TEXT);
+  CREATE INDEX IF NOT EXISTS runs_best ON runs (course, car, ms);
+`);
+
+const SQL = {
+  courses:
+    "SELECT c.*, (SELECT min(ms) FROM runs WHERE course = c.id AND car = ?) AS best FROM courses c WHERE track = ? " +
+    "ORDER BY id DESC",
+  addCourse: "INSERT INTO courses (track, name, gates, loop, author, created) VALUES (?, ?, ?, ?, ?, ?) RETURNING id",
+  setAuthor: "UPDATE courses SET author_ms = ?, author = ? WHERE id = ?",
+  removeCourse: "DELETE FROM runs WHERE course = ?; DELETE FROM courses WHERE id = ?",
+  best: "SELECT * FROM runs WHERE course = ? AND car = ? ORDER BY ms, id LIMIT 1",
+  runs: "SELECT * FROM runs WHERE course = ? ORDER BY ms, id",
+  addRun: "INSERT INTO runs (course, driver, car, ms, splits, path, at) VALUES (?, ?, ?, ?, ?, ?, ?)",
+  // Only the best run of a car needs its path
+  dropPaths: "UPDATE runs SET path = NULL WHERE course = ? AND car = ?",
+};
+
+// ---- The cars
+
+const cars = {}; // the cars in the race, by plid
+
+// A car joined, or an update of one known (it left its garage, maybe in another model)
+function addCar(plid, ucid, name, model) {
+  cars[plid] = {
+    plid,
+    ucid,
+    name,
+    model,
+    x: 0,
+    y: 0,
+    speed: 0,
+    heading: 0,
+    direction: 0,
+    position: 0,
+    lap: 0,
+    seen: 0, // Date.now() of its last position, 0 for none
+    inPits: false,
+  };
+  return cars[plid];
+}
+
+// The car of a plid, made from what LFS tells when its joining was not seen
+function carAt(plid) {
+  return cars[plid] || addCar(plid, driverUCID(plid), driverName(plid), carModel(plid));
+}
+
+// Keeps a car's place from onCarUpdate's arguments
+function moveCar(plid, position, lap, speed, x, y, heading, direction) {
+  return Object.assign(carAt(plid), { position, lap, speed, x, y, heading, direction, seen: Date.now() });
+}
+
+// Whether a car is driven by this computer's driver, not by one of their AI drivers
+function isMine(car) {
+  return car.ucid === 0 && car.name === playerName(0);
+}
+
+function myCar() {
+  return Object.values(cars).find(isMine);
+}
+
+// Whether a plid is the driver's own car
+function isMyPlid(plid) {
+  return cars[plid] !== undefined && isMine(cars[plid]);
+}
+
+// ---- Driven paths
+// A path is an array of points { d, x, y, t, v }: metres from its start, place, ms, km/h
+
+// Adds a place to a path when it is at least `step` metres from the last one; tells whether it did
+function extendPath(path, x, y, t, v, step) {
+  const last = path[path.length - 1];
+  const moved = last ? Math.hypot(x - last.x, y - last.y) : 0;
+  if (last && moved < step) return false;
+  path.push({ d: last ? last.d + moved : 0, x, y, t, v });
+  return true;
+}
+
+// Where a place is along a path: { index, d, off }, the metres along it and beside it (above 0: right of it); null
+// for a path of under two points. With `near`, an index, only the points around it are looked at, so that a path
+// that crosses itself or passes itself closely is followed
+function locate(path, x, y, near = -1, back = 10, ahead = 40) {
+  const from = near < 0 ? 0 : Math.max(0, near - back);
+  const to = near < 0 ? path.length - 1 : Math.min(path.length - 1, near + ahead);
+  let best = null;
+  let least = Infinity;
+  for (let i = from; i < to; i++) {
+    const a = path[i];
+    const b = path[i + 1];
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const length = dx * dx + dy * dy;
+    const part = length > 0 ? Math.min(1, Math.max(0, ((x - a.x) * dx + (y - a.y) * dy) / length)) : 0;
+    const ox = x - (a.x + dx * part);
+    const oy = y - (a.y + dy * part);
+    const distance = ox * ox + oy * oy;
+    if (distance < least) {
+      least = distance;
+      best = { index: i, d: a.d + (b.d - a.d) * part, off: Math.sqrt(distance) * (ox * dy - oy * dx < 0 ? -1 : 1) };
+    }
+  }
+  return best;
+}
+
+// A column (`t`, `v`, `x`, `y`) of a path at `d` metres, between its points
+function pathValue(path, d, column) {
+  let low = 0;
+  let high = path.length - 1;
+  while (high - low > 1) {
+    const middle = (low + high) >> 1;
+    if (path[middle].d <= d) low = middle;
+    else high = middle;
+  }
+  const a = path[low];
+  const b = path[high];
+  const part = b.d > a.d ? Math.min(1, Math.max(0, (d - a.d) / (b.d - a.d))) : 0;
+  return a[column] + (b[column] - a[column]) * part;
+}
+
+// A path as compact text, and back
+function packPath(path) {
+  return JSON.stringify(path.map((p) => [p.d, p.x, p.y, p.t, p.v].map((n) => Math.round(n * 10) / 10)));
+}
+
+function unpackPath(text) {
+  return JSON.parse(text).map(([d, x, y, t, v]) => ({ d, x, y, t, v }));
+}
+
+// ---- Texts
+
+// A time in ms as m:ss.mmm
+function formatTime(ms) {
+  const time = Math.max(0, Math.round(ms));
+  return `${Math.floor(time / 60000)}:${((time % 60000) / 1000).toFixed(3).padStart(6, "0")}`;
+}
+
+// A difference in ms as seconds with its sign
+function formatGap(ms, digits = 2) {
+  return (ms < 0 ? "-" : "+") + (Math.abs(ms) / 1000).toFixed(digits);
+}
+
+// A name without its colour codes, cut to `length` characters
+function plainName(name, length = 24) {
+  return name.replace(/\^\d/g, "").slice(0, length);
+}
+
+// A difference to a better time: green when it is none or below 0, else red
+function colourGap(ms) {
+  return (ms <= 0 ? "^2" : "^1") + formatGap(ms);
+}
+
+// ---- Tables
+
+// Fills the rows 1 to `count` of a table, the values <prefix><row><column>: toRow gives an item's columns, the rows
+// past the items are emptied
+function fillRows(ucid, prefix, count, columns, items, toRow) {
+  for (let r = 1; r <= count; r++) {
+    const row = r <= items.length ? toRow(items[r - 1], r) : {};
+    for (const column of columns) setValue(ucid, prefix + r + column, String(row[column] ?? ""));
+  }
+}
+
+// The row (from 0) of a clicked cell: the cells of row r have the IDs 100 + 10 r and up
+function clickedRow(clickId) {
+  return Math.floor((clickId - 100) / 10);
+}
+
+// Pages of a list that fills a menu's table; the script's refreshList() shows it
+let page = 0;
+let listed = []; // the items on the page shown
+
+// Shows the page of the items: its rows, the values <prefix><row><column>, and its number, {page}
+function showPage(items, size, prefix, columns, toRow) {
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  page = Math.min(Math.max(0, page), pages - 1);
+  listed = items.slice(page * size, (page + 1) * size);
+  setValue(0, "page", `${page + 1}/${pages}`);
+  fillRows(0, prefix, size, columns, listed, (item, r) => toRow(item, page * size + r));
+}
+
+function previousClick() {
+  page--;
+  refreshList();
+}
+
+function nextClick() {
+  page++;
+  refreshList();
+}
+
+// Tells the driver in the status line of the menu that is open (MENUS), else by a message
+function tell(text) {
+  setValue(0, "status", text);
+  if (!MENUS.some((menu) => showing(0, menu))) sendMessage(0, text);
+}
+
+// Whether a click repeats the one before within CONFIRM_TIME; the first one asks for it. `what` tells what is done
+let asked = { what: "", at: 0 };
+function confirmed(what) {
+  const again = asked.what === what && Date.now() - asked.at <= CONFIRM_TIME;
+  asked = again ? { what: "", at: 0 } : { what, at: Date.now() };
+  if (!again) tell(`Click again to ${what}`);
+  return again;
+}
+
+// ---- Gates
+
+// How far a place is ahead of another one that has a heading, and to its right, in metres
+function beside(from, place) {
+  const a = (from.heading * Math.PI) / 180;
+  const dx = place.x - from.x;
+  const dy = place.y - from.y;
+  return { right: dx * Math.cos(a) + dy * Math.sin(a), ahead: dy * Math.cos(a) - dx * Math.sin(a) };
+}
+
+// The part (0 to 1) of the way between two places at which a gate was driven through in its direction, else null
+function crossing(gate, from, to) {
+  const before = beside(gate, from);
+  const after = beside(gate, to);
+  if (before.ahead >= 0 || after.ahead < 0) return null;
+  const part = before.ahead / (before.ahead - after.ahead);
+  return Math.abs(before.right + (after.right - before.right) * part) <= GATE_WIDTH / 2 ? part : null;
+}
+
+// ---- Placing a course
+
+let placing = null; // { name, gates }, the course being placed
+
+function startPlacing(name) {
+  if (!name) return tell("Give the course a name: /i cp new Hill climb");
+  placing = { name: name.slice(0, 24), gates: [] };
+  endRun();
+  closeMenus(0);
+  show(0, "Placing");
+  tell(`Placing ${placing.name}: drive to the start and press Gate`);
+  refreshHud();
+}
+
+function gateClick() {
+  const car = myCar();
+  if (!placing) return tell("Start a course first: /i cp new name");
+  if (!car || !car.seen) return tell("You are not driving");
+  if (placing.gates.length >= MAX_GATES) return tell(`A course has at most ${MAX_GATES} gates`);
+  const last = placing.gates[placing.gates.length - 1];
+  if (last && Math.hypot(car.x - last.x, car.y - last.y) < GATE_DISTANCE) return tell("Too near to the last gate");
+  // A car that hardly moves has no direction: where it points counts then
+  const heading = car.speed > 10 ? car.direction : car.heading;
+  placing.gates.push({ x: Math.round(car.x * 10) / 10, y: Math.round(car.y * 10) / 10, heading: Math.round(heading) });
+  tell(`Gate ${placing.gates.length} placed${placing.gates.length === 1 ? ": the start" : ""}`);
+  refreshHud();
+}
+
+function undoClick() {
+  if (!placing || !placing.gates.length) return tell("There is no gate to take back");
+  placing.gates.pop();
+  tell(`${placing.gates.length} gates left`);
+  refreshHud();
+}
+
+// Saves the course: its last gate is the finish, or, for a loop, its first
+function savePlacing(loop) {
+  if (!placing) return tell("No course is being placed");
+  if (placing.gates.length < 2) return tell("A course needs two gates or more");
+  const { name, gates } = placing;
+  const at = formatDateTime("yyyy-mm-dd");
+  const id = dbQuery(SQL.addCourse, trackKey(), name, JSON.stringify(gates), loop, playerName(0), at)[0].id;
+  stopPlacing();
+  loadCourses(id);
+  tell(`${name} saved, ${gates.length} gates: drive through the start`);
+}
+
+function stopPlacing() {
+  placing = null;
+  hide(0, "Placing");
+  refreshHud();
+}
+
+function doneClick() {
+  savePlacing(false);
+}
+
+function loopClick() {
+  savePlacing(true);
+}
+
+function cancelClick() {
+  stopPlacing();
+  tell("The course is dropped");
+}
+
+// ---- Courses
+
+let track = ""; // the track the courses are loaded for
+let courses = []; // the courses on it
+let course = null; // the course driven
+let best = null; // the best run on it in this car: { ms, splits, path }
+let bestCar = "";
+let dressed = ""; // the layout looked for last, whose objects stand on the track
+
+// The track without its configuration, as the configurations of a track share their places: BL for BL1 and BL2R
+function trackKey() {
+  return trackName().slice(0, 2);
+}
+
+function carName() {
+  const car = myCar();
+  return car ? car.model : "";
+}
+
+// Reads the track's courses and drives the one of an id, else the one driven before, else the newest
+function loadCourses(id = course ? course.id : 0) {
+  track = trackKey();
+  courses = dbQuery(SQL.courses, carName(), track).map((row) => ({ ...row, gates: JSON.parse(row.gates) }));
+  useCourse(courses.find((c) => c.id === id) || courses[0] || null);
+}
+
+function useCourse(chosen) {
+  if (!course || !chosen || course.id !== chosen.id) endRun();
+  course = chosen;
+  loadBest();
+  refreshHud();
+  dress();
+}
+
+// What stands on the course: the layout saved in LFS under the track's and the course's name, "BL1_Hill climb"
+function dress() {
+  const name = course ? `${trackName()}_${course.name}` : "";
+  if (name === dressed) return;
+  dressed = name;
+  removeObject();
+  const layout = !name || /[\\/:*?"<>|]/.test(name) ? null : loadLayout(name);
+  // Not a start or a checkpoint of LFS's (kind 0), which would make it an autocross
+  const things = (layout ?? []).filter((o) => o.kind !== 0).slice(0, LAYOUT_MOST);
+  for (const o of things) placeObject(o.kind, o.x, o.y, o.heading, o);
+}
+
+function loadBest() {
+  bestCar = carName();
+  const row = course ? dbQuery(SQL.best, course.id, bestCar)[0] : null;
+  best = row ? { ms: row.ms, splits: JSON.parse(row.splits), path: unpackPath(row.path) } : null;
+}
+
+// The gate a run ends at
+function finishGate() {
+  return course.loop ? course.gates[0] : course.gates[course.gates.length - 1];
+}
+
+function medalTime(chosen, medal) {
+  return Math.round(chosen.author_ms * medal.part);
+}
+
+function medalOf(chosen, ms) {
+  return chosen.author_ms && ms ? MEDALS.find((medal) => ms <= medalTime(chosen, medal)) : undefined;
+}
+
+function medalText(medal) {
+  return medal ? medal.colour + medal.name : "";
+}
+
+// The author's time the medals are worked out from
+function setAuthor(ms) {
+  dbExec(SQL.setAuthor, ms, playerName(0), course.id);
+  course.author_ms = ms;
+}
+
+// ---- Runs
+
+let run = null; // { start, next, splits, path, near }: next is the gate waited for, 1 the first after the start
+let gateText = null; // { text, until }: the last gate's time
+
+function startRun(car, at) {
+  run = { start: at, next: 1, splits: [], path: [], near: -1 };
+  gateText = null;
+  extendPath(run.path, car.x, car.y, car.seen - at, car.speed, 0);
+}
+
+function endRun() {
+  run = null;
+  gateText = null;
+}
+
+// A gate driven through at `at`: its time against the best run's, and after the last one the run is saved
+function passGate(car, at) {
+  const ms = Math.round(at - run.start);
+  run.splits.push(ms);
+  const beside = best ? best.splits[run.splits.length - 1] : undefined;
+  const text = `Gate ${run.next}  ${formatTime(ms)}${beside === undefined ? "" : "  " + colourGap(ms - beside)}`;
+  gateText = { text, until: car.seen + GATE_SHOWN };
+  run.next++;
+  if (run.next > lastGate()) finishRun(car, ms);
+}
+
+// The number of the gate that ends a run
+function lastGate() {
+  return course.loop ? course.gates.length : course.gates.length - 1;
+}
+
+function finishRun(car, ms) {
+  extendPath(run.path, car.x, car.y, ms, car.speed, 0);
+  const { splits, path } = run;
+  run = null;
+  const before = best ? best.ms : null;
+  const isBest = before === null || ms < before;
+  if (isBest) dbExec(SQL.dropPaths, course.id, car.model);
+  const at = formatDateTime("yyyy-mm-dd hh:nn");
+  dbExec(SQL.addRun, course.id, car.name, car.model, ms, JSON.stringify(splits), isBest ? packPath(path) : null, at);
+  if (!course.author_ms) setAuthor(ms);
+  const medal = medalOf(course, ms);
+  const gap = before === null ? "" : ` (${colourGap(ms - before)}^8)`;
+  tell(`${course.name}: ${formatTime(ms)}${gap}${isBest ? " ^2best^8" : ""} ${medalText(medal)}`);
+  loadCourses();
+}
+
+// The difference to the best run where the car is now, null with nothing to compare
+function liveGap(car) {
+  if (!best) return null;
+  const place = locate(best.path, car.x, car.y, run.near);
+  if (!place || Math.abs(place.off) > OFF_PATH) return null;
+  run.near = place.index;
+  return car.seen - run.start - pathValue(best.path, place.d, "t");
+}
+
+// Follows the driver's own car from one update to the next
+function drive(from, car) {
+  if (!course || placing) return;
+  if (Math.hypot(car.x - from.x, car.y - from.y) > JUMP) return endRun();
+  const timeAt = (part) => from.seen + (car.seen - from.seen) * part;
+  if (run) {
+    extendPath(run.path, car.x, car.y, car.seen - run.start, car.speed, PATH_STEP);
+    const passed = crossing(run.next === lastGate() ? finishGate() : course.gates[run.next], from, car);
+    if (passed !== null) passGate(car, timeAt(passed));
+  }
+  // Through the start again starts again: a new run, or the next one round a loop
+  const started = crossing(course.gates[0], from, car);
+  if (started !== null) startRun(car, timeAt(started));
+}
+
+// ---- Screens
+
+const COURSE_COLUMNS = ["name", "gates", "best", "medal", "gold", "by"];
+const RUN_COLUMNS = ["rank", "time", "gap", "car", "medal", "at"];
+let hudAt = 0; // when the live difference was last shown
+
+function refreshHud(car) {
+  const now = Date.now();
+  let top = "No course here: /i cp new name";
+  let under = "";
+  if (placing) {
+    top = `Placing ${placing.name}: ${placing.gates.length} gates`;
+  } else if (course) {
+    if (run && car) {
+      const gap = liveGap(car);
+      const live = gap === null ? "" : "  " + colourGap(gap);
+      top = `${course.name}  ${run.next}/${lastGate()}  ${formatTime(now - run.start).slice(0, -2)}${live}`;
+    } else top = `${course.name}: drive through the start`;
+    const aim = MEDALS.filter((medal) => course.author_ms && (!best || best.ms > medalTime(course, medal))).pop();
+    under =
+      gateText && gateText.until > now
+        ? gateText.text
+        : best
+          ? `Best ${formatTime(best.ms)} ${medalText(medalOf(course, best.ms))}`
+          : "No run yet";
+    if (aim && !(gateText && gateText.until > now))
+      under += `^8  next ${medalText(aim)}^8 ${formatTime(medalTime(course, aim))}`;
+  }
+  setValue(0, "cpTop", top);
+  setValue(0, "cpUnder", under);
+}
+
+function refreshList() {
+  setValue(0, "coursesTitle", `Courses on ${track}`);
+  showPage(courses, LIST_ROWS, "c", COURSE_COLUMNS, (c) => ({
+    name: (course && c.id === course.id ? "^3" : "") + c.name,
+    gates: c.gates.length,
+    best: c.best ? formatTime(c.best) : "-",
+    medal: medalText(medalOf(c, c.best)),
+    gold: c.author_ms ? formatTime(medalTime(c, MEDALS[0])) : "-",
+    by: plainName(c.author, 12),
+  }));
+}
+
+function openCourses() {
+  loadCourses();
+  setValue(0, "status", courses.length ? "Click a course to drive it" : "Type a name in New to place a course");
+  refreshList();
+  show(0, "Courses");
+}
+
+function openRuns() {
+  if (!course) return tell("There is no course");
+  const runs = dbQuery(SQL.runs, course.id);
+  setValue(0, "runsTitle", course.name);
+  setValue(0, "status", `${runs.length} runs`);
+  fillRows(0, "r", LIST_ROWS, RUN_COLUMNS, runs, (r, rank) => ({
+    rank,
+    time: formatTime(r.ms),
+    gap: formatGap(r.ms - runs[0].ms),
+    car: r.car,
+    medal: medalText(medalOf(course, r.ms)),
+    at: r.at,
+  }));
+  show(0, "Runs");
+}
+
+function courseClick(ucid, clickId) {
+  const chosen = listed[clickedRow(clickId)];
+  if (!chosen) return;
+  useCourse(chosen);
+  tell(`Driving ${chosen.name}`);
+  refreshList();
+}
+
+function newTyped(ucid, clickId, cflags, text) {
+  startPlacing(text.trim());
+}
+
+function medalsClick() {
+  if (!best) return tell("Finish a run first: the medals are worked out from your best");
+  setAuthor(best.ms);
+  tell(`Medals set from your best, ${formatTime(best.ms)}: gold is ${formatTime(medalTime(course, MEDALS[0]))}`);
+  refreshList();
+}
+
+function deleteClick() {
+  if (!course) return tell("There is no course");
+  if (!confirmed(`delete ${course.name} and its runs`)) return;
+  dbExec(SQL.removeCourse, course.id, course.id);
+  tell(`${course.name} deleted`);
+  loadCourses(0);
+  refreshList();
+}
+
+// ---- Events
+
+setCarUpdateInterval(UPDATE_INTERVAL);
+
+const COMMANDS = {
+  gate: gateClick,
+  undo: undoClick,
+  done: doneClick,
+  loop: loopClick,
+  cancel: cancelClick,
+  runs: openRuns,
+};
+
+function onSessionStart() {
+  refreshHud();
+}
+
+// /i cp opens the courses; /i cp new name, gate, undo, done, loop, cancel, runs
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "cp") return false;
+  const [what, ...rest] = params.trim().split(/\s+/);
+  if (what.toLowerCase() === "new") startPlacing(rest.join(" "));
+  else (COMMANDS[what.toLowerCase()] || openCourses)();
+  return true;
+}
+
+function onTimer() {
+  const car = myCar();
+  if (trackKey() !== track || (car && car.model !== bestCar)) loadCourses();
+  refreshHud(car);
+  dress();
+}
+
+function onPlayerJoin(plid, ucid, name, model) {
+  if (!isMine(addCar(plid, ucid, name, model))) return;
+  endRun();
+  // LFS has emptied the track when it was left meanwhile
+  dressed = "";
+  dress();
+}
+
+function onPlayerLeave(plid) {
+  if (isMyPlid(plid)) endRun();
+  delete cars[plid];
+}
+
+function onRaceStart() {
+  endRun();
+}
+
+function onCarReset(plid) {
+  if (isMyPlid(plid)) endRun();
+}
+
+function onCarUpdate(...place) {
+  const from = { ...carAt(place[0]) };
+  const car = moveCar(...place);
+  if (!isMine(car)) return;
+  if (from.seen) drive(from, car);
+  if (run && car.seen - hudAt >= HUD_INTERVAL) {
+    hudAt = car.seen;
+    refreshHud(car);
+  }
+}
+]]></script>
+  <test><![CDATA[
+// The test of checkpoints.lfsproj: a course placed on a test circuit and driven, its time against the speed driven, a
+// slower and a faster run with their gaps and medals, a missed gate, a reset, a loop, the menus, and what is kept for
+// the second run.
+// Run it: LfsUIRunnerCon.exe checkpoints.lfsproj test=1
+
+fastClock(); // what it waits for passes at once
+
+// Drives car 1 from one place of the circuit to another at a speed in m/s, right metres beside its line
+function run(from, to, speed, right = 0) {
+  driveFor(((to - from) / speed) * 1000, (ms) => ovalCar(1, from + (speed * ms) / 1000, speed * 3.6, { right }));
+}
+const place = (metres) => carUpdate(ovalCar(1, metres, 50));
+
+// At the course's start, the messages so far forgotten
+function restart() {
+  place(20);
+  wait(200);
+  messages({ clear: true });
+}
+
+// The seconds of the first time (m:ss.mmm) in a text
+function seconds(text) {
+  const [, minutes, rest] = /(\d+):(\d\d\.\d+)/.exec(text) ?? [];
+  return minutes * 60 + Number(rest);
+}
+
+// ================= Run 1
+settings({ GATE_SHOWN: 800 });
+startLfs();
+joinMe();
+place(10);
+checkShown("no course at first", /No course here/);
+check("asks for 50 ms car updates", carUpdateInterval(), 50);
+
+// ---- Placing: a start, two gates and a finish
+typeLine("/i cp new Test hill");
+checkShown("the placing buttons are shown", "Loop");
+click("Done");
+checkSaid("a course needs gates", /needs two gates/);
+for (const at of [50, 150, 350, 420, 500]) {
+  place(at);
+  click("Gate");
+  if (at === 420) click("Undo");
+}
+click("Gate");
+checkSaid("a gate on the last one is refused", /Too near/);
+checkShown("the HUD counts the gates", /Placing Test hill: 4 gates/);
+checkFit("Placing");
+click("Done");
+checkNotShown("the placing buttons are gone", "Loop");
+checkShown("the course waits for a run", /Test hill: drive through the start/);
+
+// ---- A first run: 450 m at 90 m/s are 5 s
+restart();
+run(20, 540, 90);
+checkNear("a run is timed between updates", seconds(messages().find((text) => /Test hill/.test(text))), 5, 0.08);
+checkSaid("the first run is the best, with gold", /Test hill: 0:0\S+ best gold/);
+checkShown("the best is on the HUD", /Best 0:0[45]\.\d+ gold/);
+
+// ---- A slower one: behind all the way
+restart();
+run(20, 370, 84);
+checkShown("a gate shows its time and gap", /Gate 2  0:03\.\d+  \+0\.[23]/);
+checkShown("the live gap grows", /Test hill  3\/3  0:0\S+  \+0\.[234]/);
+checkFit("Hud");
+run(370, 540, 84);
+checkSaid("a slower run has its gap and no gold", /Test hill: 0:05\.[3-7]\d+ \(\+0\.[3-7]\d\) (silver|bronze)/);
+
+// ---- Past a gate, against the course, and after a reset: no run
+restart();
+run(20, 120, 150);
+run(120, 200, 150, 20);
+run(200, 540, 180);
+checkNotSaid("a missed gate ends no run", /Test hill:/);
+restart();
+run(20, 200, 150);
+carReset(1);
+run(200, 540, 180);
+checkNotSaid("a reset ends the run", /Test hill:/);
+
+// ---- A faster one, and medals from it
+restart();
+run(20, 540, 120);
+checkSaid("a faster run is the new best", /Test hill: 0:03\.7\d+ \(-1\.2\d\) best gold/);
+typeLine("/i cp");
+checkShown("the menu lists the course", "Test hill");
+click("Set medals");
+checkShown("the medals follow the best", /Medals set from your best, 0:03\.7/);
+checkFit("Courses");
+click("Runs");
+checkShown("the runs are listed with their gaps", /^\+1\.2\d$/);
+checkFit("Runs");
+click("Back");
+
+// ---- A loop: the first gate is the finish, and starts the next run
+typeIn(/^New course/, "Ring");
+for (const at of [40, 340]) {
+  place(at);
+  click("Gate");
+}
+click("Loop");
+restart();
+run(20, 660, 160);
+checkSaid("a loop ends at its start", /Ring: 0:03\.6\d+ best gold/);
+checkShown("and goes on with the next round", /Ring  1\/2/);
+
+// ---- What stands on a course: a layout of its name
+for (const x of [1, 2, 3]) placeObject("tyres3", x, 0, 0, { color: "blue" });
+placeObject(0, 9, 9, 0, { flags: 16 }); // a finish line of LFS's
+saveLayout("BL1_Test hill");
+removeObject();
+
+// ================= Run 2, on the same data
+settings({});
+startLfs();
+joinMe({ inRace: true });
+place(10);
+checkShown("the best is kept", /Best 0:03\.6/);
+check("no layout of the ring", objects().length, 0);
+typeLine("/i cp");
+click("Test hill");
+const things = objects().map((o) => `${o.color} ${o.kind}`);
+check("the layout of the course chosen", things.join(), Array(3).fill("blue tyres3").join());
+setTrack("SO1");
+checkShown("another track has its own courses", /No course here/);
+check("and nothing stands on it", objects().length, 0);
+setTrack("BL2R");
+wait(1200);
+typeLine("/i cp");
+click("Test hill");
+click("Delete");
+click("Delete");
+checkShown("a course is deleted at the second click", /Test hill deleted/);
+checkNotShown("and gone from the list", "Test hill");
+]]></test>
+</project>

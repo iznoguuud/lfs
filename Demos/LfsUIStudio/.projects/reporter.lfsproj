@@ -1,0 +1,1248 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="ticker" value="Reporter: waits for a race start"/>
+  <value name="dateline" value=""/>
+  <value name="headline" value="No paper yet"/>
+  <value name="sub" value=""/>
+  <value name="story1" value=""/>
+  <value name="story2" value=""/>
+  <value name="day" value=""/>
+  <value name="why" value=""/>
+  <value name="battle" value=""/>
+  <value name="battleHow" value=""/>
+  <value name="luck" value=""/>
+  <value name="issue" value="0/0"/>
+  <value name="talk" value="Talk: normal"/>
+  <value name="status" value=""/>
+  <value name="page" value="1/1"/>
+  <value name="r1place" value=""/>
+  <value name="r1name" value=""/>
+  <value name="r1change" value=""/>
+  <value name="r1gap" value=""/>
+  <value name="r2place" value=""/>
+  <value name="r2name" value=""/>
+  <value name="r2change" value=""/>
+  <value name="r2gap" value=""/>
+  <value name="r3place" value=""/>
+  <value name="r3name" value=""/>
+  <value name="r3change" value=""/>
+  <value name="r3gap" value=""/>
+  <value name="r4place" value=""/>
+  <value name="r4name" value=""/>
+  <value name="r4change" value=""/>
+  <value name="r4gap" value=""/>
+  <value name="r5place" value=""/>
+  <value name="r5name" value=""/>
+  <value name="r5change" value=""/>
+  <value name="r5gap" value=""/>
+  <value name="r6place" value=""/>
+  <value name="r6name" value=""/>
+  <value name="r6change" value=""/>
+  <value name="r6gap" value=""/>
+  <value name="r7place" value=""/>
+  <value name="r7name" value=""/>
+  <value name="r7change" value=""/>
+  <value name="r7gap" value=""/>
+  <value name="r8place" value=""/>
+  <value name="r8name" value=""/>
+  <value name="r8change" value=""/>
+  <value name="r8gap" value=""/>
+  <value name="k1lap" value=""/>
+  <value name="k1text" value=""/>
+  <value name="k2lap" value=""/>
+  <value name="k2text" value=""/>
+  <value name="k3lap" value=""/>
+  <value name="k3text" value=""/>
+  <value name="k4lap" value=""/>
+  <value name="k4text" value=""/>
+  <value name="n1lap" value=""/>
+  <value name="n1text" value=""/>
+  <value name="n2lap" value=""/>
+  <value name="n2text" value=""/>
+  <value name="n3lap" value=""/>
+  <value name="n3text" value=""/>
+  <value name="n4lap" value=""/>
+  <value name="n4text" value=""/>
+  <value name="n5lap" value=""/>
+  <value name="n5text" value=""/>
+  <value name="n6lap" value=""/>
+  <value name="n6text" value=""/>
+  <value name="n7lap" value=""/>
+  <value name="n7text" value=""/>
+  <value name="n8lap" value=""/>
+  <value name="n8text" value=""/>
+  <value name="n9lap" value=""/>
+  <value name="n9text" value=""/>
+  <value name="n10lap" value=""/>
+  <value name="n10text" value=""/>
+  <screen name="Paper" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="14" top="32" width="180" height="218" bstyle="32">
+        <element type="text" id="1" left="16" top="34" width="176" height="14" bstyle="17" text="The Paddock Post"/>
+        <element type="text" id="2" left="18" top="50" width="172" height="8" bstyle="0" text="{dateline}"/>
+        <element type="text" id="3" left="18" top="60" width="172" height="14" bstyle="3" text="{headline}"/>
+        <element type="text" id="4" left="18" top="76" width="172" height="8" bstyle="0" text="^6{sub}"/>
+        <element type="text" id="5" left="18" top="86" width="172" height="8" bstyle="64" text="{story1}"/>
+        <element type="text" id="6" left="18" top="94" width="172" height="8" bstyle="64" text="{story2}"/>
+        <element type="text" id="7" left="18" top="106" width="52" height="8" bstyle="65" text="Result"/>
+        <element type="text" id="8" left="70" top="106" width="14" height="8" bstyle="129" text="+/-"/>
+        <element type="text" id="9" left="84" top="106" width="26" height="8" bstyle="129" text="Gap"/>
+        <element type="text" id="100" left="18" top="114" width="10" height="8" bstyle="64" text="{r1place}"/>
+        <element type="text" id="101" left="28" top="114" width="42" height="8" bstyle="67" text="{r1name}"/>
+        <element type="text" id="102" left="70" top="114" width="14" height="8" bstyle="128" text="{r1change}"/>
+        <element type="text" id="103" left="84" top="114" width="26" height="8" bstyle="128" text="{r1gap}"/>
+        <element type="text" id="110" left="18" top="122" width="10" height="8" bstyle="64" text="{r2place}"/>
+        <element type="text" id="111" left="28" top="122" width="42" height="8" bstyle="67" text="{r2name}"/>
+        <element type="text" id="112" left="70" top="122" width="14" height="8" bstyle="128" text="{r2change}"/>
+        <element type="text" id="113" left="84" top="122" width="26" height="8" bstyle="128" text="{r2gap}"/>
+        <element type="text" id="120" left="18" top="130" width="10" height="8" bstyle="64" text="{r3place}"/>
+        <element type="text" id="121" left="28" top="130" width="42" height="8" bstyle="67" text="{r3name}"/>
+        <element type="text" id="122" left="70" top="130" width="14" height="8" bstyle="128" text="{r3change}"/>
+        <element type="text" id="123" left="84" top="130" width="26" height="8" bstyle="128" text="{r3gap}"/>
+        <element type="text" id="130" left="18" top="138" width="10" height="8" bstyle="64" text="{r4place}"/>
+        <element type="text" id="131" left="28" top="138" width="42" height="8" bstyle="67" text="{r4name}"/>
+        <element type="text" id="132" left="70" top="138" width="14" height="8" bstyle="128" text="{r4change}"/>
+        <element type="text" id="133" left="84" top="138" width="26" height="8" bstyle="128" text="{r4gap}"/>
+        <element type="text" id="140" left="18" top="146" width="10" height="8" bstyle="64" text="{r5place}"/>
+        <element type="text" id="141" left="28" top="146" width="42" height="8" bstyle="67" text="{r5name}"/>
+        <element type="text" id="142" left="70" top="146" width="14" height="8" bstyle="128" text="{r5change}"/>
+        <element type="text" id="143" left="84" top="146" width="26" height="8" bstyle="128" text="{r5gap}"/>
+        <element type="text" id="150" left="18" top="154" width="10" height="8" bstyle="64" text="{r6place}"/>
+        <element type="text" id="151" left="28" top="154" width="42" height="8" bstyle="67" text="{r6name}"/>
+        <element type="text" id="152" left="70" top="154" width="14" height="8" bstyle="128" text="{r6change}"/>
+        <element type="text" id="153" left="84" top="154" width="26" height="8" bstyle="128" text="{r6gap}"/>
+        <element type="text" id="160" left="18" top="162" width="10" height="8" bstyle="64" text="{r7place}"/>
+        <element type="text" id="161" left="28" top="162" width="42" height="8" bstyle="67" text="{r7name}"/>
+        <element type="text" id="162" left="70" top="162" width="14" height="8" bstyle="128" text="{r7change}"/>
+        <element type="text" id="163" left="84" top="162" width="26" height="8" bstyle="128" text="{r7gap}"/>
+        <element type="text" id="170" left="18" top="170" width="10" height="8" bstyle="64" text="{r8place}"/>
+        <element type="text" id="171" left="28" top="170" width="42" height="8" bstyle="67" text="{r8name}"/>
+        <element type="text" id="172" left="70" top="170" width="14" height="8" bstyle="128" text="{r8change}"/>
+        <element type="text" id="173" left="84" top="170" width="26" height="8" bstyle="128" text="{r8gap}"/>
+        <element type="text" id="10" left="116" top="106" width="74" height="8" bstyle="65" text="Driver of the day"/>
+        <element type="text" id="11" left="116" top="114" width="74" height="8" bstyle="67" text="{day}"/>
+        <element type="text" id="12" left="116" top="122" width="74" height="8" bstyle="64" text="{why}"/>
+        <element type="text" id="13" left="116" top="132" width="74" height="8" bstyle="65" text="Battle of the race"/>
+        <element type="text" id="14" left="116" top="140" width="74" height="8" bstyle="67" text="{battle}"/>
+        <element type="text" id="15" left="116" top="148" width="74" height="8" bstyle="64" text="{battleHow}"/>
+        <element type="text" id="16" left="116" top="158" width="74" height="8" bstyle="65" text="Hard luck"/>
+        <element type="text" id="17" left="116" top="166" width="74" height="8" bstyle="64" text="{luck}"/>
+        <element type="text" id="18" left="18" top="182" width="172" height="8" bstyle="65" text="Key moments"/>
+        <element type="text" id="180" left="18" top="190" width="14" height="8" bstyle="64" text="{k1lap}"/>
+        <element type="text" id="181" left="32" top="190" width="158" height="8" bstyle="64" text="{k1text}"/>
+        <element type="text" id="182" left="18" top="198" width="14" height="8" bstyle="64" text="{k2lap}"/>
+        <element type="text" id="183" left="32" top="198" width="158" height="8" bstyle="64" text="{k2text}"/>
+        <element type="text" id="184" left="18" top="206" width="14" height="8" bstyle="64" text="{k3lap}"/>
+        <element type="text" id="185" left="32" top="206" width="158" height="8" bstyle="64" text="{k3text}"/>
+        <element type="text" id="186" left="18" top="214" width="14" height="8" bstyle="64" text="{k4lap}"/>
+        <element type="text" id="187" left="32" top="214" width="158" height="8" bstyle="64" text="{k4text}"/>
+        <element type="text" id="19" left="18" top="224" width="172" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="20" left="18" top="236" width="22" height="10" bstyle="43" text="Older" onclick="olderClick"/>
+        <element type="text" id="21" left="42" top="236" width="20" height="10" bstyle="32" text="{issue}"/>
+        <element type="button" id="22" left="64" top="236" width="22" height="10" bstyle="43" text="Newer" onclick="newerClick"/>
+        <element type="button" id="23" left="90" top="236" width="32" height="10" bstyle="44" text="All news" onclick="openNews"/>
+        <element type="button" id="24" left="124" top="236" width="40" height="10" bstyle="43" text="{talk}" onclick="talkClick"/>
+        <element type="button" id="25" left="168" top="236" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="News" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="14" top="32" width="180" height="154" bstyle="32">
+        <element type="text" id="1" left="16" top="34" width="176" height="14" bstyle="17" text="All the news of the race"/>
+        <element type="text" id="2" left="18" top="50" width="172" height="8" bstyle="0" text="{dateline}"/>
+        <element type="text" id="3" left="18" top="60" width="16" height="8" bstyle="65" text="Lap"/>
+        <element type="text" id="100" left="18" top="70" width="14" height="8" bstyle="64" text="{n1lap}"/>
+        <element type="text" id="101" left="32" top="70" width="158" height="8" bstyle="64" text="{n1text}"/>
+        <element type="text" id="110" left="18" top="80" width="14" height="8" bstyle="64" text="{n2lap}"/>
+        <element type="text" id="111" left="32" top="80" width="158" height="8" bstyle="64" text="{n2text}"/>
+        <element type="text" id="120" left="18" top="90" width="14" height="8" bstyle="64" text="{n3lap}"/>
+        <element type="text" id="121" left="32" top="90" width="158" height="8" bstyle="64" text="{n3text}"/>
+        <element type="text" id="130" left="18" top="100" width="14" height="8" bstyle="64" text="{n4lap}"/>
+        <element type="text" id="131" left="32" top="100" width="158" height="8" bstyle="64" text="{n4text}"/>
+        <element type="text" id="140" left="18" top="110" width="14" height="8" bstyle="64" text="{n5lap}"/>
+        <element type="text" id="141" left="32" top="110" width="158" height="8" bstyle="64" text="{n5text}"/>
+        <element type="text" id="150" left="18" top="120" width="14" height="8" bstyle="64" text="{n6lap}"/>
+        <element type="text" id="151" left="32" top="120" width="158" height="8" bstyle="64" text="{n6text}"/>
+        <element type="text" id="160" left="18" top="130" width="14" height="8" bstyle="64" text="{n7lap}"/>
+        <element type="text" id="161" left="32" top="130" width="158" height="8" bstyle="64" text="{n7text}"/>
+        <element type="text" id="170" left="18" top="140" width="14" height="8" bstyle="64" text="{n8lap}"/>
+        <element type="text" id="171" left="32" top="140" width="158" height="8" bstyle="64" text="{n8text}"/>
+        <element type="text" id="180" left="18" top="150" width="14" height="8" bstyle="64" text="{n9lap}"/>
+        <element type="text" id="181" left="32" top="150" width="158" height="8" bstyle="64" text="{n9text}"/>
+        <element type="text" id="190" left="18" top="160" width="14" height="8" bstyle="64" text="{n10lap}"/>
+        <element type="text" id="191" left="32" top="160" width="158" height="8" bstyle="64" text="{n10text}"/>
+        <element type="button" id="4" left="18" top="172" width="20" height="10" bstyle="43" text="Back" onclick="backClick"/>
+        <element type="button" id="5" left="42" top="172" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="6" left="54" top="172" width="20" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="7" left="76" top="172" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="8" left="168" top="172" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="ReporterHud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="112" top="0" width="164" height="8" bstyle="32" text="{ticker}"/>
+      <element type="button" id="201" left="277" top="0" width="22" height="8" bstyle="43" text="Paper" onclick="openPaper"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// reporter: comments on a race while it runs, and prints a front page about it when it is over
+
+const UPDATE_INTERVAL = 500; // ms between car updates
+const RACERS_LEAST = 2; // cars a race takes to be worth a paper
+const START_QUIET = 10000; // ms after a race start in which changes of place are no news
+const PASS_HOLD = 2000; // ms a change of place must last to count
+const BATTLE_GAP = 1000; // ms between two cars that battle
+const BATTLE_POINTS = 3; // timing points in a row within BATTLE_GAP from which it is a battle
+const CONTACT_SPEED = 3; // m/s of closing speed from which a contact is news
+const CRASH_SPEED = 8; // m/s from which it is a crash
+const WALL_SPEED = 6; // m/s from which hitting a wall or an object is news
+const FAULT_PART = 0.7; // of the closing speed: the car that brought as much ran into the other
+const REPEAT_TIME = 5000; // ms in which the same incident is one
+const CHARGE_PLACES = 4; // places gained from the lowest one that make a charge
+const COMMENT_GAP = 4000; // ms between two comments
+const COMMENT_AGE = 12000; // ms after which a comment not made is old news
+const TICKER_TIME = 8000; // ms a comment stays on the HUD
+const FINISH_WAIT = 90000; // ms after the winner's finish the paper waits for the others
+const SPLITS = 4; // timing points of a lap: its three splits and the line
+const RESULT_ROWS = 8;
+const KEY_ROWS = 4;
+const NEWS_ROWS = 10;
+const TALKS = [
+  { text: "all", from: 1 },
+  { text: "normal", from: 2 },
+  { text: "big news", from: 4 },
+  { text: "off", from: Infinity },
+]; // how much is said as messages: news of this weight and more
+
+// ---- Database: an issue holds its front page as JSON
+
+dbExec(`CREATE TABLE IF NOT EXISTS issues (id INTEGER PRIMARY KEY, page TEXT);
+CREATE TABLE IF NOT EXISTS news (issue INTEGER, no INTEGER, lap INTEGER, weight INTEGER, text TEXT);
+CREATE INDEX IF NOT EXISTS news_issue ON news (issue, no)`);
+
+const SQL = {
+  addIssue: "INSERT INTO issues (page) VALUES (?) RETURNING id",
+  addNews: "INSERT INTO news (issue, no, lap, weight, text) VALUES (?, ?, ?, ?, ?)",
+  ids: "SELECT id FROM issues ORDER BY id",
+  issue: "SELECT page FROM issues WHERE id = ?",
+  news: "SELECT lap, weight, text FROM news WHERE issue = ? ORDER BY no",
+};
+
+// ---- Saved settings
+
+const settings = { talk: 1 };
+try {
+  Object.assign(settings, JSON.parse(loadData("settings") || "{}"));
+} catch (e) {
+  log(`settings: ${e.message}`);
+}
+
+// ---- Texts
+
+// A name without its colour codes, cut to `length` characters
+function plainName(name, length = 14) {
+  return name.replace(/\^\d/g, "").slice(0, length);
+}
+
+function nameOf(racer) {
+  return plainName(racer.name);
+}
+
+function seconds(ms) {
+  return `${(ms / 1000).toFixed(2)} s`;
+}
+
+// A lap time as 1:25.00
+function lapText(ms) {
+  const hundredths = Math.floor(ms / 10);
+  const rest = hundredths % 6000;
+  return `${Math.floor(hundredths / 6000)}:${(rest / 100).toFixed(2).padStart(5, "0")}`;
+}
+
+function count(n, one, many = `${one}s`) {
+  return `${n} ${n === 1 ? one : many}`;
+}
+
+// The ways to say a thing, taken in turn. Every one fits the HUD with two names of 14 characters
+const PHRASES = {
+  lead: [
+    (a, b) => `${a} takes the lead from ${b}!`,
+    (a, b) => `New leader: ${a} is past ${b}!`,
+    (a, b) => `${a} sweeps by ${b} into P1!`,
+  ],
+  pass: [
+    (a, b, place) => `${a} passes ${b} for P${place}`,
+    (a, b, place) => `${a} gets by ${b}, now P${place}`,
+    (a, b, place) => `P${place} for ${a}, ${b} drops back`,
+  ],
+  battle: [
+    (a, b, place) => `${a} is all over ${b} for P${place}`,
+    (a, b, place) => `The fight for P${place}: ${b} with ${a} right behind`,
+  ],
+  contact: [(a, b) => `${a} and ${b} touch`, (a, b) => `Contact between ${a} and ${b}`],
+  ram: [(a, b) => `${a} runs into ${b}`, (a, b) => `${b} is hit by ${a}`],
+};
+const turns = {}; // how often each was used
+
+function phrase(kind, ...values) {
+  const ways = PHRASES[kind];
+  turns[kind] = (turns[kind] ?? -1) + 1;
+  return ways[turns[kind] % ways.length](...values);
+}
+
+// ---- The race
+// A race is { laps, minutes, at, racers, pairs, points, battles, leader, leadChanges, front, lastLap, steal, best,
+// battle, contacts, finishers, wonAt, news }: pairs[key] who of two is ahead, points[n] who passed timing point n in
+// their order, front the first two at the last point, steal a lead that changed on the last lap
+
+const cars = {}; // the cars in the race, by plid: { plid, ucid, name, model }
+let race = null;
+
+function newRacer(car) {
+  return {
+    ...car,
+    grid: 0, // the first place LFS gave after the start
+    place: 0,
+    low: 0, // the worst place at a lap's end
+    charged: false, // whether its charge was told
+    laps: 0,
+    lastPoint: 0,
+    led: 0, // laps led over the line
+    passes: 0,
+    faults: 0,
+    penalties: 0,
+    inPits: false,
+    gone: false, // left before the finish
+    finished: false,
+    time: 0,
+    result: null, // { position, time, laps, disqualified } as LFS confirmed it
+  };
+}
+
+function startRace(laps, minutes) {
+  race = {
+    laps,
+    minutes,
+    at: Date.now(),
+    racers: Object.values(cars).map(newRacer),
+    pairs: {},
+    points: {},
+    battles: {},
+    leader: null,
+    leadChanges: 0,
+    front: null,
+    lastLap: false,
+    steal: null,
+    best: null,
+    battle: null,
+    contacts: 0,
+    finishers: [],
+    wonAt: 0,
+    news: [],
+  };
+  queue = [];
+  said.at = 0; // the start waits for nothing
+  if (race.racers.length < RACERS_LEAST) return;
+  const length = laps ? count(laps, "lap") : minutes ? count(minutes, "minute") : "no lap limit";
+  report(4, `They are off at ${trackName()}: ${race.racers.length} cars, ${length}`, "start");
+}
+
+function racerOf(plid) {
+  return race?.racers.find((racer) => racer.plid === plid && !racer.gone);
+}
+
+function pairKey(a, b) {
+  return a.plid < b.plid ? `${a.plid}-${b.plid}` : `${b.plid}-${a.plid}`;
+}
+
+function isQuiet() {
+  return Date.now() - race.at < START_QUIET;
+}
+
+// The lap the leader is in
+function lapNow() {
+  const done = Math.max(0, ...race.racers.map((racer) => racer.laps));
+  return race.laps ? Math.min(done + 1, race.laps) : done + 1;
+}
+
+// Whether the same incident came within REPEAT_TIME before: LFS can report one several times in a row
+const lastTime = {};
+function repeated(key) {
+  const now = Date.now();
+  const again = lastTime[key] !== undefined && now - lastTime[key] < REPEAT_TIME;
+  lastTime[key] = now;
+  return again;
+}
+
+// ---- The news: everything is kept for the paper, and the weightiest of what is fresh is said, one at a time
+
+let queue = []; // the comments not made yet: { weight, text, topic, at }
+let said = { text: "", at: 0 };
+
+// A piece of news. Weights: 1 small, 2 normal, 3 podium, 4 big, 5 the lead, 6 the win. A later one of the same topic
+// takes the place of one not said yet
+function report(weight, text, topic = "") {
+  if (race.racers.length < RACERS_LEAST) return;
+  race.news.push({ lap: lapNow(), weight, text, topic });
+  if (topic) queue = queue.filter((item) => item.topic !== topic);
+  queue.push({ weight, text, topic, at: Date.now() });
+}
+
+function comment() {
+  const now = Date.now();
+  queue = queue.filter((item) => now - item.at <= COMMENT_AGE);
+  if (!queue.length || now - said.at < COMMENT_GAP) return;
+  const next = queue.reduce((best, item) => (item.weight > best.weight ? item : best));
+  queue = queue.filter((item) => item !== next);
+  said = { text: next.text, at: now };
+  if (next.weight >= TALKS[settings.talk].from) sendMessage(255, `^3Reporter: ^7${next.text}`);
+}
+
+// What the HUD shows between two comments
+function standing() {
+  if (!race) return "Reporter: waits for a race start";
+  if (race.racers.length < RACERS_LEAST) return "Reporter: waits for a second car";
+  const { front, leader } = race;
+  if (race.finishers.length) return `${nameOf(race.finishers[0])} has won, waiting for the others`;
+  const lap = `Lap ${lapNow()}${race.laps ? `/${race.laps}` : ""}`;
+  if (!leader) return lap;
+  if (front?.first !== leader || front.second.gone) return `${lap}: ${nameOf(leader)} leads`;
+  return `${lap}: ${nameOf(leader)} leads, ${nameOf(front.second)} ${seconds(front.gap)} behind`;
+}
+
+function refreshTicker() {
+  const fresh = said.text && Date.now() - said.at < TICKER_TIME;
+  setGlobal("ticker", fresh ? `^3${said.text}` : standing());
+}
+
+// ---- Places
+
+// Follows who is ahead of whom. A change counts once it lasts PASS_HOLD; one by a pit stop is known at once and no pass
+function followPlaces() {
+  const now = Date.now();
+  const running = race.racers.filter((racer) => racer.place && !racer.gone && !racer.finished);
+  running.sort((a, b) => a.place - b.place);
+  const passed = new Map(); // by racer: those it passed
+  running.forEach((ahead, i) => {
+    for (const behind of running.slice(i + 1)) {
+      const key = pairKey(ahead, behind);
+      const known = race.pairs[key];
+      if (!known || isQuiet() || ahead.inPits || behind.inPits) {
+        race.pairs[key] = { ahead, swapAt: 0 };
+      } else if (known.ahead === ahead) {
+        known.swapAt = 0;
+      } else {
+        known.swapAt ||= now;
+        if (now - known.swapAt < PASS_HOLD) continue;
+        race.pairs[key] = { ahead, swapAt: 0 };
+        passed.set(ahead, [...(passed.get(ahead) ?? []), behind]);
+      }
+    }
+  });
+  const oldLeader = followLeader(running[0]);
+  for (const [racer, losers] of passed) reportPass(racer, losers, oldLeader);
+}
+
+// Takes over a new leader; gives the one before when that is news, else null
+function followLeader(first) {
+  const old = race.leader;
+  if (!first || first === old || race.finishers.length) return null;
+  if (old && !old.gone && race.pairs[pairKey(old, first)]?.ahead !== first) return null; // it must last first
+  race.leader = first;
+  if (!old || isQuiet()) return null;
+  race.leadChanges++;
+  if (old.gone || old.inPits) {
+    report(4, `${nameOf(first)} leads now that ${nameOf(old)} ${old.gone ? "is out" : "is in the pits"}`, "lead");
+    return null;
+  }
+  if (race.lastLap) race.steal = { by: first, from: old };
+  return old;
+}
+
+function reportPass(racer, losers, oldLeader) {
+  racer.passes += losers.length;
+  if (oldLeader && racer === race.leader) return report(5, phrase("lead", nameOf(racer), nameOf(oldLeader)), "lead");
+  const place = racer.place;
+  const weight = place <= 3 ? 3 : place <= 6 ? 2 : 1;
+  const loser = losers.sort((a, b) => a.place - b.place)[0];
+  const more = losers.length > 1 ? ` (${losers.length} cars at once)` : "";
+  report(weight, phrase("pass", nameOf(racer), nameOf(loser), place) + more, `place ${racer.plid}`);
+}
+
+// ---- Timing points: laps led, battles and the gap at the front
+
+function passPoint(racer, point, total) {
+  const passed = (race.points[point] ??= []);
+  const before = passed[passed.length - 1];
+  const previous = racer.lastPoint;
+  racer.lastPoint = point;
+  passed.push({ racer, total });
+  if (!before) return;
+  const gap = total - before.total;
+  if (passed.length === 2) race.front = { first: before.racer, second: racer, gap };
+  if (racer.laps >= 1 && gap >= 0 && gap <= BATTLE_GAP) followBattle(before, { racer, total }, point, previous);
+}
+
+// Two cars passed a timing point close to each other: a battle when they did so at the one before too, and so on
+function followBattle(ahead, behind, point, previous) {
+  const key = pairKey(ahead.racer, behind.racer);
+  const known = race.battles[key];
+  const goesOn = known?.point === previous;
+  const battle = goesOn ? known : { points: 0, from: ahead.total, told: known?.told ?? false };
+  battle.points++;
+  battle.point = point;
+  race.battles[key] = battle;
+  if (battle.points < BATTLE_POINTS) return;
+  const place = race.points[point].length - 1;
+  const ms = behind.total - battle.from;
+  if (ms > (race.battle?.ms ?? 0)) race.battle = { a: ahead.racer, b: behind.racer, place, ms };
+  if (battle.told) return;
+  battle.told = true;
+  report(place === 1 ? 4 : place <= 3 ? 3 : 1, phrase("battle", nameOf(behind.racer), nameOf(ahead.racer), place));
+}
+
+// ---- The paper
+
+// The racers as they are classified: the results first, then who finished, who still drove, who left, the disqualified
+function classification() {
+  const rank = (racer) => {
+    if (racer.result?.disqualified) return 4000;
+    if (racer.result?.position) return racer.result.position;
+    if (racer.finished) return 1000 + race.finishers.indexOf(racer);
+    return racer.gone ? 3000 - racer.laps : 2000 + racer.place;
+  };
+  return [...race.racers].sort((a, b) => rank(a) - rank(b));
+}
+
+function isClassified(racer) {
+  return racer.finished && !racer.result?.disqualified;
+}
+
+function timeOf(racer) {
+  return racer.result?.time || racer.time;
+}
+
+// How far a racer was behind the winner as a text
+function gapText(racer, winner) {
+  if (racer.result?.disqualified) return "DSQ";
+  if (racer.gone && !racer.finished) return `out L${racer.goneLap}`;
+  if (!racer.finished) return "-";
+  if (racer === winner) return lapText(timeOf(racer));
+  const laps = winner.laps - racer.laps;
+  return laps > 0 ? `+${count(laps, "lap")}` : `+${((timeOf(racer) - timeOf(winner)) / 1000).toFixed(2)}`;
+}
+
+// What the race can be told as, the most dramatic first: { weight, head, line }. A head fits its line with a name of 14
+// characters
+function angles(table) {
+  const [winner, second] = table;
+  const name = nameOf(winner);
+  const big = name.toUpperCase();
+  const close = second && isClassified(second) && second.laps === winner.laps;
+  const margin = close ? timeOf(second) - timeOf(winner) : Infinity;
+  const first = race.finishers[0];
+  const out = race.racers.filter((racer) => racer.gone && !racer.finished).length;
+  const cars = race.racers.length;
+  const gain = winner.grid - 1;
+  const ledAll = winner.grid === 1 && winner.led >= winner.laps - 1; // the last one is the win
+  const found = [
+    { weight: 10, head: `${big} WINS AT ${trackName()}`, line: `${name} beat ${cars - 1} others over ${count(winner.laps, "lap")}` },
+  ];
+  const add = (when, weight, head, line) => when && found.push({ weight, head, line });
+  add(first !== winner, 100, `${big} WINS IN THE STEWARDS' ROOM`, `${nameOf(first)} was first over the line, but could not keep the win`);
+  add(race.steal?.by === winner, 95, `LAST-LAP STEAL BY ${big}`, `${nameOf(race.steal?.from ?? winner)} led into the last lap and lost it there`);
+  add(margin <= 500, 90, `PHOTO FINISH: ${big} BY ${seconds(margin).toUpperCase()}`, `${nameOf(second ?? winner)} was next to nothing behind at the line`);
+  add(gain >= CHARGE_PLACES, 70 + gain, `FROM P${winner.grid} TO GLORY: ${big}`, `${name} started P${winner.grid} and came through the field to win`);
+  add(race.leadChanges >= 4, 65, `${big} WINS A THRILLER`, `The lead changed hands ${race.leadChanges} times`);
+  add(out >= 2 && out * 3 >= cars, 62, `${big} SURVIVES AS ${out} DROP OUT`, `Only ${cars - out} of ${cars} cars were left at the end`);
+  add(margin > 500 && margin <= 2000, 60, `${big} HOLDS ON`, `${nameOf(second ?? winner)} was ${seconds(margin)} behind at the flag`);
+  add(ledAll && margin > 10000, 58, `${big} IN A LEAGUE OF THEIR OWN`, `${name} led every lap from pole and was never seen again`);
+  add(ledAll && margin <= 10000, 55, `${big} LEADS FROM START TO FINISH`, `${name} led every lap from pole`);
+  return found.sort((a, b) => b.weight - a.weight);
+}
+
+function winnerStory([winner, second, third]) {
+  let text = `${nameOf(winner)} won after ${count(winner.laps, "lap")}`;
+  if (second && isClassified(second)) text += `, ahead of ${nameOf(second)}`;
+  if (third && isClassified(third)) text += ` and ${nameOf(third)}`;
+  return text;
+}
+
+function numbersStory() {
+  const passes = race.racers.reduce((sum, racer) => sum + racer.passes, 0);
+  const parts = [count(passes, "pass", "passes"), count(race.leadChanges, "lead change"), count(race.contacts, "contact")];
+  const best = race.best ? `. Best lap ${nameOf(race.best.racer)}, ${lapText(race.best.ms)}` : "";
+  return parts.join(", ") + best;
+}
+
+// The driver of the day by points for what they did: { racer, why }
+function driverOfTheDay(table) {
+  const judged = table.filter(isClassified).map((racer) => {
+    const place = table.indexOf(racer) + 1;
+    const gained = racer.grid ? Math.max(0, racer.grid - place) : 0;
+    const reasons = [
+      { points: place === 1 ? 5 : 0, text: "the win" },
+      { points: place === 2 || place === 3 ? 2 : 0, text: `P${place}` },
+      { points: gained * 3, text: `up ${count(gained, "place")}` },
+      { points: racer.passes * 2, text: count(racer.passes, "pass", "passes") },
+      { points: race.best?.racer === racer ? 3 : 0, text: "best lap" },
+    ].filter((reason) => reason.points);
+    const points = reasons.reduce((sum, reason) => sum + reason.points, 0) - racer.faults * 3 - racer.penalties * 5;
+    reasons.sort((a, b) => b.points - a.points);
+    const why = reasons.slice(0, 3).map((reason) => reason.text);
+    return { racer, points, why: why.join(", ") || "a clean drive" };
+  });
+  return judged.reduce((best, one) => (one.points > best.points ? one : best));
+}
+
+function hardLuck(table) {
+  const out = race.racers.filter((racer) => racer.gone && !racer.finished && racer.place);
+  if (out.length) {
+    const racer = out.reduce((best, one) => (one.place < best.place ? one : best));
+    return `${plainName(racer.name, 12)}, out of P${racer.place} on lap ${racer.goneLap}`;
+  }
+  const lost = (racer) => (racer.grid ? table.indexOf(racer) + 1 - racer.grid : 0);
+  const worst = table.reduce((best, one) => (lost(one) > lost(best) ? one : best));
+  if (lost(worst) >= 2) return `${plainName(worst.name, 12)}, from P${worst.grid} to P${table.indexOf(worst) + 1}`;
+  return "Nobody today";
+}
+
+function changeText(racer, place) {
+  const gained = racer.grid ? racer.grid - place : 0;
+  return gained > 0 ? `^2+${gained}` : gained < 0 ? `^1${gained}` : "";
+}
+
+// The weightiest news in the order they came, without the start, which is always told, and the win, which the headline
+// tells
+function keyMoments() {
+  const told = race.news.filter((item) => item.topic !== "win" && item.topic !== "start");
+  const kept = [...told].sort((a, b) => b.weight - a.weight).slice(0, KEY_ROWS);
+  return told.filter((item) => kept.includes(item)).map(({ lap, text }) => ({ lap: `L${lap}`, text }));
+}
+
+// The front page as the values of the screen Paper
+function writePage() {
+  const table = classification();
+  const winner = table[0];
+  const at = formatDateTime("yyyy-mm-dd hh:nn");
+  const dateline = `${at}   ${trackName()}   ${count(race.racers.length, "car")}`;
+  const results = table.slice(0, RESULT_ROWS).map((racer, i) => ({
+    place: i + 1,
+    name: nameOf(racer),
+    change: changeText(racer, i + 1),
+    gap: gapText(racer, winner),
+  }));
+  const page = { dateline, results, keys: keyMoments(), story2: numbersStory(), luck: hardLuck(table) };
+  if (!isClassified(winner)) {
+    const text = { headline: `NO WINNER AT ${trackName()}`, sub: "Everybody who finished was disqualified" };
+    return { ...page, ...text, story1: "", day: "Nobody", why: "", ...battleTexts() };
+  }
+  const [main] = angles(table);
+  const day = driverOfTheDay(table);
+  return {
+    ...page,
+    headline: main.head,
+    sub: main.line,
+    story1: winnerStory(table),
+    day: nameOf(day.racer),
+    why: day.why,
+    ...battleTexts(),
+  };
+}
+
+function battleTexts() {
+  if (!race.battle) return { battle: "None", battleHow: "The field was spread out" };
+  const { a, b, place, ms } = race.battle;
+  const time = lapText(ms).replace(/\.\d+$/, "");
+  return { battle: `${plainName(a.name, 12)} and ${plainName(b.name, 12)}`, battleHow: `${time} for P${place}` };
+}
+
+// Whether nothing more is to come: everybody has a result or has left
+function isComplete() {
+  if (!race.finishers.length) return false;
+  const settled = race.racers.every((racer) => racer.result || (racer.gone && !racer.finished));
+  return settled || Date.now() - race.wonAt > FINISH_WAIT;
+}
+
+// Prints the paper of a race somebody finished, and forgets the race
+function closeRace() {
+  const isNews = race && race.finishers.length && race.racers.length >= RACERS_LEAST;
+  if (isNews) publish();
+  race = null;
+  queue = [];
+}
+
+function publish() {
+  const page = writePage();
+  dbExec("BEGIN");
+  try {
+    const { id } = dbQuery(SQL.addIssue, JSON.stringify(page))[0];
+    race.news.forEach(({ lap, weight, text }, no) => dbExec(SQL.addNews, id, no, lap, weight, text));
+    dbExec("COMMIT");
+  } catch (e) {
+    dbExec("ROLLBACK");
+    log(`The paper is not kept: ${e.message}`);
+    return;
+  }
+  loadIssues();
+  sendMessage(255, `^3The Paddock Post: ^7${page.headline} ^8(/i paper)`);
+  said = { text: "The Paddock Post is out: /i paper", at: Date.now() };
+}
+
+// ---- Screens
+
+const views = {}; // by ucid: { issue: its index in `issues`, page: of the news }
+let issues = []; // the ids of the papers, the oldest first
+
+function loadIssues() {
+  issues = dbQuery(SQL.ids).map((row) => row.id);
+  for (const ucid in views) if (showing(Number(ucid), "Paper")) refreshPaper(Number(ucid));
+}
+
+function viewOf(ucid) {
+  return (views[ucid] ??= { issue: issues.length - 1, page: 0 });
+}
+
+// Fills the rows 1 to `count` of a table, the values <prefix><row><column>; the rows past the items are emptied
+function fillRows(ucid, prefix, rows, columns, items) {
+  for (let r = 1; r <= rows; r++) {
+    const row = items[r - 1] ?? {};
+    for (const column of columns) setValue(ucid, prefix + r + column, String(row[column] ?? ""));
+  }
+}
+
+const PAGE_TEXTS = ["dateline", "headline", "sub", "story1", "story2", "day", "why", "battle", "battleHow", "luck"];
+const NO_PAGE = { headline: "No paper yet", sub: "The first one comes out after a race", results: [], keys: [] };
+
+function refreshPaper(ucid) {
+  const { issue } = viewOf(ucid);
+  const row = issues.length ? dbQuery(SQL.issue, issues[issue])[0] : null;
+  const page = row ? JSON.parse(row.page) : NO_PAGE;
+  for (const name of PAGE_TEXTS) setValue(ucid, name, page[name] ?? "");
+  setValue(ucid, "issue", `${issues.length ? issue + 1 : 0}/${issues.length}`);
+  fillRows(ucid, "r", RESULT_ROWS, ["place", "name", "change", "gap"], page.results);
+  fillRows(ucid, "k", KEY_ROWS, ["lap", "text"], page.keys);
+}
+
+function newsColor(weight) {
+  return weight >= 5 ? "^3" : weight >= 3 ? "^7" : "";
+}
+
+function refreshNews(ucid) {
+  const view = viewOf(ucid);
+  const all = issues.length ? dbQuery(SQL.news, issues[view.issue]) : [];
+  const pages = Math.max(1, Math.ceil(all.length / NEWS_ROWS));
+  view.page = Math.min(Math.max(0, view.page), pages - 1);
+  setValue(ucid, "page", `${view.page + 1}/${pages}`);
+  const shown = all.slice(view.page * NEWS_ROWS, (view.page + 1) * NEWS_ROWS);
+  const rows = shown.map(({ lap, weight, text }) => ({ lap: `L${lap}`, text: newsColor(weight) + text }));
+  fillRows(ucid, "n", NEWS_ROWS, ["lap", "text"], rows);
+}
+
+function showIssue(ucid, issue) {
+  views[ucid] = { issue: Math.min(Math.max(0, issue), Math.max(0, issues.length - 1)), page: 0 };
+  setValue(ucid, "status", "");
+  refreshPaper(ucid);
+}
+
+// Opens the latest paper
+function openPaper(ucid) {
+  showIssue(ucid, issues.length - 1);
+  show(ucid, "Paper");
+}
+
+function olderClick(ucid) {
+  showIssue(ucid, viewOf(ucid).issue - 1);
+}
+
+function newerClick(ucid) {
+  showIssue(ucid, viewOf(ucid).issue + 1);
+}
+
+function openNews(ucid) {
+  viewOf(ucid).page = 0;
+  refreshNews(ucid);
+  show(ucid, "News");
+}
+
+// Back to the paper the news are of
+function backClick(ucid) {
+  showIssue(ucid, viewOf(ucid).issue);
+  show(ucid, "Paper");
+}
+
+function previousClick(ucid) {
+  viewOf(ucid).page--;
+  refreshNews(ucid);
+}
+
+function nextClick(ucid) {
+  viewOf(ucid).page++;
+  refreshNews(ucid);
+}
+
+function refreshTalk() {
+  setGlobal("talk", `Talk: ${TALKS[settings.talk].text}`);
+}
+
+// How much is said is one setting for all, as everybody gets the same messages: the host's or an admin's
+function talkClick(ucid) {
+  if (ucid !== 0 && !isAdmin(ucid)) return setValue(ucid, "status", "^1Only the host or an admin can change this");
+  settings.talk = (settings.talk + 1) % TALKS.length;
+  saveData("settings", JSON.stringify(settings));
+  refreshTalk();
+}
+
+// ---- Events
+
+setCarUpdateInterval(UPDATE_INTERVAL);
+if (!TALKS[settings.talk]) settings.talk = 1;
+loadIssues();
+refreshTalk();
+refreshTicker();
+
+function onSessionEnd(ucid) {
+  delete views[ucid];
+}
+
+// /i paper opens the latest one, /i paper 3 the third
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "paper") return false;
+  openPaper(ucid);
+  const number = parseInt(params, 10);
+  if (number > 0) showIssue(ucid, number - 1);
+  return true;
+}
+
+function onTimer() {
+  if (race) {
+    followPlaces();
+    if (isComplete()) closeRace();
+    else comment();
+  }
+  refreshTicker();
+}
+
+// A car known comes out of its garage; a new one is in the race until somebody has finished a lap
+function onPlayerJoin(plid, ucid, name, model) {
+  const known = cars[plid] !== undefined;
+  cars[plid] = { plid, ucid, name, model };
+  if (!known && race && race.racers.every((racer) => !racer.laps)) race.racers.push(newRacer(cars[plid]));
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+  const racer = racerOf(plid);
+  if (!racer || racer.finished) return;
+  if (isQuiet()) {
+    race.racers = race.racers.filter((other) => other !== racer); // it never really raced
+    if (race.leader === racer) race.leader = null;
+    return;
+  }
+  racer.gone = true;
+  racer.goneLap = racer.laps + 1;
+  const from = racer.place ? `, from P${racer.place}` : "";
+  report(racer.place === 1 ? 5 : racer.place <= 3 ? 4 : 3, `${nameOf(racer)} is out of the race${from}`);
+}
+
+function onRaceStart(kind, laps, minutes) {
+  closeRace();
+  if (kind === "race") startRace(laps, minutes);
+  refreshTicker();
+}
+
+function onRaceEnd() {
+  closeRace();
+  refreshTicker();
+}
+
+function onCarUpdate(plid, position) {
+  const racer = racerOf(plid);
+  if (!racer || !position) return;
+  racer.place = position;
+  racer.grid ||= position;
+}
+
+function onSplit(plid, split, splitTime, total) {
+  const racer = racerOf(plid);
+  if (racer) passPoint(racer, racer.laps * SPLITS + split, total);
+}
+
+function onLap(plid, ms, total, lapsDone) {
+  const racer = racerOf(plid);
+  if (!racer) return;
+  racer.laps = lapsDone;
+  passPoint(racer, lapsDone * SPLITS, total);
+  if (race.points[lapsDone * SPLITS][0].racer === racer) {
+    racer.led++;
+    if (race.laps && lapsDone === race.laps - 1) {
+      race.lastLap = true;
+      report(4, `Last lap! ${nameOf(racer)} leads`, "lap");
+    }
+  }
+  // The first lap is slower by its standing start, and the first best is none
+  if (lapsDone >= 2 && ms < (race.best?.ms ?? Infinity)) {
+    if (race.best) report(2, `Fastest lap: ${nameOf(racer)}, ${lapText(ms)}`, "best");
+    race.best = { racer, ms };
+  }
+  racer.low = Math.max(racer.low, racer.place);
+  if (!racer.charged && racer.place && racer.low - racer.place >= CHARGE_PLACES) {
+    racer.charged = true;
+    report(4, `${nameOf(racer)} is flying: from P${racer.low} up to P${racer.place}`);
+  }
+}
+
+function onPitLane(plid, what) {
+  const racer = racerOf(plid);
+  if (racer) racer.inPits = what !== "exit";
+}
+
+function onPit(plid) {
+  const racer = racerOf(plid);
+  if (racer) report(racer.place === 1 ? 3 : 2, `${nameOf(racer)} stops in the pits`);
+}
+
+const PENALTIES = { 1: "Drive-through", 3: "Stop-go", 5: "30 seconds", 6: "45 seconds" };
+const PENALTY_REASONS = {
+  1: "from the stewards",
+  2: "wrong way",
+  3: "false start",
+  4: "speeding in the pits",
+  5: "stop-go too short",
+  6: "stopped too late",
+};
+
+function onPenalty(plid, oldPenalty, newPenalty, reason) {
+  const racer = racerOf(plid);
+  if (!racer || !PENALTIES[newPenalty]) return;
+  racer.penalties++;
+  const why = PENALTY_REASONS[reason] ? `: ${PENALTY_REASONS[reason]}` : "";
+  report(3, `${PENALTIES[newPenalty]} for ${nameOf(racer)}${why}`);
+}
+
+function onContact(plid1, plid2, closing, approach1, approach2) {
+  const [a, b] = [racerOf(plid1), racerOf(plid2)];
+  if (!a || !b || closing < CONTACT_SPEED || repeated(pairKey(a, b))) return;
+  race.contacts++;
+  const both = Math.max(0, approach1) + Math.max(0, approach2);
+  const part = both > 0 ? Math.max(0, approach1) / both : 0.5;
+  const crash = closing >= CRASH_SPEED;
+  const [weight, end] = crash ? [4, ": a big one!"] : [2, ""];
+  if (part < FAULT_PART && part > 1 - FAULT_PART) return report(weight, phrase("contact", nameOf(a), nameOf(b)) + end);
+  const [guilty, victim] = part >= FAULT_PART ? [a, b] : [b, a];
+  guilty.faults++;
+  report(weight, phrase("ram", nameOf(guilty), nameOf(victim)) + end);
+}
+
+function reportHit(plid, speed, what) {
+  const racer = racerOf(plid);
+  if (!racer || racer.finished || speed < WALL_SPEED || repeated(`hit ${plid}`)) return;
+  report(2, `${nameOf(racer)} hits ${what}`);
+}
+
+function onObjectHit(plid, closing) {
+  reportHit(plid, closing, "something beside the road");
+}
+
+function onHotlapViolation(plid, kind, speed) {
+  if (kind === "wall") reportHit(plid, speed, "the wall");
+}
+
+function onCarReset(plid) {
+  const racer = racerOf(plid);
+  if (racer && !racer.finished) report(2, `${nameOf(racer)} has to reset the car`);
+}
+
+function onFinish(plid, time, best, lapsDone) {
+  const racer = racerOf(plid);
+  if (!racer || racer.finished) return;
+  Object.assign(racer, { finished: true, time, laps: lapsDone });
+  race.finishers.push(racer);
+  const place = race.finishers.length;
+  if (place === 1) return reportWin(racer);
+  const [winner] = race.finishers;
+  if (place > 3) return;
+  const gap = lapsDone === winner.laps ? `, ${seconds(time - winner.time)} behind` : "";
+  report(3, `${nameOf(racer)} is ${place === 2 ? "second" : "third"}${gap}`);
+}
+
+// A pass just before the line has not lasted PASS_HOLD yet: the finish itself confirms it
+function reportWin(racer) {
+  race.wonAt = Date.now();
+  const old = race.leader;
+  const stolen = old && old !== racer && !old.gone && !old.inPits;
+  if (stolen) {
+    race.leadChanges++;
+    racer.passes++;
+    race.steal = { by: racer, from: old };
+  }
+  race.leader = racer;
+  queue = [];
+  said.at = 0; // the win waits for nothing
+  report(6, stolen ? `${nameOf(racer)} beats ${nameOf(old)} at the line!` : `${nameOf(racer)} wins at ${trackName()}!`, "win");
+}
+
+// A driver who left after the finish has no plid
+function onResult(plid, name, car, position, time, best, laps, penalty, disqualified) {
+  const racer = race?.racers.find((one) => (plid ? one.plid === plid : one.finished && one.name === name));
+  if (racer?.finished) racer.result = { position, time, laps, disqualified };
+}
+]]></script>
+  <test><![CDATA[
+// The test of reporter.lfsproj: a race given event by event, with what is said and printed of it; races of other
+// stories; back issues, settings, host mode; and a race driven by AI drivers.
+
+fastClock(); // what it waits for passes at once
+
+const NAMES = { 1: "Me", 2: "^1Bob", 3: "AI 1", 4: "AI 2", 5: "AI 3", 6: "AI 4" };
+
+function joinAll(count = 6) {
+  joinMe();
+  connectionJoin(4, "bob", NAMES[2], { remote: true });
+  playerJoin(2, 4, NAMES[2]);
+  for (let plid = 3; plid <= count; plid++) playerJoin(plid, 0, NAMES[plid], { ai: true });
+}
+
+// The cars are in this order on the road
+function order(...plids) {
+  carUpdate(...plids.map((plid, i) => ({ plid, position: i + 1 })));
+}
+
+// They pass the line in this order, `gap` ms apart
+function driveLap(n, plids, gap = 1500, ms = 60000) {
+  plids.forEach((plid, i) => lap(plid, ms + 10 * i, { totalTime: 60000 * n + gap * i, lapsDone: n }));
+}
+
+function finishAll(plids, gap = 1500, laps = 5) {
+  plids.forEach((plid, i) => finish(plid, 300000 + gap * i, { lapsDone: laps }));
+}
+
+function resultAll(plids, gap = 1500, laps = 5) {
+  plids.forEach((plid, i) => result(plid, NAMES[plid], "XFG", i + 1, 300000 + gap * i, { lapsDone: laps }));
+}
+
+function newRace(laps = 5) {
+  messages({ clear: true });
+  raceStart("race", laps);
+}
+
+// The value of a front page's text
+const paper = (name) => plain(getValue(0, name));
+
+// ================= Run 1
+startLfs("BL1");
+joinAll();
+checkButton("it waits for a race", 200, "Reporter: waits for a race start");
+typeLine("/i paper");
+checkButton("no paper at first", 3, "No paper yet");
+checkFit("the empty paper");
+click("Close");
+raceStart("qualifying");
+order(1, 2, 3, 4, 5, 6);
+wait(2000);
+checkButton("qualifying is no race", 200, "Reporter: waits for a race start");
+
+// ---- Places: silent at the start, then only what lasts
+newRace();
+order(1, 2, 3, 4, 5, 6);
+wait(1100);
+checkSaid("the start is told", "Reporter: They are off at BL1: 6 cars, 5 laps");
+order(2, 1, 3, 4, 5, 6);
+wait(3500);
+order(1, 2, 3, 4, 5, 6);
+wait(7000);
+checkNotSaid("places in the first seconds are no news", /Bob/);
+checkButton("the HUD tells the leader", 200, "Lap 1/5: Me leads");
+order(2, 1, 3, 4, 5, 6);
+wait(1100);
+order(1, 2, 3, 4, 5, 6);
+wait(5000);
+checkNotSaid("nor is a place lost again at once", /Bob/);
+order(2, 1, 3, 4, 5, 6);
+wait(3500);
+checkSaid("a new leader", "Reporter: Bob takes the lead from Me!");
+checkButton("on the HUD too", 200, "Bob takes the lead from Me!");
+checkFit("the HUD");
+
+// ---- The weightiest first, and small news not at all
+messages({ clear: true });
+order(2, 3, 1, 4, 5, 6);
+contact(4, 5, { closingSpeed: 12, approach1: 12, approach2: 0 });
+contact(4, 5, { closingSpeed: 9, approach1: 9, approach2: 0 });
+wait(4500);
+check("the crash before the pass", messages()[0], /AI 2 runs into AI 3: a big one!$/);
+wait(4500);
+check("the pass after it", messages()[1], /AI 1 passes Me for P2$/);
+check("one contact is one", messages().length, 2);
+
+// ---- Laps, a battle, a penalty, a stop and a driver who leaves
+driveLap(1, [2, 3, 1, 4, 5, 6]);
+messages({ clear: true });
+wait(9000);
+checkButton("the gap at the front", 200, "Lap 2/5: Bob leads, AI 1 1.50 s behind");
+split(2, 1, 20000, { totalTime: 80000 });
+split(3, 1, 20000, { totalTime: 80400 });
+split(2, 2, 40000, { totalTime: 100000 });
+split(3, 2, 40000, { totalTime: 100500 });
+wait(1100);
+checkNotSaid("two points are no battle yet", /P1/);
+driveLap(2, [2, 3, 1, 4, 5, 6], 600);
+wait(1100);
+checkSaid("three are", "Reporter: AI 1 is all over Bob for P1");
+messages({ clear: true });
+penalty(5, 0, 1, 4);
+penalty(5, 1, 2, 4);
+wait(5000);
+checkSaid("a penalty and why", "Reporter: Drive-through for AI 3: speeding in the pits");
+pitLane(2, "enter");
+pit(2);
+order(3, 1, 4, 2, 5, 6);
+wait(5000);
+checkSaid("a lead by a stop is no pass", "Reporter: AI 1 leads now that Bob is in the pits");
+pitLane(2, "exit");
+playerLeave(6);
+wait(9000);
+checkSaid("a driver who leaves", "Reporter: AI 4 is out of the race, from P6");
+
+// ---- The last lap, a pass at the line, and the paper
+driveLap(3, [3, 1, 4, 2, 5], 1500, 59000);
+driveLap(4, [3, 1, 4, 2, 5]);
+wait(5000);
+messages({ clear: true });
+finishAll([1, 3, 4, 2, 5], 300);
+wait(1100);
+checkSaid("a pass at the line", "Reporter: Me beats AI 1 at the line!");
+check("no paper before the results", getValue(0, "issue"), "0/0");
+resultAll([1, 3, 4, 2, 5], 300);
+wait(1100);
+checkSaid("the paper is out", "The Paddock Post: LAST-LAP STEAL BY ME (/i paper)");
+click("Paper");
+checkButton("its headline", 3, "LAST-LAP STEAL BY ME");
+checkButton("the line below", 4, "AI 1 led into the last lap and lost it there");
+checkButton("the podium", 5, "Me won after 5 laps, ahead of AI 1 and AI 2");
+checkButton("the numbers", 6, "3 passes, 3 lead changes, 1 contact. Best lap AI 1, 0:59.00");
+check(
+  "the result",
+  tableRows(100, 10, 8).join(", "),
+  "1 Me 5:00.00, 2 AI 1 +1 +0.30, 3 AI 2 +1 +0.60, 4 Bob -2 +0.90, 5 AI 3 +1.20, 6 AI 4 out L3",
+);
+checkButton("the driver of the day", 11, "AI 1");
+checkButton("and why", 12, "up 1 place, best lap, P2");
+checkButton("the battle", 14, "Bob and AI 1");
+checkButton("the hard luck", 17, "AI 4, out of P6 on lap 3");
+check("the key moments", tableRows(180, 2, 4).length, 4);
+checkFit("the paper");
+click("All news");
+check("all the news", tableRows(100, 10, 10).join(", "), /^L1 They are off at BL1: 6 cars, 5 laps, L1 Bob takes the lead/);
+checkFit("the news");
+click(">");
+checkButton("on two pages", 6, "2/2");
+click("Back");
+checkButton("back to the paper", 3, "LAST-LAP STEAL BY ME");
+
+// ---- Other stories
+newRace();
+order(1, 2, 3, 4, 5);
+wait(11000);
+for (const n of [1, 2, 3, 4]) driveLap(n, [1, 2, 3, 4, 5], 4000);
+finishAll([1, 2, 3, 4, 5], 15000);
+resultAll([1, 2, 3, 4, 5], 15000);
+wait(1100);
+check("an open paper turns to the new one only when asked", getValue(0, "issue"), "1/2");
+click("Newer");
+check("led from pole, far ahead", paper("headline"), "ME IN A LEAGUE OF THEIR OWN");
+typeLine("/i paper 1");
+check("a paper by its number", paper("headline"), "LAST-LAP STEAL BY ME");
+click("Close");
+
+newRace();
+order(5, 1, 2, 3, 4);
+wait(11000);
+order(1, 2, 3, 4, 5);
+wait(3500);
+for (const n of [1, 2, 3, 4]) driveLap(n, [1, 2, 3, 4, 5]);
+order(5, 1, 2, 3, 4);
+wait(3500);
+finishAll([5, 1, 2, 3, 4], 200);
+result(5, NAMES[5], "XFG", 0, 300000, { lapsDone: 5, disqualified: true });
+resultAll([1, 2, 3, 4], 200);
+wait(1100);
+check("a winner who is disqualified", paper("headline"), "LAST-LAP STEAL BY ME");
+typeLine("/i paper");
+check("gives the win to the next", paper("headline"), "ME WINS IN THE STEWARDS' ROOM");
+check("and is the last", tableRows(100, 10, 8)[4], /^5 AI 3 -4 DSQ$/);
+click("Close");
+
+newRace();
+order(1, 2, 3, 4, 5);
+wait(11000);
+driveLap(1, [1, 2, 3, 4, 5]);
+raceStart("race", 5);
+typeLine("/i paper");
+check("a race begun again has no paper", getValue(0, "issue"), "3/3");
+click("Close");
+order(5, 2, 3, 4, 1);
+wait(11000);
+for (const n of [1, 2]) driveLap(n, [5, 2, 3, 4, 1]);
+order(1, 5, 2, 3, 4);
+wait(3500);
+messages({ clear: true });
+driveLap(3, [1, 5, 2, 3, 4]);
+wait(9000);
+checkSaid("a charge", "Reporter: Me is flying: from P5 up to P1");
+driveLap(4, [1, 5, 2, 3, 4]);
+finishAll([1, 5, 2], 3000);
+wait(1100);
+checkNotSaid("it waits for those still driving", /Paddock/);
+raceEnd();
+checkSaid("but not beyond the race", "The Paddock Post: FROM P5 TO GLORY: ME (/i paper)");
+typeLine("/i paper");
+checkShown("who did not finish", "AI 2");
+check("without a time", tableRows(100, 10, 8)[4], /^5 AI 2 (-1 )?-$/);
+click(/^Talk/);
+click(/^Talk/);
+checkShown("the messages can be off", "Talk: off");
+click("Close");
+newRace();
+wait(2000);
+checkNotSaid("then nothing is said", /Reporter/);
+checkButton("but on the HUD", 200, "They are off at BL1: 5 cars, 5 laps");
+
+// ================= Run 2: host mode, the papers kept
+startLfs({ host: true });
+connectionJoin(0, "me", "Me");
+connectionJoin(5, "bob", "Bob", { remote: true });
+playerJoin(1, 0, "Me");
+raceStart("race", 3);
+wait(1100);
+checkButton("one car is no race to tell of", 200, "Reporter: waits for a second car");
+typeLine("/i paper", 5);
+checkButton("a guest reads the papers kept", 3, "FROM P5 TO GLORY: ME", 5);
+click("Older", { ucid: 5 });
+checkButton("and older ones", 21, "3/4", 5);
+click(/^Talk/, { ucid: 5 });
+check("a guest cannot change what is said", getGlobal("talk"), "Talk: off");
+checkButton("and is told", 19, "Only the host or an admin can change this", 5);
+check("the host sees their own screen", button(3), null);
+typeLine("/i paper");
+click(/^Talk/);
+check("the host can", getGlobal("talk"), "Talk: all");
+
+// ================= Run 3: a race the cars drive by themselves
+startLfs("BL1");
+joinMe();
+aiDrive(1, 2);
+aiDrivers(1, 1);
+aiDrivers(4, 5);
+raceStart("race", 5);
+const isOut = waitFor(() => messages().some((text) => /Paddock Post/.test(text)), 400000);
+check("the paper of a race driven", isOut);
+click("Paper");
+checkButton("its number", 21, "5/5");
+check("everybody is in it", tableRows(100, 10, 8).length, 6);
+check("the comments keep their distance", messages().length < 40);
+checkFit("the paper of a race driven");
+]]></test>
+</project>

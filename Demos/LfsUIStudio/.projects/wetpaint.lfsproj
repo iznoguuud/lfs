@@ -1,0 +1,716 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="info" value="Wet Paint"/>
+  <value name="at0" value=""/>
+  <value name="at1" value=""/>
+  <value name="at2" value=""/>
+  <value name="lane0" value=""/>
+  <value name="lane1" value=""/>
+  <value name="lane2" value=""/>
+  <value name="clock" value=""/>
+  <value name="minutes" value="5"/>
+  <value name="drying" value="1"/>
+  <value name="s1p" value=""/>
+  <value name="s1n" value=""/>
+  <value name="s1t" value=""/>
+  <value name="s1s" value=""/>
+  <value name="s1w" value=""/>
+  <value name="s2p" value=""/>
+  <value name="s2n" value=""/>
+  <value name="s2t" value=""/>
+  <value name="s2s" value=""/>
+  <value name="s2w" value=""/>
+  <value name="s3p" value=""/>
+  <value name="s3n" value=""/>
+  <value name="s3t" value=""/>
+  <value name="s3s" value=""/>
+  <value name="s3w" value=""/>
+  <value name="s4p" value=""/>
+  <value name="s4n" value=""/>
+  <value name="s4t" value=""/>
+  <value name="s4s" value=""/>
+  <value name="s4w" value=""/>
+  <value name="s5p" value=""/>
+  <value name="s5n" value=""/>
+  <value name="s5t" value=""/>
+  <value name="s5s" value=""/>
+  <value name="s5w" value=""/>
+  <value name="s6p" value=""/>
+  <value name="s6n" value=""/>
+  <value name="s6t" value=""/>
+  <value name="s6s" value=""/>
+  <value name="s6w" value=""/>
+  <value name="s7p" value=""/>
+  <value name="s7n" value=""/>
+  <value name="s7t" value=""/>
+  <value name="s7s" value=""/>
+  <value name="s7w" value=""/>
+  <value name="s8p" value=""/>
+  <value name="s8n" value=""/>
+  <value name="s8t" value=""/>
+  <value name="s8s" value=""/>
+  <value name="s8w" value=""/>
+  <screen name="Paint" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="20" top="40" width="170" height="152" bstyle="32">
+        <element type="text" id="1" left="24" top="44" width="162" height="14" bstyle="17" text="Wet Paint ^8| {clock}"/>
+        <element type="text" id="2" left="36" top="60" width="70" height="8" bstyle="65" text="Painter"/>
+        <element type="text" id="3" left="108" top="60" width="24" height="8" bstyle="129" text="Points"/>
+        <element type="text" id="4" left="134" top="60" width="24" height="8" bstyle="129" text="Track"/>
+        <element type="text" id="5" left="160" top="60" width="26" height="8" bstyle="129" text="Won"/>
+        <element type="text" id="10" left="24" top="70" width="12" height="8" bstyle="64" text="{s1p}"/>
+        <element type="text" id="11" left="36" top="70" width="70" height="8" bstyle="64" text="{s1n}"/>
+        <element type="text" id="12" left="108" top="70" width="24" height="8" bstyle="128" text="{s1t}"/>
+        <element type="text" id="13" left="134" top="70" width="24" height="8" bstyle="128" text="{s1s}"/>
+        <element type="text" id="14" left="160" top="70" width="26" height="8" bstyle="128" text="{s1w}"/>
+        <element type="text" id="15" left="24" top="80" width="12" height="8" bstyle="64" text="{s2p}"/>
+        <element type="text" id="16" left="36" top="80" width="70" height="8" bstyle="64" text="{s2n}"/>
+        <element type="text" id="17" left="108" top="80" width="24" height="8" bstyle="128" text="{s2t}"/>
+        <element type="text" id="18" left="134" top="80" width="24" height="8" bstyle="128" text="{s2s}"/>
+        <element type="text" id="19" left="160" top="80" width="26" height="8" bstyle="128" text="{s2w}"/>
+        <element type="text" id="20" left="24" top="90" width="12" height="8" bstyle="64" text="{s3p}"/>
+        <element type="text" id="21" left="36" top="90" width="70" height="8" bstyle="64" text="{s3n}"/>
+        <element type="text" id="22" left="108" top="90" width="24" height="8" bstyle="128" text="{s3t}"/>
+        <element type="text" id="23" left="134" top="90" width="24" height="8" bstyle="128" text="{s3s}"/>
+        <element type="text" id="24" left="160" top="90" width="26" height="8" bstyle="128" text="{s3w}"/>
+        <element type="text" id="25" left="24" top="100" width="12" height="8" bstyle="64" text="{s4p}"/>
+        <element type="text" id="26" left="36" top="100" width="70" height="8" bstyle="64" text="{s4n}"/>
+        <element type="text" id="27" left="108" top="100" width="24" height="8" bstyle="128" text="{s4t}"/>
+        <element type="text" id="28" left="134" top="100" width="24" height="8" bstyle="128" text="{s4s}"/>
+        <element type="text" id="29" left="160" top="100" width="26" height="8" bstyle="128" text="{s4w}"/>
+        <element type="text" id="30" left="24" top="110" width="12" height="8" bstyle="64" text="{s5p}"/>
+        <element type="text" id="31" left="36" top="110" width="70" height="8" bstyle="64" text="{s5n}"/>
+        <element type="text" id="32" left="108" top="110" width="24" height="8" bstyle="128" text="{s5t}"/>
+        <element type="text" id="33" left="134" top="110" width="24" height="8" bstyle="128" text="{s5s}"/>
+        <element type="text" id="34" left="160" top="110" width="26" height="8" bstyle="128" text="{s5w}"/>
+        <element type="text" id="35" left="24" top="120" width="12" height="8" bstyle="64" text="{s6p}"/>
+        <element type="text" id="36" left="36" top="120" width="70" height="8" bstyle="64" text="{s6n}"/>
+        <element type="text" id="37" left="108" top="120" width="24" height="8" bstyle="128" text="{s6t}"/>
+        <element type="text" id="38" left="134" top="120" width="24" height="8" bstyle="128" text="{s6s}"/>
+        <element type="text" id="39" left="160" top="120" width="26" height="8" bstyle="128" text="{s6w}"/>
+        <element type="text" id="40" left="24" top="130" width="12" height="8" bstyle="64" text="{s7p}"/>
+        <element type="text" id="41" left="36" top="130" width="70" height="8" bstyle="64" text="{s7n}"/>
+        <element type="text" id="42" left="108" top="130" width="24" height="8" bstyle="128" text="{s7t}"/>
+        <element type="text" id="43" left="134" top="130" width="24" height="8" bstyle="128" text="{s7s}"/>
+        <element type="text" id="44" left="160" top="130" width="26" height="8" bstyle="128" text="{s7w}"/>
+        <element type="text" id="45" left="24" top="140" width="12" height="8" bstyle="64" text="{s8p}"/>
+        <element type="text" id="46" left="36" top="140" width="70" height="8" bstyle="64" text="{s8n}"/>
+        <element type="text" id="47" left="108" top="140" width="24" height="8" bstyle="128" text="{s8t}"/>
+        <element type="text" id="48" left="134" top="140" width="24" height="8" bstyle="128" text="{s8s}"/>
+        <element type="text" id="49" left="160" top="140" width="26" height="8" bstyle="128" text="{s8w}"/>
+        <element type="text" id="50" left="24" top="150" width="162" height="8" bstyle="64" text="Faster paint covers slower. All three lanes at once count double."/>
+        <element type="button" id="51" left="24" top="162" width="76" height="12" bstyle="43" text="Round: {minutes} min" onclick="minutesClick"/>
+        <element type="button" id="52" left="104" top="162" width="82" height="12" bstyle="43" text="Drying: {drying} km/h/s" onclick="dryingClick"/>
+        <element type="button" id="53" left="24" top="176" width="50" height="12" bstyle="44" text="New round" onclick="newRoundClick"/>
+        <element type="button" id="54" left="78" top="176" width="50" height="12" bstyle="43" text="HUD on/off" onclick="overlay:Hud"/>
+        <element type="button" id="55" left="144" top="176" width="42" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Hud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="130" top="0" width="140" height="8" bstyle="32" text="{info}"/>
+      <element type="button" id="201" left="272" top="0" width="26" height="8" bstyle="43" text="Paint" onclick="paintClick"/>
+      <element type="text" id="202" left="130" top="8" width="10" height="8" bstyle="35" text="{at0}"/>
+      <element type="text" id="203" left="130" top="16" width="10" height="8" bstyle="35" text="{at1}"/>
+      <element type="text" id="204" left="130" top="24" width="10" height="8" bstyle="35" text="{at2}"/>
+      <element type="text" id="205" left="140" top="8" width="130" height="8" bstyle="96" text="{lane0}"/>
+      <element type="text" id="206" left="140" top="16" width="130" height="8" bstyle="96" text="{lane1}"/>
+      <element type="text" id="207" left="140" top="24" width="130" height="8" bstyle="96" text="{lane2}"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// Wet Paint: cars paint the road they drive over. Faster paint covers slower paint, and all of it dries.
+
+// ---- Settings
+const TILE_LENGTH = 20; // m of road in a tile, about: a lap holds a whole number of tiles
+const LANES = 3; // tiles side by side, from the left
+const ROUND_MINUTES = [3, 5, 10]; // the lengths of a round to choose from
+const DRYING_SPEEDS = [0.5, 1, 2]; // km/h of its strength paint loses a second, to choose from
+const LAST_SECONDS = 60; // s at the end of a round in which paint dries faster
+const LAST_DRYING = 2; // times faster
+const BREAK_SECONDS = 20; // s between two rounds
+const MIN_SPEED = 20; // km/h below which a car does not paint
+const OFF_ROAD = 1.5; // m beside the road that still count as on it
+const DRY_TIME = 3000; // ms without paint after leaving the road
+const SPLAT_SPEED = 3; // m/s of closing speed from which a contact is a splat
+const SPLAT_BLAME = 0.7; // part of the closing speed that makes a car the rammer
+const SPLAT_TILES = 10; // tiles the rammer loses
+const REPEAT_TIME = 3000; // ms in which another contact of the same two is the same one
+const TILES_AHEAD = 20; // tiles of the HUD's strip
+const TABLE_ROWS = 8; // rows of the standings
+const UPDATE_INTERVAL = 100; // ms between car updates
+
+const RED = "^1";
+const YELLOW = "^3";
+const WHITE = "^7";
+const PLAIN = "^8";
+const COLOURS = ["^1", "^2", "^3", "^4", "^5", "^6"]; // the painters'; more than six share them
+const OWN_COLOUR = WHITE; // a driver's own paint on their own screen
+const BARE_COLOUR = "^0"; // road without paint
+const MARK = "#"; // a tile: one character for all, so that the lanes stay in line
+
+// ---- State
+const cars = {}; // by plid: { name, ucid, ai, painter, row, lane, dry, dryUntil }
+const viewers = new Set([0]); // connections with screens; a reload brings no onSessionStart, 0 is always there
+const lastTime = {}; // when a key of repeated() came last
+const options = load("options", { minutes: 5, drying: 1 });
+const wins = load("wins", {}); // rounds won, by driver name
+let road = null; // { track, rows, tileLength, nodes }; rows 0: the track has no lap
+let tiles = []; // LANES for each row: { owner, wet, stroke }
+let painters = new Map(); // by driver name: { name, colour, points, tiles }
+let ranking = []; // the painters, the best first
+let round = { running: false, left: 0, dryness: 0, winner: null };
+let strokes = 0; // counts the tiles painted, to tell the latest
+let driven = false; // a car update came since the last onTimer
+
+setCarUpdateInterval(UPDATE_INTERVAL);
+
+// ---- Saved data
+function load(name, defaults) {
+  try {
+    return { ...defaults, ...JSON.parse(loadData(name) || "{}") };
+  } catch (e) {
+    log("Cannot read " + name + ": " + e.message);
+    return defaults;
+  }
+}
+
+function save(name, data) {
+  try {
+    saveData(name, JSON.stringify(data));
+  } catch (e) {
+    log("Cannot save " + name + ": " + e.message);
+  }
+}
+
+// ---- The road
+// Reads the track's path when the track has changed, and starts a round on it
+function loadRoad() {
+  const track = trackName();
+  if (!track || (road && road.track === track)) return;
+  const path = trackPath();
+  const rows = path && path.lap.length ? Math.round(path.length / TILE_LENGTH) : 0;
+  road = { track, rows, tileLength: rows ? path.length / rows : 0, nodes: rows ? path.nodes : [] };
+  startRound();
+}
+
+function roadPlace(x, y) {
+  const at = trackPosition(x, y);
+  const node = at && road.nodes[at.node];
+  if (!node) return null;
+  const left = Math.abs(node.roadLeft);
+  const width = left + Math.abs(node.roadRight);
+  const across = at.right + left;
+  return {
+    row: Math.min(Math.floor(at.along / road.tileLength), road.rows - 1),
+    lane: Math.max(0, Math.min(LANES - 1, Math.floor((across / width) * LANES))),
+    onRoad: across >= -OFF_ROAD && across <= width + OFF_ROAD,
+  };
+}
+
+// ---- Painting
+// A tile keeps its strength as speed + the round's dryness then: all paint dries by raising the dryness alone
+function paint(car, speed) {
+  const tile = tiles[car.row * LANES + car.lane];
+  const wet = speed + round.dryness;
+  if (!tile || (tile.owner && wet <= tile.wet)) return;
+  tile.owner = car.painter;
+  tile.wet = wet;
+  tile.stroke = ++strokes;
+}
+
+function splat(rammer, victim) {
+  const lost = tiles
+    .filter((tile) => tile.owner === rammer.painter)
+    .sort((a, b) => b.stroke - a.stroke)
+    .slice(0, SPLAT_TILES);
+  if (!lost.length || rammer.painter === victim.painter) return;
+  for (const tile of lost) tile.owner = victim.painter;
+  tell(rammer, RED + "Splat! " + PLAIN + "You lose " + lost.length + " tiles to " + victim.name);
+  tell(victim, YELLOW + "Splat! " + PLAIN + "You get " + lost.length + " tiles of " + rammer.name);
+}
+
+function repeated(key) {
+  const now = Date.now();
+  const again = lastTime[key] !== undefined && now - lastTime[key] < REPEAT_TIME;
+  lastTime[key] = now;
+  return again;
+}
+
+// ---- Painters and their points
+function painterOf(name) {
+  if (!painters.has(name)) {
+    const used = (colour) => [...painters.values()].filter((painter) => painter.colour === colour).length;
+    const colour = COLOURS.reduce((best, other) => (used(other) < used(best) ? other : best));
+    painters.set(name, { name, colour, points: 0, tiles: 0 });
+  }
+  return painters.get(name);
+}
+
+function updateRanking() {
+  for (const painter of painters.values()) painter.points = painter.tiles = 0;
+  for (let i = 0; i < tiles.length; i += LANES) {
+    const row = tiles.slice(i, i + LANES);
+    const points = row.every((tile) => tile.owner === row[0].owner) ? 2 : 1;
+    for (const { owner } of row) {
+      if (!owner) continue;
+      owner.tiles++;
+      owner.points += points;
+    }
+  }
+  ranking = [...painters.values()].sort((a, b) => b.points - a.points || b.tiles - a.tiles);
+}
+
+function shareText(painter) {
+  return Math.round((100 * painter.tiles) / Math.max(1, tiles.length)) + "%";
+}
+
+// ---- The round
+function startRound() {
+  round = { running: true, left: options.minutes * 60, dryness: 0, winner: null };
+  tiles = Array.from({ length: (road ? road.rows : 0) * LANES }, () => ({ owner: null, wet: 0, stroke: 0 }));
+  painters = new Map();
+  for (const car of Object.values(cars)) {
+    car.painter = painterOf(car.name);
+    car.dryUntil = 0;
+  }
+  updateRanking();
+  refreshAll();
+}
+
+function finishRound() {
+  updateRanking();
+  const best = ranking[0];
+  round.running = false;
+  round.left = BREAK_SECONDS;
+  round.winner = best && best.points ? best : null;
+  if (round.winner) {
+    wins[best.name] = (wins[best.name] || 0) + 1;
+    save("wins", wins);
+    const score = best.points + " points, " + shareText(best) + " of the track";
+    sendMessage(255, best.name + PLAIN + " wins the round: " + score);
+  }
+  refreshAll();
+}
+
+function tickRound() {
+  round.left--;
+  if (round.running) {
+    round.dryness += options.drying * (round.left < LAST_SECONDS ? LAST_DRYING : 1);
+    updateRanking();
+    if (round.left === LAST_SECONDS) sendMessage(255, YELLOW + "Last minute: " + PLAIN + "the paint dries faster");
+  }
+  if (round.left > 0) return;
+  if (round.running) finishRound();
+  else startRound();
+}
+
+// ---- Screens
+function hasScreen(car) {
+  return car.ucid >= 0 && !car.ai;
+}
+
+function tell(car, text) {
+  if (hasScreen(car)) sendMessage(car.ucid, text);
+}
+
+function carOf(ucid) {
+  return Object.values(cars).find((car) => car.ucid === ucid && hasScreen(car));
+}
+
+function colourFor(painter, own) {
+  if (!painter) return BARE_COLOUR;
+  return painter === own ? OWN_COLOUR : painter.colour;
+}
+
+function clockText() {
+  return Math.floor(round.left / 60) + ":" + String(round.left % 60).padStart(2, "0");
+}
+
+function infoText(car) {
+  if (!road) return "Wet Paint";
+  if (!road.rows) return "Wet Paint needs a track with a lap";
+  if (!round.running) {
+    const result = round.winner ? round.winner.name + PLAIN + " won" : "Nobody painted";
+    return result + " | next round in " + round.left + " s";
+  }
+  if (!car) return "Join the race to paint | " + clockText();
+  if (car.dry) return RED + "Brush dry: back on the road!" + PLAIN + " | " + clockText();
+  const { painter } = car;
+  const place = YELLOW + "P" + (ranking.indexOf(painter) + 1) + PLAIN + " of " + ranking.length;
+  return [place, painter.points + " points", shareText(painter), clockText()].join(" | ");
+}
+
+// The tiles of a lane from the car's own on, a colour code only where the colour changes
+function laneText(car, lane) {
+  let text = "";
+  let colour = "";
+  for (let i = 0; i < Math.min(TILES_AHEAD, road.rows); i++) {
+    const next = colourFor(tiles[((car.row + i) % road.rows) * LANES + lane].owner, car.painter);
+    text += (next === colour ? "" : next) + MARK;
+    colour = next;
+  }
+  return text;
+}
+
+function showHud(ucid, car) {
+  const placed = car && car.row !== null && road && car.row < road.rows;
+  setValue(ucid, "info", infoText(car));
+  for (let lane = 0; lane < LANES; lane++) {
+    setValue(ucid, "at" + lane, placed && car.lane === lane ? ">" : "");
+    setValue(ucid, "lane" + lane, placed ? laneText(car, lane) : "");
+  }
+}
+
+function showStandings(ucid, car) {
+  setValue(ucid, "clock", round.running ? clockText() + " to go" : "next round in " + round.left + " s");
+  for (let r = 1; r <= TABLE_ROWS; r++) {
+    const painter = ranking[r - 1];
+    setRow(ucid, "s", r, {
+      p: painter ? colourFor(painter, car && car.painter) + MARK + r : "",
+      n: painter ? painter.name : "",
+      t: painter ? String(painter.points) : "",
+      s: painter ? shareText(painter) : "",
+      w: painter ? String(wins[painter.name] || 0) : "",
+    });
+  }
+}
+
+function setRow(ucid, prefix, r, columns) {
+  for (const c in columns) setValue(ucid, prefix + r + c, columns[c]);
+}
+
+function showOptions() {
+  for (const name in options) setGlobal(name, String(options[name]));
+}
+
+function refresh(ucid) {
+  const car = carOf(ucid);
+  showHud(ucid, car);
+  if (showing(ucid, "Paint")) showStandings(ucid, car);
+}
+
+function refreshAll() {
+  for (const ucid of viewers) refresh(ucid);
+}
+
+// ---- The menu
+function paintClick(ucid) {
+  if (showing(ucid, "Paint")) {
+    closeMenus(ucid);
+    return;
+  }
+  updateRanking();
+  showStandings(ucid, carOf(ucid));
+  show(ucid, "Paint");
+}
+
+// The round is everybody's: in host mode only the host changes it
+function mayChange(ucid) {
+  if (ucid !== 0) sendMessage(ucid, "Only the host can change the round");
+  return ucid === 0;
+}
+
+function nextOption(ucid, name, choices) {
+  if (!mayChange(ucid)) return;
+  options[name] = choices[(choices.indexOf(options[name]) + 1) % choices.length];
+  save("options", options);
+  showOptions();
+}
+
+function minutesClick(ucid) {
+  nextOption(ucid, "minutes", ROUND_MINUTES);
+}
+
+function dryingClick(ucid) {
+  nextOption(ucid, "drying", DRYING_SPEEDS);
+}
+
+function newRoundClick(ucid) {
+  if (mayChange(ucid)) startRound();
+}
+
+// ---- Events
+function onSessionStart(ucid) {
+  viewers.add(ucid);
+  showOptions();
+  refresh(ucid);
+}
+
+function onSessionEnd(ucid) {
+  viewers.delete(ucid);
+}
+
+function onCommand(ucid, name) {
+  switch (name.toLowerCase()) {
+    case "paint":
+      paintClick(ucid);
+      return true;
+    case "painthud":
+      if (showing(ucid, "Hud")) hide(ucid, "Hud");
+      else show(ucid, "Hud");
+      return true;
+  }
+  return false;
+}
+
+function onPlayerJoin(plid, ucid, name, car, inRace, ai) {
+  cars[plid] = { name, ucid, ai, painter: painterOf(name), row: null, lane: null, dry: false, dryUntil: 0 };
+  updateRanking();
+  if (ucid >= 0) viewers.add(ucid);
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+}
+
+function onRaceStart() {
+  loadRoad();
+  startRound();
+}
+
+function onRaceEnd() {
+  if (round.running) finishRound();
+}
+
+function onContact(plid1, plid2, closingSpeed, approach1, approach2) {
+  const car1 = cars[plid1];
+  const car2 = cars[plid2];
+  if (!round.running || !car1 || !car2 || closingSpeed < SPLAT_SPEED) return;
+  if (repeated([plid1, plid2].sort().join("-"))) return;
+  const blame = SPLAT_BLAME * (Math.max(0, approach1) + Math.max(0, approach2));
+  if (blame <= 0) return;
+  if (approach1 >= blame) splat(car1, car2);
+  else if (approach2 >= blame) splat(car2, car1);
+}
+
+function onCarUpdate(plid, position, lap, speed, x, y) {
+  driven = true;
+  const car = cars[plid];
+  const at = car && road && road.rows ? roadPlace(x, y) : null;
+  if (!at) return;
+  const now = Date.now();
+  if (!at.onRoad) car.dryUntil = now + DRY_TIME;
+  const dry = now < car.dryUntil;
+  const changed = at.row !== car.row || at.lane !== car.lane || dry !== car.dry;
+  car.row = at.row;
+  car.lane = at.lane;
+  car.dry = dry;
+  if (round.running && !dry && speed >= MIN_SPEED) paint(car, speed);
+  if (changed && hasScreen(car)) showHud(car.ucid, car);
+}
+
+// Without car updates (the race setup screen, nobody in the race, a pause) the round's clock stands
+function onTimer() {
+  loadRoad();
+  if (driven && road && road.rows) tickRound();
+  driven = false;
+  refreshAll();
+}
+]]></script>
+  <test><![CDATA[
+// The test of wetpaint.lfsproj: painting, covering, drying, splats, a whole round, its saved data, host mode.
+// Run it: LfsUIRunnerCon.exe wetpaint.lfsproj test=1
+
+const ME = 1;
+const RIVAL = 2;
+const LEFT = 0;
+const MIDDLE = 1;
+const RIGHT = 2;
+const LANE_BUTTONS = [205, 206, 207];
+
+fastClock();
+
+function begin(host) {
+  startLfs({ track: "BL1", host: !!host });
+  connectionJoin(0, "me", "Me");
+  playerJoin(ME, 0, "Me", "XFG");
+  playerJoin(RIVAL, 0, "Rival", "XFG", { ai: true });
+  wait(1100);
+}
+
+// A car in the middle of a tile, counted from the finish line; beside: metres off the road's right edge
+function drive(plid, row, lane, speed, beside) {
+  const path = trackPath();
+  const rows = Math.round(path.length / 20);
+  const along = ((row + 0.5) * path.length) / rows;
+  const distance = (n) => Math.abs(trackPosition(path.nodes[n].x, path.nodes[n].y).along - along);
+  const node = path.nodes[path.lap.reduce((best, n) => (distance(n) < distance(best) ? n : best))];
+  const left = Math.abs(node.roadLeft);
+  const width = left + Math.abs(node.roadRight);
+  const right = beside === undefined ? ((lane + 0.5) * width) / 3 - left : width - left + beside;
+  const a = (node.direction * Math.PI) / 180;
+  carUpdate({ plid, x: node.x + right * Math.cos(a), y: node.y + right * Math.sin(a), speed, heading: node.direction });
+}
+
+// Time goes on for the round only while cars drive: one stands on a tile and paints nothing
+function pass(seconds, until) {
+  for (let i = 0; i < seconds && !(until && until()); i++) {
+    drive(ME, 0, MIDDLE, 0);
+    wait(1000);
+  }
+}
+
+// The colour of a tile, as my HUD shows it: my car comes to it from the next one, as the strip follows the car
+function tileColour(row, lane) {
+  drive(ME, row + 1, lane, 0);
+  drive(ME, row, lane, 0);
+  return button(LANE_BUTTONS[lane]).slice(0, 2);
+}
+
+function said(pattern) {
+  return messages().some((text) => pattern.test(plain(text)));
+}
+
+// ---- Painting and covering
+begin();
+check("the HUD is there", button(200), /P1/);
+drive(ME, 3, MIDDLE, 100);
+check("my paint is white", tileColour(3, MIDDLE), "^7");
+check("the road beside is bare", tileColour(3, LEFT), "^0");
+check("the marker is in my lane", button(202), ">");
+drive(ME, 2, MIDDLE, 0);
+check("the strip looks ahead", button(206), /^\^0#\^7#\^0#/);
+check("the strip has 20 tiles", plain(button(206)).length, 20);
+drive(RIVAL, 3, MIDDLE, 90);
+check("slower paint does not cover", tileColour(3, MIDDLE), "^7");
+drive(RIVAL, 3, MIDDLE, 110);
+check("faster paint covers", tileColour(3, MIDDLE), "^2");
+drive(RIVAL, 5, LEFT, 10);
+check("a crawling car does not paint", tileColour(5, LEFT), "^0");
+
+// ---- Drying
+drive(ME, 3, MIDDLE, 100);
+check("110 holds against 100", tileColour(3, MIDDLE), "^2");
+pass(15);
+drive(ME, 3, MIDDLE, 100);
+check("after 15 s it does not", tileColour(3, MIDDLE), "^7");
+
+// ---- Points
+typeLine("/i paint");
+check("the menu opens", button(1), /Wet Paint/);
+pass(1);
+check("one tile, one point", button(12), "1");
+drive(ME, 3, LEFT, 100);
+drive(ME, 3, RIGHT, 100);
+pass(1);
+check("the full width counts double", button(12), "6");
+check("I lead", button(11), "Me");
+checkButton("the HUD has the points", 200, /^P1 of 2 \| 6 points/);
+
+// ---- The dry brush
+drive(ME, 8, RIGHT, 100, 5);
+check("off the road the brush is dry", button(200), /Brush dry/);
+drive(ME, 9, MIDDLE, 100);
+check("it does not paint", tileColour(9, MIDDLE), "^0");
+wait(3100);
+drive(ME, 9, MIDDLE, 100);
+check("after 3 s it does", tileColour(9, MIDDLE), "^7");
+drive(ME, 10, RIGHT, 100, 1);
+check("a kerb is still road", tileColour(10, RIGHT), "^7");
+
+// ---- Splats
+for (let row = 12; row < 24; row++) drive(RIVAL, row, LEFT, 100);
+contact(RIVAL, ME, 2);
+check("a touch is no splat", tileColour(23, LEFT), "^2");
+contact(RIVAL, ME);
+check("the rammer's latest tile is mine", tileColour(23, LEFT), "^7");
+check("the tenth too", tileColour(14, LEFT), "^7");
+check("the eleventh is not", tileColour(13, LEFT), "^2");
+checkSaid("I am told", /You get 10 tiles of Rival/);
+contact(RIVAL, ME);
+check("the same contact counts once", tileColour(13, LEFT), "^2");
+wait(3100);
+contact(ME, RIVAL, { approach1: 6, approach2: 6 });
+check("nobody is blamed for half of it", tileColour(23, LEFT), "^7");
+
+// ---- The end of a round
+wait(2000);
+const stood = button(1);
+wait(5000);
+check("the clock stands without car updates", button(1), stood);
+pass(300, () => said(/wins the round/));
+checkSaid("the last minute is announced", /Last minute/);
+checkSaid("the winner is announced", /Me wins the round: \d+ points/);
+checkButton("the HUD names the winner", 200, /^Me won/);
+check("the win is counted", button(14), "1");
+pass(21);
+check("a new round has bare road", tileColour(23, LEFT), "^0");
+checkButton("and no points", 200, /0 points/);
+
+// ---- Settings, a restart of the race, the next run
+click(/^Round/);
+click(/^Drying/);
+check("the round is longer", button(51), "Round: 10 min");
+check("the paint dries faster", button(52), "Drying: 2 km/h/s");
+drive(ME, 3, MIDDLE, 100);
+click("New round");
+check("New round cleans the road", tileColour(3, MIDDLE), "^0");
+pass(1);
+check("the new round has the new length", button(1), /9:5\d/);
+drive(ME, 3, MIDDLE, 100);
+raceStart("race", 5);
+check("a race start cleans the road", tileColour(3, MIDDLE), "^0");
+drive(ME, 3, MIDDLE, 100);
+raceEnd();
+checkButton("the end of the race ends the round", 200, /^Me won/);
+click("HUD on/off");
+check("the HUD goes", button(200), null);
+typeLine("/i painthud");
+check("and comes back", button(200) !== null);
+click("Close");
+check("the menu closes", button(1), null);
+
+startLfs("BL1");
+connectionJoin(0, "me", "Me");
+wait(1100);
+check("without a car I am asked to join", button(200), /^Join the race/);
+playerJoin(ME, 0, "Me", "XFG");
+drive(ME, 1, MIDDLE, 0);
+checkButton("I have a place at once", 200, /^P1 of 1/);
+click("Paint");
+check("the settings are kept", button(51), "Round: 10 min");
+pass(1);
+check("the wins are kept", [button(14), button(19)], "2");
+
+// ---- A reload in the middle of the race
+reload();
+wait(1100);
+drive(ME, 4, MIDDLE, 100);
+check("after a reload I paint on", tileColour(4, MIDDLE), "^7");
+
+// ---- AI drivers paint a round by themselves
+settings({ ROUND_MINUTES: [1] });
+startLfs("BL1");
+connectionJoin(0, "me", "Me");
+playerJoin(ME, 0, "Me", "XFG");
+aiDrive(ME, 5);
+aiDrivers(3, 3);
+wait(1100);
+typeLine("/i paint");
+click(/^Round/);
+raceStart("race", 5);
+check("a round of the AI drivers has a winner", waitFor(() => said(/wins the round/), 90000));
+check("four painters are listed", [11, 16, 21, 26].every((id) => button(id)));
+check("they painted", parseInt(button(12), 10) > 10);
+settings({});
+
+// ---- Host mode
+begin(true);
+connectionJoin(5, "guest", "Guest", true);
+playerJoin(3, 5, "Guest", "XFG");
+drive(3, 6, MIDDLE, 100);
+wait(1100);
+check("a guest sees their paint", button(206, 5), /^\^7#/);
+drive(ME, 6, MIDDLE, 0);
+check("I see it in their colour", button(206), /^\^3#/);
+typeLine("/i paint", 5);
+const length = button(51, 5);
+click(/^Round/, { ucid: 5 });
+check("a guest cannot change the round", button(51, 5), length);
+connectionLeave(5);
+wait(1100);
+check("the paint of one who left stays", tileColour(6, MIDDLE), "^3");
+]]></test>
+</project>

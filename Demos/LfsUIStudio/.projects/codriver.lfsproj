@@ -1,0 +1,816 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="recButton" value="Record"/>
+  <value name="page" value="1/1"/>
+  <value name="stagesTitle" value="Stages"/>
+  <value name="notesTitle" value="Notes"/>
+  <value name="s1name" value=""/>
+  <value name="s1length" value=""/>
+  <value name="s1loop" value=""/>
+  <value name="s1notes" value=""/>
+  <value name="s1at" value=""/>
+  <value name="s2name" value=""/>
+  <value name="s2length" value=""/>
+  <value name="s2loop" value=""/>
+  <value name="s2notes" value=""/>
+  <value name="s2at" value=""/>
+  <value name="s3name" value=""/>
+  <value name="s3length" value=""/>
+  <value name="s3loop" value=""/>
+  <value name="s3notes" value=""/>
+  <value name="s3at" value=""/>
+  <value name="s4name" value=""/>
+  <value name="s4length" value=""/>
+  <value name="s4loop" value=""/>
+  <value name="s4notes" value=""/>
+  <value name="s4at" value=""/>
+  <value name="s5name" value=""/>
+  <value name="s5length" value=""/>
+  <value name="s5loop" value=""/>
+  <value name="s5notes" value=""/>
+  <value name="s5at" value=""/>
+  <value name="s6name" value=""/>
+  <value name="s6length" value=""/>
+  <value name="s6loop" value=""/>
+  <value name="s6notes" value=""/>
+  <value name="s6at" value=""/>
+  <value name="s7name" value=""/>
+  <value name="s7length" value=""/>
+  <value name="s7loop" value=""/>
+  <value name="s7notes" value=""/>
+  <value name="s7at" value=""/>
+  <value name="s8name" value=""/>
+  <value name="s8length" value=""/>
+  <value name="s8loop" value=""/>
+  <value name="s8notes" value=""/>
+  <value name="s8at" value=""/>
+  <value name="status" value=""/>
+  <value name="n1at" value=""/>
+  <value name="n1text" value=""/>
+  <value name="n2at" value=""/>
+  <value name="n2text" value=""/>
+  <value name="n3at" value=""/>
+  <value name="n3text" value=""/>
+  <value name="n4at" value=""/>
+  <value name="n4text" value=""/>
+  <value name="n5at" value=""/>
+  <value name="n5text" value=""/>
+  <value name="n6at" value=""/>
+  <value name="n6text" value=""/>
+  <value name="n7at" value=""/>
+  <value name="n7text" value=""/>
+  <value name="n8at" value=""/>
+  <value name="n8text" value=""/>
+  <value name="note1" value=""/>
+  <value name="note2" value=""/>
+  <screen name="Stages" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="12" top="34" width="176" height="144" bstyle="32">
+        <element type="text" id="1" left="14" top="36" width="172" height="14" bstyle="17" text="{stagesTitle}"/>
+        <element type="button" id="2" left="126" top="144" width="58" height="8" bstyle="43" text="Rename..." typein="24" caption="The stage's new name" ontype="renameTyped"/>
+        <element type="text" id="3" left="16" top="52" width="66" height="8" bstyle="65" text="Stage"/>
+        <element type="text" id="4" left="82" top="52" width="28" height="8" bstyle="129" text="Length"/>
+        <element type="text" id="5" left="130" top="52" width="18" height="8" bstyle="129" text="Notes"/>
+        <element type="text" id="6" left="151" top="52" width="33" height="8" bstyle="65" text="Recorded"/>
+        <element type="button" id="100" left="16" top="62" width="66" height="8" bstyle="107" text="{s1name}" onclick="stageClick"/>
+        <element type="text" id="101" left="82" top="62" width="28" height="8" bstyle="128" text="{s1length}"/>
+        <element type="text" id="102" left="110" top="62" width="20" height="8" bstyle="0" text="{s1loop}"/>
+        <element type="text" id="103" left="130" top="62" width="18" height="8" bstyle="128" text="{s1notes}"/>
+        <element type="text" id="105" left="151" top="62" width="33" height="8" bstyle="64" text="{s1at}"/>
+        <element type="button" id="110" left="16" top="72" width="66" height="8" bstyle="107" text="{s2name}" onclick="stageClick"/>
+        <element type="text" id="111" left="82" top="72" width="28" height="8" bstyle="128" text="{s2length}"/>
+        <element type="text" id="112" left="110" top="72" width="20" height="8" bstyle="0" text="{s2loop}"/>
+        <element type="text" id="113" left="130" top="72" width="18" height="8" bstyle="128" text="{s2notes}"/>
+        <element type="text" id="115" left="151" top="72" width="33" height="8" bstyle="64" text="{s2at}"/>
+        <element type="button" id="120" left="16" top="82" width="66" height="8" bstyle="107" text="{s3name}" onclick="stageClick"/>
+        <element type="text" id="121" left="82" top="82" width="28" height="8" bstyle="128" text="{s3length}"/>
+        <element type="text" id="122" left="110" top="82" width="20" height="8" bstyle="0" text="{s3loop}"/>
+        <element type="text" id="123" left="130" top="82" width="18" height="8" bstyle="128" text="{s3notes}"/>
+        <element type="text" id="125" left="151" top="82" width="33" height="8" bstyle="64" text="{s3at}"/>
+        <element type="button" id="130" left="16" top="92" width="66" height="8" bstyle="107" text="{s4name}" onclick="stageClick"/>
+        <element type="text" id="131" left="82" top="92" width="28" height="8" bstyle="128" text="{s4length}"/>
+        <element type="text" id="132" left="110" top="92" width="20" height="8" bstyle="0" text="{s4loop}"/>
+        <element type="text" id="133" left="130" top="92" width="18" height="8" bstyle="128" text="{s4notes}"/>
+        <element type="text" id="135" left="151" top="92" width="33" height="8" bstyle="64" text="{s4at}"/>
+        <element type="button" id="140" left="16" top="102" width="66" height="8" bstyle="107" text="{s5name}" onclick="stageClick"/>
+        <element type="text" id="141" left="82" top="102" width="28" height="8" bstyle="128" text="{s5length}"/>
+        <element type="text" id="142" left="110" top="102" width="20" height="8" bstyle="0" text="{s5loop}"/>
+        <element type="text" id="143" left="130" top="102" width="18" height="8" bstyle="128" text="{s5notes}"/>
+        <element type="text" id="145" left="151" top="102" width="33" height="8" bstyle="64" text="{s5at}"/>
+        <element type="button" id="150" left="16" top="112" width="66" height="8" bstyle="107" text="{s6name}" onclick="stageClick"/>
+        <element type="text" id="151" left="82" top="112" width="28" height="8" bstyle="128" text="{s6length}"/>
+        <element type="text" id="152" left="110" top="112" width="20" height="8" bstyle="0" text="{s6loop}"/>
+        <element type="text" id="153" left="130" top="112" width="18" height="8" bstyle="128" text="{s6notes}"/>
+        <element type="text" id="155" left="151" top="112" width="33" height="8" bstyle="64" text="{s6at}"/>
+        <element type="button" id="160" left="16" top="122" width="66" height="8" bstyle="107" text="{s7name}" onclick="stageClick"/>
+        <element type="text" id="161" left="82" top="122" width="28" height="8" bstyle="128" text="{s7length}"/>
+        <element type="text" id="162" left="110" top="122" width="20" height="8" bstyle="0" text="{s7loop}"/>
+        <element type="text" id="163" left="130" top="122" width="18" height="8" bstyle="128" text="{s7notes}"/>
+        <element type="text" id="165" left="151" top="122" width="33" height="8" bstyle="64" text="{s7at}"/>
+        <element type="button" id="170" left="16" top="132" width="66" height="8" bstyle="107" text="{s8name}" onclick="stageClick"/>
+        <element type="text" id="171" left="82" top="132" width="28" height="8" bstyle="128" text="{s8length}"/>
+        <element type="text" id="172" left="110" top="132" width="20" height="8" bstyle="0" text="{s8loop}"/>
+        <element type="text" id="173" left="130" top="132" width="18" height="8" bstyle="128" text="{s8notes}"/>
+        <element type="text" id="175" left="151" top="132" width="33" height="8" bstyle="64" text="{s8at}"/>
+        <element type="text" id="7" left="16" top="154" width="168" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="8" left="16" top="164" width="24" height="10" bstyle="43" text="{recButton}" onclick="recordClick"/>
+        <element type="button" id="9" left="42" top="164" width="22" height="10" bstyle="44" text="Notes" onclick="openNotes"/>
+        <element type="button" id="10" left="66" top="164" width="22" height="10" bstyle="43" text="Delete" onclick="deleteClick"/>
+        <element type="button" id="11" left="90" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="12" left="102" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="13" left="122" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="14" left="162" top="164" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Notes" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="12" top="34" width="176" height="144" bstyle="32">
+        <element type="text" id="1" left="14" top="36" width="172" height="14" bstyle="17" text="{notesTitle}"/>
+        <element type="button" id="2" left="126" top="144" width="58" height="8" bstyle="43" text="Add here..." typein="40" caption="The note at your place" ontype="addTyped"/>
+        <element type="text" id="3" left="16" top="52" width="26" height="8" bstyle="129" text="At"/>
+        <element type="text" id="4" left="42" top="52" width="106" height="8" bstyle="65" text="Note"/>
+        <element type="text" id="100" left="16" top="62" width="26" height="8" bstyle="128" text="{n1at}"/>
+        <element type="button" id="101" left="42" top="62" width="106" height="8" bstyle="107" text="{n1text}" typein="168" caption="The note" ontype="noteTyped"/>
+        <element type="button" id="102" left="148" top="62" width="12" height="8" bstyle="43" text="-" onclick="earlierClick"/>
+        <element type="button" id="103" left="160" top="62" width="12" height="8" bstyle="43" text="+" onclick="laterClick"/>
+        <element type="button" id="104" left="172" top="62" width="12" height="8" bstyle="45" text="x" onclick="removeClick"/>
+        <element type="text" id="110" left="16" top="72" width="26" height="8" bstyle="128" text="{n2at}"/>
+        <element type="button" id="111" left="42" top="72" width="106" height="8" bstyle="107" text="{n2text}" typein="168" caption="The note" ontype="noteTyped"/>
+        <element type="button" id="112" left="148" top="72" width="12" height="8" bstyle="43" text="-" onclick="earlierClick"/>
+        <element type="button" id="113" left="160" top="72" width="12" height="8" bstyle="43" text="+" onclick="laterClick"/>
+        <element type="button" id="114" left="172" top="72" width="12" height="8" bstyle="45" text="x" onclick="removeClick"/>
+        <element type="text" id="120" left="16" top="82" width="26" height="8" bstyle="128" text="{n3at}"/>
+        <element type="button" id="121" left="42" top="82" width="106" height="8" bstyle="107" text="{n3text}" typein="168" caption="The note" ontype="noteTyped"/>
+        <element type="button" id="122" left="148" top="82" width="12" height="8" bstyle="43" text="-" onclick="earlierClick"/>
+        <element type="button" id="123" left="160" top="82" width="12" height="8" bstyle="43" text="+" onclick="laterClick"/>
+        <element type="button" id="124" left="172" top="82" width="12" height="8" bstyle="45" text="x" onclick="removeClick"/>
+        <element type="text" id="130" left="16" top="92" width="26" height="8" bstyle="128" text="{n4at}"/>
+        <element type="button" id="131" left="42" top="92" width="106" height="8" bstyle="107" text="{n4text}" typein="168" caption="The note" ontype="noteTyped"/>
+        <element type="button" id="132" left="148" top="92" width="12" height="8" bstyle="43" text="-" onclick="earlierClick"/>
+        <element type="button" id="133" left="160" top="92" width="12" height="8" bstyle="43" text="+" onclick="laterClick"/>
+        <element type="button" id="134" left="172" top="92" width="12" height="8" bstyle="45" text="x" onclick="removeClick"/>
+        <element type="text" id="140" left="16" top="102" width="26" height="8" bstyle="128" text="{n5at}"/>
+        <element type="button" id="141" left="42" top="102" width="106" height="8" bstyle="107" text="{n5text}" typein="168" caption="The note" ontype="noteTyped"/>
+        <element type="button" id="142" left="148" top="102" width="12" height="8" bstyle="43" text="-" onclick="earlierClick"/>
+        <element type="button" id="143" left="160" top="102" width="12" height="8" bstyle="43" text="+" onclick="laterClick"/>
+        <element type="button" id="144" left="172" top="102" width="12" height="8" bstyle="45" text="x" onclick="removeClick"/>
+        <element type="text" id="150" left="16" top="112" width="26" height="8" bstyle="128" text="{n6at}"/>
+        <element type="button" id="151" left="42" top="112" width="106" height="8" bstyle="107" text="{n6text}" typein="168" caption="The note" ontype="noteTyped"/>
+        <element type="button" id="152" left="148" top="112" width="12" height="8" bstyle="43" text="-" onclick="earlierClick"/>
+        <element type="button" id="153" left="160" top="112" width="12" height="8" bstyle="43" text="+" onclick="laterClick"/>
+        <element type="button" id="154" left="172" top="112" width="12" height="8" bstyle="45" text="x" onclick="removeClick"/>
+        <element type="text" id="160" left="16" top="122" width="26" height="8" bstyle="128" text="{n7at}"/>
+        <element type="button" id="161" left="42" top="122" width="106" height="8" bstyle="107" text="{n7text}" typein="168" caption="The note" ontype="noteTyped"/>
+        <element type="button" id="162" left="148" top="122" width="12" height="8" bstyle="43" text="-" onclick="earlierClick"/>
+        <element type="button" id="163" left="160" top="122" width="12" height="8" bstyle="43" text="+" onclick="laterClick"/>
+        <element type="button" id="164" left="172" top="122" width="12" height="8" bstyle="45" text="x" onclick="removeClick"/>
+        <element type="text" id="170" left="16" top="132" width="26" height="8" bstyle="128" text="{n8at}"/>
+        <element type="button" id="171" left="42" top="132" width="106" height="8" bstyle="107" text="{n8text}" typein="168" caption="The note" ontype="noteTyped"/>
+        <element type="button" id="172" left="148" top="132" width="12" height="8" bstyle="43" text="-" onclick="earlierClick"/>
+        <element type="button" id="173" left="160" top="132" width="12" height="8" bstyle="43" text="+" onclick="laterClick"/>
+        <element type="button" id="174" left="172" top="132" width="12" height="8" bstyle="45" text="x" onclick="removeClick"/>
+        <element type="text" id="5" left="16" top="154" width="168" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="6" left="16" top="164" width="20" height="10" bstyle="43" text="Back" onclick="backClick"/>
+        <element type="button" id="7" left="38" top="164" width="32" height="10" bstyle="43" text="Make again" onclick="remakeClick"/>
+        <element type="button" id="8" left="72" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="9" left="84" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="10" left="104" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="11" left="162" top="164" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Codriver" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="133" top="0" width="110" height="14" bstyle="32" text="{note1}"/>
+      <element type="text" id="201" left="133" top="14" width="110" height="10" bstyle="32" text="{note2}"/>
+      <element type="button" id="202" left="244" top="0" width="24" height="8" bstyle="43" text="{recButton}" onclick="recordClick"/>
+      <element type="button" id="203" left="244" top="8" width="24" height="8" bstyle="43" text="Stages" onclick="openStages"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// codriver: records a drive, makes pace notes from its corners, and shows the next two while the stage is driven again
+
+const UPDATE_INTERVAL = 100; // ms between car updates
+const PATH_STEP = 3; // metres between two points of a recorded drive
+const MIN_STAGE = 200; // metres: a shorter drive is not saved
+const CURVE_SPAN = 12; // metres each way over which the curve is measured
+const CURVE_STEP = 4; // metres between two measures of it
+const CORNER_RADIUS = 160; // metres: a wider curve is a straight
+const CORNER_JOIN = 16; // metres of straight that do not end a corner
+const CORNER_ANGLE = 12; // degrees a corner turns at least
+const GRADES = [
+  // the grade of a corner, by its smallest radius in metres
+  { radius: 14, text: "hairpin" },
+  { radius: 24, text: "1" },
+  { radius: 38, text: "2" },
+  { radius: 58, text: "3" },
+  { radius: 85, text: "4" },
+  { radius: 120, text: "5" },
+  { radius: Infinity, text: "6" },
+];
+const LONG_ANGLE = 100; // degrees from which a corner is long
+const SHAPE_LENGTH = 40; // metres from which a corner may tighten or open
+const TIGHTENS = 0.6; // a corner turning this part of its angle in its second half tightens, in its first half opens
+const OFF_STAGE = 30; // metres beside the drive at which the driver has left it
+const LOOP_DISTANCE = 30; // metres from its end to its start for a drive to be a loop
+const WARN_TIME = 3; // seconds to a corner at which its note turns yellow
+const MOVE = 10; // metres the - and + buttons move a note
+const MAX_TEXT = 40; // characters of a note
+const LIST_ROWS = 8;
+const CONFIRM_TIME = 5000; // ms in which a second click deletes
+const MENUS = ["Stages", "Notes"];
+
+// ---- Database
+
+dbExec(`
+  CREATE TABLE IF NOT EXISTS stages (id INTEGER PRIMARY KEY, track TEXT, name TEXT, path TEXT, length REAL,
+    loop INTEGER, created TEXT);
+  CREATE TABLE IF NOT EXISTS notes (id INTEGER PRIMARY KEY, stage INTEGER, at REAL, text TEXT);
+  CREATE INDEX IF NOT EXISTS notes_stage ON notes (stage, at);
+`);
+
+const SQL = {
+  stages:
+    "SELECT id, name, length, loop, created, (SELECT count(*) FROM notes WHERE stage = s.id) AS notes FROM stages s " +
+    "WHERE track = ? ORDER BY id DESC",
+  path: "SELECT path FROM stages WHERE id = ?",
+  addStage: "INSERT INTO stages (track, name, path, length, loop, created) VALUES (?, ?, ?, ?, ?, ?) RETURNING id",
+  rename: "UPDATE stages SET name = ? WHERE id = ?",
+  removeStage: "DELETE FROM notes WHERE stage = ?; DELETE FROM stages WHERE id = ?",
+  notes: "SELECT * FROM notes WHERE stage = ? ORDER BY at, id",
+  addNote: "INSERT INTO notes (stage, at, text) VALUES (?, ?, ?)",
+  setText: "UPDATE notes SET text = ? WHERE id = ?",
+  moveNote: "UPDATE notes SET at = max(0, min(?, at + ?)) WHERE id = ?",
+  removeNote: "DELETE FROM notes WHERE id = ?",
+  removeNotes: "DELETE FROM notes WHERE stage = ?",
+};
+
+// ---- The cars
+
+const cars = {}; // the cars in the race, by plid
+
+// A car joined, or an update of one known (it left its garage, maybe in another model)
+function addCar(plid, ucid, name, model) {
+  cars[plid] = {
+    plid,
+    ucid,
+    name,
+    model,
+    x: 0,
+    y: 0,
+    speed: 0,
+    heading: 0,
+    direction: 0,
+    position: 0,
+    lap: 0,
+    seen: 0, // Date.now() of its last position, 0 for none
+    inPits: false,
+  };
+  return cars[plid];
+}
+
+// The car of a plid, made from what LFS tells when its joining was not seen
+function carAt(plid) {
+  return cars[plid] || addCar(plid, driverUCID(plid), driverName(plid), carModel(plid));
+}
+
+// Keeps a car's place from onCarUpdate's arguments
+function moveCar(plid, position, lap, speed, x, y, heading, direction) {
+  return Object.assign(carAt(plid), { position, lap, speed, x, y, heading, direction, seen: Date.now() });
+}
+
+// Whether a car is driven by this computer's driver, not by one of their AI drivers
+function isMine(car) {
+  return car.ucid === 0 && car.name === playerName(0);
+}
+
+function myCar() {
+  return Object.values(cars).find(isMine);
+}
+
+// ---- Driven paths
+// A path is an array of points { d, x, y, t, v }: metres from its start, place, ms, km/h
+
+// Adds a place to a path when it is at least `step` metres from the last one; tells whether it did
+function extendPath(path, x, y, t, v, step) {
+  const last = path[path.length - 1];
+  const moved = last ? Math.hypot(x - last.x, y - last.y) : 0;
+  if (last && moved < step) return false;
+  path.push({ d: last ? last.d + moved : 0, x, y, t, v });
+  return true;
+}
+
+// Where a place is along a path: { index, d, off }, the metres along it and beside it (above 0: right of it); null
+// for a path of under two points. With `near`, an index, only the points around it are looked at, so that a path
+// that crosses itself or passes itself closely is followed
+function locate(path, x, y, near = -1, back = 10, ahead = 40) {
+  const from = near < 0 ? 0 : Math.max(0, near - back);
+  const to = near < 0 ? path.length - 1 : Math.min(path.length - 1, near + ahead);
+  let best = null;
+  let least = Infinity;
+  for (let i = from; i < to; i++) {
+    const a = path[i];
+    const b = path[i + 1];
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const length = dx * dx + dy * dy;
+    const part = length > 0 ? Math.min(1, Math.max(0, ((x - a.x) * dx + (y - a.y) * dy) / length)) : 0;
+    const ox = x - (a.x + dx * part);
+    const oy = y - (a.y + dy * part);
+    const distance = ox * ox + oy * oy;
+    if (distance < least) {
+      least = distance;
+      best = { index: i, d: a.d + (b.d - a.d) * part, off: Math.sqrt(distance) * (ox * dy - oy * dx < 0 ? -1 : 1) };
+    }
+  }
+  return best;
+}
+
+// A column (`t`, `v`, `x`, `y`) of a path at `d` metres, between its points
+function pathValue(path, d, column) {
+  let low = 0;
+  let high = path.length - 1;
+  while (high - low > 1) {
+    const middle = (low + high) >> 1;
+    if (path[middle].d <= d) low = middle;
+    else high = middle;
+  }
+  const a = path[low];
+  const b = path[high];
+  const part = b.d > a.d ? Math.min(1, Math.max(0, (d - a.d) / (b.d - a.d))) : 0;
+  return a[column] + (b[column] - a[column]) * part;
+}
+
+// A path as compact text, and back
+function packPath(path) {
+  return JSON.stringify(path.map((p) => [p.d, p.x, p.y, p.t, p.v].map((n) => Math.round(n * 10) / 10)));
+}
+
+function unpackPath(text) {
+  return JSON.parse(text).map(([d, x, y, t, v]) => ({ d, x, y, t, v }));
+}
+
+// The difference of two angles in degrees, -180 to 180
+function angleBetween(a, b) {
+  return ((((a - b) % 360) + 540) % 360) - 180;
+}
+
+// ---- Corners of a path
+
+// The corners of a path, in order: { from, to, apex, angle, radius, turns }, metres along it, the angle turned in degrees
+// (above 0: left), the smallest radius in metres and turns, the degrees turned at each CURVE_STEP. The curve is measured over CURVE_SPAN metres each way, which
+// smooths the driver's small corrections
+function findCorners(path) {
+  const length = path.length ? path[path.length - 1].d : 0;
+  const heading = (from, to) =>
+    (Math.atan2(
+      -(pathValue(path, to, "x") - pathValue(path, from, "x")),
+      pathValue(path, to, "y") - pathValue(path, from, "y"),
+    ) *
+      180) /
+    Math.PI;
+  const corners = [];
+  let corner = null;
+  for (let d = CURVE_SPAN; d <= length - CURVE_SPAN; d += CURVE_STEP) {
+    const turned = angleBetween(heading(d, d + CURVE_SPAN), heading(d - CURVE_SPAN, d));
+    const radius = Math.abs(turned) > 0.01 ? (CURVE_SPAN * 180) / Math.PI / Math.abs(turned) : Infinity;
+    if (radius > CORNER_RADIUS) continue;
+    const angle = (turned * CURVE_STEP) / CURVE_SPAN;
+    if (!corner || d - corner.to > CORNER_JOIN || Math.sign(angle) !== Math.sign(corner.angle)) {
+      corner = { from: d, to: d, apex: d, angle: 0, radius: Infinity, turns: [] };
+      corners.push(corner);
+    }
+    corner.to = d;
+    corner.angle += angle;
+    corner.turns.push(angle);
+    if (radius < corner.radius) Object.assign(corner, { radius, apex: d });
+  }
+  return corners.filter((c) => Math.abs(c.angle) >= CORNER_ANGLE);
+}
+
+// ---- Tables
+
+// Fills the rows 1 to `count` of a table, the values <prefix><row><column>: toRow gives an item's columns, the rows
+// past the items are emptied
+function fillRows(ucid, prefix, count, columns, items, toRow) {
+  for (let r = 1; r <= count; r++) {
+    const row = r <= items.length ? toRow(items[r - 1], r) : {};
+    for (const column of columns) setValue(ucid, prefix + r + column, String(row[column] ?? ""));
+  }
+}
+
+// The row (from 0) of a clicked cell: the cells of row r have the IDs 100 + 10 r and up
+function clickedRow(clickId) {
+  return Math.floor((clickId - 100) / 10);
+}
+
+// Pages of a list that fills a menu's table; the script's refreshList() shows it
+let page = 0;
+let listed = []; // the items on the page shown
+
+// Shows the page of the items: its rows, the values <prefix><row><column>, and its number, {page}
+function showPage(items, size, prefix, columns, toRow) {
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  page = Math.min(Math.max(0, page), pages - 1);
+  listed = items.slice(page * size, (page + 1) * size);
+  setValue(0, "page", `${page + 1}/${pages}`);
+  fillRows(0, prefix, size, columns, listed, (item, r) => toRow(item, page * size + r));
+}
+
+function previousClick() {
+  page--;
+  refreshList();
+}
+
+function nextClick() {
+  page++;
+  refreshList();
+}
+
+// Tells the driver in the status line of the menu that is open (MENUS), else by a message
+function tell(text) {
+  setValue(0, "status", text);
+  if (!MENUS.some((menu) => showing(0, menu))) sendMessage(0, text);
+}
+
+// Whether a click repeats the one before within CONFIRM_TIME; the first one asks for it. `what` tells what is done
+let asked = { what: "", at: 0 };
+function confirmed(what) {
+  const again = asked.what === what && Date.now() - asked.at <= CONFIRM_TIME;
+  asked = again ? { what: "", at: 0 } : { what, at: Date.now() };
+  if (!again) tell(`Click again to ${what}`);
+  return again;
+}
+
+// ---- Making the notes
+
+// A corner as a co-driver reads it: "Left 3 long tightens"
+function noteText(corner) {
+  const words = [corner.angle > 0 ? "Left" : "Right", GRADES.find((grade) => corner.radius <= grade.radius).text];
+  if (Math.abs(corner.angle) >= LONG_ANGLE && corner.radius > GRADES[0].radius) words.push("long");
+  const length = corner.to - corner.from;
+  const { turns } = corner;
+  const late = turns.slice(turns.length / 2).reduce((sum, angle) => sum + angle, 0) / corner.angle;
+  if (length >= SHAPE_LENGTH && late >= TIGHTENS) words.push("tightens");
+  if (length >= SHAPE_LENGTH && late <= 1 - TIGHTENS) words.push("opens");
+  return words.join(" ");
+}
+
+function makeNotes(id, path) {
+  dbExec("BEGIN");
+  dbExec(SQL.removeNotes, id);
+  for (const corner of findCorners(path)) dbExec(SQL.addNote, id, corner.from, noteText(corner));
+  dbExec("COMMIT");
+}
+
+// ---- Recording a drive
+
+let recording = null; // the path being driven, null when not recording
+
+function startRecording() {
+  recording = [];
+  tell("Recording: drive the stage, then press Stop");
+  refreshHud();
+}
+
+// Saves the drive as a stage with its notes and follows it
+function stopRecording(name) {
+  const path = recording;
+  recording = null;
+  const length = path.length ? path[path.length - 1].d : 0;
+  refreshHud();
+  if (length < MIN_STAGE) return tell(`Only ${Math.round(length)} m driven: nothing saved`);
+  const end = path[path.length - 1];
+  const loop = Math.hypot(end.x - path[0].x, end.y - path[0].y) <= LOOP_DISTANCE;
+  const title = name || `Stage ${formatDateTime("dd-mm hh:nn")}`;
+  const id = dbQuery(SQL.addStage, track, title, packPath(path), length, loop, formatDateTime("yyyy-mm-dd"))[0].id;
+  makeNotes(id, path);
+  loadStages(id);
+  tell(`${title} saved: ${Math.round(length)} m, ${notes.length} notes${loop ? ", a loop" : ""}`);
+}
+
+// ---- Stages
+
+let track = ""; // the track the stages are loaded for: its first two letters, as its configurations share places
+let stages = [];
+let stage = null; // the stage driven, with its path
+let notes = []; // its notes, by their place
+let near = -1; // the index on the path near which the car was last
+let along = null; // metres along the stage, null when off it
+
+// The track without its configuration, as the configurations of a track share their places: BL for BL1 and BL2R
+function trackKey() {
+  return trackName().slice(0, 2);
+}
+
+// Reads the track's stages and follows the one of an id, else the newest
+function loadStages(id = stage ? stage.id : 0) {
+  track = trackKey();
+  stages = dbQuery(SQL.stages, track);
+  useStage(stages.find((s) => s.id === id) || stages[0]);
+}
+
+function useStage(chosen) {
+  stage = chosen ? { ...chosen, path: unpackPath(dbQuery(SQL.path, chosen.id)[0].path) } : null;
+  near = -1;
+  along = null;
+  loadNotes();
+}
+
+function loadNotes() {
+  notes = stage ? dbQuery(SQL.notes, stage.id) : [];
+  refreshHud();
+}
+
+// Finds the car on the stage: near its last place, and when it is not there on the whole stage
+function follow(car) {
+  let place = near < 0 ? null : locate(stage.path, car.x, car.y, near);
+  const lost = !place || Math.abs(place.off) > OFF_STAGE || place.index >= stage.path.length - 2;
+  if (lost) place = locate(stage.path, car.x, car.y);
+  const on = place && Math.abs(place.off) <= OFF_STAGE;
+  near = on ? place.index : -1;
+  along = on ? place.d : null;
+}
+
+// The next notes from a place, each with the metres to it; on a loop the first ones follow the last
+function nextNotes(from, count) {
+  const ahead = notes.filter((note) => note.at > from).map((note) => ({ text: note.text, distance: note.at - from }));
+  if (stage.loop) ahead.push(...notes.map((note) => ({ text: note.text, distance: note.at + stage.length - from })));
+  return ahead.slice(0, count);
+}
+
+// ---- Screens
+
+const NOTE_COLUMNS = ["at", "text"];
+const STAGE_COLUMNS = ["name", "length", "loop", "notes", "at"];
+
+function showNote(note, speed) {
+  if (!note) return "";
+  const soon = note.distance <= (speed / 3.6) * WARN_TIME;
+  const side = /^left/i.test(note.text) ? "<<  " : "";
+  const other = /^right/i.test(note.text) ? "  >>" : "";
+  return `${soon ? "^3" : "^7"}${side}${note.text}  ${Math.round(note.distance / 10) * 10}${other}`;
+}
+
+function refreshHud() {
+  const car = myCar();
+  let first = "";
+  let second = "";
+  if (recording) {
+    first = `^1Recording ${Math.round(recording.length ? recording[recording.length - 1].d : 0)} m`;
+  } else if (!stage) first = "No stage here: press Record";
+  else if (along === null || !car) first = `^7${stage.name}: off the stage`;
+  else {
+    const next = nextNotes(along, 2);
+    first = next.length ? showNote(next[0], car.speed) : "^7No more notes";
+    second = showNote(next[1], 0);
+  }
+  setValue(0, "note1", first);
+  setValue(0, "note2", second);
+  setValue(0, "recButton", recording ? "Stop" : "Record");
+}
+
+// The list of the menu that is open
+function refreshList() {
+  if (showing(0, "Notes")) {
+    showPage(notes, LIST_ROWS, "n", NOTE_COLUMNS, (note) => ({ at: `${Math.round(note.at)} m`, text: note.text }));
+    return;
+  }
+  setValue(0, "stagesTitle", `Stages on ${track}`);
+  showPage(stages, LIST_ROWS, "s", STAGE_COLUMNS, (s) => ({
+    name: (stage && s.id === stage.id ? "^3" : "") + s.name,
+    length: `${Math.round(s.length)} m`,
+    loop: s.loop ? "loop" : "",
+    notes: s.notes,
+    at: s.created,
+  }));
+}
+
+function openStages() {
+  loadStages();
+  page = 0;
+  show(0, "Stages");
+  setValue(0, "status", stages.length ? "Click a stage to drive it" : "Press Record and drive a stage");
+  refreshList();
+}
+
+function openNotes() {
+  if (!stage) return tell("There is no stage");
+  page = 0;
+  show(0, "Notes");
+  setValue(0, "notesTitle", stage.name);
+  setValue(0, "status", "Click a note to type another text");
+  refreshList();
+}
+
+function backClick(ucid) {
+  back(ucid);
+  openStages();
+}
+
+function recordClick() {
+  if (recording) stopRecording("");
+  else startRecording();
+  refreshList();
+}
+
+function stageClick(ucid, clickId) {
+  const chosen = listed[clickedRow(clickId)];
+  if (!chosen) return;
+  useStage(chosen);
+  tell(`Following ${chosen.name}`);
+  refreshList();
+}
+
+function renameTyped(ucid, clickId, cflags, text) {
+  if (!stage || !text.trim()) return;
+  dbExec(SQL.rename, text.trim(), stage.id);
+  loadStages();
+  tell(`Renamed to ${stage.name}`);
+  refreshList();
+}
+
+function deleteClick() {
+  if (!stage) return tell("There is no stage");
+  if (!confirmed(`delete ${stage.name}`)) return;
+  dbExec(SQL.removeStage, stage.id, stage.id);
+  tell(`${stage.name} deleted`);
+  loadStages(0);
+  refreshList();
+}
+
+// Changes the note of a clicked row by an SQL text whose last value is the note's id
+function changeNote(clickId, sql, ...values) {
+  const note = listed[clickedRow(clickId)];
+  if (!note) return;
+  dbExec(sql, ...values, note.id);
+  loadNotes();
+  refreshList();
+}
+
+function noteTyped(ucid, clickId, cflags, text) {
+  if (text.trim()) changeNote(clickId, SQL.setText, text.trim());
+}
+
+function earlierClick(ucid, clickId) {
+  changeNote(clickId, SQL.moveNote, stage.length, -MOVE);
+}
+
+function laterClick(ucid, clickId) {
+  changeNote(clickId, SQL.moveNote, stage.length, MOVE);
+}
+
+function removeClick(ucid, clickId) {
+  changeNote(clickId, SQL.removeNote);
+}
+
+function addTyped(ucid, clickId, cflags, text) {
+  if (!text.trim()) return;
+  if (along === null) return tell("Drive to its place on the stage first");
+  dbExec(SQL.addNote, stage.id, along, text.trim());
+  loadNotes();
+  tell(`Added at ${Math.round(along)} m`);
+  refreshList();
+}
+
+function remakeClick() {
+  if (!confirmed("make all notes again")) return;
+  makeNotes(stage.id, stage.path);
+  loadNotes();
+  tell(`${notes.length} notes made from the drive`);
+  refreshList();
+}
+
+// ---- Events
+
+setCarUpdateInterval(UPDATE_INTERVAL);
+
+function onSessionStart() {
+  refreshHud();
+}
+
+// /i notes opens the notes, /i stages the stages; /i notes rec, /i notes stop [name]
+function onCommand(ucid, name, params) {
+  const command = name.toLowerCase();
+  const [what, ...rest] = params.trim().split(/\s+/);
+  if (command === "stages") openStages();
+  else if (command !== "notes") return false;
+  else if (what.toLowerCase() === "rec") startRecording();
+  else if (what.toLowerCase() !== "stop") openNotes();
+  else if (recording) stopRecording(rest.join(" ").slice(0, MAX_TEXT));
+  else tell("Nothing is being recorded");
+  return true;
+}
+
+function onTimer() {
+  if (trackKey() !== track) loadStages();
+}
+
+function onPlayerJoin(plid, ucid, name, model) {
+  addCar(plid, ucid, name, model);
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+}
+
+function onCarUpdate(...place) {
+  const car = moveCar(...place);
+  if (!isMine(car)) return;
+  if (recording) extendPath(recording, car.x, car.y, car.seen, car.speed, PATH_STEP);
+  else if (stage) follow(car);
+  refreshHud();
+}
+]]></script>
+  <test><![CDATA[
+// The test of codriver.lfsproj: a lap of a test circuit of two straights and two half turns recorded, the notes made
+// and their distances at places around it, off the stage and past the loop's end, the notes edited, and the stage kept
+// for the second run.
+// Run it: LfsUIRunnerCon.exe codriver.lfsproj test=1
+
+fastClock(); // what it waits for passes at once
+
+const place = (metres) => carUpdate(ovalCar(1, metres, 100));
+// The metres in a cell of the notes' list
+const metres = (clickId) => Number(button(clickId).replace(/\D/g, ""));
+
+// ================= Run 1
+startLfs();
+joinMe();
+place(0);
+checkShown("no stage at first", /No stage here/);
+
+// ---- A drive too short, then the first straight and half turn, right to left
+typeLine("/i notes rec");
+place(0);
+wait(150);
+place(50);
+typeLine("/i notes stop");
+checkSaid("a short drive is not saved", /Only 50 m driven/);
+click("Record");
+driveFor(4500, (ms) => ovalCar(1, (132 * ms) / 1000, 475), 20);
+checkShown("the HUD counts the metres", /Recording 59\d m/);
+typeLine("/i notes stop Oval");
+checkSaid("the drive is saved with its notes", /Oval saved: 59\d m, 2 notes, a loop/);
+
+// ---- The notes come before their corners: the half turns start at 200 m and at 494 m
+place(60);
+checkButton("the next note, with its distance", 200, /^<<  Left 2 long  1[2-4]0$/);
+checkButton("and the one after it", 201, /^<<  Left 2 long  4[1-3]0$/);
+check("far away it is white", button(200), /^\^7/);
+place(150);
+check("near it turns yellow", button(200), /^\^3/);
+place(260);
+checkButton("past a corner the next one leads", 200, /Left 2 long  2[1-4]0$/);
+place(520);
+checkButton("after the last the first of the next round", 200, /Left 2 long  2[4-7]0$/);
+place(620);
+checkButton("and the round goes on", 200, /Left 2 long  1[5-7]0$/);
+carUpdate({ plid: 1, x: 300, y: 300, speed: 50 });
+checkShown("off the stage no note is shown", /Oval: off the stage/);
+checkFit("Codriver");
+
+// ---- Editing
+typeLine("/i notes");
+checkShown("the notes are listed", "Left 2 long");
+checkFit("Notes");
+typeIn(101, "Left 2 dont cut");
+checkShown("a note takes the text typed", "Left 2 dont cut");
+const at = metres(100);
+click(102);
+check("the - moves it 10 m back", metres(100), at - 10);
+click(103);
+check("the + forward", metres(100), at);
+typeIn(/^Add here/, "Bump");
+checkShown("off the stage none can be added", /Drive to its place/);
+place(100);
+typeIn(/^Add here/, "Bump");
+check("one is added at the car", `${button(100)} ${button(101)}`, /^(99|10[01]) m Bump$/);
+place(60);
+checkShown("and shown on the HUD", "Bump  40");
+click(124);
+check("one is removed", !button(121));
+
+// ================= Run 2, on the same data
+startLfs();
+joinMe({ inRace: true });
+place(120);
+wait(1100);
+place(120);
+checkShown("the edited notes are kept", /^<<  Left 2 dont cut/);
+typeLine("/i stages");
+typeIn(/^Rename/, "Ring");
+checkShown("a stage is renamed", "Ring");
+checkFit("Stages");
+click("Notes");
+click("Make again");
+click("Make again");
+checkShown("the notes are made again from the drive", /2 notes made/);
+click("Back");
+click("Delete");
+click("Delete");
+checkShown("a stage is deleted at the second click", /Ring deleted/);
+checkShown("none is left", /No stage here/);
+]]></test>
+</project>

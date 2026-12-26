@@ -1,0 +1,495 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <script><![CDATA[
+// discord: tells a Discord channel the results of races, and what the other projects that run at once have to tell, such
+// as lap records and kicks. It writes to the channel's webhook, one message at a time, and reads nothing there.
+
+// ---- Settings
+const WEB_DISCORD = false; // web: discord.com
+const WEBHOOK = ""; // setting: Address of the channel's webhook, from its settings in Discord
+const SERVER = ""; // setting: Name the messages come under; empty: the webhook's own
+const RESULTS = true; // setting: Tell the results of races
+const RECORDS = true; // setting: Tell new lap records (needs the project laptimes)
+const KICKS = true; // setting: Tell who was kicked or banned (needs the project admin)
+
+const ADDRESS = /^https:\/\/discord\.com\/api\/(v\d+\/)?webhooks\/\d+\/[\w-]+(\?thread_id=\d+)?$/;
+const MESSAGE_SIZE = 2000; // characters Discord takes
+const LINE_SIZE = 300; // characters of a line, before those of formatting are marked
+const LINES_KEPT = 200; // waiting while Discord cannot be reached
+const PAUSE = 2; // seconds between two messages
+const LONGEST_PAUSE = 300; // seconds until the next try, at most
+const RESULT_WAIT = 180; // seconds after the last result that a race is over, whoever still drives
+const UNKNOWN = [401, 403, 404]; // Discord's answers for a webhook that is gone, or whose address is wrong
+const NO_EMBEDS = 4; // Discord's SUPPRESS_EMBEDS: no preview of an address in a name
+
+// ---- What goes to the channel
+const address = WEBHOOK.trim();
+const waiting = []; // lines, the oldest first
+let sending = null; // the lines on their way
+let pause = 0; // seconds until the next message
+let failed = 0; // tries in a row without an answer
+let sent = 0; // messages
+let fault = faultOf(); // why nothing is sent, "" when all is well
+
+function faultOf() {
+  if (!WEB_DISCORD) return `"May reach discord.com on the web" is off in the settings`;
+  if (!address) return "the settings have no webhook address";
+  return ADDRESS.test(address) ? "" : "the webhook address has to be https://discord.com/api/webhooks/...";
+}
+
+if (fault) log(`Nothing is sent to Discord: ${fault}`);
+
+const count = (n, what) => `${n} ${what}${n === 1 ? "" : "s"}`;
+
+// A text of LFS as Discord shows it unchanged: without colour codes, its signs of formatting marked as plain ones
+function plain(text) {
+  const line = text.replace(/\^\d/g, "").replace(/\s+/g, " ").trim();
+  return [...line]
+    .slice(0, LINE_SIZE)
+    .join("")
+    .replace(/[\\*_~`|<>#[\]()]/g, "\\$&");
+}
+
+function say(...lines) {
+  if (fault) return;
+  waiting.push(...lines);
+  const over = waiting.length - LINES_KEPT;
+  if (over <= 0) return;
+  waiting.splice(0, over);
+  log(`Discord: ${count(over, "line")} left out, too many are waiting`);
+}
+
+// As many of the waiting lines as fit into one message
+function takeLines() {
+  let size = 0;
+  const fitting = waiting.findIndex((line) => (size += line.length + 1) > MESSAGE_SIZE);
+  return waiting.splice(0, fitting < 0 ? waiting.length : fitting);
+}
+
+function post() {
+  if (pause > 0) pause--;
+  if (fault || sending || pause || !waiting.length) return;
+  sending = takeLines();
+  webRequest("discord", address, {
+    content: sending.join("\n"),
+    username: SERVER.trim() || undefined,
+    allowed_mentions: { parse: [] }, // a player called @everyone calls nobody
+    flags: NO_EMBEDS,
+  });
+}
+
+// The seconds Discord asks to wait
+function waitAsked(text) {
+  try {
+    return Math.ceil(JSON.parse(text).retry_after) || LONGEST_PAUSE;
+  } catch {
+    return LONGEST_PAUSE;
+  }
+}
+
+function sendAgain(seconds) {
+  waiting.unshift(...sending);
+  pause = seconds;
+}
+
+function onWebAnswer(name, status, text) {
+  if (!sending) return;
+  const answered = status > 0 && status < 500;
+  if (status >= 200 && status < 300) {
+    sent++;
+    pause = PAUSE;
+  } else if (status === 429) {
+    sendAgain(waitAsked(text));
+  } else if (!answered) {
+    if (!failed) log(`Discord does not answer, trying again: ${status || ""} ${text}`);
+    sendAgain(Math.min(LONGEST_PAUSE, 10 * 2 ** failed));
+  } else if (UNKNOWN.includes(status)) {
+    // Discord wants no more requests to it
+    fault = `Discord does not know the webhook (${status}), it needs a new address`;
+    waiting.length = 0;
+    log(`Nothing is sent to Discord: ${fault}`);
+  } else {
+    log(`Discord did not take a message: ${status} ${text}`);
+    pause = PAUSE;
+  }
+  if (answered && failed) log("Discord answers again");
+  failed = answered ? 0 : failed + 1;
+  sending = null;
+}
+
+// ---- What other projects tell: "news" { kind, text }, the text a line as LFS shows it
+const TOLD = { record: RECORDS, kick: KICKS }; // any other kind is told
+
+function onProjectMessage(project, name, data) {
+  if (name === "news" && typeof data?.text === "string" && (TOLD[data.kind] ?? true)) say(plain(data.text));
+}
+
+// ---- Results of a race
+const cars = {}; // by plid: name, ai
+let race = newRace("", 0, 0); // the one that runs as the script loads: LFS does not tell which it is
+
+function newRace(kind, laps, minutes) {
+  return { kind, laps, minutes, results: [], since: 0, told: false };
+}
+
+function onPlayerJoin(plid, ucid, name, car, inRace, ai) {
+  cars[plid] = { name, ai };
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+}
+
+function onRaceStart(kind, laps, minutes) {
+  tellResults();
+  race = newRace(kind, laps, minutes);
+}
+
+function onRaceEnd() {
+  tellResults();
+}
+
+const resultOf = (name) => race.results.find((result) => result.name === name);
+const isAi = ({ name }) => Object.values(cars).some((car) => car.ai && car.name === name);
+
+function onResult(plid, name, model, position, time, best, laps, penalty, disqualified) {
+  if (!RESULTS || race.told || (race.kind && race.kind !== "race")) return;
+  race.results = race.results.filter((result) => result.name !== name); // LFS corrects one
+  race.results.push({ name, model, position, time, best, laps, penalty, disqualified });
+  race.since = 0;
+}
+
+// Over when every car has its result, or some time after the last one
+function stepRace() {
+  if (!race.results.length) return;
+  race.since++;
+  if (race.since >= RESULT_WAIT || Object.values(cars).every((car) => resultOf(car.name))) tellResults();
+}
+
+const clock = (ms) => `${Math.floor(ms / 60000)}:${((ms % 60000) / 1000).toFixed(2).padStart(5, "0")}`;
+
+function gapText(result, winner) {
+  const behind = winner.laps - result.laps;
+  if (result === winner) return clock(result.time);
+  return behind > 0 ? `+${count(behind, "lap")}` : `+${((result.time - winner.time) / 1000).toFixed(2)}`;
+}
+
+function resultLine(result, place, winner) {
+  const penalty = result.penalty ? `, ${result.penalty} s of it a penalty` : "";
+  return `${place}. ${plain(result.name)} (${result.model}) ${gapText(result, winner)}${penalty}`;
+}
+
+function raceTitle() {
+  const length = race.laps ? count(race.laps, "lap") : race.minutes && count(race.minutes, "minute");
+  return `**${race.kind ? "Race" : "Results"} on ${trackName()}${length ? `, ${length}` : ""}**`;
+}
+
+function tellResults() {
+  const { results, told } = race;
+  race.told = told || results.length > 0;
+  if (told || results.every(isAi)) return; // AI drivers among themselves are no news
+  const table = results.filter((result) => result.position && !result.disqualified);
+  table.sort((a, b) => a.position - b.position);
+  const quickest = results.filter((result) => result.best).sort((a, b) => a.best - b.best)[0];
+  const lines = [raceTitle(), ...table.map((result, i) => resultLine(result, i + 1, table[0]))];
+  for (const { name, model } of results.filter((result) => result.disqualified)) {
+    lines.push(`${plain(name)} (${model}) was disqualified`);
+  }
+  if (quickest) lines.push(`Fastest lap: ${plain(quickest.name)} ${clock(quickest.best)}`);
+  say(...lines);
+}
+
+// ---- Events
+function onTimer() {
+  stepRace();
+  post();
+}
+
+function stateText() {
+  if (fault) return `nothing is sent: ${fault}`;
+  const lines = waiting.length + (sending?.length ?? 0);
+  return `${count(sent, "message")} sent, ${count(lines, "line")} waiting${failed ? ", Discord does not answer" : ""}`;
+}
+
+// /i discord tells how it goes, /i discord <text> sends the text to the channel
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "discord") return false;
+  const text = params.trim();
+  const may = !isHost() || ucid === 0 || isAdmin(ucid); // without host mode it is this computer's player
+  if (may && text) say(`${plain(playerName(ucid))}: ${plain(text)}`);
+  sendMessage(ucid, `^3Discord: ^8${may ? stateText() : "only the host and admins may do this"}`);
+  return true;
+}
+]]></script>
+  <test><![CDATA[
+// The test of discord.lfsproj: what is sent to the channel, and what happens when Discord does not take it. Nothing is
+// sent in a test: webRequests has what would have been.
+// Run it: LfsUIRunnerCon.exe discord.lfsproj test=1
+
+fastClock();
+
+const HOOK = "https://discord.com/api/webhooks/123/abc-DEF_4";
+const news = (text, kind = "other") => projectMessage("laptimes", "news", { kind, text });
+const logged = (pattern) => runLog().filter((line) => pattern.test(line)).length;
+const answer = (status, text = "") => webAnswer("discord", status, text);
+
+// The messages asked for since the last time, their texts
+const asked = () => webRequests({ clear: true });
+const contents = (requests) => requests.map(({ data }) => JSON.parse(data.body).content).join(" | ");
+const said = () => contents(asked());
+
+// Some seconds pass, Discord takes what comes; gives the texts
+function taken(seconds = 10) {
+  let texts = [];
+  for (let s = 0; s < seconds; s++) {
+    wait(1000);
+    const text = said();
+    if (text) answer(204);
+    texts = texts.concat(text || []);
+  }
+  return texts.join(" | ");
+}
+
+function begin(options, lfs = { track: "BL1" }) {
+  settings(options);
+  startLfs(lfs);
+  joinMe();
+  asked();
+}
+
+const allowed = (more, lfs) => begin({ WEB_DISCORD: true, WEBHOOK: HOOK, ...more }, lfs);
+
+// ================= Not set up: nothing goes out, and the log says why
+begin({});
+check(
+  "as it comes: why nothing is sent",
+  logged(/Nothing is sent to Discord: "May reach discord.com on the web" is off/),
+  1,
+);
+news("A record");
+check("and nothing is", taken(), "");
+begin({ WEB_DISCORD: true });
+check("no address", logged(/Nothing is sent to Discord: the settings have no webhook address/), 1);
+for (const wrong of [
+  "https://discord.com/channels/1/2",
+  "https://example.com/api/webhooks/123/abc",
+  "http://discord.com/api/webhooks/123/abc",
+]) {
+  begin({ WEB_DISCORD: true, WEBHOOK: wrong });
+  news("A record");
+  check(`not to ${wrong}`, `${logged(/the webhook address has to be/)} ${taken()}`, "1 ");
+}
+for (const right of [`${HOOK}?thread_id=77`, "https://discord.com/api/v10/webhooks/123/abc"]) {
+  allowed({ WEBHOOK: ` ${right} ` });
+  news("A record");
+  wait(1100);
+  check(`to ${right}`, asked()[0]?.data.url, right);
+}
+
+// ================= News of other projects
+allowed({ SERVER: "My server" });
+check("nothing to tell, nothing sent", taken(), "");
+news("^1Bob^8: a ^3new  record");
+wait(1100);
+const [first] = asked();
+const body = JSON.parse(first.data.body);
+check("to the webhook", `${first.data.method} ${first.data.url}`, `POST ${HOOK}`);
+check("without colour codes", body.content, "Bob: a new record");
+check("under the server's name", body.username, "My server");
+check("calls nobody", JSON.stringify(body.allowed_mentions), '{"parse":[]}');
+check("no previews", body.flags, 4);
+news("second");
+news("third");
+check("one at a time", taken(0) + said(), "");
+wait(5000);
+check("the next one waits for the answer", said(), "");
+answer(204);
+check("then those that came meanwhile together", taken(), "second\nthird");
+news("*Bob_* `x` <@1> [a](b) \\ # > ~~ ||");
+check(
+  "signs of formatting are plain",
+  taken(),
+  "\\*Bob\\_\\* \\`x\\` \\<@1\\> \\[a\\]\\(b\\) \\\\ \\# \\> \\~\\~ \\|\\|",
+);
+projectMessage("laptimes", "bestLaps", { text: "no news" });
+projectMessage("other", "news", null);
+projectMessage("other", "news", { text: 5 });
+check("other messages and wrong ones are not told", taken(), "");
+for (let n = 10; n < 20; n++) news(`${n} ${"x".repeat(296)}`);
+const parts = taken().split(" | ");
+check("a long one goes in parts", parts.length, 2);
+check("each fits", Math.max(...parts.map((part) => part.length)) <= 2000);
+check("all lines, in their order", parts.join("\n").match(/^\d+/gm).join(" "), "10 11 12 13 14 15 16 17 18 19");
+news("y".repeat(400));
+check("a line has its end", taken().length, 300);
+
+allowed({});
+news("A record", "record");
+news("A kick", "kick");
+wait(1100);
+const [plainName] = asked();
+check("the webhook's own name", "username" in JSON.parse(plainName.data.body), false);
+check("records and kicks are told", contents([plainName]), "A record\nA kick");
+allowed({ RECORDS: false });
+news("A record", "record");
+news("A kick", "kick");
+check("no records", taken(), "A kick");
+allowed({ KICKS: false });
+news("A record", "record");
+news("A kick", "kick");
+check("no kicks", taken(), "A record");
+
+// ================= Discord does not take it
+allowed({});
+news("one");
+wait(1100);
+check("sent", said(), "one");
+answer(429, '{"message":"You are being rate limited.","retry_after":19.2,"global":false}');
+news("two");
+wait(18000);
+check("too many: as long as Discord wants", said(), "");
+wait(3000);
+check("then again, with what came meanwhile", said(), "one\ntwo");
+answer(429, "no JSON");
+wait(290000);
+check("without a time: long", said(), "");
+wait(11000);
+check("and again", said(), "one\ntwo");
+answer(0, "no answer in time");
+check("no answer: told", logged(/Discord does not answer, trying again: .*no answer in time/), 1);
+wait(11000);
+check("again after some seconds", said(), "one\ntwo");
+answer(503, "down");
+wait(11000);
+check("the next time later", said(), "");
+wait(10000);
+check("but it comes", said(), "one\ntwo");
+check("told once", logged(/Discord does not answer/), 1);
+typeLine("/i discord");
+checkSaid("how it goes", /0 messages sent, 2 lines waiting, Discord does not answer/);
+for (let tries = 0; tries < 12; tries++) {
+  answer(0, "no answer in time");
+  wait(301000);
+}
+check("never longer than 5 minutes between two tries", asked().length, 12);
+for (let n = 1; n <= 250; n++) news(`line ${n}`);
+check("not without end", logged(/Discord: 1 line left out, too many are waiting/), 50);
+answer(204);
+check("it answers again: told", logged(/Discord answers again/), 1);
+const kept = taken(20);
+check(
+  "the oldest are gone, the others sent",
+  `${/line 50\n/.test(kept)} ${/^line 51\n/.test(kept)} ${/line 250$/.test(kept)}`,
+  "false true true",
+);
+news("odd");
+wait(3000);
+check("sent", said(), "odd");
+answer(400, '{"username":["not allowed"]}');
+check("a message Discord does not want: told", logged(/Discord did not take a message: 400 .*not allowed/), 1);
+news("next");
+check("and left out", taken(), "next");
+news("last");
+wait(3000);
+said();
+answer(404, '{"message":"Unknown Webhook","code":10015}');
+news("later");
+check("the webhook is gone: no more requests", taken(400), "");
+check("told", logged(/Nothing is sent to Discord: Discord does not know the webhook \(404\)/), 1);
+typeLine("/i discord");
+checkSaid("the command tells it too", /nothing is sent: Discord does not know the webhook/);
+
+// ================= Results
+allowed({});
+playerJoin(2, 1, "^1Eve_", "XRG");
+playerJoin(3, 1, "Cem", "XFG");
+playerJoin(4, 0, "AI 1", "XFG", { ai: true });
+raceStart("race", 5);
+result(1, "Me", "XFG", 1, 500000, 98000, 5);
+result(2, "^1Eve_", "XRG", 2, 503210, 97500, 5);
+check("not before all are home", taken(), "");
+result(4, "AI 1", "XFG", 3, 530000, 99000, 5, 30);
+result(3, "Cem", "XFG", 4, 505000, 105000, 4);
+check(
+  "the results",
+  taken(),
+  [
+    "**Race on BL1, 5 laps**",
+    "1. Me (XFG) 8:20.00",
+    "2. Eve\\_ (XRG) +3.21",
+    "3. AI 1 (XFG) +30.00, 30 s of it a penalty",
+    "4. Cem (XFG) +1 lap",
+    "Fastest lap: Eve\\_ 1:37.50",
+  ].join("\n"),
+);
+result(3, "Cem", "XFG", 4, 505000, 105000, 4);
+raceEnd();
+check("once", taken(200), "");
+
+raceStart("race", 1);
+result(1, "Me", "XFG", 2, 100000, 100000, 1);
+result(2, "^1Eve_", "XRG", 1, 99000, 99000, 1);
+result(2, "^1Eve_", "XRG", 0, 99000, 99000, 1, 0, true);
+result(1, "Me", "XFG", 1, 100000, 100000, 1);
+check("others still drive", taken(170), "");
+check(
+  "some time after the last one, as LFS corrected them",
+  taken(20),
+  "**Race on BL1, 1 lap**\n1. Me (XFG) 1:40.00\nEve\\_ (XRG) was disqualified\nFastest lap: Eve\\_ 1:39.00",
+);
+
+raceStart("race", 3);
+result(1, "Me", "XFG", 1, 300000, 98000, 3);
+raceStart("race", 3);
+check("a restart: those who were home", taken(), /^\*\*Race on BL1, 3 laps\*\*\n1\. Me \(XFG\) 5:00\.00\nFastest/);
+result(1, "Me", "XFG", 1, 300000, 98000, 3);
+playerLeave(2);
+playerLeave(3);
+playerLeave(4);
+check("who left is not waited for", taken(), /1\. Me/);
+
+raceStart("race", 0, 60);
+result(1, "Me", "XFG", 1, 3600000, 0, 36);
+check("a race by the clock, no fastest lap known", taken(), "**Race on BL1, 60 minutes**\n1. Me (XFG) 60:00.00");
+raceStart("qualifying", 0, 10);
+result(1, "Me", "XFG", 1, 600000, 98000, 5);
+check("no qualifying", taken(200), "");
+raceStart("race", 2);
+raceEnd();
+check("a race nobody finished", taken(200), "");
+playerJoin(4, 0, "AI 1", "XFG", { ai: true });
+playerLeave(1);
+raceStart("race", 2);
+result(4, "AI 1", "XFG", 1, 200000, 98000, 2);
+check("AI drivers among themselves", taken(200), "");
+
+reload();
+result(9, "Bob", "XFG", 1, 200000, 98000, 2);
+raceEnd();
+check("loaded in the middle of a race", taken(), /^\*\*Results on BL1\*\*\n1\. Bob/);
+
+allowed({ RESULTS: false });
+raceStart("race", 5);
+result(1, "Me", "XFG", 1, 500000, 98000, 5);
+check("switched off", taken(200), "");
+
+// ================= The command
+allowed({});
+typeLine("/i discord Race night at 20:00, *all* welcome");
+checkSaid("a text for the channel", /0 messages sent, 1 line waiting$/);
+check("under the name of who wrote it", taken(), "Me: Race night at 20:00, \\*all\\* welcome");
+typeLine("/i discord");
+checkSaid("how it goes", /1 message sent, 0 lines waiting$/);
+check("asking sends nothing", taken(), "");
+
+allowed({}, { track: "BL1", host: true });
+connectionJoin(5, "bob", "Bob", { remote: true });
+typeLine("/i discord hello", 5);
+checkSaid("a guest may not", /^5: Discord: only the host and admins may do this/);
+check("nothing is sent", taken(), "");
+adminChange(5, true);
+wait(6000);
+typeLine("/i discord hello", 5);
+check("an admin may", taken(), "Bob: hello");
+]]></test>
+</project>

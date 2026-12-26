@@ -1,0 +1,946 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="p1at" value=""/>
+  <value name="p1what" value=""/>
+  <value name="p1when" value=""/>
+  <value name="p1laps" value=""/>
+  <value name="p1time" value=""/>
+  <value name="p1kmh" value=""/>
+  <value name="p2at" value=""/>
+  <value name="p2what" value=""/>
+  <value name="p2when" value=""/>
+  <value name="p2laps" value=""/>
+  <value name="p2time" value=""/>
+  <value name="p2kmh" value=""/>
+  <value name="p3at" value=""/>
+  <value name="p3what" value=""/>
+  <value name="p3when" value=""/>
+  <value name="p3laps" value=""/>
+  <value name="p3time" value=""/>
+  <value name="p3kmh" value=""/>
+  <value name="p4at" value=""/>
+  <value name="p4what" value=""/>
+  <value name="p4when" value=""/>
+  <value name="p4laps" value=""/>
+  <value name="p4time" value=""/>
+  <value name="p4kmh" value=""/>
+  <value name="p5at" value=""/>
+  <value name="p5what" value=""/>
+  <value name="p5when" value=""/>
+  <value name="p5laps" value=""/>
+  <value name="p5time" value=""/>
+  <value name="p5kmh" value=""/>
+  <value name="p6at" value=""/>
+  <value name="p6what" value=""/>
+  <value name="p6when" value=""/>
+  <value name="p6laps" value=""/>
+  <value name="p6time" value=""/>
+  <value name="p6kmh" value=""/>
+  <value name="p7at" value=""/>
+  <value name="p7what" value=""/>
+  <value name="p7when" value=""/>
+  <value name="p7laps" value=""/>
+  <value name="p7time" value=""/>
+  <value name="p7kmh" value=""/>
+  <value name="p8at" value=""/>
+  <value name="p8what" value=""/>
+  <value name="p8when" value=""/>
+  <value name="p8laps" value=""/>
+  <value name="p8time" value=""/>
+  <value name="p8kmh" value=""/>
+  <value name="l1no" value=""/>
+  <value name="l1time" value=""/>
+  <value name="l1under" value=""/>
+  <value name="l1over" value=""/>
+  <value name="l1front" value=""/>
+  <value name="l1rear" value=""/>
+  <value name="l1spin" value=""/>
+  <value name="l1air" value=""/>
+  <value name="l1balance" value=""/>
+  <value name="l2no" value=""/>
+  <value name="l2time" value=""/>
+  <value name="l2under" value=""/>
+  <value name="l2over" value=""/>
+  <value name="l2front" value=""/>
+  <value name="l2rear" value=""/>
+  <value name="l2spin" value=""/>
+  <value name="l2air" value=""/>
+  <value name="l2balance" value=""/>
+  <value name="l3no" value=""/>
+  <value name="l3time" value=""/>
+  <value name="l3under" value=""/>
+  <value name="l3over" value=""/>
+  <value name="l3front" value=""/>
+  <value name="l3rear" value=""/>
+  <value name="l3spin" value=""/>
+  <value name="l3air" value=""/>
+  <value name="l3balance" value=""/>
+  <value name="l4no" value=""/>
+  <value name="l4time" value=""/>
+  <value name="l4under" value=""/>
+  <value name="l4over" value=""/>
+  <value name="l4front" value=""/>
+  <value name="l4rear" value=""/>
+  <value name="l4spin" value=""/>
+  <value name="l4air" value=""/>
+  <value name="l4balance" value=""/>
+  <value name="l5no" value=""/>
+  <value name="l5time" value=""/>
+  <value name="l5under" value=""/>
+  <value name="l5over" value=""/>
+  <value name="l5front" value=""/>
+  <value name="l5rear" value=""/>
+  <value name="l5spin" value=""/>
+  <value name="l5air" value=""/>
+  <value name="l5balance" value=""/>
+  <value name="l6no" value=""/>
+  <value name="l6time" value=""/>
+  <value name="l6under" value=""/>
+  <value name="l6over" value=""/>
+  <value name="l6front" value=""/>
+  <value name="l6rear" value=""/>
+  <value name="l6spin" value=""/>
+  <value name="l6air" value=""/>
+  <value name="l6balance" value=""/>
+  <value name="l7no" value=""/>
+  <value name="l7time" value=""/>
+  <value name="l7under" value=""/>
+  <value name="l7over" value=""/>
+  <value name="l7front" value=""/>
+  <value name="l7rear" value=""/>
+  <value name="l7spin" value=""/>
+  <value name="l7air" value=""/>
+  <value name="l7balance" value=""/>
+  <value name="l8no" value=""/>
+  <value name="l8time" value=""/>
+  <value name="l8under" value=""/>
+  <value name="l8over" value=""/>
+  <value name="l8front" value=""/>
+  <value name="l8rear" value=""/>
+  <value name="l8spin" value=""/>
+  <value name="l8air" value=""/>
+  <value name="l8balance" value=""/>
+  <value name="page" value=""/>
+  <value name="habit" value=""/>
+  <value name="tip" value=""/>
+  <value name="state" value=""/>
+  <value name="last" value=""/>
+  <value name="summary" value=""/>
+  <value name="sign" value=""/>
+  <screen name="Places" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="10" top="34" width="188" height="154" bstyle="32">
+        <element type="text" id="1" left="12" top="36" width="184" height="14" bstyle="17" text="Where the car slides"/>
+        <element type="text" id="20" left="12" top="52" width="22" height="8" bstyle="129" text="At m"/>
+        <element type="text" id="21" left="34" top="52" width="40" height="8" bstyle="65" text=" What"/>
+        <element type="text" id="22" left="74" top="52" width="44" height="8" bstyle="65" text="When"/>
+        <element type="text" id="23" left="118" top="52" width="26" height="8" bstyle="129" text="Laps"/>
+        <element type="text" id="24" left="144" top="52" width="26" height="8" bstyle="129" text="s/lap"/>
+        <element type="text" id="25" left="170" top="52" width="24" height="8" bstyle="129" text="km/h"/>
+        <element type="text" id="100" left="12" top="62" width="22" height="8" bstyle="128" text="{p1at}"/>
+        <element type="text" id="101" left="34" top="62" width="40" height="8" bstyle="64" text="{p1what}"/>
+        <element type="text" id="102" left="74" top="62" width="44" height="8" bstyle="64" text="{p1when}"/>
+        <element type="text" id="103" left="118" top="62" width="26" height="8" bstyle="128" text="{p1laps}"/>
+        <element type="text" id="104" left="144" top="62" width="26" height="8" bstyle="128" text="{p1time}"/>
+        <element type="text" id="105" left="170" top="62" width="24" height="8" bstyle="128" text="{p1kmh}"/>
+        <element type="text" id="110" left="12" top="72" width="22" height="8" bstyle="128" text="{p2at}"/>
+        <element type="text" id="111" left="34" top="72" width="40" height="8" bstyle="64" text="{p2what}"/>
+        <element type="text" id="112" left="74" top="72" width="44" height="8" bstyle="64" text="{p2when}"/>
+        <element type="text" id="113" left="118" top="72" width="26" height="8" bstyle="128" text="{p2laps}"/>
+        <element type="text" id="114" left="144" top="72" width="26" height="8" bstyle="128" text="{p2time}"/>
+        <element type="text" id="115" left="170" top="72" width="24" height="8" bstyle="128" text="{p2kmh}"/>
+        <element type="text" id="120" left="12" top="82" width="22" height="8" bstyle="128" text="{p3at}"/>
+        <element type="text" id="121" left="34" top="82" width="40" height="8" bstyle="64" text="{p3what}"/>
+        <element type="text" id="122" left="74" top="82" width="44" height="8" bstyle="64" text="{p3when}"/>
+        <element type="text" id="123" left="118" top="82" width="26" height="8" bstyle="128" text="{p3laps}"/>
+        <element type="text" id="124" left="144" top="82" width="26" height="8" bstyle="128" text="{p3time}"/>
+        <element type="text" id="125" left="170" top="82" width="24" height="8" bstyle="128" text="{p3kmh}"/>
+        <element type="text" id="130" left="12" top="92" width="22" height="8" bstyle="128" text="{p4at}"/>
+        <element type="text" id="131" left="34" top="92" width="40" height="8" bstyle="64" text="{p4what}"/>
+        <element type="text" id="132" left="74" top="92" width="44" height="8" bstyle="64" text="{p4when}"/>
+        <element type="text" id="133" left="118" top="92" width="26" height="8" bstyle="128" text="{p4laps}"/>
+        <element type="text" id="134" left="144" top="92" width="26" height="8" bstyle="128" text="{p4time}"/>
+        <element type="text" id="135" left="170" top="92" width="24" height="8" bstyle="128" text="{p4kmh}"/>
+        <element type="text" id="140" left="12" top="102" width="22" height="8" bstyle="128" text="{p5at}"/>
+        <element type="text" id="141" left="34" top="102" width="40" height="8" bstyle="64" text="{p5what}"/>
+        <element type="text" id="142" left="74" top="102" width="44" height="8" bstyle="64" text="{p5when}"/>
+        <element type="text" id="143" left="118" top="102" width="26" height="8" bstyle="128" text="{p5laps}"/>
+        <element type="text" id="144" left="144" top="102" width="26" height="8" bstyle="128" text="{p5time}"/>
+        <element type="text" id="145" left="170" top="102" width="24" height="8" bstyle="128" text="{p5kmh}"/>
+        <element type="text" id="150" left="12" top="112" width="22" height="8" bstyle="128" text="{p6at}"/>
+        <element type="text" id="151" left="34" top="112" width="40" height="8" bstyle="64" text="{p6what}"/>
+        <element type="text" id="152" left="74" top="112" width="44" height="8" bstyle="64" text="{p6when}"/>
+        <element type="text" id="153" left="118" top="112" width="26" height="8" bstyle="128" text="{p6laps}"/>
+        <element type="text" id="154" left="144" top="112" width="26" height="8" bstyle="128" text="{p6time}"/>
+        <element type="text" id="155" left="170" top="112" width="24" height="8" bstyle="128" text="{p6kmh}"/>
+        <element type="text" id="160" left="12" top="122" width="22" height="8" bstyle="128" text="{p7at}"/>
+        <element type="text" id="161" left="34" top="122" width="40" height="8" bstyle="64" text="{p7what}"/>
+        <element type="text" id="162" left="74" top="122" width="44" height="8" bstyle="64" text="{p7when}"/>
+        <element type="text" id="163" left="118" top="122" width="26" height="8" bstyle="128" text="{p7laps}"/>
+        <element type="text" id="164" left="144" top="122" width="26" height="8" bstyle="128" text="{p7time}"/>
+        <element type="text" id="165" left="170" top="122" width="24" height="8" bstyle="128" text="{p7kmh}"/>
+        <element type="text" id="170" left="12" top="132" width="22" height="8" bstyle="128" text="{p8at}"/>
+        <element type="text" id="171" left="34" top="132" width="40" height="8" bstyle="64" text="{p8what}"/>
+        <element type="text" id="172" left="74" top="132" width="44" height="8" bstyle="64" text="{p8when}"/>
+        <element type="text" id="173" left="118" top="132" width="26" height="8" bstyle="128" text="{p8laps}"/>
+        <element type="text" id="174" left="144" top="132" width="26" height="8" bstyle="128" text="{p8time}"/>
+        <element type="text" id="175" left="170" top="132" width="24" height="8" bstyle="128" text="{p8kmh}"/>
+        <element type="text" id="8" left="14" top="146" width="180" height="8" bstyle="64" text="{habit}"/>
+        <element type="text" id="9" left="14" top="156" width="180" height="8" bstyle="64" text="{tip}"/>
+        <element type="button" id="10" left="14" top="174" width="28" height="10" bstyle="44" text="Laps" onclick="openLaps"/>
+        <element type="button" id="11" left="46" top="174" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="12" left="58" top="174" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="13" left="78" top="174" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="14" left="172" top="174" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Laps" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="10" top="34" width="188" height="154" bstyle="32">
+        <element type="text" id="1" left="12" top="36" width="184" height="14" bstyle="17" text="Your laps"/>
+        <element type="text" id="20" left="12" top="52" width="16" height="8" bstyle="129" text="Lap"/>
+        <element type="text" id="21" left="28" top="52" width="32" height="8" bstyle="129" text="Time"/>
+        <element type="text" id="22" left="60" top="52" width="20" height="8" bstyle="129" text="Under"/>
+        <element type="text" id="23" left="80" top="52" width="18" height="8" bstyle="129" text="Over"/>
+        <element type="text" id="24" left="98" top="52" width="20" height="8" bstyle="129" text="LockF"/>
+        <element type="text" id="25" left="118" top="52" width="20" height="8" bstyle="129" text="LockR"/>
+        <element type="text" id="26" left="138" top="52" width="18" height="8" bstyle="129" text="Spin"/>
+        <element type="text" id="27" left="156" top="52" width="16" height="8" bstyle="129" text="Air"/>
+        <element type="text" id="28" left="172" top="52" width="20" height="8" bstyle="129" text="Bal"/>
+        <element type="text" id="100" left="12" top="62" width="16" height="8" bstyle="128" text="{l1no}"/>
+        <element type="text" id="101" left="28" top="62" width="32" height="8" bstyle="128" text="{l1time}"/>
+        <element type="text" id="102" left="60" top="62" width="20" height="8" bstyle="128" text="{l1under}"/>
+        <element type="text" id="103" left="80" top="62" width="18" height="8" bstyle="128" text="{l1over}"/>
+        <element type="text" id="104" left="98" top="62" width="20" height="8" bstyle="128" text="{l1front}"/>
+        <element type="text" id="105" left="118" top="62" width="20" height="8" bstyle="128" text="{l1rear}"/>
+        <element type="text" id="106" left="138" top="62" width="18" height="8" bstyle="128" text="{l1spin}"/>
+        <element type="text" id="107" left="156" top="62" width="16" height="8" bstyle="128" text="{l1air}"/>
+        <element type="text" id="108" left="172" top="62" width="20" height="8" bstyle="128" text="{l1balance}"/>
+        <element type="text" id="110" left="12" top="72" width="16" height="8" bstyle="128" text="{l2no}"/>
+        <element type="text" id="111" left="28" top="72" width="32" height="8" bstyle="128" text="{l2time}"/>
+        <element type="text" id="112" left="60" top="72" width="20" height="8" bstyle="128" text="{l2under}"/>
+        <element type="text" id="113" left="80" top="72" width="18" height="8" bstyle="128" text="{l2over}"/>
+        <element type="text" id="114" left="98" top="72" width="20" height="8" bstyle="128" text="{l2front}"/>
+        <element type="text" id="115" left="118" top="72" width="20" height="8" bstyle="128" text="{l2rear}"/>
+        <element type="text" id="116" left="138" top="72" width="18" height="8" bstyle="128" text="{l2spin}"/>
+        <element type="text" id="117" left="156" top="72" width="16" height="8" bstyle="128" text="{l2air}"/>
+        <element type="text" id="118" left="172" top="72" width="20" height="8" bstyle="128" text="{l2balance}"/>
+        <element type="text" id="120" left="12" top="82" width="16" height="8" bstyle="128" text="{l3no}"/>
+        <element type="text" id="121" left="28" top="82" width="32" height="8" bstyle="128" text="{l3time}"/>
+        <element type="text" id="122" left="60" top="82" width="20" height="8" bstyle="128" text="{l3under}"/>
+        <element type="text" id="123" left="80" top="82" width="18" height="8" bstyle="128" text="{l3over}"/>
+        <element type="text" id="124" left="98" top="82" width="20" height="8" bstyle="128" text="{l3front}"/>
+        <element type="text" id="125" left="118" top="82" width="20" height="8" bstyle="128" text="{l3rear}"/>
+        <element type="text" id="126" left="138" top="82" width="18" height="8" bstyle="128" text="{l3spin}"/>
+        <element type="text" id="127" left="156" top="82" width="16" height="8" bstyle="128" text="{l3air}"/>
+        <element type="text" id="128" left="172" top="82" width="20" height="8" bstyle="128" text="{l3balance}"/>
+        <element type="text" id="130" left="12" top="92" width="16" height="8" bstyle="128" text="{l4no}"/>
+        <element type="text" id="131" left="28" top="92" width="32" height="8" bstyle="128" text="{l4time}"/>
+        <element type="text" id="132" left="60" top="92" width="20" height="8" bstyle="128" text="{l4under}"/>
+        <element type="text" id="133" left="80" top="92" width="18" height="8" bstyle="128" text="{l4over}"/>
+        <element type="text" id="134" left="98" top="92" width="20" height="8" bstyle="128" text="{l4front}"/>
+        <element type="text" id="135" left="118" top="92" width="20" height="8" bstyle="128" text="{l4rear}"/>
+        <element type="text" id="136" left="138" top="92" width="18" height="8" bstyle="128" text="{l4spin}"/>
+        <element type="text" id="137" left="156" top="92" width="16" height="8" bstyle="128" text="{l4air}"/>
+        <element type="text" id="138" left="172" top="92" width="20" height="8" bstyle="128" text="{l4balance}"/>
+        <element type="text" id="140" left="12" top="102" width="16" height="8" bstyle="128" text="{l5no}"/>
+        <element type="text" id="141" left="28" top="102" width="32" height="8" bstyle="128" text="{l5time}"/>
+        <element type="text" id="142" left="60" top="102" width="20" height="8" bstyle="128" text="{l5under}"/>
+        <element type="text" id="143" left="80" top="102" width="18" height="8" bstyle="128" text="{l5over}"/>
+        <element type="text" id="144" left="98" top="102" width="20" height="8" bstyle="128" text="{l5front}"/>
+        <element type="text" id="145" left="118" top="102" width="20" height="8" bstyle="128" text="{l5rear}"/>
+        <element type="text" id="146" left="138" top="102" width="18" height="8" bstyle="128" text="{l5spin}"/>
+        <element type="text" id="147" left="156" top="102" width="16" height="8" bstyle="128" text="{l5air}"/>
+        <element type="text" id="148" left="172" top="102" width="20" height="8" bstyle="128" text="{l5balance}"/>
+        <element type="text" id="150" left="12" top="112" width="16" height="8" bstyle="128" text="{l6no}"/>
+        <element type="text" id="151" left="28" top="112" width="32" height="8" bstyle="128" text="{l6time}"/>
+        <element type="text" id="152" left="60" top="112" width="20" height="8" bstyle="128" text="{l6under}"/>
+        <element type="text" id="153" left="80" top="112" width="18" height="8" bstyle="128" text="{l6over}"/>
+        <element type="text" id="154" left="98" top="112" width="20" height="8" bstyle="128" text="{l6front}"/>
+        <element type="text" id="155" left="118" top="112" width="20" height="8" bstyle="128" text="{l6rear}"/>
+        <element type="text" id="156" left="138" top="112" width="18" height="8" bstyle="128" text="{l6spin}"/>
+        <element type="text" id="157" left="156" top="112" width="16" height="8" bstyle="128" text="{l6air}"/>
+        <element type="text" id="158" left="172" top="112" width="20" height="8" bstyle="128" text="{l6balance}"/>
+        <element type="text" id="160" left="12" top="122" width="16" height="8" bstyle="128" text="{l7no}"/>
+        <element type="text" id="161" left="28" top="122" width="32" height="8" bstyle="128" text="{l7time}"/>
+        <element type="text" id="162" left="60" top="122" width="20" height="8" bstyle="128" text="{l7under}"/>
+        <element type="text" id="163" left="80" top="122" width="18" height="8" bstyle="128" text="{l7over}"/>
+        <element type="text" id="164" left="98" top="122" width="20" height="8" bstyle="128" text="{l7front}"/>
+        <element type="text" id="165" left="118" top="122" width="20" height="8" bstyle="128" text="{l7rear}"/>
+        <element type="text" id="166" left="138" top="122" width="18" height="8" bstyle="128" text="{l7spin}"/>
+        <element type="text" id="167" left="156" top="122" width="16" height="8" bstyle="128" text="{l7air}"/>
+        <element type="text" id="168" left="172" top="122" width="20" height="8" bstyle="128" text="{l7balance}"/>
+        <element type="text" id="170" left="12" top="132" width="16" height="8" bstyle="128" text="{l8no}"/>
+        <element type="text" id="171" left="28" top="132" width="32" height="8" bstyle="128" text="{l8time}"/>
+        <element type="text" id="172" left="60" top="132" width="20" height="8" bstyle="128" text="{l8under}"/>
+        <element type="text" id="173" left="80" top="132" width="18" height="8" bstyle="128" text="{l8over}"/>
+        <element type="text" id="174" left="98" top="132" width="20" height="8" bstyle="128" text="{l8front}"/>
+        <element type="text" id="175" left="118" top="132" width="20" height="8" bstyle="128" text="{l8rear}"/>
+        <element type="text" id="176" left="138" top="132" width="18" height="8" bstyle="128" text="{l8spin}"/>
+        <element type="text" id="177" left="156" top="132" width="16" height="8" bstyle="128" text="{l8air}"/>
+        <element type="text" id="178" left="172" top="132" width="20" height="8" bstyle="128" text="{l8balance}"/>
+        <element type="text" id="8" left="14" top="146" width="180" height="8" bstyle="64" text="Seconds of each. Bal: degrees the front slips more"/>
+        <element type="text" id="9" left="14" top="156" width="180" height="8" bstyle="64" text="* a lap not seen from line to line"/>
+        <element type="button" id="10" left="14" top="174" width="28" height="10" bstyle="44" text="Places" onclick="openPlaces"/>
+        <element type="button" id="11" left="46" top="174" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="12" left="58" top="174" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="13" left="78" top="174" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="14" left="172" top="174" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="GripHud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="130" top="0" width="140" height="8" bstyle="32" text="{state}"/>
+      <element type="text" id="201" left="130" top="8" width="140" height="8" bstyle="32" text="{last}"/>
+      <element type="text" id="202" left="130" top="16" width="140" height="8" bstyle="32" text="{summary}"/>
+      <element type="button" id="203" left="272" top="0" width="22" height="8" bstyle="43" text="Places" onclick="openPlaces"/>
+      <element type="button" id="204" left="272" top="8" width="22" height="8" bstyle="43" text="Laps" onclick="openLaps"/>
+      <element type="text" id="205" left="150" top="40" width="100" height="20" bstyle="0" text="{sign}"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// grip: tells from the wheels of LFS's physics what the car does at the limit: the front or the rear sliding, wheels
+// locking or spinning. It finds the places on the lap where that keeps happening, and what they have in common
+
+const SLOW = 30; // km/h under which nothing is judged: slip angles mean little there
+const SLIDE_ANGLE = 8; // degrees of slip from which an axle slides, past the angle a road tyre grips best at
+const SLIDE_MORE = 3; // degrees an axle must slip more than the other for the slide to be its own
+const TURN_ANGLE = 2; // degrees of slip of either axle from which the car is cornering, for the balance
+const NEUTRAL = 0.5; // degrees of balance up to which neither axle slips more
+const WHEEL_SLIP = 0.25; // slip ratio from which a braked wheel locks and a driven one spins
+const PRESSED = 0.1; // of a pedal's or lever's travel from which it counts as used
+const JOIN_TIME = 200; // ms of grip that end a slide: a shorter break belongs to it
+const GAP_TIME = 200; // ms without physics after which the times begin anew
+const QUIET_TIME = 3000; // ms without physics after which the HUD says so
+const SEEN_PART = 0.9; // of a lap's time that must have been seen for the lap to be whole
+const PLACE_NEAR = 60; // metres between slides of one kind that are the same place
+const REPEATED = 0.5; // part of the laps a place must come up in to be a habit
+const LIST_ROWS = 8;
+
+const PHASES = { braking: "braking", coasting: "off the pedals", throttle: "on the throttle" };
+
+// What can go wrong, the most urgent first, as the live sign shows one at a time. least: the ms it must last to count;
+// tips: by phase, or one for any
+const KINDS = {
+  over: {
+    name: "oversteer",
+    sign: "^1OVERSTEER",
+    least: 200,
+    tips: {
+      braking: "off the brake sooner, or brake balance to the front",
+      coasting: "lift more gently, or a softer rear anti-roll bar",
+      throttle: "squeeze the throttle, or a softer rear anti-roll bar",
+    },
+  },
+  lockRear: {
+    name: "rear lock",
+    sign: "^6REAR LOCK",
+    least: 100,
+    tips: { any: "shift down later, or brake balance to the front" },
+  },
+  lockFront: {
+    name: "front lock",
+    sign: "^6FRONT LOCK",
+    least: 100,
+    tips: { any: "press the brake less, or brake balance to the rear" },
+  },
+  spin: {
+    name: "wheelspin",
+    sign: "^2WHEELSPIN",
+    least: 100,
+    tips: { any: "squeeze the throttle, or lock the differential more" },
+  },
+  under: {
+    name: "understeer",
+    sign: "^3UNDERSTEER",
+    least: 200,
+    tips: {
+      braking: "brake less while turning in, or balance to the rear",
+      coasting: "enter slower, or a softer front anti-roll bar",
+      throttle: "wait with the throttle, or a softer front anti-roll bar",
+    },
+  },
+};
+
+// ---- The cars
+
+const cars = {}; // the cars in the race, by plid
+
+// A car joined, or an update of one known (it left its garage, maybe in another model); ai: an AI driver
+function addCar(plid, ucid, name, model, ai) {
+  cars[plid] = { plid, ucid, name, model, ai };
+  return cars[plid];
+}
+
+// The car of a plid, made from what LFS tells when its joining was not seen
+function carAt(plid) {
+  return cars[plid] || addCar(plid, driverUCID(plid), driverName(plid), carModel(plid), carDetails(plid)?.ai);
+}
+
+// Whether a car is driven by this computer's driver, not by one of their AI drivers
+function isMine(car) {
+  return car.ucid === 0 && !car.ai;
+}
+
+function myCar() {
+  return Object.values(cars).find(isMine);
+}
+
+// Whether a plid is the driver's own car
+function isMyPlid(plid) {
+  return cars[plid] !== undefined && isMine(cars[plid]);
+}
+
+// ---- Slides
+
+// What a lap sums up: its slides, ms seen, ms with a wheel in the air, and the ms cornering with the degrees the front
+// slipped more than the rear, times ms. fromLine: it began at the line, so that its distances are those of the lap
+function newLap(fromLine) {
+  return { fromLine, slides: [], seen: 0, air: 0, corner: 0, more: 0 };
+}
+
+let lap = newLap(false);
+let laps = []; // the laps driven in this run, the newest first, each with its number and time in ms
+let open = {}; // the slides going on, by kind: { kind, at, speed, phase, since, seen }
+let lastSlide = "";
+let lastTime = 0; // of the physics
+let physicsAt = 0; // Date.now() of the newest physics of the driver's car
+let incomplete = false; // LFS sends the physics without the wheels, the pedals or the distance
+
+// The degrees an axle slips, its wheels counting by the load on them. The wheels are taken with their signs, as toe
+// turns the two of an axle against each other
+function axleSlip(wheels) {
+  let load = 0;
+  let sum = 0;
+  for (const wheel of wheels) {
+    if (!wheel.touching) continue;
+    load += wheel.load;
+    sum += wheel.slipAngle * wheel.load;
+  }
+  return load > 0 ? Math.abs(sum / load) : 0;
+}
+
+// Whether a wheel turns much slower or faster than the road; way: 1 while it pushes the car, -1 while it holds it back
+function isSlipping(wheel, way) {
+  return wheel.touching && wheel.driveForce * way > 0 && Math.abs(wheel.slipRatio) >= WHEEL_SLIP;
+}
+
+// Which kinds of slide a moment shows
+function slidesNow({ throttle, brake, handbrake, wheels }, rearSlip, frontSlip) {
+  const isLocked = (wheel) => isSlipping(wheel, -1);
+  const isBraked = brake >= PRESSED || handbrake >= PRESSED;
+  return {
+    over: rearSlip >= SLIDE_ANGLE && rearSlip - frontSlip >= SLIDE_MORE,
+    under: frontSlip >= SLIDE_ANGLE && frontSlip - rearSlip >= SLIDE_MORE,
+    lockRear: isBraked && wheels.slice(0, 2).some(isLocked),
+    lockFront: isBraked && wheels.slice(2).some(isLocked),
+    spin: throttle >= PRESSED && wheels.some((wheel) => isSlipping(wheel, 1)),
+  };
+}
+
+function phaseOf({ throttle, brake }) {
+  if (brake >= PRESSED) return "braking";
+  return throttle >= PRESSED ? "throttle" : "coasting";
+}
+
+function lasted(slide) {
+  return slide.seen - slide.since;
+}
+
+function counts(slide) {
+  return lasted(slide) >= KINDS[slide.kind].least;
+}
+
+// Ends a slide; one too short is dropped
+function endSlide(slide) {
+  delete open[slide.kind];
+  if (!counts(slide)) return;
+  lap.slides.push(slide);
+  lastSlide = `Last: ${KINDS[slide.kind].name} ${seconds(lasted(slide))} s, ${PHASES[slide.phase]}`;
+}
+
+function endSlides() {
+  Object.values(open).forEach(endSlide);
+}
+
+// Takes a moment that stands for the ms since the one before
+function measure(data, ms) {
+  lap.seen += ms;
+  const isJudged = data.speed >= SLOW;
+  const rearSlip = axleSlip(data.wheels.slice(0, 2));
+  const frontSlip = axleSlip(data.wheels.slice(2));
+  const now = isJudged ? slidesNow(data, rearSlip, frontSlip) : {};
+  for (const kind in KINDS) {
+    if (now[kind]) {
+      const { lapDistance: at, speed, time } = data;
+      open[kind] ??= { kind, at, speed, phase: phaseOf(data), since: time - ms };
+      open[kind].seen = time;
+    } else if (open[kind] && data.time - open[kind].seen > JOIN_TIME) endSlide(open[kind]);
+  }
+  if (!isJudged) return;
+  if (data.wheels.some((wheel) => !wheel.touching)) lap.air += ms;
+  if (Math.max(rearSlip, frontSlip) < TURN_ANGLE) return;
+  lap.corner += ms;
+  lap.more += (frontSlip - rearSlip) * ms;
+}
+
+// The degrees the front slipped more than the rear in a lap's corners: above 0 it understeers
+function balance({ corner, more }) {
+  return corner ? more / corner : 0;
+}
+
+// Whether a lap was driven from the line and seen to its end
+function isWhole({ fromLine, seen, ms }) {
+  return fromLine && seen >= ms * SEEN_PART;
+}
+
+// ---- Places
+
+// Where the slides of the whole laps were since the car left the garage: { kind, at, speed (means), count, laps,
+// lastLap, ms, phases: the count of each }
+let places = [];
+let wholeLaps = 0;
+let placesTrack = "";
+
+function clearPlaces() {
+  places = [];
+  wholeLaps = 0;
+  placesTrack = trackName();
+}
+
+function distanceTo(place, slide) {
+  return place.kind === slide.kind ? Math.abs(place.at - slide.at) : Infinity;
+}
+
+function addSlide(slide) {
+  const [nearest] = places.toSorted((a, b) => distanceTo(a, slide) - distanceTo(b, slide));
+  let place = nearest;
+  if (!place || distanceTo(place, slide) > PLACE_NEAR) {
+    place = { kind: slide.kind, at: 0, speed: 0, count: 0, laps: 0, lastLap: 0, ms: 0, phases: {} };
+    places.push(place);
+  }
+  place.count++;
+  place.at += (slide.at - place.at) / place.count;
+  place.speed += (slide.speed - place.speed) / place.count;
+  place.ms += lasted(slide);
+  place.phases[slide.phase] = (place.phases[slide.phase] ?? 0) + 1;
+  if (place.lastLap === wholeLaps) return;
+  place.lastLap = wholeLaps;
+  place.laps++;
+}
+
+function addPlaces(driven) {
+  if (placesTrack !== trackName()) clearPlaces();
+  wholeLaps++;
+  driven.slides.forEach(addSlide);
+  places.sort((a, b) => b.ms - a.ms);
+}
+
+function usualPhase({ phases }) {
+  return Object.keys(phases).reduce((most, phase) => (phases[phase] > phases[most] ? phase : most));
+}
+
+// What costs most of the places that keep coming up: the kind and phase they share, null for none
+function findHabit() {
+  const habits = {};
+  for (const place of places) {
+    if (place.laps < wholeLaps * REPEATED) continue;
+    const { kind, ms } = place;
+    const phase = usualPhase(place);
+    const habit = (habits[`${kind} ${phase}`] ??= { kind, phase, places: 0, ms: 0 });
+    habit.places++;
+    habit.ms += ms;
+  }
+  return Object.values(habits).sort((a, b) => b.ms - a.ms)[0] ?? null;
+}
+
+// ---- Screens
+
+const PLACE_COLUMNS = ["at", "what", "when", "laps", "time", "kmh"];
+const LAP_COLUMNS = ["no", "time", "under", "over", "front", "rear", "spin", "air", "balance"];
+
+// A time in ms as m:ss.mmm
+function formatTime(ms) {
+  const time = Math.max(0, Math.round(ms));
+  return `${Math.floor(time / 60000)}:${((time % 60000) / 1000).toFixed(3).padStart(6, "0")}`;
+}
+
+function seconds(ms) {
+  return (ms / 1000).toFixed(1);
+}
+
+// The seconds a lap's slides of some kinds lasted
+function slideSeconds({ slides }, ...kinds) {
+  return seconds(slides.filter(({ kind }) => kinds.includes(kind)).reduce((sum, slide) => sum + lasted(slide), 0));
+}
+
+function balanceNumber(driven) {
+  const degrees = balance(driven);
+  return (degrees > 0 ? "+" : "") + degrees.toFixed(1);
+}
+
+function stateText() {
+  if (!myCar()) return "Grip: not in a race";
+  if (incomplete) return "OutSim Opts 1ff is needed in cfg.txt";
+  if (Date.now() - physicsAt > QUIET_TIME) return "No physics: OutSim on? Driver's view?";
+  if (!lap.corner) return "Grip: no corner yet in this lap";
+  const degrees = balance(lap);
+  const which = Math.abs(degrees) <= NEUTRAL ? "neutral" : `the ${degrees > 0 ? "front" : "rear"} slips more`;
+  return `Balance ^3${balanceNumber(lap)}^8: ${which}`;
+}
+
+function lapText() {
+  const newest = laps[0];
+  if (!newest) return "";
+  const [under, over] = [slideSeconds(newest, "under"), slideSeconds(newest, "over")];
+  const [lock, spin] = [slideSeconds(newest, "lockFront", "lockRear"), slideSeconds(newest, "spin")];
+  return `Lap ${newest.no}: under ${under} s, over ${over} s, lock ${lock} s, spin ${spin} s`;
+}
+
+function refreshHud() {
+  setValue(0, "state", stateText());
+  setValue(0, "last", lastSlide);
+  setValue(0, "summary", lapText());
+}
+
+// The sign of the most urgent slide that has lasted long enough
+function refreshSign() {
+  const kind = Object.keys(KINDS).find((each) => open[each] && counts(open[each]));
+  setValue(0, "sign", kind ? KINDS[kind].sign : "");
+}
+
+// Fills the rows 1 to `count` of a table, the values <prefix><row><column>: toRow gives an item's columns, the rows
+// past the items are emptied
+function fillRows(ucid, prefix, count, columns, items, toRow) {
+  for (let r = 1; r <= count; r++) {
+    const row = r <= items.length ? toRow(items[r - 1], r) : {};
+    for (const column of columns) setValue(ucid, prefix + r + column, String(row[column] ?? ""));
+  }
+}
+
+// Pages of a list that fills a menu's table; the script's refreshList() shows it
+let page = 0;
+let listed = []; // the items on the page shown
+
+// Shows the page of the items: its rows, the values <prefix><row><column>, and its number, {page}
+function showPage(items, size, prefix, columns, toRow) {
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  page = Math.min(Math.max(0, page), pages - 1);
+  listed = items.slice(page * size, (page + 1) * size);
+  setValue(0, "page", `${page + 1}/${pages}`);
+  fillRows(0, prefix, size, columns, listed, (item, r) => toRow(item, page * size + r));
+}
+
+function previousClick() {
+  page--;
+  refreshList();
+}
+
+function nextClick() {
+  page++;
+  refreshList();
+}
+
+function placeRow(place) {
+  return {
+    at: Math.round(place.at),
+    what: KINDS[place.kind].name,
+    when: PHASES[usualPhase(place)],
+    laps: `${place.laps}/${wholeLaps}`,
+    time: (place.ms / wholeLaps / 1000).toFixed(2),
+    kmh: Math.round(place.speed),
+  };
+}
+
+function lapRow(driven) {
+  return {
+    no: (isWhole(driven) ? "" : "*") + driven.no,
+    time: formatTime(driven.ms),
+    under: slideSeconds(driven, "under"),
+    over: slideSeconds(driven, "over"),
+    front: slideSeconds(driven, "lockFront"),
+    rear: slideSeconds(driven, "lockRear"),
+    spin: slideSeconds(driven, "spin"),
+    air: seconds(driven.air),
+    balance: balanceNumber(driven),
+  };
+}
+
+// The line of the habit and the one of what helps against it
+function refreshHabit() {
+  const habit = findHabit();
+  if (!habit) {
+    setValue(0, "habit", wholeLaps ? "Nothing keeps happening" : "Drive a whole lap, from the line to the line");
+    setValue(0, "tip", "");
+    return;
+  }
+  const { kind, phase, ms } = habit;
+  const where = `${habit.places} place${habit.places === 1 ? "" : "s"}`;
+  const { name, tips } = KINDS[kind];
+  setValue(0, "habit", `Mostly ${name} ${PHASES[phase]}: ${where}, ${seconds(ms / wholeLaps)} s a lap`);
+  setValue(0, "tip", `Try: ${tips[phase] ?? tips.any}`);
+}
+
+// The table of the menu that is open
+function refreshList() {
+  if (showing(0, "Places")) {
+    showPage(places, LIST_ROWS, "p", PLACE_COLUMNS, placeRow);
+    refreshHabit();
+  } else if (showing(0, "Laps")) showPage(laps, LIST_ROWS, "l", LAP_COLUMNS, lapRow);
+}
+
+function openList(menu) {
+  page = 0;
+  show(0, menu);
+  refreshList();
+}
+
+function openPlaces() {
+  openList("Places");
+}
+
+function openLaps() {
+  openList("Laps");
+}
+
+// ---- Events
+
+function onSessionStart() {
+  refreshHud();
+}
+
+// /i grip opens the places, /i grip laps the laps
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "grip") return false;
+  if (params.trim().toLowerCase() === "laps") openLaps();
+  else openPlaces();
+  return true;
+}
+
+function onTimer() {
+  if (Date.now() - physicsAt > GAP_TIME) {
+    endSlides();
+    refreshSign();
+  }
+  refreshHud();
+  refreshList();
+}
+
+// Leaving the garage may bring another setup, for which the places are found anew
+function onPlayerJoin(plid, ucid, name, model, inRace, ai) {
+  if (!isMine(addCar(plid, ucid, name, model, ai))) return;
+  clearPlaces();
+  open = {};
+  lap = newLap(false);
+}
+
+function onPlayerLeave(plid) {
+  const mine = isMyPlid(plid);
+  delete cars[plid];
+  if (!mine) return;
+  open = {};
+  refreshSign();
+  refreshHud();
+}
+
+function onRaceStart() {
+  open = {};
+  lap = newLap(false);
+}
+
+function onLap(plid, ms, total, lapsDone) {
+  if (!isMine(carAt(plid))) return;
+  endSlides();
+  const driven = { ...lap, no: lapsDone, ms };
+  laps.unshift(driven);
+  if (isWhole(driven)) addPlaces(driven);
+  lap = newLap(true);
+  refreshHud();
+  refreshList();
+}
+
+function onPhysics(data) {
+  if (!isMyPlid(data.plid)) return; // in single player they are of the car viewed
+  physicsAt = Date.now();
+  incomplete = !data.time || !data.wheels || data.throttle === undefined || data.lapDistance === undefined;
+  if (incomplete) return;
+  const ms = data.time - lastTime;
+  lastTime = data.time;
+  if (ms > 0 && ms <= GAP_TIME) measure(data, ms);
+  else endSlides();
+  refreshSign();
+}
+]]></script>
+  <test><![CDATA[
+// The test of grip.lfsproj: laps with slides of known kinds, places and lengths are driven, and the live sign, the
+// places, the habit and the laps are compared with what they must be.
+// Run it: LfsUIRunnerCon.exe grip.lfsproj test=1
+
+fastClock(); // what it waits for passes at once
+
+const STEP = 20; // ms between two moments of LFS's physics
+const SPEED = 30; // m/s: 108 km/h
+const LAP = 20000; // ms of a lap, 600 m
+
+let time = 1000; // ms, LFS's
+let gone = 0; // ms since the lap began
+
+// Drives for some ms. The options: the degrees the rear and the front axle slip, the slip ratio and the force of the
+// wheels in `slipping` (0 and 1 rear, 2 and 3 front), one in the air, the pedals, or anything else of the physics
+function drive(ms, { rear = 0, front = 0, slipping = [], ratio = 0, force = 0, up = -1, ...more } = {}) {
+  for (let end = gone + ms; gone < end;) {
+    gone += STEP;
+    time += STEP;
+    const wheels = [rear, rear, front, front].map((slip, i) => ({
+      touching: i !== up,
+      load: i % 2 ? 4000 : 2000,
+      slipAngle: slip + (i % 2 ? 0.5 : -1), // toe, which the loads level out
+      slipRatio: slipping.includes(i) ? ratio : 0.02,
+      driveForce: slipping.includes(i) ? force : 500,
+    }));
+    physics({ time, velocity: [0, SPEED, 0], lapDistance: (gone * SPEED) / 1000, throttle: 0.5, wheels, ...more });
+  }
+}
+
+const driveTo = (metres) => drive((metres * 1000) / SPEED - gone);
+
+function endLap(lapsDone) {
+  drive(LAP - gone);
+  lap(1, LAP, { lapsDone });
+  gone = 0;
+}
+
+const LOCK = { ratio: -0.6, force: -3000, throttle: 0, brake: 0.8 };
+const sign = () => plain(button(205));
+
+// ================= Run 1
+startLfs();
+joinMe();
+playerJoin(2, 0, "AI 1", { ai: true });
+wait(1100);
+checkButton("without physics the HUD says why", 200, "No physics: OutSim on? Driver's view?");
+checkFit("the HUD without physics");
+drive(200);
+wait(1100);
+checkButton("a straight has no balance", 200, "Grip: no corner yet in this lap");
+typeLine("/i grip");
+checkShown("the places wait for a whole lap", "Drive a whole lap, from the line to the line");
+
+// ---- The first lap did not begin at the line
+drive(1000, { front: 12, rear: 5 });
+endLap(1);
+check("a lap out of the garage gives no places", tableRows().length, 0);
+
+// ---- The signs
+drive(100, { front: 12, rear: 5 });
+check("a short slide shows no sign", sign(), "");
+drive(200, { front: 12, rear: 5 });
+check("the front slides", sign(), "UNDERSTEER");
+drive(100);
+check("the sign holds over a short break", sign(), "UNDERSTEER");
+drive(200);
+check("and goes with the slide", sign(), "");
+checkShown("which is told", "Last: understeer 0.3 s, on the throttle");
+drive(300, { front: 5, rear: 12, throttle: 0 });
+check("the rear slides", sign(), "OVERSTEER");
+drive(300);
+checkShown("off the pedals", "Last: oversteer 0.3 s, off the pedals");
+drive(300, { front: 12, rear: 11 });
+check("both axles sliding alike are neither", sign(), "");
+drive(300);
+drive(200, { ...LOCK, slipping: [2] });
+check("a front wheel locks", sign(), "FRONT LOCK");
+drive(300);
+drive(200, { ...LOCK, slipping: [0], brake: 0, handbrake: 1 });
+check("the handbrake locks the rear", sign(), "REAR LOCK");
+drive(300);
+drive(200, { slipping: [1], ratio: 0.6, force: 3000 });
+check("a driven wheel spins", sign(), "WHEELSPIN");
+drive(200, { slipping: [1], ratio: 0.6, force: 3000, front: 4, rear: 12 });
+check("oversteer goes before wheelspin", sign(), "OVERSTEER");
+drive(300);
+drive(300, { ...LOCK, slipping: [0, 1], brake: 0 });
+check("a wheel held back without a brake is no lock", sign(), "");
+drive(300, { front: 12, rear: 5, velocity: [0, 5, 0] });
+check("nothing is judged at walking pace", sign(), "");
+drive(300, { front: 12, rear: 5, plid: 2 });
+check("nor another car viewed", sign(), "");
+
+// ---- Leaving the garage begins the places anew
+playerJoin(1, 0, "Me");
+gone = 0;
+endLap(3);
+
+// ---- Four whole laps: understeer on the throttle at 90 m and 300 m in each, a rear slide at 450 m in one
+for (let i = 0; i < 4; i++) {
+  driveTo(90 + 15 * i);
+  drive(600, { front: 12, rear: 6 });
+  driveTo(300);
+  drive(400, { front: 12, rear: 6 });
+  driveTo(450);
+  if (i === 1) drive(2000, { front: 4, rear: 14, throttle: 0, brake: 0.5 });
+  if (i === 3) drive(500, { up: 0 });
+  if (i === 3) drive(500, { ...LOCK, slipping: [2, 3] });
+  endLap(4 + i);
+}
+const rows = tableRows();
+check("slides near each other are one place", rows[0], "113 understeer on the throttle 4/4 0.60 108");
+check("the places come by their time in all laps", rows[1], "451 oversteer braking 1/4 0.50 108");
+check("apart from the next", rows[2], "301 understeer on the throttle 4/4 0.40 108");
+check("a lock is a place too", rows[3], /^4\d\d front lock braking 1\/4 0\.1[23] 108$/);
+check("there are no others", rows.length, 4);
+checkShown("the habit is what repeats", "Mostly understeer on the throttle: 2 places, 1.0 s a lap");
+checkShown("with what helps", "Try: wait with the throttle, or a softer front anti-roll bar");
+checkFit("Places");
+
+// ---- The laps
+checkButton("the lap on the HUD", 202, "Lap 7: under 1.0 s, over 0.0 s, lock 0.5 s, spin 0.0 s");
+checkFit("the HUD after a lap");
+click("Laps");
+check("the lap in the list", tableRows()[0], "7 0:20.000 1.0 0.0 0.5 0.0 0.0 0.5 +6.0");
+check("the lap with the rear slide", tableRows()[2], "5 0:20.000 1.0 2.0 0.0 0.0 0.0 0.0 -4.7");
+check("a lap not begun at the line has a star", tableRows()[4], /^\*3 /);
+checkFit("Laps");
+click("Places");
+checkShown("and back to the places", "Where the car slides");
+
+// ---- The balance of the lap
+drive(400, { front: 6, rear: 4 });
+wait(1100);
+checkButton("the balance on the HUD", 200, "Balance +2.0: the front slips more");
+drive(400, { front: 4, rear: 6 });
+wait(1100);
+checkButton("which evens out", 200, "Balance 0.0: neutral");
+checkFit("the HUD with a balance");
+
+// ---- A slide while the physics end, as when the view changes
+drive(400, { front: 12, rear: 5 });
+check("a slide", sign(), "UNDERSTEER");
+wait(1300);
+check("ends with the physics", sign(), "");
+
+// ---- A restart, and out of the race
+raceStart("race", 5);
+gone = 0;
+endLap(1);
+click("Laps");
+check("the first lap of a race has a star", tableRows()[0], /^\*1 /);
+playerLeave(1);
+checkButton("out of the race", 200, "Grip: not in a race");
+
+// ================= Run 2, in single player, where LFS tells no user name
+startLfs();
+connectionJoin(0, "", "Me");
+playerJoin(1, 0, "Me", { inRace: true });
+gone = 0;
+drive(300, { front: 5, rear: 12 });
+check("the sign in single player", sign(), "OVERSTEER");
+typeLine("!grip laps");
+checkShown("the laps by command", "Your laps");
+physics({ lapDistance: 0 }); // OutSim Opts without the time
+wait(1100);
+checkButton("OutSim's options are asked for", 200, "OutSim Opts 1ff is needed in cfg.txt");
+]]></test>
+</project>

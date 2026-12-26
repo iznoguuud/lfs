@@ -1,0 +1,542 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="onAir" value="^7Director: ^8waiting for cars"/>
+  <value name="state" value="Waiting for cars"/>
+  <value name="auto" value="Auto: on"/>
+  <value name="pace" value="Pace: normal"/>
+  <value name="camtv" value="^2TV"/>
+  <value name="camheli" value="^2Heli"/>
+  <value name="camfollow" value="^2Follow"/>
+  <value name="camdriver" value="^1Driver"/>
+  <value name="camside" value="^2Side"/>
+  <value name="s1" value=""/>
+  <value name="s2" value=""/>
+  <value name="s3" value=""/>
+  <value name="s4" value=""/>
+  <value name="s5" value=""/>
+  <value name="s6" value=""/>
+  <screen name="Director" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="16" top="36" width="172" height="146" bstyle="32">
+        <element type="text" id="1" left="20" top="40" width="164" height="14" bstyle="17" text="TV director"/>
+        <element type="text" id="2" left="20" top="56" width="164" height="10" bstyle="64" text="{state}"/>
+        <element type="text" id="3" left="20" top="70" width="164" height="8" bstyle="65" text="Last shots"/>
+        <element type="text" id="4" left="20" top="80" width="164" height="8" bstyle="64" text="{s1}"/>
+        <element type="text" id="5" left="20" top="88" width="164" height="8" bstyle="64" text="{s2}"/>
+        <element type="text" id="6" left="20" top="96" width="164" height="8" bstyle="64" text="{s3}"/>
+        <element type="text" id="7" left="20" top="104" width="164" height="8" bstyle="64" text="{s4}"/>
+        <element type="text" id="8" left="20" top="112" width="164" height="8" bstyle="64" text="{s5}"/>
+        <element type="text" id="9" left="20" top="120" width="164" height="8" bstyle="64" text="{s6}"/>
+        <element type="text" id="10" left="20" top="132" width="164" height="8" bstyle="65" text="Cameras it uses (green)"/>
+        <element type="button" id="11" left="20" top="142" width="28" height="12" bstyle="43" text="{camtv}" onclick="cameraClick"/>
+        <element type="button" id="12" left="54" top="142" width="28" height="12" bstyle="43" text="{camheli}" onclick="cameraClick"/>
+        <element type="button" id="13" left="88" top="142" width="28" height="12" bstyle="43" text="{camfollow}" onclick="cameraClick"/>
+        <element type="button" id="14" left="122" top="142" width="28" height="12" bstyle="43" text="{camdriver}" onclick="cameraClick"/>
+        <element type="button" id="15" left="156" top="142" width="28" height="12" bstyle="43" text="{camside}" onclick="cameraClick"/>
+        <element type="button" id="16" left="20" top="164" width="44" height="14" bstyle="43" text="{auto}" onclick="autoClick"/>
+        <element type="button" id="17" left="66" top="164" width="54" height="14" bstyle="43" text="{pace}" onclick="paceClick"/>
+        <element type="button" id="18" left="122" top="164" width="26" height="14" bstyle="44" text="Next" onclick="nextClick"/>
+        <element type="button" id="19" left="150" top="164" width="34" height="14" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="OnAir" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="114" top="0" width="120" height="8" bstyle="32" text="{onAir}"/>
+      <element type="button" id="201" left="234" top="0" width="24" height="8" bstyle="43" text="Next" onclick="nextClick"/>
+      <element type="button" id="202" left="258" top="0" width="28" height="8" bstyle="43" text="Director" onclick="menuClick"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// A TV director for a race you watch: it looks for what is worth seeing (an incident, the finish, the closest battle)
+// and puts this computer's camera on it. It stands by while you drive, and after you chose a car yourself.
+
+// ---- Settings
+const BATTLE_GAP = 1.5; // s between two cars that fight for a place
+const LAST_PART = 0.85; // of the last lap: from there on the leader is shown
+const INCIDENT_SPEED = 8; // m/s: a lighter hit is no incident
+const INCIDENT_TIME = 8000; // ms an incident is worth showing
+const QUICK_CUT = 2000; // ms a shot lasts at least when there is an incident
+const BETTER = 15; // points another shot must be ahead to end this one
+const HANDS_OFF = 30000; // ms it stands by after you chose a car yourself
+const TAKES_EFFECT = 2000; // ms LFS has to follow the camera
+const FRESH = 3000; // ms after its last update a car is still there
+const SLOWEST = 5; // m/s a gap is reckoned with at least
+const SHOTS_KEPT = 6;
+const PACES = { calm: [12000, 40000], normal: [6000, 25000], fast: [4000, 12000] }; // ms a shot lasts: least, most
+const CAMERAS = ["tv", "heli", "follow", "driver", "side"]; // in the order of their buttons; side: beside the road
+const FIRST_CAMERA_ID = 11;
+const FITTING = {
+  incident: ["heli", "tv", "follow", "side", "driver"],
+  finish: ["tv", "heli", "side", "follow", "driver"],
+  battle: ["tv", "side", "heli", "follow", "driver"],
+  tour: ["follow", "side", "driver", "tv", "heli"],
+}; // the best camera first
+const SIDE_AHEAD = 70; // metres before the car the trackside camera is put
+const SIDE_PASSED = 40; // metres behind it the car is let go, and the next place taken
+const SIDE_OUT = 5; // metres from the road's edge
+const SIDE_UP = 2.5; // metres above the road
+const SIDE_FOV = 40; // degrees
+const SIDE_EVERY = 100; // ms between two aims
+const SIDE_LEAD = 0.3; // s ahead of the car it is aimed: LFS turns it smoothly, so it comes late
+
+// ---- State
+const cars = {}; // by plid: what the last update told, name, own (this computer's driver), shown (when it last was)
+const options = { auto: true, pace: "normal", cameras: ["tv", "heli", "follow", "side"] };
+let race = { laps: 0, over: false };
+let incidents = []; // { plid, text, time }
+let shot = null; // { kind, plid, text, start }
+let handsOffUntil = 0;
+let shots = []; // the last ones, newest first
+let cameraTurn = 0; // so that two battles in a row look different
+let road = { track: "", path: null }; // LFS's path of the track, null for one without a lap
+let side = null; // the trackside camera while it is used: { x, y, z, along, aimed }
+
+// ---- Settings kept from run to run
+function loadOptions() {
+  try {
+    const kept = JSON.parse(loadData("options") || "{}");
+    options.auto = kept.auto ?? options.auto;
+    if (PACES[kept.pace]) options.pace = kept.pace;
+    const cameras = CAMERAS.filter((camera) => kept.cameras?.includes(camera));
+    if (cameras.length) options.cameras = cameras;
+  } catch (error) {
+    log(`The settings cannot be read: ${error.message}`);
+  }
+}
+
+function changed() {
+  setGlobal("auto", `Auto: ${options.auto ? "on" : "off"}`);
+  setGlobal("pace", `Pace: ${options.pace}`);
+  for (const camera of CAMERAS) {
+    const name = camera === "tv" ? "TV" : camera[0].toUpperCase() + camera.slice(1);
+    setGlobal(`cam${camera}`, `${options.cameras.includes(camera) ? "^2" : "^1"}${name}`);
+  }
+}
+
+function saveOptions() {
+  changed();
+  try {
+    saveData("options", JSON.stringify(options));
+  } catch (error) {
+    log(`The settings are not kept: ${error.message}`);
+  }
+}
+
+// ---- What is worth seeing
+const present = () => Object.values(cars).filter((car) => Date.now() - car.time < FRESH);
+const driving = () => Object.values(cars).some((car) => car.own);
+
+// Seconds from the car behind to the one ahead, Infinity when they are not on the same stretch of the race
+function gapBetween(ahead, behind) {
+  const speed = Math.max(SLOWEST, behind.speed / 3.6);
+  const a = trackPosition(ahead.x, ahead.y);
+  const b = trackPosition(behind.x, behind.y);
+  if (!a || !b) return Math.hypot(ahead.x - behind.x, ahead.y - behind.y) / speed;
+  // The one ahead may have just begun the next lap
+  const metres = a.along - b.along + (ahead.lap - behind.lap) * pathNow().length;
+  return metres >= 0 ? metres / speed : Infinity;
+}
+
+function pathNow() {
+  if (road.track !== trackName()) {
+    const path = trackPath();
+    road = { track: trackName(), path: path?.length ? path : null };
+  }
+  return road.path;
+}
+
+function battles(field) {
+  const found = [];
+  for (let i = 1; i < field.length; i++) {
+    const [ahead, behind] = [field[i - 1], field[i]];
+    const gap = gapBetween(ahead, behind);
+    if (gap > BATTLE_GAP || behind.speed < SLOWEST) continue;
+    const text = `P${behind.position} ${behind.name}^8 ${gap.toFixed(1)} s behind ${ahead.name}`;
+    // The closer the better, and the front of the race before its end
+    found.push({ kind: "battle", plid: behind.plid, text, score: 60 + 40 * (1 - gap / BATTLE_GAP) - 2 * ahead.position });
+  }
+  return found;
+}
+
+function finishing(leader) {
+  if (!leader || !race.laps || race.over || leader.lap !== race.laps || !pathNow()) return [];
+  const place = trackPosition(leader.x, leader.y);
+  if (!place || place.along < LAST_PART * pathNow().length) return [];
+  return [{ kind: "finish", plid: leader.plid, text: `${leader.name}^8 on the way to the flag`, score: 150 }];
+}
+
+function candidates() {
+  const now = Date.now();
+  const field = present()
+    .filter((car) => car.position > 0)
+    .sort((a, b) => a.position - b.position);
+  incidents = incidents.filter((incident) => now - incident.time < INCIDENT_TIME && cars[incident.plid]);
+  return [
+    ...incidents.map(({ plid, text }) => ({ kind: "incident", plid, text, score: 200 })),
+    ...finishing(field[0]),
+    ...battles(field),
+    // Everybody gets a turn: the longer not seen, the more
+    ...present().map((car) => ({
+      kind: "tour",
+      plid: car.plid,
+      text: car.position ? `P${car.position} ${car.name}` : car.name,
+      score: Math.min(40, (now - car.shown) / 2000),
+    })),
+  ].sort((a, b) => b.score - a.score);
+}
+
+// ---- The camera
+function cameraFor(kind) {
+  const chosen = FITTING[kind].filter((camera) => options.cameras.includes(camera));
+  const usable = pathNow() ? chosen : [...chosen.filter((camera) => camera !== "side"), "follow"];
+  if (kind === "incident" || kind === "finish") return usable[0];
+  return usable[cameraTurn++ % Math.min(2, usable.length)];
+}
+
+// The trackside camera ahead of the car, on either side in turn
+function sidePlace(car) {
+  const path = pathNow();
+  const here = trackPosition(car.x, car.y);
+  const ahead = Math.round((SIDE_AHEAD * path.lap.length) / path.length);
+  const node = path.nodes[path.lap[(path.lap.indexOf(here.node) + ahead) % path.lap.length]];
+  const angle = (node.direction * Math.PI) / 180;
+  const out = cameraTurn++ % 2 ? node.roadRight + SIDE_OUT : -node.roadLeft - SIDE_OUT;
+  return {
+    x: node.x + Math.cos(angle) * out,
+    y: node.y + Math.sin(angle) * out,
+    z: node.z + SIDE_UP,
+    along: (here.along + SIDE_AHEAD) % path.length,
+  };
+}
+
+function aimSide(car, ms) {
+  const angle = (car.direction * Math.PI) / 180;
+  const lead = (car.speed / 3.6) * SIDE_LEAD;
+  const [dx, dy] = [car.x - Math.sin(angle) * lead - side.x, car.y + Math.cos(angle) * lead - side.y];
+  const heading = (Math.atan2(-dx, dy) * 180) / Math.PI;
+  const pitch = (-Math.atan2(SIDE_UP - 1, Math.hypot(dx, dy)) * 180) / Math.PI;
+  setCamera({ x: side.x, y: side.y, z: side.z, heading, pitch, fov: SIDE_FOV }, ms);
+  side.aimed = Date.now();
+}
+
+function stepSide(car) {
+  if (Date.now() - side.aimed < SIDE_EVERY) return;
+  const { length } = pathNow();
+  const beyond = ((trackPosition(car.x, car.y).along - side.along + 1.5 * length) % length) - length / 2;
+  const passed = beyond > SIDE_PASSED;
+  if (passed) side = sidePlace(car);
+  aimSide(car, passed ? 0 : 2 * SIDE_EVERY);
+}
+
+// The camera on a car again, when the trackside one was used last
+function leaveSide() {
+  if (side) viewCar(viewedCar(), "follow");
+  side = null;
+}
+
+function take(next) {
+  const now = Date.now();
+  if (shot && cars[shot.plid]) cars[shot.plid].shown = now;
+  shot = { ...next, start: now };
+  cars[next.plid].shown = now;
+  const camera = cameraFor(next.kind);
+  side = camera === "side" ? sidePlace(cars[next.plid]) : null;
+  viewCar(next.plid, side ? null : camera);
+  if (side) aimSide(cars[next.plid], 0);
+  shots = [`${formatDateTime("nn:ss")}  ${next.text}`, ...shots].slice(0, SHOTS_KEPT);
+  for (let i = 0; i < SHOTS_KEPT; i++) setGlobal(`s${i + 1}`, shots[i] ?? "");
+}
+
+// The next shot when this one should end, else null
+function nextShot() {
+  const list = candidates();
+  if (!list.length) return null;
+  if (!shot || !cars[shot.plid]) return list[0];
+  const age = Date.now() - shot.start;
+  const [least, most] = PACES[options.pace];
+  const other = list.find((candidate) => candidate.plid !== shot.plid);
+  if (!other) return null;
+  if (other.kind === "incident" && shot.kind !== "incident") return age >= QUICK_CUT ? other : null;
+  if (age < least) return null;
+  if (age >= most) return other;
+  const same = list.find((candidate) => candidate.plid === shot.plid);
+  return other.score > (same?.score ?? 0) + BETTER ? other : null;
+}
+
+// Another car is viewed than the one shown: you chose it
+function youChose() {
+  const viewed = viewedCar();
+  if (!shot || !viewed || viewed === shot.plid || !cars[viewed]) return false;
+  return Date.now() - shot.start > TAKES_EFFECT;
+}
+
+function direct() {
+  if (options.auto && youChose()) {
+    handsOffUntil = Date.now() + HANDS_OFF;
+    shot = null;
+  }
+  const left = Math.ceil((handsOffUntil - Date.now()) / 1000);
+  let state = "";
+  if (!present().length) state = "waiting for cars";
+  else if (driving()) state = "standing by while you drive";
+  else if (!options.auto) state = "off";
+  else if (left > 0) state = `your camera, back in ${left} s`;
+  if (state) {
+    leaveSide();
+    shot = null;
+  } else {
+    const next = nextShot();
+    if (next) take(next);
+  }
+  setGlobal("onAir", state ? `^7Director: ^8${state}` : `^1LIVE ^7${shot.text}`);
+  setGlobal("state", state ? state[0].toUpperCase() + state.slice(1) : shot.text);
+}
+
+// ---- Buttons and commands
+function menuClick(ucid) {
+  show(ucid, "Director");
+}
+
+function autoClick() {
+  options.auto = !options.auto;
+  handsOffUntil = 0;
+  saveOptions();
+  direct();
+}
+
+function paceClick() {
+  const names = Object.keys(PACES);
+  options.pace = names[(names.indexOf(options.pace) + 1) % names.length];
+  saveOptions();
+}
+
+// One camera is always left
+function cameraClick(ucid, clickId) {
+  const camera = CAMERAS[clickId - FIRST_CAMERA_ID];
+  const others = options.cameras.filter((name) => name !== camera);
+  if (options.cameras.includes(camera)) {
+    if (others.length) options.cameras = others;
+  } else {
+    options.cameras = [...others, camera];
+  }
+  saveOptions();
+}
+
+// The best shot of another car at once; it ends your own choice too
+function nextClick() {
+  if (driving()) return;
+  handsOffUntil = 0;
+  const other = candidates().find((candidate) => candidate.plid !== shot?.plid);
+  if (other) take(other);
+  direct();
+}
+
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "director") return false;
+  const word = params.trim().toLowerCase();
+  if (word === "auto") autoClick();
+  else if (word === "next") nextClick();
+  else if (word === "hud") (showing(ucid, "OnAir") ? hide : show)(ucid, "OnAir");
+  else menuClick(ucid);
+  return true;
+}
+
+// ---- Events
+function onPlayerJoin(plid, ucid, name, car, inRace, ai) {
+  cars[plid] = { plid, name, own: ucid === 0 && !ai, position: 0, lap: 0, speed: 0, x: 0, y: 0, direction: 0, time: 0, shown: 0 };
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+}
+
+function onRaceStart(kind, laps) {
+  race = { laps: kind === "race" ? laps : 0, over: false };
+  incidents = [];
+  leaveSide();
+  shot = null;
+}
+
+function onRaceEnd() {
+  race = { laps: 0, over: false };
+  shot = null;
+}
+
+function onFinish() {
+  race.over = true;
+}
+
+function onCarUpdate(plid, position, lap, speed, x, y, heading, direction) {
+  if (!cars[plid]) return;
+  Object.assign(cars[plid], { position, lap, speed, x, y, direction, time: Date.now() });
+  if (side && plid === shot?.plid) stepSide(cars[plid]);
+}
+
+function incident(plid, closingSpeed, text) {
+  if (closingSpeed < INCIDENT_SPEED || !cars[plid]) return;
+  if (!incidents.some((known) => known.plid === plid)) incidents.push({ plid, text, time: Date.now() });
+}
+
+function onContact(plid1, plid2, closingSpeed) {
+  incident(plid2, closingSpeed, `${driverName(plid1)}^8 hit ${driverName(plid2)}`);
+}
+
+function onObjectHit(plid, closingSpeed) {
+  incident(plid, closingSpeed, `${driverName(plid)}^8 is off the road`);
+}
+
+function onTimer() {
+  direct();
+}
+
+loadOptions();
+changed();
+]]></script>
+  <test><![CDATA[
+// The test of director.lfsproj: which car the camera is on, when it changes, and when the director stands by.
+
+fastClock();
+startLfs("BL1");
+connectionJoin(0, "me", "Me");
+check("it waits for cars", plain(button(200)), "Director: waiting for cars");
+
+// Four AI drivers, by hand on the test circuit; metres is where each is, the first one leads
+const NAMES = ["Ann", "Bob", "Cid", "Dot"];
+NAMES.forEach((name, i) => playerJoin(i + 1, 0, name, { ai: true }));
+let start = 0;
+const drive = (ms, metres) => {
+  driveFor(
+    ms,
+    (gone) => metres.map((at, i) => ovalCar(i + 1, start + at + gone * 0.03, 108, 0, i + 1)),
+    200,
+  );
+  start += ms * 0.03;
+};
+raceStart("race", 10);
+
+// ---- A battle is worth more than a car alone
+drive(3000, [300, 200, 100, 90]);
+check("the close battle is on air", camera().plid, 4);
+check("by the TV camera", camera().view, "tv");
+check("the HUD tells what", plain(button(200)), "LIVE P4 Dot 0.3 s behind Cid");
+checkFit("the HUD");
+drive(3000, [300, 292, 100, 40]);
+check("a shot lasts a while", camera().plid, 4);
+drive(5000, [300, 292, 100, 40]);
+check("then the next battle", camera().plid, 2);
+const lens = camera();
+check("another camera for it, beside the road", lens.view, "free");
+const bob = ovalPlace(start + 292);
+const toBob = (Math.atan2(lens.x - bob.x, bob.y - lens.y) * 180) / Math.PI;
+checkNear("it looks at the car", (lens.heading - toBob + 540) % 360, 180, 8);
+checkNear("from above the road", lens.z, 2.5, 0.1);
+check("a little down", lens.pitch < 0 && lens.pitch > -30);
+
+// ---- An incident cuts in, and is over some seconds later
+drive(3000, [300, 292, 100, 40]);
+contact(3, 1, 5);
+drive(1200, [300, 292, 100, 40]);
+check("a touch is no incident", camera().plid, 2);
+contact(4, 3, 14);
+drive(1200, [300, 292, 100, 40]);
+check("a crash is shown at once", camera().plid, 3);
+checkShown("and told", "LIVE Dot hit Cid");
+objectHit(1, 20);
+drive(1200, [300, 292, 100, 40]);
+check("a second one waits", camera().plid, 3);
+drive(14000, [300, 292, 100, 40]);
+check("back to the battle", camera().plid, 2);
+
+// ---- Nobody fights: everybody gets a turn
+const seen = new Set();
+for (let i = 0; i < 15; i++) {
+  drive(5000, [450, 300, 150, 0]);
+  seen.add(camera().plid);
+}
+check("each car is shown", seen.size, 4);
+
+// ---- The last metres of the race are the leader's
+raceStart("race", 1);
+start = 0;
+drive(8000, [20, 14, -100, -200]);
+check("the battle in the only lap", camera().plid, 2);
+start = 0;
+drive(3000, [ovalSize().length - 95, 380, 200, 100]);
+check("the leader comes to the flag", camera().plid, 1);
+checkShown("the HUD tells it", /on the way to the flag/);
+finish(1, 60000);
+drive(8000, [20, 14, -60, -120]);
+check("the race goes on behind the winner", camera().plid, 2);
+
+// ---- You choose a car
+raceStart("race", 10);
+start = 0;
+drive(3000, [300, 292, 100, 40]);
+viewCar(4);
+drive(2000, [300, 292, 100, 40]);
+check("your choice stays", camera().plid, 4);
+checkShown("the HUD tells how long", /your camera, back in \d+ s/);
+drive(32000, [300, 292, 100, 40]);
+check("then it goes on", camera().plid, 2);
+
+// ---- The menu
+typeLine("/i director");
+check("the menu opens", button(1), "TV director");
+checkFit("the menu");
+check("the last shots, newest first", plain(button(4)), /^\d\d:\d\d  P2 Bob 0\.\d s behind Ann$/);
+click("Pace: normal");
+check("a faster pace", button(17), "Pace: fast");
+click(11);
+click(12);
+click(15);
+check("cameras left out", `${button(11)} ${button(12)}`, "^1TV ^1Heli");
+click(13);
+check("the last one stays", button(13), "^2Follow");
+click(18);
+check("Next shows another car", camera().plid !== 2);
+check("with the camera that is left", camera().view, "follow");
+click(16);
+drive(1000, [300, 292, 100, 40]);
+checkShown("turned off", "Director: off");
+const last = camera().plid;
+drive(30000, [300, 292, 100, 40]);
+check("the camera is left alone", camera().plid, last);
+click("Close");
+typeLine("!director hud");
+check("the HUD off", button(200), null);
+typeLine("!director hud");
+check("and on again", button(200) !== null);
+
+// ---- It stands by while you drive
+typeLine("/i director auto");
+drive(1000, [300, 292, 100, 40]);
+checkShown("on again", /^LIVE/);
+playerJoin(9, 0, "Me");
+drive(1200, [300, 292, 100, 40]);
+checkShown("not while you drive", "Director: standing by while you drive");
+const mine = camera().plid;
+click(201);
+check("nor by a click", camera().plid, mine);
+playerLeave(9);
+drive(1200, [300, 292, 100, 40]);
+checkShown("you watch again", /^LIVE/);
+
+// ---- The settings are there in the next run
+startLfs("BL1");
+connectionJoin(0, "me", "Me");
+typeLine("/i director");
+check("the pace is kept", button(17), "Pace: fast");
+check("the cameras too", `${button(11)} ${button(13)}`, "^1TV ^2Follow");
+
+// ---- A whole race, driven by AI drivers
+aiDrivers(4);
+raceStart("race", 2);
+const views = new Set();
+for (let i = 0; i < 70; i++) {
+  wait(1000);
+  views.add(camera().plid);
+}
+check("the camera moves about the field", views.size >= 3);
+]]></test>
+</project>

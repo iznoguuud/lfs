@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <script><![CDATA[
+// The project of web.test.js: asks the web for what it is told, and logs the answers
+const WEB_ONE = false; // web: one.example.com
+const WEB_TWO = false; // web: Two.example.com:8443
+
+function onProjectMessage(project, name, data) {
+  try {
+    webRequest(name, ...data);
+  } catch (error) {
+    log("ERROR " + error.message);
+  }
+}
+
+function onWebAnswer(name, status, text) {
+  log(`ANSWER ${name} ${status} ${text.length} ${text}`);
+}
+
+function onTimer() {
+  setGlobal("allowed", `${WEB_ONE} ${WEB_TWO}`);
+}
+]]></script>
+</project>

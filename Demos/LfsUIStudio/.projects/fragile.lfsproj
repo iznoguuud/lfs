@@ -1,0 +1,1594 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="hud0" value="No order"/>
+  <value name="hud1" value=""/>
+  <value name="hud2" value=""/>
+  <value name="account" value=""/>
+  <value name="current" value=""/>
+  <value name="next" value=""/>
+  <value name="rTitle" value=""/>
+  <value name="rSurvived" value=""/>
+  <value name="rTime" value=""/>
+  <value name="rFee" value=""/>
+  <value name="rExtra" value=""/>
+  <value name="rPay" value=""/>
+  <value name="rReputation" value=""/>
+  <value name="rWorst" value=""/>
+  <value name="rVerdict" value=""/>
+  <value name="o1cargo" value=""/>
+  <value name="o1metres" value=""/>
+  <value name="o1time" value=""/>
+  <value name="o1fee" value=""/>
+  <value name="o1hint" value=""/>
+  <value name="o2cargo" value=""/>
+  <value name="o2metres" value=""/>
+  <value name="o2time" value=""/>
+  <value name="o2fee" value=""/>
+  <value name="o2hint" value=""/>
+  <value name="o3cargo" value=""/>
+  <value name="o3metres" value=""/>
+  <value name="o3time" value=""/>
+  <value name="o3fee" value=""/>
+  <value name="o3hint" value=""/>
+  <value name="h1when" value=""/>
+  <value name="h1cargo" value=""/>
+  <value name="h1left" value=""/>
+  <value name="h1time" value=""/>
+  <value name="h1pay" value=""/>
+  <value name="h1end" value=""/>
+  <value name="h2when" value=""/>
+  <value name="h2cargo" value=""/>
+  <value name="h2left" value=""/>
+  <value name="h2time" value=""/>
+  <value name="h2pay" value=""/>
+  <value name="h2end" value=""/>
+  <value name="h3when" value=""/>
+  <value name="h3cargo" value=""/>
+  <value name="h3left" value=""/>
+  <value name="h3time" value=""/>
+  <value name="h3pay" value=""/>
+  <value name="h3end" value=""/>
+  <value name="h4when" value=""/>
+  <value name="h4cargo" value=""/>
+  <value name="h4left" value=""/>
+  <value name="h4time" value=""/>
+  <value name="h4pay" value=""/>
+  <value name="h4end" value=""/>
+  <value name="h5when" value=""/>
+  <value name="h5cargo" value=""/>
+  <value name="h5left" value=""/>
+  <value name="h5time" value=""/>
+  <value name="h5pay" value=""/>
+  <value name="h5end" value=""/>
+  <value name="h6when" value=""/>
+  <value name="h6cargo" value=""/>
+  <value name="h6left" value=""/>
+  <value name="h6time" value=""/>
+  <value name="h6pay" value=""/>
+  <value name="h6end" value=""/>
+  <value name="h7when" value=""/>
+  <value name="h7cargo" value=""/>
+  <value name="h7left" value=""/>
+  <value name="h7time" value=""/>
+  <value name="h7pay" value=""/>
+  <value name="h7end" value=""/>
+  <value name="h8when" value=""/>
+  <value name="h8cargo" value=""/>
+  <value name="h8left" value=""/>
+  <value name="h8time" value=""/>
+  <value name="h8pay" value=""/>
+  <value name="h8end" value=""/>
+  <value name="b1cargo" value=""/>
+  <value name="b1score" value=""/>
+  <value name="b1left" value=""/>
+  <value name="b1speed" value=""/>
+  <value name="b1metres" value=""/>
+  <value name="b1pay" value=""/>
+  <value name="b2cargo" value=""/>
+  <value name="b2score" value=""/>
+  <value name="b2left" value=""/>
+  <value name="b2speed" value=""/>
+  <value name="b2metres" value=""/>
+  <value name="b2pay" value=""/>
+  <value name="b3cargo" value=""/>
+  <value name="b3score" value=""/>
+  <value name="b3left" value=""/>
+  <value name="b3speed" value=""/>
+  <value name="b3metres" value=""/>
+  <value name="b3pay" value=""/>
+  <value name="b4cargo" value=""/>
+  <value name="b4score" value=""/>
+  <value name="b4left" value=""/>
+  <value name="b4speed" value=""/>
+  <value name="b4metres" value=""/>
+  <value name="b4pay" value=""/>
+  <value name="b5cargo" value=""/>
+  <value name="b5score" value=""/>
+  <value name="b5left" value=""/>
+  <value name="b5speed" value=""/>
+  <value name="b5metres" value=""/>
+  <value name="b5pay" value=""/>
+  <value name="p00" value=""/>
+  <value name="p01" value=""/>
+  <value name="p02" value=""/>
+  <value name="p03" value=""/>
+  <value name="p04" value=""/>
+  <value name="p05" value=""/>
+  <value name="p06" value=""/>
+  <value name="p10" value=""/>
+  <value name="p11" value=""/>
+  <value name="p12" value=""/>
+  <value name="p13" value=""/>
+  <value name="p14" value=""/>
+  <value name="p15" value=""/>
+  <value name="p16" value=""/>
+  <value name="p20" value=""/>
+  <value name="p21" value=""/>
+  <value name="p22" value=""/>
+  <value name="p23" value=""/>
+  <value name="p24" value=""/>
+  <value name="p25" value=""/>
+  <value name="p26" value=""/>
+  <value name="p30" value=""/>
+  <value name="p31" value=""/>
+  <value name="p32" value=""/>
+  <value name="p33" value=""/>
+  <value name="p34" value=""/>
+  <value name="p35" value=""/>
+  <value name="p36" value=""/>
+  <value name="p40" value=""/>
+  <value name="p41" value=""/>
+  <value name="p42" value=""/>
+  <value name="p43" value=""/>
+  <value name="p44" value=""/>
+  <value name="p45" value=""/>
+  <value name="p46" value=""/>
+  <screen name="Orders" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="20" top="36" width="176" height="138" bstyle="32">
+        <element type="text" id="1" left="24" top="40" width="168" height="14" bstyle="17" text="Orders ^8| {account}"/>
+        <element type="text" id="2" left="24" top="56" width="68" height="8" bstyle="64" text="Cargo (click to take)"/>
+        <element type="text" id="3" left="92" top="56" width="32" height="8" bstyle="128" text="Distance"/>
+        <element type="text" id="4" left="124" top="56" width="32" height="8" bstyle="128" text="Deadline"/>
+        <element type="text" id="5" left="156" top="56" width="36" height="8" bstyle="128" text="Fee"/>
+        <element type="button" id="10" left="24" top="66" width="68" height="10" bstyle="107" text="{o1cargo}" onclick="takeClick"/>
+        <element type="button" id="11" left="92" top="66" width="32" height="10" bstyle="171" text="{o1metres}" onclick="takeClick"/>
+        <element type="button" id="12" left="124" top="66" width="32" height="10" bstyle="171" text="{o1time}" onclick="takeClick"/>
+        <element type="button" id="13" left="156" top="66" width="36" height="10" bstyle="171" text="{o1fee}" onclick="takeClick"/>
+        <element type="text" id="14" left="24" top="76" width="168" height="8" bstyle="64" text="{o1hint}"/>
+        <element type="button" id="20" left="24" top="88" width="68" height="10" bstyle="107" text="{o2cargo}" onclick="takeClick"/>
+        <element type="button" id="21" left="92" top="88" width="32" height="10" bstyle="171" text="{o2metres}" onclick="takeClick"/>
+        <element type="button" id="22" left="124" top="88" width="32" height="10" bstyle="171" text="{o2time}" onclick="takeClick"/>
+        <element type="button" id="23" left="156" top="88" width="36" height="10" bstyle="171" text="{o2fee}" onclick="takeClick"/>
+        <element type="text" id="24" left="24" top="98" width="168" height="8" bstyle="64" text="{o2hint}"/>
+        <element type="button" id="30" left="24" top="110" width="68" height="10" bstyle="107" text="{o3cargo}" onclick="takeClick"/>
+        <element type="button" id="31" left="92" top="110" width="32" height="10" bstyle="171" text="{o3metres}" onclick="takeClick"/>
+        <element type="button" id="32" left="124" top="110" width="32" height="10" bstyle="171" text="{o3time}" onclick="takeClick"/>
+        <element type="button" id="33" left="156" top="110" width="36" height="10" bstyle="171" text="{o3fee}" onclick="takeClick"/>
+        <element type="text" id="34" left="24" top="120" width="168" height="8" bstyle="64" text="{o3hint}"/>
+        <element type="text" id="40" left="24" top="132" width="168" height="10" bstyle="65" text="{current}"/>
+        <element type="text" id="41" left="24" top="144" width="168" height="8" bstyle="64" text="{next}"/>
+        <element type="button" id="50" left="24" top="158" width="40" height="12" bstyle="44" text="Best runs" onclick="bestClick"/>
+        <element type="button" id="51" left="66" top="158" width="36" height="12" bstyle="44" text="History" onclick="historyClick"/>
+        <element type="button" id="52" left="104" top="158" width="40" height="12" bstyle="43" text="Abandon" onclick="abandonClick"/>
+        <element type="button" id="53" left="156" top="158" width="36" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Receipt" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="20" top="36" width="176" height="126" bstyle="32">
+        <element type="text" id="1" left="24" top="40" width="168" height="14" bstyle="17" text="Receipt ^8| {rTitle}"/>
+        <element type="text" id="2" left="24" top="58" width="50" height="10" bstyle="64" text="Survived"/>
+        <element type="text" id="3" left="76" top="58" width="116" height="10" bstyle="67" text="{rSurvived}"/>
+        <element type="text" id="4" left="24" top="68" width="50" height="10" bstyle="64" text="Time"/>
+        <element type="text" id="5" left="76" top="68" width="116" height="10" bstyle="67" text="{rTime}"/>
+        <element type="text" id="6" left="24" top="78" width="50" height="10" bstyle="64" text="Fee"/>
+        <element type="text" id="7" left="76" top="78" width="116" height="10" bstyle="67" text="{rFee}"/>
+        <element type="text" id="8" left="24" top="88" width="50" height="10" bstyle="64" text="Tip or fine"/>
+        <element type="text" id="9" left="76" top="88" width="116" height="10" bstyle="67" text="{rExtra}"/>
+        <element type="text" id="10" left="24" top="98" width="50" height="10" bstyle="64" text="Pay"/>
+        <element type="text" id="11" left="76" top="98" width="116" height="10" bstyle="68" text="{rPay}"/>
+        <element type="text" id="12" left="24" top="108" width="50" height="10" bstyle="64" text="Reputation"/>
+        <element type="text" id="13" left="76" top="108" width="116" height="10" bstyle="67" text="{rReputation}"/>
+        <element type="text" id="14" left="24" top="120" width="168" height="10" bstyle="69" text="{rWorst}"/>
+        <element type="text" id="15" left="24" top="132" width="168" height="10" bstyle="65" text="{rVerdict}"/>
+        <element type="button" id="50" left="24" top="146" width="40" height="12" bstyle="44" text="Orders" onclick="ordersClick"/>
+        <element type="button" id="53" left="156" top="146" width="36" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="History" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="20" top="36" width="176" height="128" bstyle="32">
+        <element type="text" id="1" left="24" top="40" width="168" height="14" bstyle="17" text="History ^8| {account}"/>
+        <element type="text" id="2" left="24" top="56" width="30" height="8" bstyle="64" text="Date"/>
+        <element type="text" id="3" left="54" top="56" width="42" height="8" bstyle="64" text="Cargo"/>
+        <element type="text" id="4" left="96" top="56" width="18" height="8" bstyle="128" text="Left"/>
+        <element type="text" id="5" left="114" top="56" width="20" height="8" bstyle="128" text="Time"/>
+        <element type="text" id="6" left="134" top="56" width="26" height="8" bstyle="128" text="Pay"/>
+        <element type="text" id="7" left="160" top="56" width="32" height="8" bstyle="128" text="End"/>
+        <element type="text" id="10" left="24" top="66" width="30" height="8" bstyle="64" text="{h1when}"/>
+        <element type="text" id="11" left="54" top="66" width="42" height="8" bstyle="64" text="{h1cargo}"/>
+        <element type="text" id="12" left="96" top="66" width="18" height="8" bstyle="128" text="{h1left}"/>
+        <element type="text" id="13" left="114" top="66" width="20" height="8" bstyle="128" text="{h1time}"/>
+        <element type="text" id="14" left="134" top="66" width="26" height="8" bstyle="128" text="{h1pay}"/>
+        <element type="text" id="15" left="160" top="66" width="32" height="8" bstyle="128" text="{h1end}"/>
+        <element type="text" id="20" left="24" top="76" width="30" height="8" bstyle="64" text="{h2when}"/>
+        <element type="text" id="21" left="54" top="76" width="42" height="8" bstyle="64" text="{h2cargo}"/>
+        <element type="text" id="22" left="96" top="76" width="18" height="8" bstyle="128" text="{h2left}"/>
+        <element type="text" id="23" left="114" top="76" width="20" height="8" bstyle="128" text="{h2time}"/>
+        <element type="text" id="24" left="134" top="76" width="26" height="8" bstyle="128" text="{h2pay}"/>
+        <element type="text" id="25" left="160" top="76" width="32" height="8" bstyle="128" text="{h2end}"/>
+        <element type="text" id="30" left="24" top="86" width="30" height="8" bstyle="64" text="{h3when}"/>
+        <element type="text" id="31" left="54" top="86" width="42" height="8" bstyle="64" text="{h3cargo}"/>
+        <element type="text" id="32" left="96" top="86" width="18" height="8" bstyle="128" text="{h3left}"/>
+        <element type="text" id="33" left="114" top="86" width="20" height="8" bstyle="128" text="{h3time}"/>
+        <element type="text" id="34" left="134" top="86" width="26" height="8" bstyle="128" text="{h3pay}"/>
+        <element type="text" id="35" left="160" top="86" width="32" height="8" bstyle="128" text="{h3end}"/>
+        <element type="text" id="40" left="24" top="96" width="30" height="8" bstyle="64" text="{h4when}"/>
+        <element type="text" id="41" left="54" top="96" width="42" height="8" bstyle="64" text="{h4cargo}"/>
+        <element type="text" id="42" left="96" top="96" width="18" height="8" bstyle="128" text="{h4left}"/>
+        <element type="text" id="43" left="114" top="96" width="20" height="8" bstyle="128" text="{h4time}"/>
+        <element type="text" id="44" left="134" top="96" width="26" height="8" bstyle="128" text="{h4pay}"/>
+        <element type="text" id="45" left="160" top="96" width="32" height="8" bstyle="128" text="{h4end}"/>
+        <element type="text" id="50" left="24" top="106" width="30" height="8" bstyle="64" text="{h5when}"/>
+        <element type="text" id="51" left="54" top="106" width="42" height="8" bstyle="64" text="{h5cargo}"/>
+        <element type="text" id="52" left="96" top="106" width="18" height="8" bstyle="128" text="{h5left}"/>
+        <element type="text" id="53" left="114" top="106" width="20" height="8" bstyle="128" text="{h5time}"/>
+        <element type="text" id="54" left="134" top="106" width="26" height="8" bstyle="128" text="{h5pay}"/>
+        <element type="text" id="55" left="160" top="106" width="32" height="8" bstyle="128" text="{h5end}"/>
+        <element type="text" id="60" left="24" top="116" width="30" height="8" bstyle="64" text="{h6when}"/>
+        <element type="text" id="61" left="54" top="116" width="42" height="8" bstyle="64" text="{h6cargo}"/>
+        <element type="text" id="62" left="96" top="116" width="18" height="8" bstyle="128" text="{h6left}"/>
+        <element type="text" id="63" left="114" top="116" width="20" height="8" bstyle="128" text="{h6time}"/>
+        <element type="text" id="64" left="134" top="116" width="26" height="8" bstyle="128" text="{h6pay}"/>
+        <element type="text" id="65" left="160" top="116" width="32" height="8" bstyle="128" text="{h6end}"/>
+        <element type="text" id="70" left="24" top="126" width="30" height="8" bstyle="64" text="{h7when}"/>
+        <element type="text" id="71" left="54" top="126" width="42" height="8" bstyle="64" text="{h7cargo}"/>
+        <element type="text" id="72" left="96" top="126" width="18" height="8" bstyle="128" text="{h7left}"/>
+        <element type="text" id="73" left="114" top="126" width="20" height="8" bstyle="128" text="{h7time}"/>
+        <element type="text" id="74" left="134" top="126" width="26" height="8" bstyle="128" text="{h7pay}"/>
+        <element type="text" id="75" left="160" top="126" width="32" height="8" bstyle="128" text="{h7end}"/>
+        <element type="text" id="80" left="24" top="136" width="30" height="8" bstyle="64" text="{h8when}"/>
+        <element type="text" id="81" left="54" top="136" width="42" height="8" bstyle="64" text="{h8cargo}"/>
+        <element type="text" id="82" left="96" top="136" width="18" height="8" bstyle="128" text="{h8left}"/>
+        <element type="text" id="83" left="114" top="136" width="20" height="8" bstyle="128" text="{h8time}"/>
+        <element type="text" id="84" left="134" top="136" width="26" height="8" bstyle="128" text="{h8pay}"/>
+        <element type="text" id="85" left="160" top="136" width="32" height="8" bstyle="128" text="{h8end}"/>
+        <element type="button" id="90" left="24" top="148" width="36" height="12" bstyle="44" text="Back" onclick="back"/>
+        <element type="button" id="91" left="156" top="148" width="36" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Best" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="20" top="36" width="176" height="110" bstyle="32">
+        <element type="text" id="1" left="24" top="40" width="168" height="14" bstyle="17" text="Best runs"/>
+        <element type="text" id="2" left="24" top="56" width="44" height="8" bstyle="64" text="Cargo"/>
+        <element type="text" id="3" left="68" top="56" width="22" height="8" bstyle="128" text="Score"/>
+        <element type="text" id="4" left="90" top="56" width="20" height="8" bstyle="128" text="Left"/>
+        <element type="text" id="5" left="110" top="56" width="32" height="8" bstyle="128" text="Speed"/>
+        <element type="text" id="6" left="142" top="56" width="26" height="8" bstyle="128" text="Metres"/>
+        <element type="text" id="7" left="168" top="56" width="24" height="8" bstyle="128" text="Pay"/>
+        <element type="text" id="10" left="24" top="66" width="44" height="8" bstyle="64" text="{b1cargo}"/>
+        <element type="text" id="11" left="68" top="66" width="22" height="8" bstyle="128" text="{b1score}"/>
+        <element type="text" id="12" left="90" top="66" width="20" height="8" bstyle="128" text="{b1left}"/>
+        <element type="text" id="13" left="110" top="66" width="32" height="8" bstyle="128" text="{b1speed}"/>
+        <element type="text" id="14" left="142" top="66" width="26" height="8" bstyle="128" text="{b1metres}"/>
+        <element type="text" id="15" left="168" top="66" width="24" height="8" bstyle="128" text="{b1pay}"/>
+        <element type="text" id="20" left="24" top="76" width="44" height="8" bstyle="64" text="{b2cargo}"/>
+        <element type="text" id="21" left="68" top="76" width="22" height="8" bstyle="128" text="{b2score}"/>
+        <element type="text" id="22" left="90" top="76" width="20" height="8" bstyle="128" text="{b2left}"/>
+        <element type="text" id="23" left="110" top="76" width="32" height="8" bstyle="128" text="{b2speed}"/>
+        <element type="text" id="24" left="142" top="76" width="26" height="8" bstyle="128" text="{b2metres}"/>
+        <element type="text" id="25" left="168" top="76" width="24" height="8" bstyle="128" text="{b2pay}"/>
+        <element type="text" id="30" left="24" top="86" width="44" height="8" bstyle="64" text="{b3cargo}"/>
+        <element type="text" id="31" left="68" top="86" width="22" height="8" bstyle="128" text="{b3score}"/>
+        <element type="text" id="32" left="90" top="86" width="20" height="8" bstyle="128" text="{b3left}"/>
+        <element type="text" id="33" left="110" top="86" width="32" height="8" bstyle="128" text="{b3speed}"/>
+        <element type="text" id="34" left="142" top="86" width="26" height="8" bstyle="128" text="{b3metres}"/>
+        <element type="text" id="35" left="168" top="86" width="24" height="8" bstyle="128" text="{b3pay}"/>
+        <element type="text" id="40" left="24" top="96" width="44" height="8" bstyle="64" text="{b4cargo}"/>
+        <element type="text" id="41" left="68" top="96" width="22" height="8" bstyle="128" text="{b4score}"/>
+        <element type="text" id="42" left="90" top="96" width="20" height="8" bstyle="128" text="{b4left}"/>
+        <element type="text" id="43" left="110" top="96" width="32" height="8" bstyle="128" text="{b4speed}"/>
+        <element type="text" id="44" left="142" top="96" width="26" height="8" bstyle="128" text="{b4metres}"/>
+        <element type="text" id="45" left="168" top="96" width="24" height="8" bstyle="128" text="{b4pay}"/>
+        <element type="text" id="50" left="24" top="106" width="44" height="8" bstyle="64" text="{b5cargo}"/>
+        <element type="text" id="51" left="68" top="106" width="22" height="8" bstyle="128" text="{b5score}"/>
+        <element type="text" id="52" left="90" top="106" width="20" height="8" bstyle="128" text="{b5left}"/>
+        <element type="text" id="53" left="110" top="106" width="32" height="8" bstyle="128" text="{b5speed}"/>
+        <element type="text" id="54" left="142" top="106" width="26" height="8" bstyle="128" text="{b5metres}"/>
+        <element type="text" id="55" left="168" top="106" width="24" height="8" bstyle="128" text="{b5pay}"/>
+        <element type="text" id="80" left="24" top="118" width="168" height="8" bstyle="64" text="Score: average km/h x what survives"/>
+        <element type="button" id="90" left="24" top="130" width="36" height="12" bstyle="44" text="Back" onclick="back"/>
+        <element type="button" id="91" left="156" top="130" width="36" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Hud" kind="overlay">
+    <ui>
+      <element type="text" id="200" left="140" top="0" width="120" height="8" bstyle="32" text="{hud0}"/>
+      <element type="text" id="201" left="140" top="8" width="120" height="8" bstyle="32" text="{hud1}"/>
+      <element type="text" id="202" left="140" top="16" width="120" height="8" bstyle="32" text="{hud2}"/>
+      <element type="button" id="203" left="262" top="0" width="26" height="8" bstyle="43" text="Orders" onclick="ordersClick"/>
+    </ui>
+  </screen>
+  <screen name="Picture" kind="overlay">
+    <ui>
+      <element type="text" id="204" left="96" top="0" width="6" height="8" bstyle="32" text="{p00}"/>
+      <element type="text" id="205" left="102" top="0" width="6" height="8" bstyle="32" text="{p01}"/>
+      <element type="text" id="206" left="108" top="0" width="6" height="8" bstyle="32" text="{p02}"/>
+      <element type="text" id="207" left="114" top="0" width="6" height="8" bstyle="32" text="{p03}"/>
+      <element type="text" id="208" left="120" top="0" width="6" height="8" bstyle="32" text="{p04}"/>
+      <element type="text" id="209" left="126" top="0" width="6" height="8" bstyle="32" text="{p05}"/>
+      <element type="text" id="210" left="132" top="0" width="6" height="8" bstyle="32" text="{p06}"/>
+      <element type="text" id="211" left="96" top="8" width="6" height="8" bstyle="32" text="{p10}"/>
+      <element type="text" id="212" left="102" top="8" width="6" height="8" bstyle="32" text="{p11}"/>
+      <element type="text" id="213" left="108" top="8" width="6" height="8" bstyle="32" text="{p12}"/>
+      <element type="text" id="214" left="114" top="8" width="6" height="8" bstyle="32" text="{p13}"/>
+      <element type="text" id="215" left="120" top="8" width="6" height="8" bstyle="32" text="{p14}"/>
+      <element type="text" id="216" left="126" top="8" width="6" height="8" bstyle="32" text="{p15}"/>
+      <element type="text" id="217" left="132" top="8" width="6" height="8" bstyle="32" text="{p16}"/>
+      <element type="text" id="218" left="96" top="16" width="6" height="8" bstyle="32" text="{p20}"/>
+      <element type="text" id="219" left="102" top="16" width="6" height="8" bstyle="32" text="{p21}"/>
+      <element type="text" id="220" left="108" top="16" width="6" height="8" bstyle="32" text="{p22}"/>
+      <element type="text" id="221" left="114" top="16" width="6" height="8" bstyle="32" text="{p23}"/>
+      <element type="text" id="222" left="120" top="16" width="6" height="8" bstyle="32" text="{p24}"/>
+      <element type="text" id="223" left="126" top="16" width="6" height="8" bstyle="32" text="{p25}"/>
+      <element type="text" id="224" left="132" top="16" width="6" height="8" bstyle="32" text="{p26}"/>
+      <element type="text" id="225" left="96" top="24" width="6" height="8" bstyle="32" text="{p30}"/>
+      <element type="text" id="226" left="102" top="24" width="6" height="8" bstyle="32" text="{p31}"/>
+      <element type="text" id="227" left="108" top="24" width="6" height="8" bstyle="32" text="{p32}"/>
+      <element type="text" id="228" left="114" top="24" width="6" height="8" bstyle="32" text="{p33}"/>
+      <element type="text" id="229" left="120" top="24" width="6" height="8" bstyle="32" text="{p34}"/>
+      <element type="text" id="230" left="126" top="24" width="6" height="8" bstyle="32" text="{p35}"/>
+      <element type="text" id="231" left="132" top="24" width="6" height="8" bstyle="32" text="{p36}"/>
+      <element type="text" id="232" left="96" top="32" width="6" height="8" bstyle="32" text="{p40}"/>
+      <element type="text" id="233" left="102" top="32" width="6" height="8" bstyle="32" text="{p41}"/>
+      <element type="text" id="234" left="108" top="32" width="6" height="8" bstyle="32" text="{p42}"/>
+      <element type="text" id="235" left="114" top="32" width="6" height="8" bstyle="32" text="{p43}"/>
+      <element type="text" id="236" left="120" top="32" width="6" height="8" bstyle="32" text="{p44}"/>
+      <element type="text" id="237" left="126" top="32" width="6" height="8" bstyle="32" text="{p45}"/>
+      <element type="text" id="238" left="132" top="32" width="6" height="8" bstyle="32" text="{p46}"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// Delivery orders with a delicate cargo, simulated from the car's OutSim forces and paid by what survives.
+
+// ---- Settings: the orders
+const DISTANCE_MIN = 1500; // m, the shortest order
+const DISTANCE_MAX = 6000; // m, the longest order
+const DISTANCE_STEP = 100; // m, distances are multiples of it
+const UNLOCK = { water: 0, cake: 0, plates: 15, cat: 30, nitro: 50 }; // reputation each cargo needs; at least one 0
+const FEE_BASE = 20; // $, part of every fee
+const FEE_PER_KM = { water: 30, cake: 40, plates: 45, cat: 60, nitro: 90 }; // $ per km
+const FEE_SPREAD = 0.15; // share a fee varies up and down
+const PACE = { water: 90, cake: 90, plates: 95, cat: 75, nitro: 85 }; // km/h, the average that just meets the deadline
+const DEADLINE_SPREAD = 0.1; // share a deadline varies up and down
+const DEADLINE_STEP = 5; // s, deadlines are multiples of it
+
+// ---- Settings: pay and reputation
+const TIP_RATE = 1; // tip as a share of the pay, per share of the deadline left
+const TIP_MAX = 0.5; // share of the pay, the largest tip
+const LATE_RATE = 2; // fine as a share of the pay, per share of the deadline exceeded (all of the pay at most)
+const START_MONEY = 0; // $
+const START_REPUTATION = 5; // of REPUTATION_MAX
+const REPUTATION_MAX = 100; // points
+const REPUTATION_PAR = 0.5; // share surviving that leaves the reputation as it is
+const REPUTATION_GAIN = 8; // points for a cargo that survives whole
+const REPUTATION_LOSS = 10; // points lost for a cargo of which nothing survives
+const REPUTATION_ON_TIME = 2; // points more for an acceptable cargo on time
+const REPUTATION_LATE = 3; // points less for being late
+const REPUTATION_ABANDON = 5; // points lost for an order given up under way
+
+// ---- Settings: driving
+const RESET_COST = 15000; // ms added to the order's clock by a car reset or a return from the garage
+const START_SPEED = 5; // km/h, the order's clock starts above it
+const STILL_SPEED = 1; // km/h, below it the car stands and its position's jitter is no driving
+const JUMP_METRES = 2; // m a position may be off from what the speed explains; more is a jump
+const SETTLE_TIME = 1500; // ms without forces on the cargo after a jump or a reset
+const MAX_GAP = 500; // ms between two physics messages; after more the simulation picks up again without a step
+const PHYSICS_TIMEOUT = 1000; // ms without physics before the HUD reports it
+const HIT_SPEED = 1; // m/s, the closing speed from which a contact counts as a hit
+const SPOT_METRES = 50; // m, losses of one cause closer than this are one spot on the receipt
+
+// ---- Settings: forces
+const STEP = 10; // ms, one step of the simulation
+const GRAVITY = 9.81; // m/s²
+const FORCE_SMOOTHING = 60; // ms, evens out the noise of the acceleration
+const SLOW_TIME = 300; // ms, the average that a jerk and a bump are measured against
+const PUSH_TIME = 800; // ms, how long a push is remembered as the cause of a loss
+
+// ---- Settings: the cup of water
+const WATER_FREQUENCY = 0.8; // Hz, how quickly the water swings
+const WATER_DAMPING = 0.2; // share of critical damping: 0 swings for ever, 1 does not swing
+const WATER_RIM = 0.55; // slope of the surface that reaches the rim of a full cup (1 = 45 degrees, a steady 1 g)
+const WATER_RIM_GAIN = 1.2; // slope more that an empty cup would take
+const WATER_SPILL = 1.5; // cups per second, per unit of slope over the rim
+
+// ---- Settings: the wedding cake
+const CAKE_FALL_FORCE = 7; // m/s², held for long it makes the cake collapse
+const CAKE_LEAN_TIME = 1500; // ms, how slowly the cake leans and recovers
+const CAKE_FORWARD_SHARE = 0.5; // share of braking and accelerating that counts, next to cornering
+const CAKE_CRACK = 0.6; // lean from which icing drops off (1 = collapse)
+const CAKE_CRUMBLE = 0.2; // cakes per second, per unit of lean over CAKE_CRACK
+const CAKE_RUBBLE = 0.1; // share of a collapsed cake that can be eaten
+
+// ---- Settings: the tower of plates
+const PLATES = 10; // plates in the tower; the picture has two in a row
+const PLATES_BUMP_FREE = 4; // m/s², bumps the tower does not feel
+const PLATES_BUMP_GAIN = 0.7; // wobble per second, per m/s² over that (at 1 a plate falls)
+const PLATES_FADE_TIME = 3000; // ms, how slowly the wobble fades
+const PLATES_AFTER_FALL = 0.5; // wobble that stays when a plate has fallen
+const PLATES_SWAY = 1.5; // Hz, the tower's swing in the picture
+
+// ---- Settings: the sleeping cat
+const CAT_QUIET_RPM = 4500; // rpm the cat sleeps through
+const CAT_REV_GAIN = 0.08; // stir per second, per 1000 rpm over that (at 1 the cat wakes up)
+const CAT_JERK_FREE = 10; // m/s³, jerks the cat sleeps through
+const CAT_JERK_GAIN = 0.08; // stir per second, per m/s³ over that
+const CAT_CALM_TIME = 10000; // ms, how slowly the cat calms down
+const CAT_ASLEEP = 0.3; // stir below which a woken cat sleeps again
+const CAT_WAKE_LOSS = 0.15; // share lost when it wakes up
+const CAT_SULK = 0.02; // share lost per second while it is awake
+
+// ---- Settings: the nitroglycerin
+const NITRO_LIMIT = 18; // m/s², the total shock that sets it off
+const NITRO_HOLD_TIME = 700; // ms, how slowly the gauge falls back after a shock
+
+// ---- Settings: the screens
+const HUD_INTERVAL = 100; // ms between two refreshes of the HUD, at least
+const CELL = "■"; // the character of one cell of the picture
+const PICTURE_COLUMNS = 7; // cells, as the screen Picture has them
+const PICTURE_ROWS = 5; // cells
+const WATER_ROWS = 3.75; // cells, the height of a full cup's water at rest
+const LEAN_CELLS = 0.6; // cells a row of the picture moves sideways, per row of height and unit of lean
+const GAUGE_BARS = 24; // characters of a full gauge
+const STRAIN_YELLOW = 0.6; // share of a cargo's limit from which its gauge is yellow
+const STRAIN_RED = 0.9; // share of a cargo's limit from which its gauge is red
+const HISTORY_ROWS = 8; // rows of the screen History
+
+const RED = "^1";
+const YELLOW = "^3";
+const WHITE = "^7";
+const PLAIN = "^8";
+
+const DT = STEP / 1000; // s, one step
+const NO_CAR = "you are not in a car";
+const NO_PHYSICS = "no OutSim data (cfg.txt, view)";
+const NEEDED_FIELDS = ["plid", "time", "x", "y", "speed", "heading", "acceleration", "rpm"];
+const CFG_LINES = "cfg.txt needs OutSim Mode 1, an OutSim Port and OutSim Opts 1ff, and the view the driver's seat";
+
+const SQL = {
+  tables: `CREATE TABLE IF NOT EXISTS account (
+      id INTEGER PRIMARY KEY CHECK (id = 1), money INTEGER NOT NULL, reputation INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS deliveries (
+      id INTEGER PRIMARY KEY, finished TEXT, track TEXT, car TEXT, cargo TEXT, outcome TEXT, metres REAL, seconds REAL,
+      survived REAL, score REAL, pay INTEGER, reputation INTEGER, worst TEXT);
+    INSERT OR IGNORE INTO account VALUES (1, ?, ?)`,
+  account: "SELECT money, reputation FROM account",
+  close: `BEGIN;
+    INSERT INTO deliveries
+      (finished, track, car, cargo, outcome, metres, seconds, survived, score, pay, reputation, worst)
+      VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?);
+    UPDATE account SET money = ?, reputation = ?;
+    COMMIT`,
+  history: `SELECT substr(finished, 6) AS finished, cargo, outcome, survived, seconds, pay
+    FROM deliveries ORDER BY id DESC LIMIT ?`,
+  best: `SELECT cargo, max(score) AS score, survived, metres, seconds, pay
+    FROM deliveries WHERE outcome = 'delivered' GROUP BY cargo`,
+};
+
+// ---- State
+dbExec(SQL.tables, START_MONEY, START_REPUTATION);
+const account = dbQuery(SQL.account)[0]; // money, reputation
+let offers = []; // the orders to choose from: cargo, metres, seconds, fee
+let order = null; // the order taken: an offer with its run, as newOrder makes it
+let carPlid = null; // this computer's driver's car
+let trouble = NO_CAR; // why the simulation stands still, "" when it runs
+let physicsSeen = 0; // Date.now() of the last physics of the car
+let hudDrawn = 0; // Date.now() of the last refresh of the HUD
+let last = null; // time, place and speed of the physics message before; null: the next one only starts the series
+let forces = null; // the filtered forces, as newForces makes them; null: they start at the next sample
+let settling = 0; // ms the cargo is still kept free of forces
+
+// ---- Numbers and texts
+const percent = (share) => Math.round(share * 100) + "%";
+const signed = (value, unit = "") => (value < 0 ? "-" : "+") + unit + Math.abs(value);
+const clamp = (value, min, max) => Math.min(max, Math.max(min, value));
+const vary = (value, spread) => value * (1 + spread * (2 * Math.random() - 1));
+const roundTo = (value, step) => Math.round(value / step) * step;
+const kmh = (metres, seconds) => (seconds > 0 ? (metres / seconds) * 3.6 : 0);
+
+function clockText(seconds) {
+  const whole = Math.floor(Math.abs(seconds));
+  return Math.floor(whole / 60) + ":" + String(whole % 60).padStart(2, "0");
+}
+
+// One simulation step of a first-order lag toward a value; time in ms
+const ease = (from, to, time) => from + ((to - from) * STEP) / time;
+
+// ---- Cargo: what every kind has
+// title, hint: texts. start(): the state of a fresh cargo. step(s, f): one STEP under the forces f; it tells losses
+// with lose(). strain(s): how near the limit, 1 being on it. gauge: its name. picture(s): PICTURE_ROWS texts from the
+// top down, a digit for a cell of that LFS colour, a dot for none. verdicts: from the share surviving on.
+// explodes: a hit takes all of it, and with it the run ends.
+const slant = (s) => Math.hypot(s.right, s.forward);
+const waterRim = () => WATER_RIM + (1 - order.left) * WATER_RIM_GAIN;
+
+const CARGOS = {
+  water: {
+    title: "Cup of water",
+    hint: "Sloshes late: one long bend, no quick left-right",
+    gauge: "Slosh",
+    // The slope of the surface: right above 0 is higher on the right, forward above 0 higher at the front
+    start: () => ({ right: 0, forward: 0, rightSpeed: 0, forwardSpeed: 0 }),
+    step(s, f) {
+      const swing = 2 * Math.PI * WATER_FREQUENCY;
+      for (const axis of ["right", "forward"]) {
+        const rest = -f[axis] / GRAVITY;
+        const speed = axis + "Speed";
+        s[speed] += (swing * swing * (rest - s[axis]) - 2 * WATER_DAMPING * swing * s[speed]) * DT;
+        s[axis] += s[speed] * DT;
+      }
+      const over = slant(s) - waterRim();
+      if (over > 0) lose(over * WATER_SPILL * DT, pushCause(f));
+    },
+    strain: (s) => slant(s) / waterRim(),
+    picture(s) {
+      const middle = (PICTURE_COLUMNS - 1) / 2;
+      const tilt = (PICTURE_ROWS - WATER_ROWS) / ((middle - 1) * WATER_RIM); // the surface meets the rim as it spills
+      return pictureRows((up) => {
+        let row = "7";
+        for (let column = 1; column < PICTURE_COLUMNS - 1; column++) {
+          const cells = Math.round(WATER_ROWS * order.left + s.right * (column - middle) * tilt);
+          row += up >= cells ? "." : up === cells - 1 ? "6" : "4";
+        }
+        return row + "7";
+      });
+    },
+    verdicts: [
+      [0.95, "Full to the brim. Are you a wizard?"],
+      [0.7, "Nearly a cup. The saucer had the rest."],
+      [0.4, "Half a cup. I ordered a cup."],
+      [0, "A damp cup. I can lick it, I suppose."],
+    ],
+  },
+  cake: {
+    title: "Wedding cake",
+    hint: "Leans in long hard bends, and collapses",
+    gauge: "Lean",
+    start: () => ({ right: 0, forward: 0, collapsed: false }), // the lean, in the directions of the water's slope
+    step(s, f) {
+      s.right = ease(s.right, -f.right / CAKE_FALL_FORCE, CAKE_LEAN_TIME);
+      s.forward = ease(s.forward, (-f.forward * CAKE_FORWARD_SHARE) / CAKE_FALL_FORCE, CAKE_LEAN_TIME);
+      if (s.collapsed) return;
+      const lean = slant(s);
+      if (lean >= 1) {
+        s.collapsed = true;
+        lose(Math.max(0, order.left - CAKE_RUBBLE), pushCause(f), "The cake has collapsed.");
+      } else if (lean > CAKE_CRACK) {
+        lose((lean - CAKE_CRACK) * CAKE_CRUMBLE * DT, pushCause(f));
+      }
+    },
+    strain: (s) => (s.collapsed ? 1 : slant(s)),
+    picture(s) {
+      if (s.collapsed) return pictureRows((up) => [".373173", "...7..."][up] || "");
+      const tiers = [
+        [5, "3"],
+        [5, "7"],
+        [3, "3"],
+        [3, "7"],
+        [1, "1"],
+      ];
+      return pictureRows((up) => leaningRow(...tiers[up], s.right, up));
+    },
+    verdicts: [
+      [0.95, "The bride cried. Happily, for once."],
+      [0.7, "The groom lost an arm. Nobody noticed."],
+      [0.4, "I ordered three tiers, not three tears."],
+      [0, "We will call it a trifle."],
+    ],
+  },
+  plates: {
+    title: "Tower of plates",
+    hint: "Wobbles on bumps: stay off the kerbs",
+    gauge: "Wobble",
+    start: () => ({ plates: PLATES, wobble: 0, swing: 0 }),
+    step(s, f) {
+      const bump = Math.max(0, Math.abs(f.bump) - PLATES_BUMP_FREE);
+      s.wobble = ease(s.wobble, 0, PLATES_FADE_TIME) + bump * PLATES_BUMP_GAIN * DT;
+      s.swing += 2 * Math.PI * PLATES_SWAY * DT;
+      if (s.wobble < 1) return;
+      s.wobble = PLATES_AFTER_FALL;
+      s.plates--;
+      lose(1 / PLATES, "on a bump", "A plate is gone: -$" + Math.round(order.fee / PLATES));
+    },
+    strain: (s) => s.wobble,
+    picture: (s) =>
+      pictureRows((up) => {
+        const plates = clamp(s.plates - 2 * up, 0, 2);
+        return leaningRow([0, 3, 5][plates], up % 2 ? "7" : "6", s.wobble * Math.sin(s.swing), up);
+      }),
+    verdicts: [
+      [0.95, "Not a chip. I may dance on them."],
+      [0.7, "Enough plates, if the aunts stay home."],
+      [0.4, "Half the guests will eat off the table."],
+      [0, "Lovely mosaic. I ordered plates."],
+    ],
+  },
+  cat: {
+    title: "Sleeping cat",
+    hint: "Shift early, no jerks: a woken cat sulks",
+    gauge: "Stirring",
+    start: () => ({ revs: 0, jerks: 0, awake: false, cause: "" }), // revs, jerks: what each has stirred the cat
+    step(s, f) {
+      const revs = Math.max(0, f.rpm - CAT_QUIET_RPM) / 1000;
+      const jerks = Math.max(0, f.jerk - CAT_JERK_FREE);
+      s.revs = ease(s.revs, 0, CAT_CALM_TIME) + revs * CAT_REV_GAIN * DT;
+      s.jerks = ease(s.jerks, 0, CAT_CALM_TIME) + jerks * CAT_JERK_GAIN * DT;
+      const stir = s.revs + s.jerks;
+      if (!s.awake && stir >= 1) {
+        s.awake = true;
+        s.cause = s.revs > s.jerks ? "revving" : "on a jerk";
+        lose(CAT_WAKE_LOSS, s.cause, "The cat is awake, and sulks.");
+      } else if (s.awake && stir < CAT_ASLEEP) {
+        s.awake = false;
+        sendMessage(0, "The cat sleeps again.");
+      } else if (s.awake) {
+        lose(CAT_SULK * DT, s.cause);
+      }
+    },
+    strain: (s) => (s.awake ? 1 : s.revs + s.jerks),
+    picture(s) {
+      const left = s.awake ? "1" : this.strain(s) >= STRAIN_YELLOW ? "2" : "0"; // one eye opens before the cat wakes
+      const right = s.awake ? "1" : "0";
+      return ["3.....3", "3333333", "3" + left + "333" + right + "3", "3335333", ".33333."];
+    },
+    verdicts: [
+      [0.95, "Still snoring. You may come again."],
+      [0.7, "He opened one eye. He remembers you."],
+      [0.4, "He will not look at me. Or at you."],
+      [0, "That is not a cat, that is a grudge."],
+    ],
+  },
+  nitro: {
+    title: "Nitroglycerin",
+    hint: "One big hit or contact, and the run is over",
+    gauge: "Shock",
+    explodes: true,
+    start: () => ({ shock: 0 }),
+    step(s, f) {
+      const push = Math.hypot(f.forward, f.right);
+      s.shock = Math.max(ease(s.shock, 0, NITRO_HOLD_TIME), Math.hypot(push, f.bump) / NITRO_LIMIT);
+      if (s.shock >= 1) lose(1, Math.abs(f.bump) > push ? "on a bump" : pushCause(f));
+    },
+    strain: (s) => s.shock,
+    picture(s) {
+      const colour = strainColour(s.shock);
+      return ["..777..", "...n...", "..nnn..", ".nnnnn.", ".nnnnn."].map((row) => row.replaceAll("n", colour));
+    },
+    verdicts: [
+      [0.95, "It is all here, and so are you. Good."],
+      [0, "I heard it from here. No tip."],
+    ],
+  },
+};
+
+// ---- Pictures
+// The rows of a picture from the top down; row(up) gives the one so many cells above the bottom
+function pictureRows(row) {
+  return Array.from({ length: PICTURE_ROWS }, (_, r) => row(PICTURE_ROWS - 1 - r));
+}
+
+// A row of cells in the middle, moved sideways the more the higher it is
+function leaningRow(width, colour, lean, up) {
+  const first = (PICTURE_COLUMNS - width) / 2 + Math.trunc(lean * up * LEAN_CELLS);
+  return Array.from({ length: PICTURE_COLUMNS }, (_, c) => (c >= first && c < first + width ? colour : ".")).join("");
+}
+
+function drawPicture(rows) {
+  rows.forEach((row, r) => {
+    for (let c = 0; c < PICTURE_COLUMNS; c++) {
+      const colour = row[c] || ".";
+      setValue(0, "p" + r + c, colour === "." ? "" : "^" + colour + CELL);
+    }
+  });
+}
+
+// The digit of the LFS colour for a share of a cargo's limit
+function strainColour(strain) {
+  return strain >= STRAIN_RED ? "1" : strain >= STRAIN_YELLOW ? "3" : "2";
+}
+
+function gaugeText(name, strain) {
+  const bars = clamp(Math.round(strain * GAUGE_BARS), 0, GAUGE_BARS);
+  return name + " ^" + strainColour(strain) + "|".repeat(bars) + PLAIN + ".".repeat(GAUGE_BARS - bars);
+}
+
+// ---- Losses
+// Takes a share of the whole cargo away and books it on the spot where that cause is at work
+function lose(share, cause, news) {
+  const lost = Math.min(share, order.left);
+  order.left = order.left - lost < 1e-9 ? 0 : order.left - lost;
+  let spot = order.spots[cause];
+  if (!spot || order.driven - spot.last > SPOT_METRES) {
+    spot = order.spots[cause] = { cause, at: order.driven, last: 0, lost: 0 };
+  }
+  spot.last = order.driven;
+  spot.lost += lost;
+  if (!order.worst || spot.lost > order.worst.lost) order.worst = spot;
+  if (news) sendMessage(0, news);
+}
+
+function worstText(spot) {
+  if (!spot || spot.lost < 0.005) return "Nothing lost on the way";
+  return percent(spot.lost) + " lost " + spot.cause + " at " + Math.round(spot.at) + " m";
+}
+
+// A contact with a car, an object or a wall
+function struck(speed) {
+  if (!order || !order.underway || trouble || speed < HIT_SPEED || !CARGOS[order.cargo].explodes) return;
+  lose(1, "in a collision");
+  checkEnd();
+}
+
+// ---- Forces
+// The acceleration of a physics message along the car's own axes: LFS gives it along the world's (x east, y north), and
+// heading counts anticlockwise from north, so the front is (-sin, cos) and the right (cos, sin)
+function carSample(data) {
+  const heading = (data.heading * Math.PI) / 180;
+  const [x, y, z] = data.acceleration;
+  return {
+    forward: y * Math.cos(heading) - x * Math.sin(heading),
+    right: x * Math.cos(heading) + y * Math.sin(heading),
+    up: z,
+    rpm: data.rpm,
+  };
+}
+
+function newForces(sample) {
+  const { forward, right, up } = sample;
+  return {
+    forward,
+    right,
+    up,
+    slow: { forward, right, up },
+    pushes: { braking: 0, accelerating: 0, cornering: 0 },
+    bump: 0, // m/s², up and down against the average, which leaves gravity and slopes out
+    jerk: 0, // m/s³, along the road's plane
+    rpm: 0,
+  };
+}
+
+function stepForces(sample) {
+  if (!forces) forces = newForces(sample);
+  const { slow, pushes } = forces;
+  for (const axis in slow) {
+    forces[axis] = ease(forces[axis], sample[axis], FORCE_SMOOTHING);
+    slow[axis] = ease(slow[axis], forces[axis], SLOW_TIME);
+  }
+  forces.bump = forces.up - slow.up;
+  forces.jerk = (Math.hypot(forces.forward - slow.forward, forces.right - slow.right) * 1000) / SLOW_TIME;
+  forces.rpm = sample.rpm;
+  pushes.braking = ease(pushes.braking, Math.max(0, -forces.forward), PUSH_TIME);
+  pushes.accelerating = ease(pushes.accelerating, Math.max(0, forces.forward), PUSH_TIME);
+  pushes.cornering = ease(pushes.cornering, Math.abs(forces.right), PUSH_TIME);
+}
+
+// The strongest push of the last moments: a loss follows its cause with a delay
+function pushCause(f) {
+  return Object.keys(f.pushes).reduce((a, b) => (f.pushes[b] > f.pushes[a] ? b : a));
+}
+
+// ---- Driving
+// Keeps the cargo free of forces while the car drops back on its wheels
+function settle() {
+  settling = SETTLE_TIME;
+  forces = null;
+}
+
+// Forgets the physics before, so that the next message starts a new series
+function startSeries() {
+  last = null;
+  forces = null;
+  settling = 0;
+}
+
+function drive(data) {
+  const before = last;
+  const dt = before ? data.time - before.time : 0;
+  if (before && dt <= 0 && dt >= -MAX_GAP) return; // a message twice or out of order
+  last = { time: data.time, x: data.x, y: data.y, speed: data.speed };
+  if (!before || Math.abs(dt) > MAX_GAP) {
+    forces = null;
+    return;
+  }
+  const metres = Math.hypot(data.x - before.x, data.y - before.y);
+  const possible = ((Math.max(data.speed, before.speed) / 3.6) * dt) / 1000 + JUMP_METRES;
+  const jumped = metres > possible;
+  if (jumped) settle();
+  if (!order.underway) {
+    if (jumped || data.speed < START_SPEED) return;
+    order.underway = true;
+  }
+  if (!jumped && data.speed >= STILL_SPEED) order.driven += metres;
+  order.elapsed += dt;
+  stepCargo(carSample(data), dt);
+  checkEnd();
+}
+
+// Runs the simulation in steps of a fixed length, whatever the rate of the messages
+function stepCargo(sample, dt) {
+  const calm = { forward: 0, right: 0, up: 0, rpm: sample.rpm };
+  const { step } = CARGOS[order.cargo];
+  for (order.carry += dt; order.carry >= STEP; order.carry -= STEP) {
+    if (settling > 0) {
+      settling -= STEP;
+      stepForces(calm);
+      if (settling <= 0) forces = null;
+    } else {
+      stepForces(sample);
+    }
+    if (forces && order.left > 0) step(order.state, forces);
+  }
+}
+
+function checkEnd() {
+  if (order.left === 0 && CARGOS[order.cargo].explodes) finish("exploded");
+  else if (order.driven >= order.metres) finish("delivered");
+}
+
+// The car was put somewhere else: that costs time, but does not shake the cargo
+function setBack(what) {
+  settle();
+  if (!order || !order.underway) return;
+  order.elapsed += RESET_COST;
+  sendMessage(0, what + ": " + RESET_COST / 1000 + " s lost.");
+}
+
+// ---- Orders
+const unlocked = () => Object.keys(CARGOS).filter((cargo) => UNLOCK[cargo] <= account.reputation);
+
+// Three offers, of different cargo while there is enough unlocked
+function makeOffers() {
+  let pool = [];
+  offers = Array.from({ length: 3 }, () => {
+    if (!pool.length) pool = unlocked();
+    const cargo = pool.splice(Math.floor(Math.random() * pool.length), 1)[0];
+    const metres = roundTo(DISTANCE_MIN + Math.random() * (DISTANCE_MAX - DISTANCE_MIN), DISTANCE_STEP);
+    const seconds = roundTo(vary(metres / (PACE[cargo] / 3.6), DEADLINE_SPREAD), DEADLINE_STEP);
+    const fee = Math.round(vary(FEE_BASE + (FEE_PER_KM[cargo] * metres) / 1000, FEE_SPREAD));
+    return { cargo, metres, seconds, fee };
+  });
+}
+
+function newOrder(offer) {
+  return {
+    ...offer,
+    state: CARGOS[offer.cargo].start(),
+    left: 1, // share of the cargo
+    driven: 0, // m
+    elapsed: 0, // ms of physics
+    carry: 0, // ms not simulated yet, less than a step
+    underway: false,
+    spots: {}, // the last spot of each cause: cause, at and last in m, lost
+    worst: null, // the spot that cost most
+  };
+}
+
+// Pay for what survived, with a tip or a fine by the share of the deadline left or exceeded
+function billFor(run) {
+  const spare = 1 - run.elapsed / 1000 / run.seconds;
+  const share = spare >= 0 ? Math.min(TIP_MAX, spare * TIP_RATE) : Math.max(-1, spare * LATE_RATE);
+  const base = Math.round(run.fee * run.left);
+  const extra = Math.round(base * share);
+  return { base, extra, pay: base + extra, late: spare < 0 };
+}
+
+function reputationFor(left, late) {
+  const good = left >= REPUTATION_PAR;
+  const points = good
+    ? (REPUTATION_GAIN * (left - REPUTATION_PAR)) / (1 - REPUTATION_PAR)
+    : (REPUTATION_LOSS * (left - REPUTATION_PAR)) / REPUTATION_PAR;
+  return Math.round(points) + (late ? -REPUTATION_LATE : good ? REPUTATION_ON_TIME : 0);
+}
+
+// Books the end of the order and gives the change of the reputation that its limits allow
+function closeOrder(outcome, pay, points) {
+  const run = order;
+  const seconds = run.elapsed / 1000;
+  const before = account.reputation;
+  const open = unlocked();
+  account.money += pay;
+  account.reputation = clamp(before + points, 0, REPUTATION_MAX);
+  const change = account.reputation - before;
+  order = null;
+  dbExec(
+    SQL.close,
+    ...[formatDateTime("yyyy-mm-dd hh:nn"), trackName(), carModel(carPlid), run.cargo, outcome, run.driven, seconds],
+    ...[run.left, kmh(run.driven, seconds) * run.left, pay, change, worstText(run.worst)],
+    ...[account.money, account.reputation],
+  );
+  for (const cargo of unlocked()) {
+    if (!open.includes(cargo)) sendMessage(0, "New cargo to carry: " + CARGOS[cargo].title);
+  }
+  makeOffers();
+  fillOrders();
+  showHud();
+  return change;
+}
+
+function finish(outcome) {
+  const run = order;
+  const bill = billFor(run);
+  const change = closeOrder(outcome, bill.pay, reputationFor(run.left, bill.late));
+  fillReceipt(run, bill, change);
+  show(0, "Receipt");
+}
+
+// An order under way is lost; one not started yet stays
+function callOff(reason) {
+  if (!order || !order.underway) return;
+  const change = closeOrder("abandoned", 0, -REPUTATION_ABANDON);
+  sendMessage(0, reason + ": the order is lost, reputation " + signed(change));
+}
+
+// ---- Screens
+function setValues(values) {
+  for (const name in values) setValue(0, name, values[name]);
+}
+
+// Rows 1 to size of a table; the rows past the data are emptied
+function fillTable(prefix, size, columns, rows) {
+  for (let r = 0; r < size; r++) {
+    for (const column of columns) setValue(0, prefix + (r + 1) + column, rows[r] ? rows[r][column] : "");
+  }
+}
+
+function orderLines() {
+  const { title, gauge, strain } = CARGOS[order.cargo];
+  const left = order.seconds - order.elapsed / 1000;
+  const metres = Math.ceil(order.metres - order.driven) + " m";
+  const time = left >= 0 ? clockText(left) + " left" : RED + clockText(left) + " late";
+  return [
+    title + ": " + YELLOW + percent(order.left) + PLAIN + " left",
+    order.underway ? metres + " to go, " + time : metres + " in " + clockText(left) + ": drive off to start",
+    gaugeText(gauge, strain(order.state)),
+  ];
+}
+
+function showHud() {
+  hudDrawn = Date.now();
+  const lines = order ? orderLines() : ["No order", accountText(), YELLOW + "/i orders" + PLAIN + " for work"];
+  if (trouble) lines[2] = RED + (order ? "Paused: " : "Not ready: ") + trouble;
+  lines.forEach((text, i) => setValue(0, "hud" + i, text));
+  if (order) drawPicture(CARGOS[order.cargo].picture(order.state));
+  const wanted = order !== null && showing(0, "Hud");
+  if (wanted !== showing(0, "Picture")) (wanted ? show : hide)(0, "Picture");
+}
+
+function refreshHud() {
+  if (Date.now() - hudDrawn >= HUD_INTERVAL) showHud();
+}
+
+const accountText = () => "$" + account.money + " | reputation " + account.reputation;
+
+function fillOrders() {
+  const locked = Object.keys(CARGOS).filter((cargo) => UNLOCK[cargo] > account.reputation);
+  const next = locked.sort((a, b) => UNLOCK[a] - UNLOCK[b])[0];
+  setValues({
+    account: accountText(),
+    current: order ? "Yours: " + CARGOS[order.cargo].title + ", $" + order.fee : "No order taken",
+    next: next ? "Next: " + CARGOS[next].title + " at reputation " + UNLOCK[next] : "You may carry everything",
+  });
+  const rows = offers.map((offer) => ({
+    cargo: CARGOS[offer.cargo].title,
+    metres: offer.metres + " m",
+    time: clockText(offer.seconds),
+    fee: "$" + offer.fee,
+    hint: CARGOS[offer.cargo].hint,
+  }));
+  fillTable("o", rows.length, ["cargo", "metres", "time", "fee", "hint"], rows);
+}
+
+function fillReceipt(run, bill, change) {
+  const seconds = run.elapsed / 1000;
+  const spare = clockText(run.seconds - seconds) + (bill.late ? " late" : " early");
+  setValues({
+    rTitle: CARGOS[run.cargo].title,
+    rSurvived: percent(run.left),
+    rTime: clockText(seconds) + " of " + clockText(run.seconds) + ", " + spare,
+    rFee: "$" + bill.base + " of $" + run.fee,
+    rExtra: signed(bill.extra, "$"),
+    rPay: "$" + bill.pay,
+    rReputation: account.reputation + " (" + signed(change) + ")",
+    rWorst: worstText(run.worst),
+    rVerdict: CARGOS[run.cargo].verdicts.find(([from]) => run.left >= from)[1],
+  });
+}
+
+function openOrders() {
+  fillOrders();
+  show(0, "Orders");
+}
+
+function openHistory() {
+  const rows = dbQuery(SQL.history, HISTORY_ROWS).map((run) => ({
+    when: run.finished,
+    cargo: CARGOS[run.cargo].title,
+    left: percent(run.survived),
+    time: clockText(run.seconds),
+    pay: "$" + run.pay,
+    end: run.outcome,
+  }));
+  setValue(0, "account", accountText());
+  fillTable("h", HISTORY_ROWS, ["when", "cargo", "left", "time", "pay", "end"], rows);
+  show(0, "History");
+}
+
+function openBest() {
+  const runs = dbQuery(SQL.best);
+  const rows = Object.keys(CARGOS).map((cargo) => {
+    const run = runs.find((each) => each.cargo === cargo);
+    const row = { cargo: CARGOS[cargo].title, score: "-", left: "", speed: "", metres: "", pay: "" };
+    if (!run) return row;
+    return {
+      ...row,
+      score: run.score.toFixed(1),
+      left: percent(run.survived),
+      speed: Math.round(kmh(run.metres, run.seconds)) + " km/h",
+      metres: Math.round(run.metres) + " m",
+      pay: "$" + run.pay,
+    };
+  });
+  fillTable("b", rows.length, ["cargo", "score", "left", "speed", "metres", "pay"], rows);
+  show(0, "Best");
+}
+
+function toggleHud() {
+  (showing(0, "Hud") ? hide : show)(0, "Hud");
+  showHud();
+}
+
+// ---- Buttons and commands
+function ordersClick() {
+  openOrders();
+}
+
+function historyClick() {
+  openHistory();
+}
+
+function bestClick() {
+  openBest();
+}
+
+// The cells of offer 1 have the IDs 10 to 14, those of offer 2 20 to 24 and so on
+function takeClick(ucid, clickId) {
+  if (order) {
+    sendMessage(0, "Deliver or abandon your order first.");
+    return;
+  }
+  order = newOrder(offers[Math.floor(clickId / 10) - 1]);
+  startSeries();
+  closeMenus(0);
+  showHud();
+  sendMessage(0, CARGOS[order.cargo].title + ", " + order.metres + " m. " + CARGOS[order.cargo].hint + ".");
+}
+
+function abandonClick() {
+  if (!order) {
+    sendMessage(0, "You have no order to abandon.");
+  } else if (order.underway) {
+    callOff("Abandoned");
+  } else {
+    order = null;
+    sendMessage(0, "The order is back on the list.");
+    fillOrders();
+    showHud();
+  }
+}
+
+const COMMANDS = { orders: openOrders, history: openHistory, best: openBest, hud: toggleHud };
+
+function onCommand(ucid, name) {
+  const key = name.toLowerCase();
+  if (ucid !== 0 || !Object.hasOwn(COMMANDS, key)) return false;
+  COMMANDS[key]();
+  return true;
+}
+
+// ---- Events
+// Physics exist for this computer's car alone, so only its connection gets the screens
+function onSessionStart(ucid) {
+  if (ucid !== 0) return;
+  show(0, "Hud");
+  showHud();
+}
+
+function onTimer() {
+  if (carPlid === null) setTrouble(NO_CAR);
+  else if (Date.now() - physicsSeen > PHYSICS_TIMEOUT) setTrouble(NO_PHYSICS);
+  refreshHud();
+}
+
+function setTrouble(text) {
+  if (text && text !== trouble && text !== NO_CAR) log("The simulation stands still: " + text + ". " + CFG_LINES);
+  trouble = text;
+}
+
+function onPhysics(data) {
+  if (data.plid !== undefined && data.plid !== carPlid) return;
+  physicsSeen = Date.now();
+  const missing = NEEDED_FIELDS.find((field) => data[field] === undefined || data[field] === null);
+  setTrouble(missing ? "OutSim gives no " + missing : "");
+  if (order && !missing) drive(data);
+  refreshHud();
+}
+
+function onPlayerJoin(plid, ucid, name, car, inRace, ai) {
+  if (ucid !== 0 || ai) return;
+  if (plid === carPlid) setBack("Back from the garage");
+  carPlid = plid;
+}
+
+function onPlayerLeave(plid) {
+  if (plid !== carPlid) return;
+  callOff("You left the race");
+  carPlid = null;
+  setTrouble(NO_CAR);
+  showHud();
+}
+
+function onRaceStart() {
+  callOff("The race started again");
+  startSeries();
+}
+
+function onRaceEnd() {
+  callOff("The race is over");
+}
+
+function onCarReset(plid) {
+  if (plid === carPlid) setBack("Car reset");
+}
+
+function onContact(plid1, plid2, closingSpeed) {
+  if (plid1 === carPlid || plid2 === carPlid) struck(closingSpeed);
+}
+
+function onObjectHit(plid, closingSpeed) {
+  if (plid === carPlid) struck(closingSpeed);
+}
+
+function onHotlapViolation(plid, kind, speed) {
+  if (plid === carPlid && kind === "wall") struck(speed);
+}
+
+makeOffers();
+]]></script>
+  <test><![CDATA[
+// The test of fragile.lfsproj: the cargo under exact forces, pay, reputation, pauses, resets and the saved data.
+// Run it: LfsUIRunnerCon.exe fragile.lfsproj test=1
+
+fastClock();
+
+const CARGO_IDS = ["water", "cake", "plates", "cat", "nitro"];
+const FIXED = { DISTANCE_MIN: 1000, DISTANCE_MAX: 1000, FEE_SPREAD: 0, DEADLINE_SPREAD: 0 };
+const HUD_LEFT = 200;
+const HUD_PROGRESS = 201;
+const HUD_GAUGE = 202;
+const FIRST_CELL = 204;
+const ABANDON = 52;
+const WORST = 14;
+const FIRST_OFFER = 10;
+
+// The car the physics are of: x and y in m, time in ms
+let car;
+
+// ---- Helpers
+// Fixed orders of 1000 m, with one kind of cargo unlocked alone
+function only(cargo, more) {
+  const UNLOCK = Object.fromEntries(CARGO_IDS.map((id) => [id, id === cargo ? 0 : 101]));
+  settings({ ...FIXED, UNLOCK, ...more });
+}
+
+function begin() {
+  startLfs("BL1");
+  joinMe();
+  carUpdate({ plid: 1 });
+  car = { x: 0, y: 0, time: 1000 };
+  physics({ plid: 1, time: car.time });
+}
+
+function takeOrder() {
+  typeLine("/i orders");
+  click(FIRST_OFFER);
+}
+
+// One physics message, ms after the last: forward, right and up in m/s², speed in m/s, heading in degrees, 0 = north
+function send(ms, { forward = 0, right = 0, up = 0, speed = 25, rpm = 3000, heading = 0, ...more } = {}) {
+  const a = (heading * Math.PI) / 180;
+  car.time += ms;
+  car.x -= (Math.sin(a) * speed * ms) / 1000;
+  car.y += (Math.cos(a) * speed * ms) / 1000;
+  const acceleration = [right * Math.cos(a) - forward * Math.sin(a), right * Math.sin(a) + forward * Math.cos(a), up];
+  const velocity = [-Math.sin(a) * speed, Math.cos(a) * speed, 0];
+  physics({ plid: 1, time: car.time, x: car.x, y: car.y, velocity, heading, rpm, acceleration, ...more });
+  wait(ms);
+}
+
+// Drives for some seconds, or until it is over; motion is what send takes, or a function of the seconds since the start
+// that gives it
+function go(seconds, motion, ms = 50, over = () => false) {
+  for (let t = ms; t <= seconds * 1000 && !over(); t += ms) {
+    send(ms, typeof motion === "function" ? motion(t / 1000) : motion);
+  }
+}
+
+const goToEnd = (motion) => go(120, motion, 50, () => showing(0, "Receipt"));
+
+// Another computer's driver, in car 2
+function rivalJoin() {
+  connectionJoin(7, "rival", "Rival", true);
+  playerJoin(2, 7, "Rival", "XFG");
+  carUpdate({ plid: 2 });
+}
+
+const leftPercent = () => Number(/(\d+)%/.exec(plain(button(HUD_LEFT)))[1]);
+// The HUD's line with the metres and the clock, once the timer has refreshed it
+function progress() {
+  wait(1000);
+  return plain(button(HUD_PROGRESS));
+}
+
+const metresToGo = () => Number(/(\d+) m/.exec(progress())[1]);
+const receipt = (name) => plain(getValue(0, name));
+const survived = () => parseInt(receipt("rSurvived"), 10);
+const reputation = () => dbQuery("SELECT reputation FROM account")[0].reputation;
+const money = () => dbQuery("SELECT money FROM account")[0].money;
+const said = (pattern) => messages().some((text) => pattern.test(plain(text)));
+
+// Cells with a picture in a column (0 to 6) of the HUD's picture
+function columnCells(column) {
+  return [0, 1, 2, 3, 4].filter((row) => button(FIRST_CELL + row * 7 + column)).length;
+}
+
+function changeSides(force, period) {
+  return (t) => ({ right: Math.floor(t / period) % 2 ? force : -force });
+}
+
+// ---- The menu of orders
+settings({});
+begin();
+checkButton("the HUD waits for an order", HUD_LEFT, "No order");
+typeLine("/i orders");
+check("the orders open", showing(0, "Orders"));
+const names = [10, 20, 30].map((id) => plain(button(id)));
+check("three orders of the cargo unlocked", names.every((name) => /^(Cup of water|Wedding cake)$/.test(name)));
+checkButton("an order has its distance", 11, /^\d+00 m$/);
+checkButton("an order has its deadline", 12, /^\d+:\d\d$/);
+checkButton("an order has its fee", 13, /^\$\d+$/);
+checkButton("the next cargo is told", 41, "Next: Tower of plates at reputation 15");
+checkFit("the orders");
+click(20);
+checkButton("the order is taken", HUD_LEFT, names[1] + ": 100% left");
+checkButton("its clock waits for the car", HUD_PROGRESS, /drive off to start$/);
+check("the menu closes", !showing(0, "Orders"));
+check("the picture shows", showing(0, "Picture"));
+typeLine("/i orders");
+click(10);
+checkSaid("a second order is refused", /Deliver or abandon your order first/);
+click(ABANDON);
+check("an order not started goes back for free", said(/back on the list/) && reputation() === 5);
+checkButton("the same orders stay", 20, names[1]);
+click(10);
+go(1, {});
+typeLine("/i orders");
+click(ABANDON);
+check("one under way costs reputation", reputation(), 0);
+check("the picture goes with the order", !showing(0, "Picture"));
+
+// ---- Every cargo: gentle and rough
+const bends = (t) => ({ right: 2 * Math.sin(t / 2), forward: Math.cos(t / 3), up: 2 * Math.sin(t * 9), rpm: 3500 });
+const bumps = (t) => ({ up: t % 0.5 < 0.11 ? 14 : 0 });
+const ROUGH = {
+  water: changeSides(8, 0.6),
+  cake: { right: 9 },
+  plates: bumps,
+  cat: { rpm: 7500 },
+  nitro: (t) => (t > 10 ? { up: 40 } : {}),
+};
+const LOST = {
+  water: /lost cornering at/,
+  cake: /lost cornering at/,
+  plates: /lost on a bump at/,
+  cat: /lost revving at/,
+  nitro: /^100% lost on a bump at 47\d m$/,
+};
+for (const cargo of CARGO_IDS) {
+  only(cargo);
+  begin();
+  takeOrder();
+  checkFit(cargo + " waiting");
+  go(5, bends);
+  checkFit(cargo + " on the HUD");
+  goToEnd(bends);
+  check(cargo + " survives gentle driving", survived() >= 98);
+  check(cargo + ": nothing lost", receipt("rWorst"), "Nothing lost on the way");
+  checkFit(cargo + " whole on the receipt");
+  takeOrder();
+  go(9, ROUGH[cargo]);
+  checkFit(cargo + " shaken on the HUD");
+  goToEnd(ROUGH[cargo]);
+  check(cargo + " is ruined by rough driving, left " + survived() + "%", survived() <= 25);
+  check(cargo + ": the cause", receipt("rWorst"), LOST[cargo]);
+  checkFit(cargo + " ruined on the receipt");
+}
+
+// ---- Behaviour of each cargo
+// What is left of a fresh cargo after a drive of some seconds
+function leftAfter(seconds, motion, ms) {
+  begin();
+  takeOrder();
+  send(50);
+  go(seconds, motion, ms);
+  go(2, {}, ms);
+  return leftPercent();
+}
+
+only("water");
+const longBend = leftAfter(6, { right: -5 });
+const leftRight = leftAfter(6, changeSides(5, 0.6));
+print("Left after a long bend " + longBend + "%, after a quick left-right " + leftRight + "%");
+check("a quick left-right spills more than a long bend", leftRight < longBend - 20);
+check("the same at 100 messages a second", leftAfter(6, changeSides(5, 0.6), 10), leftRight);
+
+// Heading north, a left bend accelerates the car to the west; heading west, to the south
+for (const [side, heading, acceleration, higher, lower] of [
+  ["left bend to the north", 0, [-4, 0, 0], 5, 1],
+  ["right bend to the north", 0, [4, 0, 0], 1, 5],
+  ["left bend to the west", 90, [0, -4, 0], 5, 1],
+  ["right bend to the south", 180, [-4, 0, 0], 1, 5],
+]) {
+  begin();
+  takeOrder();
+  go(1.5, { heading, acceleration });
+  check("the water leans outwards: " + side, columnCells(higher) > columnCells(lower));
+}
+begin();
+takeOrder();
+go(1.5, { heading: 90, acceleration: [-4, 0, 0] });
+check("accelerating leaves the water level from side to side", columnCells(1), columnCells(5));
+
+only("cake");
+check("the cake recovers from one short bend", leftAfter(1, { right: 7 }), 100);
+begin();
+takeOrder();
+go(4, { right: 9 });
+check("past the limit it collapses", said(/cake has collapsed/) && leftPercent() === 10);
+go(5, {});
+check("and stays so", leftPercent(), 10);
+
+only("plates");
+begin();
+takeOrder();
+go(3, bumps);
+const platesLeft = leftPercent();
+check("plates fall one by one, left " + platesLeft + "%", platesLeft < 100 && platesLeft > 50 && platesLeft % 10 === 0);
+checkSaid("each costs its share of the fee", /A plate is gone: -\$7$/);
+check("one jolt does not topple the tower", leftAfter(0.1, { up: 14 }), 100);
+
+only("cat");
+begin();
+takeOrder();
+go(7, { rpm: 7500 });
+checkSaid("the cat wakes up", /The cat is awake/);
+const woken = leftPercent();
+go(5, {});
+check("it sulks in silence too", leftPercent() < woken);
+go(12, {});
+checkSaid("then it sleeps again", /The cat sleeps again/);
+begin();
+takeOrder();
+go(6, (t) => ({ forward: Math.floor(t / 0.5) % 2 ? 8 : -8 }));
+checkSaid("jerks wake it as well", /The cat is awake/);
+
+only("nitro");
+for (const [what, hit] of [
+  ["a contact", () => contact(1, 2)],
+  ["being hit", () => contact(2, 1)],
+  ["an object", () => objectHit(1, 5)],
+  ["a wall", () => hotlapViolation(1, "wall", 20)],
+]) {
+  begin();
+  rivalJoin();
+  takeOrder();
+  go(4, {});
+  hit();
+  check("nitroglycerin ends the run: " + what, receipt("rWorst"), /^100% lost in a collision at \d+ m$/);
+  check("for no pay: " + what, receipt("rPay"), "$0");
+}
+begin();
+takeOrder();
+go(1, {});
+contact(2, 3);
+check("a contact of others does nothing", leftPercent(), 100);
+
+// ---- Pay, tip and lateness: 1000 m of water, $50, 40 s
+only("water");
+begin();
+const moneyBefore = money();
+takeOrder();
+goToEnd({ speed: 40 });
+check("the time on the receipt", receipt("rTime"), /^0:25 of 0:40, 0:1[45] early$/);
+check("the whole fee", receipt("rFee"), "$50 of $50");
+check("a tip for 15 s of 40", receipt("rExtra"), "+$19");
+check("the pay", receipt("rPay"), "$69");
+check("the money", money(), moneyBefore + 69);
+takeOrder();
+goToEnd({ speed: 100 });
+check("the tip has a limit", receipt("rExtra"), "+$25");
+takeOrder();
+goToEnd({ speed: 20 });
+check("late by 10 s of 40 costs half", receipt("rPay"), "$25");
+check("the receipt says late", receipt("rTime"), /late$/);
+takeOrder();
+goToEnd({ speed: 12 });
+check("very late pays nothing, and costs nothing", receipt("rPay"), "$0");
+
+// ---- The worst spot of a receipt
+begin();
+takeOrder();
+go(20, {});
+go(2.5, { forward: -9 });
+goToEnd({});
+check("the worst spot", receipt("rWorst"), /^\d\d% lost braking at 5[0-3]\d m$/);
+check("it is what is missing", survived() + parseInt(receipt("rWorst"), 10), /^(99|100|101)$/);
+check("a verdict", receipt("rVerdict").length > 10);
+
+// ---- Reputation and unlocking
+settings({ ...FIXED });
+begin();
+dbExec("UPDATE account SET reputation = 10");
+begin();
+typeLine("/i orders");
+checkButton("the plates are locked at 10", 41, /Tower of plates at reputation 15/);
+click(FIRST_OFFER);
+goToEnd({});
+check("a whole cargo on time: +10", receipt("rReputation"), "20 (+10)");
+checkSaid("it unlocks the plates", /New cargo to carry: Tower of plates/);
+typeLine("/i orders");
+check("they are offered", [10, 20, 30].map((id) => plain(button(id))), "Tower of plates");
+checkButton("the next is the cat", 41, /Sleeping cat at reputation 30/);
+only("nitro");
+begin();
+takeOrder();
+go(2, {});
+objectHit(1, 9);
+check("a lost cargo: -10", receipt("rReputation"), "10 (-10)");
+takeOrder();
+go(2, {});
+objectHit(1, 9);
+takeOrder();
+go(2, {});
+objectHit(1, 9);
+check("it does not go below 0", receipt("rReputation"), "0 (+0)");
+
+// ---- Without physics
+only("water");
+begin();
+takeOrder();
+go(4, {});
+const pausedAt = progress();
+wait(5000);
+checkButton("the HUD tells that no physics come", HUD_GAUGE, /^Paused: no OutSim data/);
+checkFit("without physics");
+check("the clock and the metres stand still", progress(), pausedAt);
+car.x += 300;
+car.time += 5000;
+send(50, { right: 40 });
+check("the way driven without physics does not count", progress(), pausedAt);
+go(1, {});
+checkButton("and the gauge is back", HUD_GAUGE, /^Slosh/);
+const resumedAt = metresToGo();
+check("then the order goes on", resumedAt < 900 && resumedAt > 850);
+
+// The LFS Emulator sends every field, so the project is made to need one that it never sends
+only("water", { NEEDED_FIELDS: ["time", "airTemperature"] });
+begin();
+takeOrder();
+go(2, { right: 9 });
+checkButton("a missing field is named", HUD_GAUGE, "Paused: OutSim gives no airTemperature");
+checkFit("a missing field");
+check("and pauses the order", progress(), /^1000 m in 0:40/);
+only("water");
+
+// ---- Physics of other cars
+begin();
+rivalJoin();
+playerJoin(3, 0, "AI 1", "XFG", { ai: true });
+takeOrder();
+go(1, {});
+const own = metresToGo();
+for (const plid of [2, 3]) {
+  go(2, { plid, right: 30 });
+  check("physics of car " + plid + " are ignored", leftPercent() === 100 && metresToGo() === own);
+}
+
+// ---- Reset, garage, pit stop, restart and leaving
+begin();
+takeOrder();
+go(4, {});
+const beforeReset = metresToGo();
+carReset(1);
+car.x += 200;
+go(1, (t) => ({ speed: 0, up: t < 0.3 ? 60 : 0, right: t < 0.3 ? 60 : 0 }));
+check("a reset is neither driving nor a force", leftPercent() === 100 && metresToGo() === beforeReset);
+check("it costs 15 s", progress(), /0:(19|20) left/);
+car.x += 200;
+go(0.2, { right: 60 });
+check("nor is a jump that no event tells", leftPercent() === 100 && metresToGo() > beforeReset - 10);
+playerJoin(1, 0, "Me", "XFG");
+checkSaid("so does the garage", /Back from the garage: 15 s lost/);
+pitLane(1, "enter");
+pit(1);
+go(2, { speed: 0 });
+pitEnd(1, 2000);
+check("a pit stop only takes its time", leftPercent() === 100 && progress(), /0:0[12] left/);
+raceStart("race", 3);
+checkButton("a restart loses the order", HUD_LEFT, "No order");
+checkSaid("and tells why", /The race started again: the order is lost/);
+takeOrder();
+raceStart("race", 3);
+checkButton("one not started stays", HUD_LEFT, /100% left/);
+go(1, {});
+playerLeave(1);
+checkSaid("leaving the race loses the order", /You left the race: the order is lost/);
+checkButton("the HUD misses the car", HUD_GAUGE, "Not ready: you are not in a car");
+playerJoin(4, 0, "Me", "XFG");
+takeOrder();
+go(1, { plid: 4 });
+check("the new car drives the next order", metresToGo() < 1000);
+raceEnd();
+checkSaid("the end of the race loses it", /The race is over: the order is lost/);
+
+// ---- The saved data
+const moneySaved = money();
+const reputationSaved = reputation();
+const runsSaved = dbQuery("SELECT count(*) AS n FROM deliveries")[0].n;
+settings({});
+begin();
+checkButton("the money is still there", HUD_PROGRESS, "$" + moneySaved + " | reputation " + reputationSaved);
+check("so are the deliveries", dbQuery("SELECT count(*) AS n FROM deliveries")[0].n, runsSaved);
+typeLine("/i history");
+checkButton("the last one is on top", 15, "abandoned");
+checkFit("the history");
+typeLine("/i best");
+checkButton("the best run of the water", 11, "360.0");
+checkButton("the nitroglycerin's was gentle", 52, "100%");
+checkFit("the best runs");
+typeLine("/i hud");
+check("the HUD goes", button(HUD_LEFT), null);
+typeLine("/i hud");
+checkButton("and comes back", HUD_LEFT, "No order");
+
+// ---- Every verdict fits its line of the receipt
+const VERDICT = /^ +\[0(?:\.\d+)?, "(.+)"\],\r?$/gm;
+const verdicts = [...readFile("fragile.lfsproj").matchAll(VERDICT)].map((match) => match[1]);
+const longest = verdicts.reduce((a, b) => (b.length > a.length ? b : a), "");
+check("all 18 verdicts are found", verdicts.length, 18);
+check("the longest fits", longest.length * 3 <= 168); // 3 half units a character at height 10
+
+// ---- Host mode: the host alone plays
+startLfs({ host: true });
+connectionJoin(0, "me", "Me");
+connectionJoin(5, "guest", "Guest", true);
+check("a guest gets no HUD", buttons(5).length, 0);
+typeLine("/i orders", 5);
+check("nor the orders", !showing(5, "Orders") && !showing(0, "Orders"));
+]]></test>
+</project>

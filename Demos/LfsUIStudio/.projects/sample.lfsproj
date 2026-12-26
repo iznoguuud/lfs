@@ -1,0 +1,182 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="clock" value="--:--:--"/>
+  <screen name="Main" kind="menu" command="menu">
+    <ui>
+      <element type="panel" id="0" left="20" top="80" width="160" height="136" bstyle="32">
+        <element type="text" id="1" left="24" top="84" width="152" height="16" bstyle="17" text="Main menu"/>
+        <element type="text" id="2" left="24" top="104" width="152" height="10" bstyle="64" text="^7Hello ^3{nick}^7, units: ^3{units}"/>
+        <element type="button" id="3" left="24" top="118" width="152" height="14" bstyle="43" text="Settings" onclick="goto:Settings"/>
+        <element type="button" id="4" left="24" top="134" width="152" height="14" bstyle="43" text="HUD on / off" onclick="overlay:Hud"/>
+        <element type="button" id="5" left="24" top="150" width="152" height="14" bstyle="43" text="Ping the program ({pings})" onclick="pingClick"/>
+        <element type="text" id="6" left="24" top="170" width="152" height="10" bstyle="64" text="^8Type ^7!menu ^8or ^7/i menu ^8to open this menu"/>
+        <element type="button" id="7" left="116" top="196" width="60" height="14" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Settings" kind="menu" command="settings">
+    <ui>
+      <element type="panel" id="0" left="20" top="80" width="160" height="136" bstyle="32">
+        <element type="text" id="1" left="24" top="84" width="152" height="16" bstyle="17" text="Settings"/>
+        <element type="text" id="2" left="24" top="106" width="50" height="12" bstyle="64" text="Nickname:"/>
+        <element type="button" id="3" left="76" top="104" width="100" height="14" bstyle="90" text="{nick}" typein="152" caption="Your nickname" ontype="set:nick"/>
+        <element type="text" id="4" left="24" top="124" width="50" height="12" bstyle="64" text="Units:"/>
+        <element type="button" id="5" left="76" top="122" width="48" height="14" bstyle="43" text="Metric" onclick="set:units=metric"/>
+        <element type="button" id="6" left="128" top="122" width="48" height="14" bstyle="43" text="Imperial" onclick="set:units=imperial"/>
+        <element type="text" id="7" left="24" top="142" width="152" height="10" bstyle="64" text="^8Now: ^3{nick}^8, ^3{units}"/>
+        <element type="button" id="8" left="24" top="196" width="60" height="14" bstyle="44" text="Back" onclick="back"/>
+        <element type="button" id="9" left="116" top="196" width="60" height="14" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Hud" kind="overlay" command="hud" autoshow="1">
+    <ui>
+      <element type="button" id="200" left="140" top="0" width="110" height="10" bstyle="32" text="^3{nick} ^7| {clock} | {units}"/>
+      <element type="button" id="201" left="250" top="0" width="10" height="10" bstyle="45" text="x" onclick="overlay:Hud"/>
+    </ui>
+  </screen>
+  <script><![CDATA[// LfsUIRunner (and LfsUI Studio's Run in LFS) runs this script with the screens: the menus'
+// part, then the race's part (below)
+
+const HARD_CONTACT = 5; // setting: m/s from which a contact gets a warning [1 to 50]
+
+const contacts = {}; // plid -> contacts of that player in the race
+
+// ---- The menus
+
+// Each connection starts metric, with no pings
+function onSessionStart(ucid) {
+  setValue(ucid, "units", "metric");
+  setValue(ucid, "pings", "0");
+}
+
+// The clock of every session (only the HUD's clock button is sent, as a text update)
+function onTimer() {
+  setGlobal("clock", formatDateTime("hh:nn:ss"));
+}
+
+// Named by the Main menu's Ping button
+function pingClick(ucid, clickId, cflags, text) {
+  const pings = (parseInt(getValue(ucid, "pings"), 10) || 0) + 1;
+  setValue(ucid, "pings", String(pings));
+  log("Connection " + ucid + ": ping " + pings);
+}
+
+// No nickname typed yet: the player name
+function onPlaceholder(ucid, name) {
+  if (name.toLowerCase() !== "nick") return "";
+  return playerName(ucid) || "driver";
+}
+
+// ---- The race
+
+// A time in ms as m:ss.hh
+function timeText(ms) {
+  const two = (n) => String(n).padStart(2, "0");
+  return Math.floor(ms / 60000) + ":" + two(Math.floor(ms / 1000) % 60) + "." + two(Math.floor((ms % 1000) / 10));
+}
+
+// A player joins the race: no contacts yet, and how to open the menu (not for the cars driving
+// already when the script loads: inRace)
+function onPlayerJoin(plid, ucid, name, car, inRace) {
+  contacts[plid] = 0;
+  if (inRace) return;
+  sendMessage(ucid, "^7Welcome " + name + "^7 (" + car + "): type ^3/i menu^7 for the menu");
+  log(name + " joined in a " + car);
+}
+
+// Each lap time, to its driver
+function onLap(plid, lapTime, totalTime, lapsDone) {
+  sendMessage(driverUCID(plid), "^7Lap " + lapsDone + ": ^3" + timeText(lapTime));
+}
+
+// Contacts counted per driver; a hard one is warned about
+function onContact(plid1, plid2, closingSpeed) {
+  contacts[plid1] = (contacts[plid1] || 0) + 1;
+  contacts[plid2] = (contacts[plid2] || 0) + 1;
+  log(driverName(plid1) + " and " + driverName(plid2) + " touched at " + Math.round(closingSpeed) + " m/s");
+  if (closingSpeed < HARD_CONTACT) return;
+  warn(plid1, plid2);
+  warn(plid2, plid1);
+  // On a host, the script could also act: sendCommand('/p_dt ' + driverName(plid1));
+}
+
+// A driver told of a hard contact with another, with their count
+function warn(plid, other) {
+  sendMessage(
+    driverUCID(plid),
+    "^1Careful: hard contact with " + driverName(other) + "^1 (" + contacts[plid] + " contacts)",
+  );
+}
+]]></script>
+  <test><![CDATA[
+// The test of sample.lfsproj: the HUD and its clock, the Main menu and its Ping button, the Settings menu (a
+// nickname typed, the units), Back, the HUD switched off and on, Close; the race part: a driver welcomed (not a car
+// driving already), a lap time sent, contacts counted and a hard one warned about.
+// Run it: LfsUIRunnerCon.exe sample.lfsproj test=1
+
+fastClock(); // what it waits for passes at once
+startLfs("BL1");
+connectionJoin(0, "me", "Me");
+connectionJoin(1, "other", "Driver 2", { remote: true });
+
+// ---- The HUD: the player's name until a nickname is typed, the clock, the units
+waitFor(() => !button(200).includes("--:--"));
+const hud = button(200);
+check("HUD at start", hud, /^\^3Me \^7\| \d\d:\d\d:\d\d \| metric$/);
+check(
+  "the clock ticks",
+  waitFor(() => button(200) !== hud),
+);
+
+// ---- Main: the greeting and the pings
+typeLine("/i menu");
+check("/i menu shows Main", button(1), "Main menu");
+check("greeting", button(2), "^7Hello ^3Me^7, units: ^3metric");
+check("no pings yet", button(5), "Ping the program (0)");
+click(5);
+click(5);
+check("two pings counted", button(5), "Ping the program (2)");
+
+// ---- Settings: a nickname typed, the units
+click(3);
+check("Settings shown", button(1), "Settings");
+typeIn(3, "Bob");
+check("nickname typed", button(7), "^8Now: ^3Bob^8, ^3metric");
+click(6);
+check("imperial units", button(200), /^\^3Bob \^7\| .* \| imperial$/);
+click(8);
+check("Back to Main", button(1), "Main menu");
+check("Main greets the nickname", button(2), "^7Hello ^3Bob^7, units: ^3imperial");
+
+// ---- The HUD off and on, then Close (the HUD stays)
+click(4);
+check("HUD off", button(200), null);
+click(4);
+check("HUD on again", button(200), /^\^3Bob/);
+click(7);
+check("Close: menu gone", button(1), null);
+check("Close: the HUD stays", button(200));
+
+// ---- The race: a welcome for a joining driver, none for a car driving already
+messages({ clear: true });
+playerJoin(1, 0, "Me", "XFG");
+playerJoin(2, 1, "Driver 2", "XRT", { inRace: true });
+check("welcome for a joining driver", messages(), "^7Welcome Me^7 (XFG): type ^3/i menu^7 for the menu");
+check("one welcome only (Driver 2 was driving already)", messages().length, 1);
+
+carUpdate({ plid: 1, x: 0, y: 0, speed: 40 }, { plid: 2, x: 0, y: 2, speed: 0 });
+lap(1, 85120, { lapsDone: 2 });
+check("lap time to its driver", messages(), "^7Lap 2: ^31:25.12");
+
+messages({ clear: true });
+contact(1, 2, 3);
+check("a soft contact is not warned about", messages().length, 0);
+contact(1, 2, 12);
+check(
+  "a hard contact warned about, contacts counted",
+  messages(),
+  "^1Careful: hard contact with Driver 2^1 (2 contacts)",
+);
+]]></test>
+</project>

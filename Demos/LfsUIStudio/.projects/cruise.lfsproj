@@ -1,0 +1,1109 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="cash" value="$0"/>
+  <value name="kmh" value="0"/>
+  <value name="km" value="0.0"/>
+  <value name="zone" value=""/>
+  <value name="fuel" value="0.0"/>
+  <value name="damage" value="0"/>
+  <value name="task" value=""/>
+  <value name="car1" value=""/>
+  <value name="price1" value=""/>
+  <value name="buy1" value=""/>
+  <value name="car2" value=""/>
+  <value name="price2" value=""/>
+  <value name="buy2" value=""/>
+  <value name="car3" value=""/>
+  <value name="price3" value=""/>
+  <value name="buy3" value=""/>
+  <value name="car4" value=""/>
+  <value name="price4" value=""/>
+  <value name="buy4" value=""/>
+  <value name="car5" value=""/>
+  <value name="price5" value=""/>
+  <value name="buy5" value=""/>
+  <value name="car6" value=""/>
+  <value name="price6" value=""/>
+  <value name="buy6" value=""/>
+  <value name="car7" value=""/>
+  <value name="price7" value=""/>
+  <value name="buy7" value=""/>
+  <value name="car8" value=""/>
+  <value name="price8" value=""/>
+  <value name="buy8" value=""/>
+  <value name="car9" value=""/>
+  <value name="price9" value=""/>
+  <value name="buy9" value=""/>
+  <value name="car10" value=""/>
+  <value name="price10" value=""/>
+  <value name="buy10" value=""/>
+  <screen name="Shop" kind="menu" command="shop">
+    <ui>
+      <element type="panel" id="0" left="30" top="40" width="140" height="150" bstyle="32">
+        <element type="text" id="1" left="34" top="44" width="132" height="14" bstyle="17" text="Car shop ^8| you have {cash}"/>
+        <element type="text" id="2" left="34" top="60" width="50" height="10" bstyle="64" text="{car1}"/>
+        <element type="text" id="3" left="34" top="71" width="50" height="10" bstyle="64" text="{car2}"/>
+        <element type="text" id="4" left="34" top="82" width="50" height="10" bstyle="64" text="{car3}"/>
+        <element type="text" id="5" left="34" top="93" width="50" height="10" bstyle="64" text="{car4}"/>
+        <element type="text" id="6" left="34" top="104" width="50" height="10" bstyle="64" text="{car5}"/>
+        <element type="text" id="7" left="34" top="115" width="50" height="10" bstyle="64" text="{car6}"/>
+        <element type="text" id="8" left="34" top="126" width="50" height="10" bstyle="64" text="{car7}"/>
+        <element type="text" id="9" left="34" top="137" width="50" height="10" bstyle="64" text="{car8}"/>
+        <element type="text" id="10" left="34" top="148" width="50" height="10" bstyle="64" text="{car9}"/>
+        <element type="text" id="11" left="34" top="159" width="50" height="10" bstyle="64" text="{car10}"/>
+        <element type="text" id="12" left="84" top="60" width="34" height="10" bstyle="128" text="{price1}"/>
+        <element type="text" id="13" left="84" top="71" width="34" height="10" bstyle="128" text="{price2}"/>
+        <element type="text" id="14" left="84" top="82" width="34" height="10" bstyle="128" text="{price3}"/>
+        <element type="text" id="15" left="84" top="93" width="34" height="10" bstyle="128" text="{price4}"/>
+        <element type="text" id="16" left="84" top="104" width="34" height="10" bstyle="128" text="{price5}"/>
+        <element type="text" id="17" left="84" top="115" width="34" height="10" bstyle="128" text="{price6}"/>
+        <element type="text" id="18" left="84" top="126" width="34" height="10" bstyle="128" text="{price7}"/>
+        <element type="text" id="19" left="84" top="137" width="34" height="10" bstyle="128" text="{price8}"/>
+        <element type="text" id="20" left="84" top="148" width="34" height="10" bstyle="128" text="{price9}"/>
+        <element type="text" id="21" left="84" top="159" width="34" height="10" bstyle="128" text="{price10}"/>
+        <element type="button" id="22" left="122" top="60" width="44" height="10" bstyle="43" text="{buy1}" onclick="buyCar"/>
+        <element type="button" id="23" left="122" top="71" width="44" height="10" bstyle="43" text="{buy2}" onclick="buyCar"/>
+        <element type="button" id="24" left="122" top="82" width="44" height="10" bstyle="43" text="{buy3}" onclick="buyCar"/>
+        <element type="button" id="25" left="122" top="93" width="44" height="10" bstyle="43" text="{buy4}" onclick="buyCar"/>
+        <element type="button" id="26" left="122" top="104" width="44" height="10" bstyle="43" text="{buy5}" onclick="buyCar"/>
+        <element type="button" id="27" left="122" top="115" width="44" height="10" bstyle="43" text="{buy6}" onclick="buyCar"/>
+        <element type="button" id="28" left="122" top="126" width="44" height="10" bstyle="43" text="{buy7}" onclick="buyCar"/>
+        <element type="button" id="29" left="122" top="137" width="44" height="10" bstyle="43" text="{buy8}" onclick="buyCar"/>
+        <element type="button" id="30" left="122" top="148" width="44" height="10" bstyle="43" text="{buy9}" onclick="buyCar"/>
+        <element type="button" id="31" left="122" top="159" width="44" height="10" bstyle="43" text="{buy10}" onclick="buyCar"/>
+        <element type="text" id="32" left="34" top="174" width="84" height="10" bstyle="64" text="^8A car you do not own goes to the spectators"/>
+        <element type="button" id="33" left="122" top="174" width="44" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Help" kind="menu" command="cruise">
+    <ui>
+      <element type="panel" id="0" left="30" top="40" width="140" height="132" bstyle="32">
+        <element type="text" id="1" left="34" top="44" width="132" height="14" bstyle="17" text="Cruise"/>
+        <element type="text" id="2" left="34" top="60" width="132" height="10" bstyle="64" text="^7Drive to earn money; speed cameras and crashes cost it"/>
+        <element type="text" id="3" left="34" top="71" width="132" height="10" bstyle="64" text="^3/i shop^7: buy cars (or the Shop button)"/>
+        <element type="text" id="4" left="34" top="82" width="132" height="10" bstyle="64" text="^3/i job^7: a delivery to a stop, paid in time; ^3/i job cancel"/>
+        <element type="text" id="5" left="34" top="93" width="132" height="10" bstyle="64" text="^3/i cop^7: police on or off: stop the speeders on your radar"/>
+        <element type="text" id="6" left="34" top="104" width="132" height="10" bstyle="64" text="^7Stand at a ^3service station^7 for fuel and repairs"/>
+        <element type="text" id="7" left="34" top="115" width="132" height="10" bstyle="64" text="^3/i pay^7 name amount: money to another driver"/>
+        <element type="text" id="8" left="34" top="126" width="132" height="10" bstyle="64" text="^3/i where^7: your place (for new cameras, stations, stops)"/>
+        <element type="text" id="9" left="34" top="137" width="132" height="10" bstyle="64" text="^8Admins: /i give or /i take name amount, /i reset name"/>
+        <element type="button" id="10" left="122" top="154" width="44" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="CruiseHud" kind="overlay" command="cruisehud" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="30" top="0" width="120" height="8" bstyle="32" text="{cash} ^8| ^7{kmh} ^8km/h | ^7{km} ^8km{zone}"/>
+      <element type="button" id="201" left="150" top="0" width="26" height="8" bstyle="43" text="Shop" onclick="goto:Shop"/>
+      <element type="text" id="202" left="30" top="8" width="120" height="8" bstyle="32" text="^8fuel ^7{fuel} ^8L | damage ^7{damage}^8%{task}"/>
+      <element type="button" id="203" left="150" top="8" width="26" height="8" bstyle="43" text="Help" onclick="goto:Help"/>
+    </ui>
+  </screen>
+  <script><![CDATA[// Cruise: driving around a track for money.
+//
+// - Every driver earns CASH_PER_KM for each km driven while their car has fuel and is not wrecked.
+// - Speed cameras fine a car passing them too fast; contacts, walls and object hits cost money
+//   and damage the car; a service station fills the tank and repairs it.
+// - Drivers buy cars in the shop (a car they do not own goes to the spectators), take delivery
+//   jobs, give money to each other and can join the police, who stop the speeders their radar
+//   catches.
+// - Accounts are kept by LFS user name (userOf) between runs (saveData: the folder cruise.data\<server> beside the
+//   project). /i cruise shows the commands. /spec and /pitlane work on a host, with its rights.
+
+// ---- Settings
+
+const START_CASH = 1000; // setting: $ of a new account, with the first car of the shop [0 to 1000000]
+const CASH_PER_KM = 20; // setting: $ earned a km [0 to 10000]
+const MOVING_KMH = 5; // slower is standing: no money, no fuel used
+const MAX_STEP = 100; // m between two updates: farther is a reset or a jump to the pits
+const SAVE_EVERY = 10; // s between saves of changed accounts
+const ADMINS = []; // LFS user names that may give, take and reset money
+
+// Speed cameras
+const FINE_PER_KMH = 20; // setting: Speeding fine, $ per km/h over the limit [0 to 1000]
+const CAMERA_PAUSE = 10000; // ms: a camera fines a car once in this time
+const WARN_DISTANCE = 120; // m: a camera ahead shows on the HUD
+
+// Crashes: the fine and the damage of a contact are shared by how fast each car closed the gap
+const CONTACT_FINE = 25; // setting: Fine for a contact, $ per m/s of closing speed [0 to 1000]
+const CONTACT_DAMAGE = 2; // % per m/s of closing speed
+const WALL_FINE = 100; // setting: Fine for hitting a wall, $ [0 to 10000]
+const WALL_DAMAGE = 10;
+const OBJECT_FINE = 50; // setting: Fine for hitting an object, $ [0 to 10000]
+const OBJECT_DAMAGE = 3;
+const MIN_SPEED = 2; // m/s: a slower touch costs nothing
+const REPEAT_TIME = 3000; // ms: the same crash again within this is not charged again
+
+// Fuel and repairs
+const TANK = 20; // litres
+const FUEL_PER_KM = 0.12; // litres
+const FUEL_PRICE = 2; // setting: Fuel, $ a litre [0 to 100]
+const REPAIR_PRICE = 15; // setting: Repair, $ per % of damage [0 to 1000]
+const SERVICE_RADIUS = 20; // m from a service station, standing
+
+// Police
+const RADAR_RANGE = 100; // m
+const RADAR_TOLERANCE = 10; // setting: km/h over the limit before the radar sees a car [0 to 50]
+const CATCH_DISTANCE = 15; // m: a suspect stopped this close to the cop is caught ...
+const STOPPED_KMH = 10;
+const CATCH_UPDATES = 3; // ... for this many updates in a row
+const ESCAPE_DISTANCE = 300; // m: a suspect this far from the cop ...
+const ESCAPE_TIME = 20000; // ... for this long (ms) escaped
+const PURSUIT_FINE = 500; // setting: $ a caught suspect pays [0 to 100000]
+const COP_REWARD = 250; // setting: $ the cop gets for it [0 to 100000]
+
+// Jobs: a delivery to a stop of the track at least JOB_MIN_DISTANCE away, paid in full in time
+// (the straight distance at JOB_SPEED, plus JOB_GRACE), half when late
+const JOB_MIN_DISTANCE = 300; // m
+const JOB_BASE_PAY = 100; // setting: $ for a job [0 to 10000]
+const JOB_PAY_PER_KM = 300; // setting: $ more a km of a job [0 to 10000]
+const JOB_SPEED = 8; // m/s
+const JOB_GRACE = 60; // s
+const STOP_RADIUS = 20; // m
+
+const BUY_FIRST_ID = 22; // the ClickID of the Shop's first Buy button (one a car, in order)
+
+// The cars to cruise in; the first is every new account's
+const CARS = [
+  { code: "UF1", price: 0, name: "UF 1000" },
+  { code: "XFG", price: 4000, name: "XF GTI" },
+  { code: "XRG", price: 6000, name: "XR GT" },
+  { code: "LX4", price: 9000, name: "LX4" },
+  { code: "RB4", price: 12000, name: "RB4 GT" },
+  { code: "FXO", price: 14000, name: "FXO Turbo" },
+  { code: "XRT", price: 16000, name: "XR GT Turbo" },
+  { code: "LX6", price: 20000, name: "LX6" },
+  { code: "RAC", price: 25000, name: "RaceAbout" },
+  { code: "FZ5", price: 35000, name: "FZ50" },
+];
+
+// Each track by the first two letters of its name (every configuration of a track shares its
+// places), x and y in metres: the police's speed limit (km/h), the speed cameras (radius r,
+// limit), the service stations and the job stops. /i where tells a car's place.
+const TRACKS = {
+  SO: {
+    limit: 60,
+    cameras: [
+      { x: -152, y: 372, r: 15, limit: 50 },
+      { x: 54, y: -114, r: 15, limit: 50 },
+      { x: 114, y: 467, r: 15, limit: 50 },
+      { x: -134, y: -146, r: 15, limit: 50 },
+    ],
+    services: [
+      { x: -110, y: 587 },
+      { x: 203, y: -187 },
+    ],
+    stops: [
+      { x: -106, y: 61 },
+      { x: 230, y: 198 },
+      { x: 230, y: 121 },
+      { x: 84, y: 496 },
+      { x: -171, y: 584 },
+    ],
+  },
+  WE: {
+    limit: 90,
+    cameras: [
+      { x: -443, y: -592, r: 15, limit: 80 },
+      { x: -210, y: 198, r: 15, limit: 80 },
+    ],
+    services: [
+      { x: -514, y: -241 },
+      { x: -73, y: 302 },
+    ],
+    stops: [
+      { x: -251, y: -462 },
+      { x: 167, y: -29 },
+      { x: -105, y: 964 },
+      { x: -210, y: 76 },
+      { x: -201, y: 287 },
+    ],
+  },
+  KY: {
+    limit: 90,
+    cameras: [
+      { x: -241, y: 557, r: 15, limit: 80 },
+      { x: -115, y: -184, r: 15, limit: 80 },
+    ],
+    services: [
+      { x: 17, y: 525 },
+      { x: 55, y: -40 },
+    ],
+    stops: [
+      { x: -236, y: -68 },
+      { x: -342, y: -78 },
+      { x: -345, y: 885 },
+      { x: -282, y: -129 },
+      { x: -179, y: 874 },
+    ],
+  },
+  AS: {
+    limit: 90,
+    cameras: [
+      { x: -189, y: 13, r: 15, limit: 80 },
+      { x: -128, y: 450, r: 15, limit: 80 },
+    ],
+    services: [
+      { x: -294, y: -145 },
+      { x: -295, y: 283 },
+    ],
+    stops: [
+      { x: -3, y: -45 },
+      { x: -19, y: 247 },
+      { x: -268, y: 297 },
+      { x: -321, y: -40 },
+      { x: -296, y: -121 },
+    ],
+  },
+};
+const NO_TRACK = { limit: 0, cameras: [], services: [], stops: [] };
+
+// LFS colour codes (DIM: the button's own text colour)
+const RED = "^1",
+  GREEN = "^2",
+  YELLOW = "^3",
+  BLUE = "^4",
+  WHITE = "^7",
+  DIM = "^8";
+const SEPARATOR = " " + DIM + "| "; // between the HUD's parts
+
+// ---- State
+
+let users = {}; // user name -> account: cash, km, cars owned, fuel, damage
+let unsaved = false; // accounts changed since the last save
+let ticks = 0;
+const cars = {}; // plid -> the cars with an account: { plid, ucid, key, last, kmh, zone, fined, cop, job, empty, wrecked }
+const seen = {}; // plid -> every car's last place and speed (the police watch every car)
+const sessions = {}; // ucid -> true for the connections with screens
+const pursuits = {}; // the cop's plid -> { suspect, close, farSince }
+const lastTime = {}; // crash key -> when it last came
+
+try {
+  users = JSON.parse(loadData("users") || "{}");
+} catch (e) {
+  log("Accounts not read: " + e.message);
+}
+
+// The cars' names and prices for the shop
+CARS.forEach((car, i) => {
+  setGlobal("car" + (i + 1), car.code + " " + DIM + car.name);
+  setGlobal("price" + (i + 1), car.price ? "$" + car.price : "free");
+});
+
+// ---- Places and text
+
+function distance(a, b) {
+  return Math.hypot(a.x - b.x, a.y - b.y);
+}
+
+// Distance from point P to the segment A B
+function segmentDistance(a, b, p) {
+  const dx = b.x - a.x,
+    dy = b.y - a.y,
+    len2 = dx * dx + dy * dy;
+  const t = len2 > 0 ? Math.max(0, Math.min(1, ((p.x - a.x) * dx + (p.y - a.y) * dy) / len2)) : 0;
+  return Math.hypot(a.x + t * dx - p.x, a.y + t * dy - p.y);
+}
+
+// The nearest of Places to a point: its index and distance (index -1 for none)
+function nearest(places, point) {
+  let best = { index: -1, d: Infinity };
+  places.forEach((place, i) => {
+    const d = distance(place, point);
+    if (d < best.d) best = { index: i, d: d };
+  });
+  return best;
+}
+
+// The places of the track LFS is on
+function currentTrack() {
+  return TRACKS[trackName().slice(0, 2)] || NO_TRACK;
+}
+
+function money(cash) {
+  return (cash < 0 ? RED + "-$" : WHITE + "$") + Math.floor(Math.abs(cash));
+}
+
+// 124 -> '2:04'
+function clock(seconds) {
+  return Math.floor(seconds / 60) + ":" + String(seconds % 60).padStart(2, "0");
+}
+
+function tell(ucid, text) {
+  if (ucid >= 0) sendMessage(ucid, WHITE + "Cruise: " + text);
+}
+
+// ---- Accounts
+
+function save() {
+  try {
+    // Money and km to the cent and the metre
+    saveData(
+      "users",
+      JSON.stringify(users, (key, value) => (typeof value === "number" ? Math.round(value * 100) / 100 : value)),
+    );
+    unsaved = false;
+  } catch (e) {
+    log("Accounts not saved: " + e.message);
+  }
+}
+
+let ownUser = loadData("user"); // this computer's LFS user name when it was last online
+
+// A connection's LFS user name. In single player LFS gives none, only the player name: then the one kept from the last
+// time online, so that a driver is the same in both; '' for none, and until LFS has sent the names
+function userOf(ucid) {
+  const user = userName(ucid);
+  if (ucid !== 0) return user;
+  if (user && user !== ownUser) {
+    ownUser = user;
+    saveData("user", user);
+  }
+  return playerName(0) ? ownUser : "";
+}
+// A connection's account key: its LFS user name, else its player name; '' until the names are known
+function keyOf(ucid) {
+  return userOf(ucid) || playerName(ucid);
+}
+
+// An account, made the first time; one saved before fuel and damage gets them
+function account(key) {
+  let acc = users[key];
+  if (!acc) {
+    acc = users[key] = { cash: START_CASH, km: 0, cars: [CARS[0].code] };
+    unsaved = true;
+  }
+  if (acc.fuel === undefined) acc.fuel = TANK;
+  if (acc.damage === undefined) acc.damage = 0;
+  return acc;
+}
+
+// An account by its user name, case ignored; undefined for none
+function findKey(name) {
+  return Object.keys(users).find((key) => key.toLowerCase() === name.toLowerCase());
+}
+
+// The connection of an account, -1 when it has none on
+function sessionOf(key) {
+  for (const ucid in sessions) if (keyOf(Number(ucid)) === key) return Number(ucid);
+  return -1;
+}
+
+// The car of a connection on the track, null for none
+function carOf(ucid) {
+  return Object.values(cars).find((car) => car.ucid === ucid) || null;
+}
+
+// A connection's HUD and shop: its account, its car's speed, camera warning and what it does
+function showAccount(ucid) {
+  const key = keyOf(ucid);
+  if (!key) return;
+  const acc = account(key),
+    car = carOf(ucid);
+  setValue(ucid, "cash", money(acc.cash));
+  setValue(ucid, "km", acc.km.toFixed(1));
+  setValue(ucid, "fuel", acc.fuel.toFixed(1));
+  setValue(ucid, "damage", String(Math.round(acc.damage)));
+  CARS.forEach((c, i) =>
+    setValue(
+      ucid,
+      "buy" + (i + 1),
+      acc.cars.indexOf(c.code) >= 0 ? GREEN + "owned" : acc.cash >= c.price ? "Buy" : DIM + "Buy",
+    ),
+  );
+  setValue(ucid, "kmh", car ? String(Math.round(car.kmh)) : "0");
+  setValue(ucid, "zone", car && car.zone ? SEPARATOR + YELLOW + "camera " + car.zone + " ahead" : "");
+  setValue(ucid, "task", car ? taskText(car) : "");
+}
+
+// The HUD's last part: a pursuit, a job or the police
+function taskText(car) {
+  const chase = pursuits[car.plid];
+  if (chase) {
+    const suspect = seen[chase.suspect],
+      me = seen[car.plid];
+    return (
+      SEPARATOR +
+      BLUE +
+      "chasing " +
+      driverName(chase.suspect) +
+      BLUE +
+      (suspect && me ? " " + Math.round(distance(suspect, me)) + " m" : "")
+    );
+  }
+  if (pursuitOf(car.plid)) return SEPARATOR + RED + "POLICE: pull over!";
+  if (car.job) {
+    const left = Math.max(0, Math.round((car.job.until - Date.now()) / 1000));
+    const d = car.last ? Math.round(distance(car.job, car.last)) : 0;
+    return SEPARATOR + YELLOW + "stop " + car.job.stop + " " + d + " m " + clock(left);
+  }
+  return car.cop ? SEPARATOR + BLUE + "police" : "";
+}
+
+function onSessionStart(ucid) {
+  sessions[ucid] = true;
+  showAccount(ucid);
+}
+
+function onSessionEnd(ucid) {
+  delete sessions[ucid];
+  if (unsaved) save();
+}
+
+// ---- Cars on the track
+
+// A driver of a connection this program reaches gets an account; in a car they do not own (or one
+// not for cruising) they go to the spectators
+function onPlayerJoin(plid, ucid, name, car) {
+  if (ucid < 0 || playerName(ucid) !== name) return; // another computer's, or an AI driver
+  const key = keyOf(ucid),
+    acc = account(key);
+  const forSale = CARS.find((c) => c.code === car);
+  if (!forSale || acc.cars.indexOf(car) < 0) {
+    tell(
+      ucid,
+      forSale
+        ? RED + "you do not own the " + car + " ($" + forSale.price + "): /i shop"
+        : RED + "the " + car + " is not for cruising",
+    );
+    sendCommand("/spec " + (userName(ucid) || name));
+    return;
+  }
+  cars[plid] = {
+    plid: plid,
+    ucid: ucid,
+    key: key,
+    last: null,
+    kmh: 0,
+    zone: "",
+    fined: {},
+    cop: false,
+    job: null,
+    empty: false,
+    wrecked: false,
+  };
+  showAccount(ucid);
+}
+
+function onPlayerLeave(plid) {
+  endPursuitsOf(plid);
+  delete cars[plid];
+  delete seen[plid];
+}
+
+// Every car's place for the police; a car with an account drives, passes cameras, is served,
+// delivers and, as a cop, hunts. The HUD follows each second (onTimer) and after an event (a crash, a service, a delivery), not at every update: cars
+// update many times a second
+function onCarUpdate(plid, position, lap, speed, x, y) {
+  const here = { x: x, y: y };
+  seen[plid] = { x: x, y: y, kmh: speed };
+  const car = cars[plid];
+  if (!car) return;
+  car.kmh = speed;
+  car.zone = "";
+  if (car.last && distance(here, car.last) < MAX_STEP) {
+    drive(car, distance(here, car.last), speed);
+    passCameras(car, here, speed);
+  }
+  car.last = here;
+  service(car, here, speed);
+  deliver(car, here);
+  if (car.cop) hunt(car);
+}
+
+// Money and fuel for the distance; out of fuel or wrecked, no money and to the pit lane once
+function drive(car, step, speed) {
+  if (speed < MOVING_KMH) return;
+  const acc = account(car.key),
+    km = step / 1000;
+  acc.km += km;
+  acc.fuel = Math.max(0, acc.fuel - km * FUEL_PER_KM);
+  unsaved = true;
+  if (acc.fuel > 0 && acc.damage < 100) {
+    acc.cash += km * CASH_PER_KM;
+    return;
+  }
+  if (acc.fuel === 0 && !car.empty) {
+    car.empty = true;
+    tell(car.ucid, RED + "out of fuel: no money until a service station fills you up");
+    toPitLane(car);
+  }
+}
+
+function toPitLane(car) {
+  sendCommand("/pitlane " + (userName(car.ucid) || driverName(car.plid)));
+}
+
+// The cameras passed since the last update (so a fast car does not jump over one) and the
+// nearest one ahead
+function passCameras(car, here, speed) {
+  const now = Date.now();
+  let nearestAhead = Infinity;
+  currentTrack().cameras.forEach((camera, i) => {
+    if (
+      segmentDistance(car.last, here, camera) <= camera.r &&
+      speed > camera.limit &&
+      now - (car.fined[i] || 0) > CAMERA_PAUSE
+    ) {
+      car.fined[i] = now;
+      charge(
+        car,
+        (Math.round(speed) - camera.limit) * FINE_PER_KMH,
+        "speed camera: " + Math.round(speed) + " km/h where " + camera.limit + " is the limit",
+      );
+    }
+    // Ahead: the way the car moves points to it
+    const d = distance(camera, here);
+    const ahead = (here.x - car.last.x) * (camera.x - here.x) + (here.y - car.last.y) * (camera.y - here.y) > 0;
+    if (d < WARN_DISTANCE && d < nearestAhead && ahead) {
+      nearestAhead = d;
+      car.zone = String(camera.limit);
+    }
+  });
+}
+
+// Standing at a service station: a full tank and repairs, paid
+function service(car, here, speed) {
+  if (speed >= MOVING_KMH || nearest(currentTrack().services, here).d > SERVICE_RADIUS) return;
+  const acc = account(car.key);
+  const litres = TANK - acc.fuel,
+    repairs = acc.damage;
+  const cost = Math.round(litres * FUEL_PRICE + repairs * REPAIR_PRICE);
+  if (cost < 1) return;
+  acc.fuel = TANK;
+  acc.damage = 0;
+  acc.cash -= cost;
+  car.empty = false;
+  car.wrecked = false;
+  unsaved = true;
+  tell(
+    car.ucid,
+    GREEN +
+      "service: " +
+      litres.toFixed(1) +
+      " litres and " +
+      Math.round(repairs) +
+      "% repairs, " +
+      WHITE +
+      "-$" +
+      cost,
+  );
+  showAccount(car.ucid);
+}
+
+// ---- Crashes and fines
+
+// A fine and damage for a crash of a car with an account
+function crash(car, amount, damage, why) {
+  if (!car) return;
+  const acc = account(car.key);
+  amount = Math.round(amount);
+  acc.damage = Math.min(100, acc.damage + damage);
+  if (amount >= 1) {
+    acc.cash -= amount;
+    tell(
+      car.ucid,
+      RED + why + ": " + WHITE + "-$" + amount + (damage > 0 ? ", damage " + Math.round(acc.damage) + "%" : ""),
+    );
+    log(car.key + ": " + why + ", $" + amount);
+  }
+  unsaved = true;
+  if (acc.damage >= 100 && !car.wrecked) {
+    car.wrecked = true;
+    tell(car.ucid, RED + "your car is wrecked: no money until a service station repairs it");
+    toPitLane(car);
+  }
+  showAccount(car.ucid);
+}
+
+// A fine without damage
+function charge(car, amount, why) {
+  crash(car, amount, 0, why);
+}
+
+// True when the crash Key came less than REPEAT_TIME ago (a burst is charged once)
+function repeated(key) {
+  const now = Date.now();
+  const again = lastTime[key] !== undefined && now - lastTime[key] < REPEAT_TIME;
+  lastTime[key] = now;
+  return again;
+}
+
+// Shared by how fast each car closed the gap (half each when neither did)
+function onContact(plid1, plid2, closingSpeed, approach1, approach2) {
+  if (closingSpeed < MIN_SPEED) return;
+  if (repeated("c" + Math.min(plid1, plid2) + "-" + Math.max(plid1, plid2))) return;
+  const to1 = Math.max(0, approach1),
+    to2 = Math.max(0, approach2),
+    sum = to1 + to2;
+  const share1 = sum > 0.5 ? to1 / sum : 0.5;
+  crash(
+    cars[plid1],
+    closingSpeed * CONTACT_FINE * share1,
+    closingSpeed * CONTACT_DAMAGE * share1,
+    "contact with " + driverName(plid2),
+  );
+  crash(
+    cars[plid2],
+    closingSpeed * CONTACT_FINE * (1 - share1),
+    closingSpeed * CONTACT_DAMAGE * (1 - share1),
+    "contact with " + driverName(plid1),
+  );
+}
+
+function onHotlapViolation(plid, kind, speed, x, y) {
+  if (kind !== "wall" || speed < MIN_SPEED || repeated("w" + plid)) return;
+  crash(cars[plid], WALL_FINE, WALL_DAMAGE, "wall");
+}
+
+function onObjectHit(plid, closingSpeed, x, y) {
+  if (closingSpeed < MIN_SPEED || repeated("o" + plid)) return;
+  crash(cars[plid], OBJECT_FINE, OBJECT_DAMAGE, "object hit");
+}
+
+// ---- Police
+
+// The pursuit of a car (by any cop), null for none
+function pursuitOf(plid) {
+  return Object.values(pursuits).find((chase) => chase.suspect === Number(plid)) || null;
+}
+
+// A cop on the track: the radar until it finds a speeder, then the pursuit
+function hunt(cop) {
+  const chase = pursuits[cop.plid];
+  if (chase) follow(cop, chase);
+  else radar(cop);
+}
+
+// A pursuit of the first car in the radar's range over the track's limit (not a cop, not chased)
+function radar(cop) {
+  const me = seen[cop.plid],
+    limit = currentTrack().limit;
+  if (limit <= 0) return;
+  for (const plid in seen) {
+    const p = seen[plid],
+      other = cars[plid];
+    if (Number(plid) === cop.plid || (other && other.cop) || pursuitOf(plid)) continue;
+    if (p.kmh > limit + RADAR_TOLERANCE && distance(p, me) <= RADAR_RANGE) {
+      pursuits[cop.plid] = { suspect: Number(plid), close: 0, farSince: 0 };
+      tell(
+        cop.ucid,
+        BLUE +
+          "radar: " +
+          driverName(Number(plid)) +
+          BLUE +
+          " at " +
+          Math.round(p.kmh) +
+          " km/h where " +
+          limit +
+          " is the limit: stop them",
+      );
+      if (other) tell(other.ucid, RED + "POLICE: pull over and stop!");
+      log(cop.key + " chases " + driverName(Number(plid)));
+      return;
+    }
+  }
+}
+
+// A pursuit ends with the suspect caught (stopped close to the cop) or escaped (far for long)
+function follow(cop, chase) {
+  const me = seen[cop.plid],
+    suspect = seen[chase.suspect],
+    now = Date.now();
+  if (!suspect) return endPursuit(cop.plid, "lost");
+  const d = distance(suspect, me);
+  chase.close = d <= CATCH_DISTANCE && suspect.kmh < STOPPED_KMH ? chase.close + 1 : 0;
+  if (chase.close >= CATCH_UPDATES) {
+    const suspectCar = cars[chase.suspect];
+    if (suspectCar) charge(suspectCar, PURSUIT_FINE, "stopped by the police");
+    account(cop.key).cash += COP_REWARD;
+    unsaved = true;
+    tell(cop.ucid, GREEN + "caught " + driverName(chase.suspect) + GREEN + ": " + WHITE + "+$" + COP_REWARD);
+    return endPursuit(cop.plid, "caught");
+  }
+  if (d <= ESCAPE_DISTANCE) {
+    chase.farSince = 0;
+  } else if (!chase.farSince) {
+    chase.farSince = now;
+  } else if (now - chase.farSince > ESCAPE_TIME) {
+    tell(cop.ucid, RED + driverName(chase.suspect) + RED + " escaped");
+    const suspectCar = cars[chase.suspect];
+    if (suspectCar) tell(suspectCar.ucid, GREEN + "you escaped the police");
+    endPursuit(cop.plid, "escaped");
+  }
+}
+
+function endPursuit(copPlid, why) {
+  const chase = pursuits[copPlid];
+  if (!chase) return;
+  log("Pursuit of " + driverName(chase.suspect) + " " + why);
+  delete pursuits[copPlid];
+}
+
+// A car leaving ends the pursuits it is in
+function endPursuitsOf(plid) {
+  if (pursuits[plid]) endPursuit(plid, "ended");
+  for (const cop in pursuits) if (pursuits[cop].suspect === Number(plid)) endPursuit(Number(cop), "lost");
+}
+
+// ---- Jobs
+
+// At the job's stop: paid in full in time, half when late
+function deliver(car, here) {
+  const job = car.job;
+  if (!job || distance(job, here) > STOP_RADIUS) return;
+  const late = Date.now() > job.until;
+  const pay = late ? Math.round(job.pay / 2) : job.pay;
+  account(car.key).cash += pay;
+  unsaved = true;
+  car.job = null;
+  tell(car.ucid, (late ? YELLOW + "delivered late" : GREEN + "delivered in time") + ": " + WHITE + "+$" + pay);
+  showAccount(car.ucid);
+}
+
+// ---- Commands (/i name or the prefix); the screens' own (shop, cruise) show their screen
+
+const COMMANDS = {
+  where: commandWhere,
+  job: commandJob,
+  cop: commandCop,
+  pay: commandPay,
+  give: (ucid, params) => commandAdmin(ucid, params, 1),
+  take: (ucid, params) => commandAdmin(ucid, params, -1),
+  reset: commandReset,
+};
+
+function onCommand(ucid, name, params) {
+  const command = COMMANDS[name.toLowerCase()];
+  if (command) command(ucid, params.trim());
+  showAccount(ucid);
+  return !!command;
+}
+
+// The place of the connection's car, for new cameras, stations and stops
+function commandWhere(ucid) {
+  const car = carOf(ucid);
+  const text =
+    car && car.last
+      ? trackName() + ": x " + Math.round(car.last.x) + ", y " + Math.round(car.last.y)
+      : "no car on the track";
+  tell(ucid, text);
+  log("where: " + text);
+}
+
+// A delivery to a random stop far enough away; 'cancel' drops it
+function commandJob(ucid, params) {
+  const car = carOf(ucid);
+  if (!car || !car.last) return tell(ucid, "drive first");
+  if (params.toLowerCase() === "cancel") {
+    car.job = null;
+    return tell(ucid, "job cancelled");
+  }
+  if (car.job) return tell(ucid, "deliver to stop " + car.job.stop + " first (/i job cancel)");
+  const stops = currentTrack()
+    .stops.map((p, i) => ({
+      stop: i + 1,
+      x: p.x,
+      y: p.y,
+      d: distance(p, car.last),
+    }))
+    .filter((p) => p.d >= JOB_MIN_DISTANCE);
+  if (!stops.length) return tell(ucid, "no stops far enough on this track");
+  const to = stops[Math.floor(Math.random() * stops.length)];
+  const seconds = Math.round(to.d / JOB_SPEED + JOB_GRACE);
+  car.job = {
+    stop: to.stop,
+    x: to.x,
+    y: to.y,
+    pay: Math.round(JOB_BASE_PAY + (to.d / 1000) * JOB_PAY_PER_KM),
+    until: Date.now() + seconds * 1000,
+  };
+  tell(
+    ucid,
+    YELLOW +
+      "deliver to stop " +
+      to.stop +
+      ", " +
+      Math.round(to.d) +
+      " m away, in " +
+      clock(seconds) +
+      " for $" +
+      car.job.pay,
+  );
+}
+
+function commandCop(ucid) {
+  const car = carOf(ucid);
+  if (!car) return tell(ucid, "drive first");
+  car.cop = !car.cop;
+  if (!car.cop) endPursuit(car.plid, "called off");
+  tell(ucid, car.cop ? BLUE + "you are the police: your radar finds the speeders" : "police off");
+}
+
+// "name amount": an account by its user name and a whole amount
+function nameAndAmount(params) {
+  const parts = params.split(/\s+/);
+  const amount = parseInt(parts.pop(), 10);
+  const name = parts.join(" ");
+  return { key: findKey(name), name: name, amount: amount };
+}
+
+function commandPay(ucid, params) {
+  const from = keyOf(ucid),
+    to = nameAndAmount(params);
+  if (!from) return;
+  if (!to.key) return tell(ucid, "no driver called " + (to.name || "(none)") + ": /i pay username amount");
+  if (!(to.amount > 0)) return tell(ucid, "pay a whole amount: /i pay username amount");
+  if (to.key === from) return;
+  const acc = account(from);
+  if (acc.cash < to.amount) return tell(ucid, "you have only " + money(acc.cash));
+  acc.cash -= to.amount;
+  account(to.key).cash += to.amount;
+  save();
+  tell(ucid, GREEN + "paid $" + to.amount + " to " + to.key);
+  tell(sessionOf(to.key), GREEN + from + " paid you $" + to.amount);
+  log(from + " paid " + to.key + " $" + to.amount);
+}
+
+// ---- The bank of the projects that run at once with this one: they ask it for a driver's money
+
+setShared("bank", { currency: "$" });
+
+// "charge" { ucid, amount, why }: taken when the account has it. "charged" { ucid, why, paid } answers
+function onProjectMessage(project, name, data) {
+  if (name !== "charge" || !(data?.amount > 0)) return;
+  const { ucid, amount, why } = data;
+  const key = keyOf(ucid);
+  const acc = key ? account(key) : null;
+  const paid = acc !== null && acc.cash >= amount;
+  if (paid) {
+    acc.cash -= amount;
+    save();
+    tell(ucid, why + ": " + WHITE + "-$" + amount);
+    log(key + " paid $" + amount + " to " + project + ": " + why);
+    showAccount(ucid);
+  }
+  tellProjects("charged", { ucid, why, paid });
+}
+
+function isAdmin(ucid) {
+  return ADMINS.indexOf(userOf(ucid)) >= 0;
+}
+
+// /i give and /i take name amount: Sign 1 or -1
+function commandAdmin(ucid, params, sign) {
+  if (!isAdmin(ucid)) return tell(ucid, "admins only");
+  const to = nameAndAmount(params);
+  if (!to.key || !(to.amount > 0)) return tell(ucid, "no account or amount: username amount");
+  account(to.key).cash += sign * to.amount;
+  save();
+  tell(ucid, (sign > 0 ? "gave " : "took ") + "$" + to.amount + (sign > 0 ? " to " : " from ") + to.key);
+  tell(sessionOf(to.key), (sign > 0 ? GREEN + "an admin gave you $" : RED + "an admin took $") + to.amount);
+  log(keyOf(ucid) + (sign > 0 ? " gave " : " took ") + to.key + " $" + to.amount);
+}
+
+function commandReset(ucid, params) {
+  if (!isAdmin(ucid)) return tell(ucid, "admins only");
+  const key = findKey(params);
+  if (!key) return tell(ucid, "no account " + params);
+  delete users[key];
+  account(key);
+  save();
+  tell(ucid, key + " starts again");
+  log(keyOf(ucid) + " reset " + key);
+}
+
+// ---- The shop's Buy buttons, one a car of CARS in order
+
+function buyCar(ucid, clickId, cflags, text) {
+  const car = CARS[clickId - BUY_FIRST_ID];
+  const key = keyOf(ucid);
+  if (!car || !key) return;
+  const acc = account(key);
+  if (acc.cars.indexOf(car.code) >= 0) {
+    tell(ucid, "you have the " + car.code + " already");
+  } else if (acc.cash < car.price) {
+    tell(ucid, RED + "the " + car.code + " costs $" + car.price + ", you have " + money(acc.cash));
+  } else {
+    acc.cash -= car.price;
+    acc.cars.push(car.code);
+    save();
+    tell(ucid, GREEN + "the " + car.code + " is yours");
+    log(key + " bought the " + car.code);
+  }
+  showAccount(ucid);
+}
+
+// ---- Every second: the HUDs, and a save now and then
+
+function onTimer() {
+  ticks++;
+  for (const ucid in sessions) showAccount(Number(ucid));
+  if (unsaved && ticks % SAVE_EVERY === 0) save();
+}
+]]></script>
+  <test><![CDATA[
+// The test of cruise.lfsproj on South City (SO1), with the places of the script's TRACKS: a car not owned sent to
+// the spectators, money for driving, a speed camera warned about and fining, a contact and a wall, the shop (/i shop,
+// a car too dear), /i where, the police (/i cop: the radar, a pursuit, the suspect caught), a delivery job (/i job), a
+// wreck sent to the pit lane, a service station, /i pay and an admin command refused, money another project asks for,
+// the Help menu (/i cruise), and the account kept for a second run.
+// Run it: LfsUIRunnerCon.exe cruise.lfsproj test=1
+
+// South City's places in the script: its job stops
+fastClock(); // what it waits for passes at once
+const STOPS = [
+  [-106, 61],
+  [230, 198],
+  [230, 121],
+  [84, 496],
+  [-171, 584],
+];
+
+// A guest on a server: this computer is connection 3 (Driver 1), another computer's is 1 (Driver 2), the host's 0
+function start() {
+  startLfs("SO1");
+  connectionJoin(0, "host", "Host Driver", { remote: true });
+  connectionJoin(1, "user1", "Driver 2", { remote: true });
+  connectionJoin(3, "user3", "Driver 1");
+}
+
+// This computer's car (plid 4) and Driver 2's (plid 2), each at its speed, for a moment
+function drive(x, y, speed, x2, y2, speed2) {
+  carUpdate({ plid: 4, x, y, speed }, { plid: 2, x: x2, y: y2, speed: speed2 });
+  wait(100);
+}
+
+// The messages since the last call
+const news = () => messages({ clear: true });
+
+print("--- run 1");
+start();
+
+// ---- A car not owned: to the spectators
+playerJoin(1, 3, "Driver 1", "XFG");
+let said = news();
+check("a car not owned", said, "^7Cruise: ^1you do not own the XFG ($4000): /i shop");
+check("sent to the spectators", said, "/spec user3");
+playerLeave(1);
+playerJoin(4, 3, "Driver 1", "UF1");
+playerJoin(2, 1, "Driver 2", "UF1");
+waitFor(() => button(200)?.startsWith("^7$1000 "));
+check("HUD at start: $1000", button(200), /^\^7\$1000 /);
+
+// ---- North at 70 km/h towards the camera at -152, 372 (limit 50), Driver 2 30 m behind
+for (let y = 300; y <= 340; y += 5) drive(-152, y, 70, -152, y - 30, 70);
+waitFor(() => button(200).includes("camera 50 ahead"));
+check("a camera ahead on the HUD", button(200), /\^3camera 50 ahead$/);
+for (let y = 345; y <= 440; y += 5) drive(-152, y, 70, -152, y - 30, 70);
+check("speed camera fine", news(), "^7Cruise: ^1speed camera: 70 km/h where 50 is the limit: ^7-$400");
+waitFor(() => button(200).startsWith("^7$602 "));
+check("money for the distance", button(200), /^\^7\$602 .*\^70\.1 \^8km/);
+
+// ---- Crashes: a contact this car caused at 6 m/s, a wall
+contact(4, 2, 6);
+hotlapViolation(4, "wall", 15);
+said = news();
+check("contact charged", said, "^7Cruise: ^1contact with Driver 2: ^7-$150, damage 12%");
+check("wall charged", said, "^7Cruise: ^1wall: ^7-$100, damage 22%");
+
+// ---- The shop: owned, too dear
+typeLine("/i shop");
+check("shop with the cash", button(1), "Car shop ^8| you have ^7$352");
+check("shop: a car owned", `${button(2)} ${button(22)}`, "UF1 ^8UF 1000 ^2owned");
+check("shop: a car for sale", `${button(3)} ${button(13)} ${button(23)}`, "XFG ^8XF GTI $4000 ^8Buy");
+click(23);
+check("a car too dear", news(), "^7Cruise: ^1the XFG costs $4000, you have ^7$352");
+click(33);
+typeLine("/i where");
+check("/i where", news(), "^7Cruise: SO1: x -152, y 440");
+
+// ---- The police: the radar finds Driver 2 at 85 km/h 40 m behind, then catches it stopped close by
+typeLine("/i cop");
+check("police on", news(), "^7Cruise: ^4you are the police: your radar finds the speeders");
+for (let i = 0; i < 6; i++) drive(0, i * 10, 50, 0, i * 10 - 40, 85);
+waitFor(() => /chasing/.test(button(202)));
+check("the radar finds a speeder", news(), "^7Cruise: ^4radar: Driver 2^4 at 85 km/h where 60 is the limit: stop them");
+check("HUD: chasing", button(202), /\^4chasing Driver 2\^4 \d+ m$/);
+for (let i = 0; i < 4; i++) drive(0, 200, 0, 8, 200, 0);
+check("the suspect caught", news(), "^7Cruise: ^2caught Driver 2^2: ^7+$250");
+
+// ---- A delivery job to a stop at least 300 m away, delivered in time
+typeLine("/i job");
+said = news();
+const job = said.join("\n").match(/deliver to stop (\d), \d+ m away, in \d+:\d\d for \$(\d+)$/m);
+check("a job given", job !== null);
+if (job) {
+  const [x, y] = STOPS[job[1] - 1];
+  drive(x, y, 20, 0, 200, 0);
+  check("delivered in time", news(), `^7Cruise: ^2delivered in time: ^7+$${job[2]}`);
+}
+
+// ---- Another project running at once charges a driver
+check("the bank is there for others", getShared("bank").currency, "$");
+const inBank = () => Number(button(200).match(/^\^7\$(\d+) /)[1]);
+waitFor(() => false, 1500); // the HUD follows every second
+const had = inBank();
+projectMessage("tow", "charge", { ucid: 0, amount: 100, why: "a tow" });
+check("charged", news(), "^7Cruise: a tow: ^7-$100");
+check("the HUD shows it", inBank(), had - 100);
+check("the other project is told", toldProjects({ clear: true }).at(-1)?.data.paid, true);
+projectMessage("tow", "charge", { ucid: 0, amount: 1000000, why: "a tow" });
+check("too dear: not paid", toldProjects({ clear: true }).at(-1)?.data.paid, false);
+check("nothing is taken", inBank(), had - 100);
+
+// ---- A crash at 50 m/s: wrecked, to the pit lane; then served at the station at -110, 587
+wait(3100); // the same two cars touched before: again within 3 s would not be charged
+contact(4, 2, 50);
+said = news();
+check("wrecked", said, "^7Cruise: ^1your car is wrecked: no money until a service station repairs it");
+check("to the pit lane", said, "/pitlane user3");
+drive(-110, 587, 0, 0, 200, 0);
+drive(-110, 587, 0, 0, 200, 0);
+check("served", news(), /\^2service: \d+\.\d litres and 100% repairs, \^7-\$\d+$/);
+waitFor(() => /damage \^70\^8%/.test(button(202)));
+check("HUD after the service", button(202), /damage \^70\^8%/);
+
+// ---- Commands refused, Help
+typeLine("/i pay nobody 50");
+typeLine("/i give user3 1000");
+said = news();
+check("/i pay to no one", said, "^7Cruise: no driver called nobody: /i pay username amount");
+check("/i give for admins only", said, "^7Cruise: admins only");
+typeLine("/i cruise");
+check("Help (/i cruise)", button(1), "Cruise");
+check("Help tells of the shop", button(3), /\/i shop/);
+
+// ---- The account, saved within SAVE_EVERY (10 s) of a change, kept for the second run
+const saved = () => JSON.parse(loadData("users") || "{}").user3;
+waitFor(() => saved(), 12000);
+check("account saved", saved());
+stopLfs();
+
+print("--- run 2");
+const cash = saved().cash;
+const money = cash < 0 ? `^1-$${Math.floor(-cash)}` : `^7$${Math.floor(cash)}`;
+start();
+playerJoin(4, 3, "Driver 1", "UF1");
+waitFor(() => button(200)?.startsWith(`${money} `));
+check(`the account kept: ${money}`, button(200).startsWith(`${money} `));
+
+stopLfs();
+
+// ---- Single player, where LFS gives no user name: the account of the last time online, then, never online, a new one
+function startAlone() {
+  startLfs("SO1");
+  connectionJoin(0, "", "Driver 1");
+  playerJoin(4, 0, "Driver 1", "UF1");
+  waitFor(() => false, 1500); // the HUD follows every second
+}
+print("--- single player");
+startAlone();
+check("single player: the same account", button(200).split(" ")[0], money);
+stopLfs();
+saveData("user", "");
+startAlone();
+check("never online: a new account", button(200), /^\^7\$1000 /);
+]]></test>
+</project>

@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="clicks" value="0"/>
+  <screen name="Main" kind="menu" command="main">
+    <ui>
+      <element type="panel" id="0" left="20" top="40" width="160" height="60" bstyle="32">
+        <element type="text" id="1" left="24" top="44" width="150" height="10" bstyle="64" text="Clicks: {clicks}"/>
+        <element type="button" id="2" left="24" top="60" width="60" height="10" bstyle="43" text="Click" onclick="countClick"/>
+        <element type="button" id="3" left="120" top="84" width="56" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// A project without a fault, for linter.test.js
+
+function countClick(ucid) {
+  setValue(ucid, "clicks", String(Number(getValue(ucid, "clicks")) + 1));
+}
+]]></script>
+</project>

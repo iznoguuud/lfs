@@ -1,0 +1,776 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="coachState" value="Coach"/>
+  <value name="coachTitle" value="Coach"/>
+  <value name="page" value="1/1"/>
+  <value name="c1name" value=""/>
+  <value name="c1lost" value=""/>
+  <value name="c1mean" value=""/>
+  <value name="c1brake" value=""/>
+  <value name="c1speed" value=""/>
+  <value name="c1low" value=""/>
+  <value name="c1best" value=""/>
+  <value name="c2name" value=""/>
+  <value name="c2lost" value=""/>
+  <value name="c2mean" value=""/>
+  <value name="c2brake" value=""/>
+  <value name="c2speed" value=""/>
+  <value name="c2low" value=""/>
+  <value name="c2best" value=""/>
+  <value name="c3name" value=""/>
+  <value name="c3lost" value=""/>
+  <value name="c3mean" value=""/>
+  <value name="c3brake" value=""/>
+  <value name="c3speed" value=""/>
+  <value name="c3low" value=""/>
+  <value name="c3best" value=""/>
+  <value name="c4name" value=""/>
+  <value name="c4lost" value=""/>
+  <value name="c4mean" value=""/>
+  <value name="c4brake" value=""/>
+  <value name="c4speed" value=""/>
+  <value name="c4low" value=""/>
+  <value name="c4best" value=""/>
+  <value name="c5name" value=""/>
+  <value name="c5lost" value=""/>
+  <value name="c5mean" value=""/>
+  <value name="c5brake" value=""/>
+  <value name="c5speed" value=""/>
+  <value name="c5low" value=""/>
+  <value name="c5best" value=""/>
+  <value name="c6name" value=""/>
+  <value name="c6lost" value=""/>
+  <value name="c6mean" value=""/>
+  <value name="c6brake" value=""/>
+  <value name="c6speed" value=""/>
+  <value name="c6low" value=""/>
+  <value name="c6best" value=""/>
+  <value name="c7name" value=""/>
+  <value name="c7lost" value=""/>
+  <value name="c7mean" value=""/>
+  <value name="c7brake" value=""/>
+  <value name="c7speed" value=""/>
+  <value name="c7low" value=""/>
+  <value name="c7best" value=""/>
+  <value name="c8name" value=""/>
+  <value name="c8lost" value=""/>
+  <value name="c8mean" value=""/>
+  <value name="c8brake" value=""/>
+  <value name="c8speed" value=""/>
+  <value name="c8low" value=""/>
+  <value name="c8best" value=""/>
+  <value name="status" value=""/>
+  <value name="corner" value=""/>
+  <screen name="Coach" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="18" top="34" width="164" height="144" bstyle="32">
+        <element type="text" id="1" left="20" top="36" width="160" height="14" bstyle="17" text="{coachTitle}"/>
+        <element type="text" id="2" left="22" top="52" width="28" height="8" bstyle="65" text="Corner"/>
+        <element type="text" id="3" left="50" top="52" width="20" height="8" bstyle="129" text="Lost"/>
+        <element type="text" id="4" left="70" top="52" width="22" height="8" bstyle="129" text="Average"/>
+        <element type="text" id="5" left="92" top="52" width="24" height="8" bstyle="129" text="Braking"/>
+        <element type="text" id="6" left="116" top="52" width="18" height="8" bstyle="129" text="km/h"/>
+        <element type="text" id="7" left="134" top="52" width="20" height="8" bstyle="129" text="Lowest"/>
+        <element type="text" id="8" left="154" top="52" width="24" height="8" bstyle="129" text="Best lap"/>
+        <element type="text" id="100" left="22" top="62" width="28" height="8" bstyle="64" text="{c1name}"/>
+        <element type="text" id="101" left="50" top="62" width="20" height="8" bstyle="128" text="{c1lost}"/>
+        <element type="text" id="102" left="70" top="62" width="22" height="8" bstyle="128" text="{c1mean}"/>
+        <element type="text" id="103" left="92" top="62" width="24" height="8" bstyle="128" text="{c1brake}"/>
+        <element type="text" id="104" left="116" top="62" width="18" height="8" bstyle="128" text="{c1speed}"/>
+        <element type="text" id="105" left="134" top="62" width="20" height="8" bstyle="128" text="{c1low}"/>
+        <element type="text" id="106" left="154" top="62" width="24" height="8" bstyle="128" text="{c1best}"/>
+        <element type="text" id="110" left="22" top="72" width="28" height="8" bstyle="64" text="{c2name}"/>
+        <element type="text" id="111" left="50" top="72" width="20" height="8" bstyle="128" text="{c2lost}"/>
+        <element type="text" id="112" left="70" top="72" width="22" height="8" bstyle="128" text="{c2mean}"/>
+        <element type="text" id="113" left="92" top="72" width="24" height="8" bstyle="128" text="{c2brake}"/>
+        <element type="text" id="114" left="116" top="72" width="18" height="8" bstyle="128" text="{c2speed}"/>
+        <element type="text" id="115" left="134" top="72" width="20" height="8" bstyle="128" text="{c2low}"/>
+        <element type="text" id="116" left="154" top="72" width="24" height="8" bstyle="128" text="{c2best}"/>
+        <element type="text" id="120" left="22" top="82" width="28" height="8" bstyle="64" text="{c3name}"/>
+        <element type="text" id="121" left="50" top="82" width="20" height="8" bstyle="128" text="{c3lost}"/>
+        <element type="text" id="122" left="70" top="82" width="22" height="8" bstyle="128" text="{c3mean}"/>
+        <element type="text" id="123" left="92" top="82" width="24" height="8" bstyle="128" text="{c3brake}"/>
+        <element type="text" id="124" left="116" top="82" width="18" height="8" bstyle="128" text="{c3speed}"/>
+        <element type="text" id="125" left="134" top="82" width="20" height="8" bstyle="128" text="{c3low}"/>
+        <element type="text" id="126" left="154" top="82" width="24" height="8" bstyle="128" text="{c3best}"/>
+        <element type="text" id="130" left="22" top="92" width="28" height="8" bstyle="64" text="{c4name}"/>
+        <element type="text" id="131" left="50" top="92" width="20" height="8" bstyle="128" text="{c4lost}"/>
+        <element type="text" id="132" left="70" top="92" width="22" height="8" bstyle="128" text="{c4mean}"/>
+        <element type="text" id="133" left="92" top="92" width="24" height="8" bstyle="128" text="{c4brake}"/>
+        <element type="text" id="134" left="116" top="92" width="18" height="8" bstyle="128" text="{c4speed}"/>
+        <element type="text" id="135" left="134" top="92" width="20" height="8" bstyle="128" text="{c4low}"/>
+        <element type="text" id="136" left="154" top="92" width="24" height="8" bstyle="128" text="{c4best}"/>
+        <element type="text" id="140" left="22" top="102" width="28" height="8" bstyle="64" text="{c5name}"/>
+        <element type="text" id="141" left="50" top="102" width="20" height="8" bstyle="128" text="{c5lost}"/>
+        <element type="text" id="142" left="70" top="102" width="22" height="8" bstyle="128" text="{c5mean}"/>
+        <element type="text" id="143" left="92" top="102" width="24" height="8" bstyle="128" text="{c5brake}"/>
+        <element type="text" id="144" left="116" top="102" width="18" height="8" bstyle="128" text="{c5speed}"/>
+        <element type="text" id="145" left="134" top="102" width="20" height="8" bstyle="128" text="{c5low}"/>
+        <element type="text" id="146" left="154" top="102" width="24" height="8" bstyle="128" text="{c5best}"/>
+        <element type="text" id="150" left="22" top="112" width="28" height="8" bstyle="64" text="{c6name}"/>
+        <element type="text" id="151" left="50" top="112" width="20" height="8" bstyle="128" text="{c6lost}"/>
+        <element type="text" id="152" left="70" top="112" width="22" height="8" bstyle="128" text="{c6mean}"/>
+        <element type="text" id="153" left="92" top="112" width="24" height="8" bstyle="128" text="{c6brake}"/>
+        <element type="text" id="154" left="116" top="112" width="18" height="8" bstyle="128" text="{c6speed}"/>
+        <element type="text" id="155" left="134" top="112" width="20" height="8" bstyle="128" text="{c6low}"/>
+        <element type="text" id="156" left="154" top="112" width="24" height="8" bstyle="128" text="{c6best}"/>
+        <element type="text" id="160" left="22" top="122" width="28" height="8" bstyle="64" text="{c7name}"/>
+        <element type="text" id="161" left="50" top="122" width="20" height="8" bstyle="128" text="{c7lost}"/>
+        <element type="text" id="162" left="70" top="122" width="22" height="8" bstyle="128" text="{c7mean}"/>
+        <element type="text" id="163" left="92" top="122" width="24" height="8" bstyle="128" text="{c7brake}"/>
+        <element type="text" id="164" left="116" top="122" width="18" height="8" bstyle="128" text="{c7speed}"/>
+        <element type="text" id="165" left="134" top="122" width="20" height="8" bstyle="128" text="{c7low}"/>
+        <element type="text" id="166" left="154" top="122" width="24" height="8" bstyle="128" text="{c7best}"/>
+        <element type="text" id="170" left="22" top="132" width="28" height="8" bstyle="64" text="{c8name}"/>
+        <element type="text" id="171" left="50" top="132" width="20" height="8" bstyle="128" text="{c8lost}"/>
+        <element type="text" id="172" left="70" top="132" width="22" height="8" bstyle="128" text="{c8mean}"/>
+        <element type="text" id="173" left="92" top="132" width="24" height="8" bstyle="128" text="{c8brake}"/>
+        <element type="text" id="174" left="116" top="132" width="18" height="8" bstyle="128" text="{c8speed}"/>
+        <element type="text" id="175" left="134" top="132" width="20" height="8" bstyle="128" text="{c8low}"/>
+        <element type="text" id="176" left="154" top="132" width="24" height="8" bstyle="128" text="{c8best}"/>
+        <element type="text" id="9" left="22" top="154" width="156" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="10" left="22" top="164" width="38" height="10" bstyle="43" text="Forget best" onclick="forgetClick"/>
+        <element type="button" id="11" left="62" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="12" left="74" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="13" left="94" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="14" left="156" top="164" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="CoachHud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="130" top="0" width="116" height="8" bstyle="32" text="{coachState}"/>
+      <element type="text" id="201" left="130" top="8" width="116" height="8" bstyle="32" text="{corner}"/>
+      <element type="button" id="202" left="247" top="0" width="24" height="8" bstyle="43" text="Coach" onclick="openCoach"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// coach: compares every lap with the driver's best corner by corner: time lost, braking point and lowest speed
+
+const UPDATE_INTERVAL = 50; // ms between car updates
+const PATH_STEP = 3; // metres between two points of a lap's path
+const CURVE_SPAN = 15; // metres each way over which the curve is measured
+const CURVE_STEP = 5; // metres between two measures of it
+const CORNER_RADIUS = 200; // metres: a wider curve is a straight
+const CORNER_JOIN = 20; // metres of straight that do not end a corner
+const CORNER_ANGLE = 15; // degrees a corner turns at least
+const APPROACH = 150; // metres before a corner that belong to it, for its braking; at most half the straight
+const APEX_MARGIN = 20; // metres around a corner in which its lowest speed is looked for
+const BRAKE_DROP = 10; // km/h a car slows by at least to have braked
+const BRAKE_START = 3; // km/h below the approach's highest speed at which it brakes
+const OFF_LINE = 40; // metres beside the best lap at which there is nothing to compare
+const PASSED = 15; // metres past a corner's end before it is judged: both laps have points there then
+const TOLD_LOSS = 100; // ms lost in a corner from which the HUD tells why
+const TOLD_METRES = 4; // metres of braking point and
+const TOLD_SPEED = 2; // km/h of lowest speed that are worth telling
+const LIST_ROWS = 8;
+const CONFIRM_TIME = 5000; // ms in which a second click acts
+const MENUS = ["Coach"];
+
+// ---- Database
+
+dbExec(
+  "CREATE TABLE IF NOT EXISTS bests (track TEXT, car TEXT, ms INTEGER, path TEXT, at TEXT, PRIMARY KEY (track, car))",
+);
+
+const SQL = {
+  best: "SELECT * FROM bests WHERE track = ? AND car = ?",
+  setBest: "INSERT OR REPLACE INTO bests VALUES (?, ?, ?, ?, ?)",
+  removeBest: "DELETE FROM bests WHERE track = ? AND car = ?",
+};
+
+// ---- The cars
+
+const cars = {}; // the cars in the race, by plid
+
+// A car joined, or an update of one known (it left its garage, maybe in another model)
+function addCar(plid, ucid, name, model) {
+  cars[plid] = {
+    plid,
+    ucid,
+    name,
+    model,
+    x: 0,
+    y: 0,
+    speed: 0,
+    heading: 0,
+    direction: 0,
+    position: 0,
+    lap: 0,
+    seen: 0, // Date.now() of its last position, 0 for none
+    inPits: false,
+  };
+  return cars[plid];
+}
+
+// The car of a plid, made from what LFS tells when its joining was not seen
+function carAt(plid) {
+  return cars[plid] || addCar(plid, driverUCID(plid), driverName(plid), carModel(plid));
+}
+
+// Keeps a car's place from onCarUpdate's arguments
+function moveCar(plid, position, lap, speed, x, y, heading, direction) {
+  return Object.assign(carAt(plid), { position, lap, speed, x, y, heading, direction, seen: Date.now() });
+}
+
+// Whether a car is driven by this computer's driver, not by one of their AI drivers
+function isMine(car) {
+  return car.ucid === 0 && car.name === playerName(0);
+}
+
+function myCar() {
+  return Object.values(cars).find(isMine);
+}
+
+// Whether a plid is the driver's own car
+function isMyPlid(plid) {
+  return cars[plid] !== undefined && isMine(cars[plid]);
+}
+
+// ---- Driven paths
+// A path is an array of points { d, x, y, t, v }: metres from its start, place, ms, km/h
+
+// Adds a place to a path when it is at least `step` metres from the last one; tells whether it did
+function extendPath(path, x, y, t, v, step) {
+  const last = path[path.length - 1];
+  const moved = last ? Math.hypot(x - last.x, y - last.y) : 0;
+  if (last && moved < step) return false;
+  path.push({ d: last ? last.d + moved : 0, x, y, t, v });
+  return true;
+}
+
+// Where a place is along a path: { index, d, off }, the metres along it and beside it (above 0: right of it); null
+// for a path of under two points. With `near`, an index, only the points around it are looked at, so that a path
+// that crosses itself or passes itself closely is followed
+function locate(path, x, y, near = -1, back = 10, ahead = 40) {
+  const from = near < 0 ? 0 : Math.max(0, near - back);
+  const to = near < 0 ? path.length - 1 : Math.min(path.length - 1, near + ahead);
+  let best = null;
+  let least = Infinity;
+  for (let i = from; i < to; i++) {
+    const a = path[i];
+    const b = path[i + 1];
+    const dx = b.x - a.x;
+    const dy = b.y - a.y;
+    const length = dx * dx + dy * dy;
+    const part = length > 0 ? Math.min(1, Math.max(0, ((x - a.x) * dx + (y - a.y) * dy) / length)) : 0;
+    const ox = x - (a.x + dx * part);
+    const oy = y - (a.y + dy * part);
+    const distance = ox * ox + oy * oy;
+    if (distance < least) {
+      least = distance;
+      best = { index: i, d: a.d + (b.d - a.d) * part, off: Math.sqrt(distance) * (ox * dy - oy * dx < 0 ? -1 : 1) };
+    }
+  }
+  return best;
+}
+
+// A column (`t`, `v`, `x`, `y`) of a path at `d` metres, between its points
+function pathValue(path, d, column) {
+  let low = 0;
+  let high = path.length - 1;
+  while (high - low > 1) {
+    const middle = (low + high) >> 1;
+    if (path[middle].d <= d) low = middle;
+    else high = middle;
+  }
+  const a = path[low];
+  const b = path[high];
+  const part = b.d > a.d ? Math.min(1, Math.max(0, (d - a.d) / (b.d - a.d))) : 0;
+  return a[column] + (b[column] - a[column]) * part;
+}
+
+// A path as compact text, and back
+function packPath(path) {
+  return JSON.stringify(path.map((p) => [p.d, p.x, p.y, p.t, p.v].map((n) => Math.round(n * 10) / 10)));
+}
+
+function unpackPath(text) {
+  return JSON.parse(text).map(([d, x, y, t, v]) => ({ d, x, y, t, v }));
+}
+
+// The difference of two angles in degrees, -180 to 180
+function angleBetween(a, b) {
+  return ((((a - b) % 360) + 540) % 360) - 180;
+}
+
+// ---- Corners of a path
+
+// The corners of a path, in order: { from, to, apex, angle, radius, turns }, metres along it, the angle turned in degrees
+// (above 0: left), the smallest radius in metres and turns, the degrees turned at each CURVE_STEP. The curve is measured over CURVE_SPAN metres each way, which
+// smooths the driver's small corrections
+function findCorners(path) {
+  const length = path.length ? path[path.length - 1].d : 0;
+  const heading = (from, to) =>
+    (Math.atan2(
+      -(pathValue(path, to, "x") - pathValue(path, from, "x")),
+      pathValue(path, to, "y") - pathValue(path, from, "y"),
+    ) *
+      180) /
+    Math.PI;
+  const corners = [];
+  let corner = null;
+  for (let d = CURVE_SPAN; d <= length - CURVE_SPAN; d += CURVE_STEP) {
+    const turned = angleBetween(heading(d, d + CURVE_SPAN), heading(d - CURVE_SPAN, d));
+    const radius = Math.abs(turned) > 0.01 ? (CURVE_SPAN * 180) / Math.PI / Math.abs(turned) : Infinity;
+    if (radius > CORNER_RADIUS) continue;
+    const angle = (turned * CURVE_STEP) / CURVE_SPAN;
+    if (!corner || d - corner.to > CORNER_JOIN || Math.sign(angle) !== Math.sign(corner.angle)) {
+      corner = { from: d, to: d, apex: d, angle: 0, radius: Infinity, turns: [] };
+      corners.push(corner);
+    }
+    corner.to = d;
+    corner.angle += angle;
+    corner.turns.push(angle);
+    if (radius < corner.radius) Object.assign(corner, { radius, apex: d });
+  }
+  return corners.filter((c) => Math.abs(c.angle) >= CORNER_ANGLE);
+}
+
+// ---- Texts
+
+// A time in ms as m:ss.mmm
+function formatTime(ms) {
+  const time = Math.max(0, Math.round(ms));
+  return `${Math.floor(time / 60000)}:${((time % 60000) / 1000).toFixed(3).padStart(6, "0")}`;
+}
+
+// A difference in ms as seconds with its sign
+function formatGap(ms, digits = 2) {
+  return (ms < 0 ? "-" : "+") + (Math.abs(ms) / 1000).toFixed(digits);
+}
+
+// A difference to a better time: green when it is none or below 0, else red
+function colourGap(ms) {
+  return (ms <= 0 ? "^2" : "^1") + formatGap(ms);
+}
+
+// ---- Tables
+
+// Fills the rows 1 to `count` of a table, the values <prefix><row><column>: toRow gives an item's columns, the rows
+// past the items are emptied
+function fillRows(ucid, prefix, count, columns, items, toRow) {
+  for (let r = 1; r <= count; r++) {
+    const row = r <= items.length ? toRow(items[r - 1], r) : {};
+    for (const column of columns) setValue(ucid, prefix + r + column, String(row[column] ?? ""));
+  }
+}
+
+// Pages of a list that fills a menu's table; the script's refreshList() shows it
+let page = 0;
+let listed = []; // the items on the page shown
+
+// Shows the page of the items: its rows, the values <prefix><row><column>, and its number, {page}
+function showPage(items, size, prefix, columns, toRow) {
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  page = Math.min(Math.max(0, page), pages - 1);
+  listed = items.slice(page * size, (page + 1) * size);
+  setValue(0, "page", `${page + 1}/${pages}`);
+  fillRows(0, prefix, size, columns, listed, (item, r) => toRow(item, page * size + r));
+}
+
+function previousClick() {
+  page--;
+  refreshList();
+}
+
+function nextClick() {
+  page++;
+  refreshList();
+}
+
+// Tells the driver in the status line of the menu that is open (MENUS), else by a message
+function tell(text) {
+  setValue(0, "status", text);
+  if (!MENUS.some((menu) => showing(0, menu))) sendMessage(0, text);
+}
+
+// Whether a click repeats the one before within CONFIRM_TIME; the first one asks for it. `what` tells what is done
+let asked = { what: "", at: 0 };
+function confirmed(what) {
+  const again = asked.what === what && Date.now() - asked.at <= CONFIRM_TIME;
+  asked = again ? { what: "", at: 0 } : { what, at: Date.now() };
+  if (!again) tell(`Click again to ${what}`);
+  return again;
+}
+
+// ---- The best lap
+
+let track = ""; // the track and car the best lap is loaded for
+let model = "";
+let best = null; // { ms, path, corners }, null for none
+let totals = []; // for each corner the time lost on this run's laps: { lost, laps }
+
+function loadBest() {
+  const car = myCar();
+  track = trackName();
+  model = car ? car.model : "";
+  const row = model ? dbQuery(SQL.best, track, model)[0] : null;
+  useBest(row ? { ms: row.ms, path: unpackPath(row.path) } : null);
+}
+
+function useBest(lapDone) {
+  best = lapDone ? { ...lapDone, corners: cornerSections(lapDone.path) } : null;
+  totals = best ? best.corners.map(() => ({ lost: 0, laps: 0 })) : [];
+  report = [];
+  if (best) best.corners.forEach((corner) => Object.assign(corner, measure(best.path, corner)));
+}
+
+// The corners of the best lap, each with the section of the lap it answers for: from its approach to the next one's,
+// so that a slow exit counts where it was made. The sections cover the whole lap
+function cornerSections(path) {
+  const corners = findCorners(path);
+  corners.forEach((corner, i) => {
+    const straight = i ? corner.from - corners[i - 1].to : corner.from;
+    corner.start = i ? corner.from - Math.min(APPROACH, straight / 2) : 0;
+  });
+  corners.forEach(
+    (corner, i) => (corner.end = i + 1 < corners.length ? corners[i + 1].start : path[path.length - 1].d),
+  );
+  return corners;
+}
+
+// ---- Comparing
+
+// The metres along another path of a place of the best lap, looked for from an index of that path on
+function placeOn(path, d, near) {
+  const place = locate(path, pathValue(best.path, d, "x"), pathValue(best.path, d, "y"), near, 5, path.length);
+  return place && Math.abs(place.off) <= OFF_LINE ? place : null;
+}
+
+// Where a path brakes for a corner and its lowest speed there, from its metres { start, from, to }; brake is null for
+// a corner taken without braking
+function measure(path, { start, from, to }) {
+  let slowest = null;
+  let fastest = null;
+  for (const p of path) {
+    if (p.d >= from - APEX_MARGIN && p.d <= to + APEX_MARGIN && (!slowest || p.v < slowest.v)) slowest = p;
+  }
+  if (!slowest) return { speed: 0, brake: null };
+  const approach = path.filter((p) => p.d >= start && p.d <= slowest.d);
+  for (const p of approach) if (!fastest || p.v > fastest.v) fastest = p;
+  if (!fastest || fastest.v - slowest.v < BRAKE_DROP) return { speed: slowest.v, brake: null };
+  // The last place near the highest speed: it falls from there on
+  const last = approach.filter((p) => p.v >= fastest.v - BRAKE_START).pop();
+  return { speed: slowest.v, brake: last.d };
+}
+
+// Judges a corner of a lap against the best one: { lost, brake, speed }, ms lost in its section, metres braked later
+// (below 0: earlier) and km/h more at its slowest; null where the lap cannot be compared
+function judge(path, number, isEnd) {
+  const corner = best.corners[number];
+  const start = corner.start > 0 ? placeOn(path, corner.start, 0) : { index: 0, d: 0 };
+  if (!start) return null;
+  const from = placeOn(path, corner.from, start.index);
+  const to = from && placeOn(path, corner.to, from.index);
+  const end = isEnd ? path[path.length - 1] : to && placeOn(path, corner.end, to.index);
+  if (!from || !to || !end) return null;
+  const took = pathValue(path, end.d, "t") - pathValue(path, start.d, "t");
+  const bestTook = pathValue(best.path, corner.end, "t") - pathValue(best.path, corner.start, "t");
+  const own = measure(path, { start: start.d, from: from.d, to: to.d });
+  // The braking points are compared by their distance to the corner, as each lap's metres count its own line
+  const both = own.brake !== null && corner.brake !== null;
+  const brake = both ? corner.from - corner.brake - (from.d - own.brake) : null;
+  return { lost: took - bestTook, brake, speed: own.speed - corner.speed, lowest: own.speed };
+}
+
+// Why a corner lost its time, in words
+function reasons({ brake, speed }) {
+  const words = [];
+  if (brake !== null && Math.abs(brake) >= TOLD_METRES) {
+    words.push(`braked ${Math.round(Math.abs(brake))} m ${brake < 0 ? "early" : "late"}`);
+  }
+  if (Math.abs(speed) >= TOLD_SPEED)
+    words.push(`${Math.round(Math.abs(speed))} km/h ${speed < 0 ? "slower" : "faster"}`);
+  return words.join(", ") || "slower out of it";
+}
+
+// ---- The lap being driven
+
+let lap = null; // { start, path, near, next, judged, clean }, null until a lap is seen from its start
+let report = []; // the corners of the last lap compared, by their number
+let lastLap = null; // { ms, gap }
+
+function startLap(car, at) {
+  lap = { start: at, path: [], near: 0, next: 0, judged: [], clean: true };
+  extendPath(lap.path, car.x, car.y, 0, car.speed, 0);
+}
+
+// Judges the corners the car has passed
+function followLap(car) {
+  const place = locate(best.path, car.x, car.y, lap.near, 10, 60);
+  if (!place || Math.abs(place.off) > OFF_LINE) return;
+  lap.near = place.index;
+  while (lap.next < best.corners.length - 1 && place.d > best.corners[lap.next].end + PASSED) {
+    judgeNext(false);
+  }
+}
+
+function judgeNext(isEnd) {
+  const number = lap.next++;
+  const found = judge(lap.path, number, isEnd);
+  lap.judged[number] = found;
+  if (!found) return;
+  const why = found.lost >= TOLD_LOSS ? `: ${reasons(found)}` : "";
+  setValue(0, "corner", `${cornerName(number)}  ${colourGap(found.lost)}^8${why}`);
+}
+
+// A lap is over: its corners are reported, and it becomes the best one when it is faster and clean
+function endLap(car, ms) {
+  const done = lap;
+  const now = Date.now();
+  if (done) {
+    extendPath(done.path, car.x, car.y, now - done.start, car.speed, 0);
+    if (best) {
+      while (lap.next < best.corners.length) judgeNext(lap.next === best.corners.length - 1);
+      reportLap(done.judged, ms);
+    }
+    if (done.clean && (!best || ms < best.ms)) {
+      dbExec(SQL.setBest, track, model, ms, packPath(done.path), formatDateTime("yyyy-mm-dd hh:nn"));
+      const kept = report;
+      useBest({ ms, path: done.path });
+      report = kept.length === best.corners.length ? kept : [];
+      tell(`^2New best lap ${formatTime(ms)}^8, ${best.corners.length} corners`);
+    }
+  }
+  startLap(car, now);
+  refresh();
+}
+
+function reportLap(judged, ms) {
+  report = judged;
+  lastLap = { ms, gap: ms - best.ms };
+  judged.forEach((found, i) => {
+    if (!found) return;
+    totals[i].lost += found.lost;
+    totals[i].laps++;
+  });
+  const worst = judged.reduce(
+    (most, found, i) => (found && (most < 0 || found.lost > judged[most].lost) ? i : most),
+    -1,
+  );
+  if (worst < 0 || judged[worst].lost < TOLD_LOSS) return;
+  sendMessage(0, `Most lost in ${cornerName(worst)}: ${formatGap(judged[worst].lost)} s, ${reasons(judged[worst])}`);
+}
+
+// ---- Screens
+
+const COLUMNS = ["name", "lost", "mean", "brake", "speed", "low", "best"];
+
+function cornerName(number) {
+  return `T${number + 1} ${best.corners[number].angle > 0 ? "left" : "right"}`;
+}
+
+function refresh() {
+  let text = "No best lap yet: drive a clean lap";
+  if (best) text = `Best ${formatTime(best.ms)}${lastLap ? `  last ${colourGap(lastLap.gap)}` : ""}`;
+  setValue(0, "coachState", text);
+  refreshList();
+}
+
+function refreshList() {
+  if (!showing(0, "Coach")) return;
+  setValue(0, "coachTitle", best ? `${track} ${model}  best ${formatTime(best.ms)}` : `${track} ${model}: no best lap`);
+  showPage(best ? best.corners : [], LIST_ROWS, "c", COLUMNS, (corner, number) => {
+    const found = report[number - 1];
+    const total = totals[number - 1];
+    const row = { name: cornerName(number - 1), best: Math.round(corner.speed) };
+    if (total.laps) row.mean = colourGap(total.lost / total.laps);
+    if (!found) return row;
+    const brake = found.brake === null ? "-" : `${found.brake < 0 ? "" : "+"}${Math.round(found.brake)} m`;
+    const speed = `${found.speed < 0 ? "" : "+"}${Math.round(found.speed)}`;
+    return { ...row, lost: colourGap(found.lost), brake, speed, low: Math.round(found.lowest) };
+  });
+}
+
+function openCoach() {
+  page = 0;
+  show(0, "Coach");
+  setValue(0, "status", report.length ? `Your last lap: ${formatTime(lastLap.ms)}` : "Drive a lap to compare");
+  refreshList();
+}
+
+function forgetClick() {
+  if (!best) return tell("There is no best lap");
+  if (!confirmed("forget this best lap")) return;
+  dbExec(SQL.removeBest, track, model);
+  useBest(null);
+  lastLap = null;
+  tell("Forgotten: your next clean lap is the best");
+  refresh();
+}
+
+// ---- Events
+
+setCarUpdateInterval(UPDATE_INTERVAL);
+
+function onSessionStart() {
+  refresh();
+}
+
+function onCommand(ucid, name) {
+  if (name.toLowerCase() !== "coach") return false;
+  openCoach();
+  return true;
+}
+
+function onTimer() {
+  const car = myCar();
+  if (trackName() === track && (!car || car.model === model)) return;
+  loadBest();
+  lap = null;
+  lastLap = null;
+  setValue(0, "corner", "");
+  refresh();
+}
+
+function onPlayerJoin(plid, ucid, name, car) {
+  addCar(plid, ucid, name, car);
+  if (isMyPlid(plid)) lap = null;
+}
+
+function onPlayerLeave(plid) {
+  if (isMyPlid(plid)) lap = null;
+  delete cars[plid];
+}
+
+// The lap in progress is over with no time: the next one is seen from its start again
+function onRaceStart() {
+  lap = null;
+}
+
+function onCarReset(plid) {
+  if (isMyPlid(plid)) lap = null;
+}
+
+function onPitLane(plid) {
+  if (isMyPlid(plid)) lap = null;
+}
+
+// A lap that left the track is compared, but is no best lap
+function onHotlapViolation(plid) {
+  if (isMyPlid(plid) && lap) lap.clean = false;
+}
+
+function onLap(plid, ms) {
+  if (!isMyPlid(plid) || !cars[plid].seen) return;
+  if (cars[plid].model !== model || trackName() !== track) loadBest();
+  endLap(cars[plid], ms);
+}
+
+function onCarUpdate(...place) {
+  const car = moveCar(...place);
+  if (!lap || !isMine(car)) return;
+  if (extendPath(lap.path, car.x, car.y, car.seen - lap.start, car.speed, PATH_STEP) && best) followLap(car);
+}
+]]></script>
+  <test><![CDATA[
+// The test of coach.lfsproj: laps of a test circuit at known braking points and corner speeds, and what the coach
+// tells of them: an early and slow corner, a late braking point, a lap off the track, and the best lap kept for the
+// second run.
+// Run it: LfsUIRunnerCon.exe coach.lfsproj test=1
+
+fastClock(); // what it waits for passes at once
+
+const TOP = 330; // km/h
+const { length: OVAL, straight: STRAIGHT, radius: RADIUS } = ovalSize();
+const CORNER = Math.PI * RADIUS; // metres of a half turn
+
+// The speed in km/h at a place of a lap that brakes at brake metres before the first corner, down to low; the second
+// corner is always taken alike
+function speedAt(metres, brake, low) {
+  const corners = [
+    { from: STRAIGHT, brake, low },
+    { from: OVAL / 2 + STRAIGHT, brake: 40, low: 160 },
+  ];
+  for (const corner of corners) {
+    const into = metres - corner.from;
+    const slower = TOP - corner.low;
+    if (into >= -corner.brake && into < 0) return corner.low - (slower * into) / corner.brake;
+    if (into >= 0 && into < CORNER) return corner.low;
+    if (into >= CORNER && into < CORNER + 40) return corner.low + (slower * (into - CORNER)) / 40;
+  }
+  return TOP;
+}
+
+// Drives a lap at real distances and times and ends it with the time it took, which it gives; halfway is called after
+// the first corner's section
+function driveLap({ brake = 40, low = 160, halfway } = {}) {
+  const start = Date.now();
+  let metres = 0;
+  for (let last = start; metres < OVAL;) {
+    const speed = speedAt(metres, brake, low);
+    carUpdate(ovalCar(1, metres, speed));
+    wait(12);
+    if (metres > 420) {
+      halfway?.();
+      halfway = null;
+    }
+    const now = Date.now();
+    metres += ((speed / 3.6) * (now - last)) / 1000;
+    last = now;
+  }
+  const lapTime = Date.now() - start;
+  carUpdate(ovalCar(1, metres - OVAL, TOP));
+  lap(1, lapTime, { lapsDone: 2 });
+  return lapTime;
+}
+
+// The number in a cell of the menu
+const cell = (clickId) => parseFloat(plain(button(clickId)).replace(/[^\d.+-]/g, ""));
+const hud = () => plain(button(200));
+
+// ================= Run 1
+startLfs();
+joinMe();
+carUpdate(ovalCar(1, 0, TOP));
+checkShown("no best lap at first", /No best lap yet/);
+lap(1, 60000, { lapsDone: 1 });
+checkNotSaid("a lap not seen from its start is not kept", /New best/);
+
+const first = `0:0${Math.floor(driveLap() / 1000)}\\.\\d+`;
+// This lap loses 0.998 s in the first corner
+driveLap({
+  brake: 60,
+  low: 120,
+  halfway() {
+    checkSaid("the first whole lap is the best, with its corners", new RegExp(`New best lap ${first}, 2 corners`));
+    checkShown(
+      "a corner is judged as soon as its section is over",
+      /^T1 left  \+(0\.9|1\.0)\d: braked (1[4-9]|2[0-6]) m early, (39|4[01]) km\/h slower$/,
+    );
+  },
+});
+driveLap({ brake: 25 });
+typeLine("/i coach");
+checkNear("a later braking point is told", cell(103), 15, 5);
+checkNear("at the same lowest speed", cell(104), 0, 3);
+check("and wins time", button(101), /\^2-0\.\d\d/);
+checkNear("the other corner lost nothing", cell(111), 0, 0.09);
+checkNear("its lowest speed is the best lap's", cell(116), 160, 3);
+checkSaid("the lap's worst corner is told", /Most lost in T1 left: \+(0\.9|1\.0)\d s, braked (1[4-9]|2[0-6]) m early/);
+check("the faster lap is the new best", messages().filter((text) => /New best lap/.test(text)).length, 2);
+checkFit("Coach");
+
+// ---- A lap off the track is no best lap
+const best = hud().slice(0, 13);
+driveLap({ brake: 10, low: 200, halfway: () => hotlapViolation(1, "ground") });
+check("a faster lap off the track is compared", hud(), /last -0\./);
+check("but is no best lap", hud().slice(0, 13), best);
+check("the average counts all laps since the best", button(102), /-0\./);
+
+// ================= Run 2, on the same data
+startLfs();
+joinMe({ inRace: true });
+carUpdate(ovalCar(1, 0, TOP));
+wait(1200);
+check("the best lap is kept", hud(), best);
+typeLine("/i coach");
+checkShown("with its corners", "T2 left");
+click("Forget best");
+click("Forget best");
+checkShown("it can be forgotten", /No best lap yet/);
+playerJoin(1, 0, "Me", "XRG");
+checkShown("each car has its own", /BL1 XRG: no best lap/);
+]]></test>
+</project>

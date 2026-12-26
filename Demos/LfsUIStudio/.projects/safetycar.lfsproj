@@ -1,0 +1,1912 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="flag" value="^2GREEN^8 | Safety Car ready"/>
+  <value name="driver" value="Waiting for race"/>
+  <value name="banner" value=""/>
+  <value name="bannerSub" value=""/>
+  <value name="state" value="Green flag"/>
+  <value name="scCar" value="None (VSC fallback)"/>
+  <value name="trigger" value="None yet"/>
+  <value name="violations" value="0 in this race"/>
+  <value name="auto" value="on"/>
+  <value name="mode" value="Full SC"/>
+  <value name="penalties" value="off"/>
+  <value name="pace" value="90"/>
+  <value name="scLaps" value="2"/>
+  <value name="status" value=""/>
+  <value name="page" value="1/1"/>
+  <value name="h1track" value=""/>
+  <value name="h1kind" value=""/>
+  <value name="h1reason" value=""/>
+  <value name="h1viol" value=""/>
+  <value name="h2track" value=""/>
+  <value name="h2kind" value=""/>
+  <value name="h2reason" value=""/>
+  <value name="h2viol" value=""/>
+  <value name="h3track" value=""/>
+  <value name="h3kind" value=""/>
+  <value name="h3reason" value=""/>
+  <value name="h3viol" value=""/>
+  <value name="h4track" value=""/>
+  <value name="h4kind" value=""/>
+  <value name="h4reason" value=""/>
+  <value name="h4viol" value=""/>
+  <value name="h5track" value=""/>
+  <value name="h5kind" value=""/>
+  <value name="h5reason" value=""/>
+  <value name="h5viol" value=""/>
+  <value name="h6track" value=""/>
+  <value name="h6kind" value=""/>
+  <value name="h6reason" value=""/>
+  <value name="h6viol" value=""/>
+  <value name="h7track" value=""/>
+  <value name="h7kind" value=""/>
+  <value name="h7reason" value=""/>
+  <value name="h7viol" value=""/>
+  <value name="h8track" value=""/>
+  <value name="h8kind" value=""/>
+  <value name="h8reason" value=""/>
+  <value name="h8viol" value=""/>
+  <screen name="Main" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="16" top="30" width="176" height="156" bstyle="32">
+        <element type="text" id="1" left="20" top="34" width="168" height="14" bstyle="17" text="Safety Car"/>
+        <element type="text" id="2" left="20" top="52" width="44" height="10" bstyle="64" text="State"/>
+        <element type="text" id="3" left="66" top="52" width="122" height="10" bstyle="64" text="{state}"/>
+        <element type="text" id="4" left="20" top="64" width="44" height="10" bstyle="64" text="Safety Car"/>
+        <element type="text" id="5" left="66" top="64" width="122" height="10" bstyle="64" text="{scCar}"/>
+        <element type="text" id="6" left="20" top="76" width="44" height="10" bstyle="64" text="Trigger"/>
+        <element type="text" id="7" left="66" top="76" width="122" height="10" bstyle="64" text="{trigger}"/>
+        <element type="text" id="8" left="20" top="88" width="44" height="10" bstyle="64" text="Violations"/>
+        <element type="text" id="9" left="66" top="88" width="122" height="10" bstyle="64" text="{violations}"/>
+        <element type="button" id="10" left="20" top="102" width="54" height="12" bstyle="44" text="Deploy SC" onclick="deployClick"/>
+        <element type="button" id="11" left="76" top="102" width="54" height="12" bstyle="43" text="Recall SC" onclick="recallClick"/>
+        <element type="button" id="12" left="132" top="102" width="56" height="12" bstyle="43" text="Pick AI" onclick="pickAiClick"/>
+        <element type="button" id="13" left="20" top="118" width="46" height="10" bstyle="43" text="Auto: {auto}" onclick="autoClick"/>
+        <element type="button" id="14" left="68" top="118" width="58" height="10" bstyle="43" text="Mode: {mode}" onclick="modeClick"/>
+        <element type="button" id="15" left="128" top="118" width="60" height="10" bstyle="43" text="Penalties: {penalties}" onclick="penaltiesClick"/>
+        <element type="text" id="16" left="20" top="132" width="24" height="10" bstyle="64" text="Pace"/>
+        <element type="button" id="17" left="46" top="132" width="14" height="10" bstyle="43" text="-" onclick="slowerClick"/>
+        <element type="button" id="18" left="62" top="132" width="38" height="10" bstyle="43" text="{pace} km/h" typein="3" caption="Safety Car pace in km/h (60-150)" ontype="paceTyped"/>
+        <element type="button" id="19" left="102" top="132" width="14" height="10" bstyle="43" text="+" onclick="fasterClick"/>
+        <element type="button" id="20" left="128" top="132" width="60" height="10" bstyle="43" text="SC laps: {scLaps}" onclick="lapsClick"/>
+        <element type="text" id="21" left="20" top="146" width="168" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="22" left="20" top="160" width="38" height="12" bstyle="44" text="Log" onclick="openHistory"/>
+        <element type="button" id="23" left="62" top="160" width="38" height="12" bstyle="43" text="HUD" onclick="overlay:Hud"/>
+        <element type="button" id="24" left="144" top="160" width="44" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="History" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="16" top="30" width="176" height="156" bstyle="32">
+        <element type="text" id="1" left="20" top="34" width="168" height="14" bstyle="17" text="Safety Car log"/>
+        <element type="text" id="2" left="20" top="50" width="24" height="8" bstyle="65" text="Track"/>
+        <element type="text" id="3" left="44" top="50" width="24" height="8" bstyle="65" text="Kind"/>
+        <element type="text" id="4" left="68" top="50" width="96" height="8" bstyle="65" text="Reason"/>
+        <element type="text" id="5" left="164" top="50" width="24" height="8" bstyle="129" text="Viol."/>
+        <element type="text" id="100" left="20" top="60" width="24" height="8" bstyle="64" text="{h1track}"/>
+        <element type="text" id="101" left="44" top="60" width="24" height="8" bstyle="64" text="{h1kind}"/>
+        <element type="text" id="102" left="68" top="60" width="96" height="8" bstyle="64" text="{h1reason}"/>
+        <element type="text" id="103" left="164" top="60" width="24" height="8" bstyle="128" text="{h1viol}"/>
+        <element type="text" id="110" left="20" top="70" width="24" height="8" bstyle="64" text="{h2track}"/>
+        <element type="text" id="111" left="44" top="70" width="24" height="8" bstyle="64" text="{h2kind}"/>
+        <element type="text" id="112" left="68" top="70" width="96" height="8" bstyle="64" text="{h2reason}"/>
+        <element type="text" id="113" left="164" top="70" width="24" height="8" bstyle="128" text="{h2viol}"/>
+        <element type="text" id="120" left="20" top="80" width="24" height="8" bstyle="64" text="{h3track}"/>
+        <element type="text" id="121" left="44" top="80" width="24" height="8" bstyle="64" text="{h3kind}"/>
+        <element type="text" id="122" left="68" top="80" width="96" height="8" bstyle="64" text="{h3reason}"/>
+        <element type="text" id="123" left="164" top="80" width="24" height="8" bstyle="128" text="{h3viol}"/>
+        <element type="text" id="130" left="20" top="90" width="24" height="8" bstyle="64" text="{h4track}"/>
+        <element type="text" id="131" left="44" top="90" width="24" height="8" bstyle="64" text="{h4kind}"/>
+        <element type="text" id="132" left="68" top="90" width="96" height="8" bstyle="64" text="{h4reason}"/>
+        <element type="text" id="133" left="164" top="90" width="24" height="8" bstyle="128" text="{h4viol}"/>
+        <element type="text" id="140" left="20" top="100" width="24" height="8" bstyle="64" text="{h5track}"/>
+        <element type="text" id="141" left="44" top="100" width="24" height="8" bstyle="64" text="{h5kind}"/>
+        <element type="text" id="142" left="68" top="100" width="96" height="8" bstyle="64" text="{h5reason}"/>
+        <element type="text" id="143" left="164" top="100" width="24" height="8" bstyle="128" text="{h5viol}"/>
+        <element type="text" id="150" left="20" top="110" width="24" height="8" bstyle="64" text="{h6track}"/>
+        <element type="text" id="151" left="44" top="110" width="24" height="8" bstyle="64" text="{h6kind}"/>
+        <element type="text" id="152" left="68" top="110" width="96" height="8" bstyle="64" text="{h6reason}"/>
+        <element type="text" id="153" left="164" top="110" width="24" height="8" bstyle="128" text="{h6viol}"/>
+        <element type="text" id="160" left="20" top="120" width="24" height="8" bstyle="64" text="{h7track}"/>
+        <element type="text" id="161" left="44" top="120" width="24" height="8" bstyle="64" text="{h7kind}"/>
+        <element type="text" id="162" left="68" top="120" width="96" height="8" bstyle="64" text="{h7reason}"/>
+        <element type="text" id="163" left="164" top="120" width="24" height="8" bstyle="128" text="{h7viol}"/>
+        <element type="text" id="170" left="20" top="130" width="24" height="8" bstyle="64" text="{h8track}"/>
+        <element type="text" id="171" left="44" top="130" width="24" height="8" bstyle="64" text="{h8kind}"/>
+        <element type="text" id="172" left="68" top="130" width="96" height="8" bstyle="64" text="{h8reason}"/>
+        <element type="text" id="173" left="164" top="130" width="24" height="8" bstyle="128" text="{h8viol}"/>
+        <element type="text" id="6" left="20" top="146" width="168" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="7" left="20" top="160" width="28" height="12" bstyle="43" text="Back" onclick="openMain"/>
+        <element type="button" id="8" left="50" top="160" width="34" height="12" bstyle="43" text="Clear" onclick="clearClick"/>
+        <element type="button" id="9" left="88" top="160" width="12" height="12" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="10" left="102" top="160" width="24" height="12" bstyle="32" text="{page}"/>
+        <element type="button" id="11" left="128" top="160" width="12" height="12" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="12" left="144" top="160" width="44" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Hud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="124" top="0" width="126" height="8" bstyle="32" text="{flag}"/>
+      <element type="button" id="201" left="250" top="0" width="26" height="8" bstyle="43" text="SC" onclick="openMain"/>
+      <element type="text" id="202" left="124" top="8" width="152" height="8" bstyle="32" text="{driver}"/>
+    </ui>
+  </screen>
+  <screen name="Alert" kind="overlay">
+    <ui>
+      <element type="text" id="210" left="130" top="20" width="140" height="12" bstyle="32" text="{banner}"/>
+      <element type="text" id="211" left="130" top="32" width="140" height="8" bstyle="32" text="{bannerSub}"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// safetycar: deploys an AI Safety Car (or Virtual Safety Car) after heavy crashes or sustained yellow flags,
+// drives the AI along trackPath with flashing lights, polices speed and overtaking, and manages rolling restarts
+
+// ---- Settings
+
+const UPDATE_TIME = 40; // ms between car updates for smooth AI steering and policing
+const LINE_STEP = 2; // m between sampled points along trackPath
+const MAX_JUMP = 40; // m between updates before re-locating on the whole track
+
+// Auto-deployment thresholds
+const CRASH_SPEED = 14; // m/s closing speed for an immediate single-contact SC deployment
+const WALL_SPEED = 18; // m/s closing speed against a wall or object for immediate SC deployment
+const INCIDENT_SPEED = 7; // m/s lighter contact that contributes to a multi-car incident
+const INCIDENT_COUNT = 2; // lighter incidents within INCIDENT_WINDOW to trigger SC
+const INCIDENT_WINDOW = 8000; // ms window to group lighter incidents
+const YELLOW_TIME = 5000; // ms a car must hold a yellow flag before triggering SC
+const RESTART_GRACE = 15000; // ms after green flag before auto-deploy arms again
+const REPEAT_TIME = 3000; // ms to suppress repeated contact/hit bursts on the same key
+
+// Safety Car rules and defaults
+const DEFAULTS = { auto: true, mode: "sc", pace: 90, scLaps: 2, penalties: false };
+const MIN_PACE = 60; // km/h
+const MAX_PACE = 150; // km/h
+const PACE_STEP = 10; // km/h per +/- click
+const MIN_LAPS = 1;
+const MAX_LAPS = 5;
+const VSC_LAP_TIME = 30000; // ms per configured SC lap when running Virtual Safety Car
+const SLOW_DOWN_TIME = 6000; // ms grace after deployment for drivers to shed speed
+const SPEED_GRACE = 10; // km/h over pace speed allowed without warning
+const CATCH_MARGIN = 30; // km/h extra allowed while catching up far behind the physical SC
+const QUEUE_ZONE = 120; // m behind the physical SC where strict pace speed applies
+const CATCH_ZONE = 65; // m behind the physical SC considered "caught up" for bunching
+const SPEED_VIOLATION_TIME = 4000; // ms of continuous speeding before recording a violation
+const GIVE_BACK_TIME = 8000; // ms allowed to return an illegally gained position
+const SLOW_CAR_SPEED = 25; // km/h; cars slower than this may be passed safely under SC
+const PASS_MARGIN = 4; // m ahead of a car to count as having overtaken it
+const BANNER_TIME = 5000; // ms to keep phase-change banners visible
+const VIOLATION_COOLDOWN = 8000; // ms between repeated penalties for the same driver and offence
+
+// AI Safety Car controller
+const WHEELBASE = 2.5; // m
+const FULL_LOCK = 36; // degrees of front wheels at full steer
+const STEER_LAG = 0.25; // s of lookahead for steering latency
+const LOOK_TIME = 0.75; // s of driving to the target point
+const LOOK_MIN = 8; // m
+const LOOK_MAX = 45; // m
+const FREE_DRIFT = 5; // degrees of slip left alone before countersteering
+const ROLLING = 4; // m/s below which direction is unreliable
+const MAX_LAT_ACCEL = 5.5; // m/s² lateral acceleration cap for SC corner speeds
+const BRAKE_ACCEL = 4.5; // m/s² comfortable deceleration for SC corner entry
+const SPEED_GAIN = 1.4; // m/s² per m/s of speed error
+const TRIM_RATE = 0.35; // m/s² per s integral trim for hills and drag
+const TRIM_MAX = 2.5; // m/s²
+const FULL_THROTTLE = 3.2; // m/s²
+const FULL_BRAKE = 9.0; // m/s²
+const COASTING = 0.7; // m/s²
+const STALE_TIME = 2500; // ms without car update before a car is considered off-track
+const FOLLOW_GAP = 10; // m minimum clearance behind any car directly ahead of SC
+const FOLLOW_BRAKE = 5.0; // m/s²
+const CAR_WIDTH = 2.4; // m lateral clearance for obstacles ahead of SC
+const HOLD_TIME = 500; // ms each aiControl packet lasts
+const RESEND_TIME = 200; // ms before refreshing controls
+const CONTROL_STEP = 0.005; // minimum change to resend immediately
+const INFO_TIME = 200; // ms between onAiInfo updates for the SC
+const LEVER_TIME = 100; // ms shift lever hold
+const STUCK_TIME = 3000; // ms standing before backing out
+const BACK_TIME = 1800; // ms reversing
+const PARK_DISTANCE = 140; // m before finish line where SC pulls to the right edge on ending lap
+const BUNCH_SLOW_FACTOR = 0.72; // fraction of pace speed while waiting for leader to catch up
+
+// UI
+const LIST_ROWS = 8;
+const CONFIRM_TIME = 5000;
+const MENUS = ["Main", "History"];
+
+// Colours
+const RED = "^1";
+const GREEN = "^2";
+const YELLOW = "^3";
+const CYAN = "^6";
+const WHITE = "^7";
+const DEFAULT = "^8";
+
+setCarUpdateInterval(UPDATE_TIME);
+
+// ---- Database
+
+dbExec(`CREATE TABLE IF NOT EXISTS settings (name TEXT PRIMARY KEY, value TEXT);
+CREATE TABLE IF NOT EXISTS deployments (
+  id INTEGER PRIMARY KEY,
+  at TEXT,
+  track TEXT,
+  kind TEXT,
+  reason TEXT,
+  laps INTEGER,
+  violations INTEGER
+);
+CREATE TABLE IF NOT EXISTS violations (
+  id INTEGER PRIMARY KEY,
+  deployment INTEGER,
+  driver TEXT,
+  kind TEXT,
+  detail TEXT
+);
+CREATE INDEX IF NOT EXISTS violations_deployment ON violations (deployment)`);
+
+const SQL = {
+  getSettings: "SELECT name, value FROM settings",
+  setSetting: "INSERT OR REPLACE INTO settings (name, value) VALUES (?, ?)",
+  addDeployment:
+    "INSERT INTO deployments (at, track, kind, reason, laps, violations) VALUES (?, ?, ?, ?, ?, ?) RETURNING id",
+  updateDeployment: "UPDATE deployments SET laps = ?, violations = ? WHERE id = ?",
+  addViolation: "INSERT INTO violations (deployment, driver, kind, detail) VALUES (?, ?, ?, ?)",
+  listDeployments: "SELECT id, at, track, kind, reason, laps, violations FROM deployments ORDER BY id DESC",
+  clearHistory: "DELETE FROM violations; DELETE FROM deployments",
+};
+
+const settings = { ...DEFAULTS };
+
+function loadSettings() {
+  for (const { name, value } of dbQuery(SQL.getSettings)) {
+    if (name === "auto" || name === "penalties") settings[name] = value === "true";
+    else if (name === "pace" || name === "scLaps") settings[name] = parseInt(value, 10) || DEFAULTS[name];
+    else if (name === "mode" && (value === "sc" || value === "vsc")) settings.mode = value;
+  }
+}
+
+function saveSetting(name, value) {
+  settings[name] = value;
+  dbExec(SQL.setSetting, name, String(value));
+}
+
+loadSettings();
+
+// ---- Helpers
+
+const DEGREE = Math.PI / 180;
+
+function clamp(value, low, high) {
+  return Math.min(high, Math.max(low, value));
+}
+
+function shorterWay(diff, round) {
+  return (((diff % round) + 1.5 * round) % round) - round / 2;
+}
+
+function angleBetween(a, b) {
+  return shorterWay(a - b, 360);
+}
+
+function beside(from, place) {
+  const a = from.heading * DEGREE;
+  const dx = place.x - from.x;
+  const dy = place.y - from.y;
+  return { right: dx * Math.cos(a) + dy * Math.sin(a), ahead: dy * Math.cos(a) - dx * Math.sin(a) };
+}
+
+function plainName(name, max = 18) {
+  return String(name || "")
+    .replace(/\^\d/g, "")
+    .slice(0, max);
+}
+
+const lastTime = {};
+function repeated(key, windowMs = REPEAT_TIME) {
+  const now = Date.now();
+  const again = lastTime[key] !== undefined && now - lastTime[key] < windowMs;
+  lastTime[key] = now;
+  return again;
+}
+
+// ---- Track centreline built from trackPath()
+
+let courseTrack = "";
+let course = null; // { step, length, x, y, dir, roadRight, outerRight, curv, speedCap }
+
+function buildCourse() {
+  const name = trackName();
+  if (!name) return null;
+  if (name === courseTrack && course !== null) return course;
+  courseTrack = name;
+  course = null;
+  const path = trackPath();
+  if (!path || !path.lap || path.lap.length < 4) return null;
+  const raw = path.lap.map((idx) => path.nodes[idx]).filter(Boolean);
+  if (raw.length < 4) return null;
+  const at = [0];
+  for (let i = 1; i <= raw.length; i++) {
+    const a = raw[i - 1];
+    const b = raw[i % raw.length];
+    at.push(at[i - 1] + Math.hypot(b.x - a.x, b.y - a.y));
+  }
+  const length = at[raw.length];
+  if (length < 100) return null;
+  const count = Math.max(20, Math.round(length / LINE_STEP));
+  const step = length / count;
+  const x = [];
+  const y = [];
+  const roadRight = [];
+  const outerRight = [];
+  for (let p = 0, i = 0; p < count; p++) {
+    while (i + 1 < raw.length && at[i + 1] <= p * step) i++;
+    const seg = Math.max(0.001, at[i + 1] - at[i]);
+    const frac = clamp((p * step - at[i]) / seg, 0, 1);
+    const a = raw[i];
+    const b = raw[(i + 1) % raw.length];
+    x.push(a.x + frac * (b.x - a.x));
+    y.push(a.y + frac * (b.y - a.y));
+    roadRight.push((a.roadRight || 5) + frac * ((b.roadRight || 5) - (a.roadRight || 5)));
+    outerRight.push((a.outerRight || 7) + frac * ((b.outerRight || 7) - (a.outerRight || 7)));
+  }
+  const dir = [];
+  for (let i = 0; i < count; i++) {
+    const next = (i + 1) % count;
+    dir.push(Math.atan2(x[i] - x[next], y[next] - y[i]) / DEGREE);
+  }
+  const curv = [];
+  const span = Math.max(2, Math.round(8 / step));
+  for (let i = 0; i < count; i++) {
+    const prev = (i - span + count) % count;
+    const next = (i + span) % count;
+    const turn = Math.abs(angleBetween(dir[next], dir[prev])) * DEGREE;
+    curv.push(turn / (2 * span * step));
+  }
+  const speedCap = curv.map((k) => Math.sqrt(MAX_LAT_ACCEL / Math.max(0.001, k)));
+  // Backward braking pass twice around the loop so SC brakes smoothly ahead of tight turns
+  for (let pass = 0; pass < 2; pass++) {
+    for (let i = count - 1; i >= 0; i--) {
+      const next = (i + 1) % count;
+      const maxBefore = Math.sqrt(speedCap[next] * speedCap[next] + 2 * BRAKE_ACCEL * step);
+      if (maxBefore < speedCap[i]) speedCap[i] = maxBefore;
+    }
+  }
+  course = { step, length, count, x, y, dir, roadRight, outerRight, curv, speedCap };
+  return course;
+}
+
+function courseValue(arr, metres) {
+  const at = (((metres / course.step) % course.count) + course.count) % course.count;
+  const i = Math.floor(at) % course.count;
+  const next = (i + 1) % course.count;
+  return arr[i] + (at - Math.floor(at)) * (arr[next] - arr[i]);
+}
+
+function coursePoint(metres, rightOffset = 0) {
+  const cx = courseValue(course.x, metres);
+  const cy = courseValue(course.y, metres);
+  if (!rightOffset) return { x: cx, y: cy };
+  const idx = (((Math.floor(metres / course.step) % course.count) + course.count) % course.count);
+  const a = course.dir[idx] * DEGREE;
+  return { x: cx + rightOffset * Math.cos(a), y: cy + rightOffset * Math.sin(a) };
+}
+
+function locateOnCourse(place, near = null, around = MAX_JUMP) {
+  const reach = near === null ? course.count : Math.min(course.count, Math.ceil((2 * around) / course.step));
+  const first = near === null ? 0 : Math.round(near / course.step) - Math.floor(reach / 2);
+  let best = 0;
+  let least = Infinity;
+  for (let k = first; k < first + reach; k++) {
+    const i = ((k % course.count) + course.count) % course.count;
+    const d2 = (course.x[i] - place.x) ** 2 + (course.y[i] - place.y) ** 2;
+    if (d2 < least) [best, least] = [i, d2];
+  }
+  const d = course.dir[best];
+  const { right, ahead } = beside({ x: course.x[best], y: course.y[best], heading: d }, place);
+  return { along: (best * course.step + clamp(ahead, -course.step, course.step) + course.length) % course.length, right, direction: d };
+}
+
+function trackAlongOf(car) {
+  if (!course) {
+    const pos = trackPosition(car.x, car.y);
+    return pos ? pos.along : null;
+  }
+  const near = car.along;
+  const close = locateOnCourse(car, near);
+  const found = Math.abs(close.right) > MAX_JUMP / 2 ? locateOnCourse(car) : close;
+  car.along = found.along;
+  car.right = found.right;
+  return found.along;
+}
+
+// ---- State
+
+const sessions = {}; // by ucid: { page, bannerText, bannerSub, bannerUntil, alertShown }
+const cars = {}; // by plid
+
+const race = {
+  phase: "green", // "green" | "sc" | "ending" | "vsc"
+  deployedAt: 0,
+  greenAt: 0,
+  deploymentId: 0,
+  kind: "", // "SC" | "VSC"
+  reason: "None yet",
+  scLapsDone: 0,
+  scLapsTarget: 2,
+  vscEndsAt: 0,
+  preferredScPlid: null, // explicitly picked AI plid, null for auto
+  scPlid: null, // currently active SC plid
+  incidents: [], // [{ at, text }]
+  order: [], // snapshot of racing plids in running order when SC/VSC deployed
+  violationCount: 0,
+  violationByDriver: {}, // name -> count in current race
+};
+
+// AI controller state for the Safety Car
+const ai = {
+  plid: null,
+  state: "idle", // "idle" | "driving" | "backing" | "parking" | "parked"
+  clock: 0,
+  since: 0,
+  sent: null,
+  lightsOn: false,
+  trim: 0,
+  heading: 0,
+  turning: 0,
+  standing: 0,
+  along: 0,
+  right: 0,
+  lastAlong: null,
+};
+
+function addCar(plid, ucid, name, model, isAi, inRace) {
+  const existing = cars[plid];
+  cars[plid] = {
+    plid,
+    ucid,
+    name,
+    model,
+    ai: isAi,
+    inRace: Boolean(inRace),
+    x: existing?.x ?? 0,
+    y: existing?.y ?? 0,
+    speed: existing?.speed ?? 0, // m/s
+    heading: existing?.heading ?? 0,
+    direction: existing?.direction ?? 0,
+    lap: existing?.lap ?? 1,
+    position: existing?.position ?? 0,
+    seen: existing?.seen ?? 0,
+    inPits: !inRace,
+    along: null,
+    right: 0,
+    yellowSince: 0,
+    speedingSince: 0,
+    overtakeOf: null, // { plid, name, since }
+    scPassWarnedAt: 0,
+    lastPenaltyAt: {},
+    heldBySc: existing?.heldBySc ?? false,
+  };
+  return cars[plid];
+}
+
+function carAt(plid) {
+  if (cars[plid]) return cars[plid];
+  const name = driverName(plid);
+  const details = carDetails(plid);
+  const isAi = details ? details.ai : driverUCID(plid) === 0 && name !== playerName(0);
+  return addCar(plid, driverUCID(plid), name, carModel(plid), isAi, true);
+}
+
+function isDriving(car) {
+  return Boolean(car) && !car.inPits && car.seen > Date.now() - STALE_TIME;
+}
+
+function ownCarOf(ucid) {
+  return Object.values(cars).find((car) => car.ucid === ucid && !car.ai) ?? null;
+}
+
+function localAiCars() {
+  return Object.values(cars).filter((car) => car.ucid === 0 && car.ai);
+}
+
+function racingCars() {
+  return Object.values(cars).filter((car) => car.plid !== race.scPlid && isDriving(car));
+}
+
+// Progress along the race in metres, used to rank cars cleanly during neutralisation
+function progressOf(car) {
+  const len = course ? course.length : 1000;
+  const along = car.along ?? 0;
+  return (car.lap || 1) * len + along;
+}
+
+function leaderCar() {
+  const racers = racingCars();
+  if (!racers.length) return null;
+  racers.sort((a, b) => {
+    if (a.position > 0 && b.position > 0 && a.position !== b.position) return a.position - b.position;
+    return progressOf(b) - progressOf(a);
+  });
+  return racers[0];
+}
+
+// ---- Choosing and driving the AI Safety Car
+
+function pickScCar() {
+  const ais = localAiCars();
+  if (!ais.length) return null;
+  if (race.preferredScPlid !== null && cars[race.preferredScPlid]?.ai && cars[race.preferredScPlid].ucid === 0) {
+    return cars[race.preferredScPlid];
+  }
+  const named = ais.find((car) => /\b(sc|safety)\b/i.test(plainName(car.name, 40)));
+  if (named) return named;
+  const held = ais.find((car) => car.heldBySc);
+  if (held) return held;
+  // Prefer the AI furthest back so we do not pull the race leader out of the battle
+  const sorted = [...ais].sort((a, b) => (b.position || 999) - (a.position || 999));
+  return sorted[0];
+}
+
+function setScLights(plid, on) {
+  if (plid === null || !cars[plid]) return;
+  ai.lightsOn = on;
+  aiControl(plid, {
+    indicators: on ? "hazard" : "off",
+    headlights: on ? "high" : "off",
+    extraLight: on,
+  });
+}
+
+function sendAiControls(controls) {
+  const now = ai.clock;
+  const stepMs = UPDATE_TIME;
+  const changed = (key) => !ai.sent || Math.abs((controls[key] ?? 0) - (ai.sent.controls[key] ?? 0)) >= CONTROL_STEP;
+  if (ai.sent && (now - ai.sent.at) * stepMs < RESEND_TIME && !Object.keys(controls).some(changed)) return;
+  ai.sent = { controls, at: now };
+  aiControl(ai.plid, controls, HOLD_TIME);
+}
+
+function startAiSc(car) {
+  buildCourse();
+  if (!course) return false;
+  const loc = locateOnCourse(car);
+  ai.plid = car.plid;
+  ai.state = "driving";
+  ai.clock = 0;
+  ai.since = 0;
+  ai.sent = null;
+  ai.trim = 0;
+  ai.heading = car.heading;
+  ai.turning = 0;
+  ai.standing = 0;
+  ai.along = loc.along;
+  ai.right = loc.right;
+  ai.lastAlong = loc.along;
+  car.heldBySc = true;
+  car.inPits = false;
+  aiHelp(car.plid, true, true, true);
+  setAiInfoInterval(car.plid, INFO_TIME);
+  setScLights(car.plid, true);
+  log(`Safety Car ${plainName(car.name)} (plid ${car.plid}) deployed at ${Math.round(car.speed * 3.6)} km/h`);
+  return true;
+}
+
+function stopAiSc(parkOffLine) {
+  if (ai.plid === null || !cars[ai.plid]) {
+    ai.plid = null;
+    ai.state = "idle";
+    return;
+  }
+  setScLights(ai.plid, false);
+  if (parkOffLine && course && cars[ai.plid].speed > 1) {
+    ai.state = "parking";
+    ai.since = ai.clock;
+    ai.sent = null;
+    aiControl(ai.plid, { indicators: "right" });
+  } else {
+    aiControl(ai.plid, "stop");
+    ai.state = "parked";
+    ai.sent = null;
+  }
+}
+
+function scTargetOffset() {
+  if (!course) return 0;
+  const idx = (((Math.floor(ai.along / course.step) % course.count) + course.count) % course.count);
+  if (ai.state === "parking") return Math.max(2, course.outerRight[idx] - 1.5);
+  if (race.phase === "ending" && course.length - ai.along < PARK_DISTANCE) {
+    return Math.max(1.5, course.roadRight[idx] - 1.5);
+  }
+  return 0;
+}
+
+// Target speed (m/s) for the AI Safety Car: respects curvature, bunching, and cars directly ahead
+function scWantedSpeed(car) {
+  if (ai.state === "parking") {
+    const offRoad = Math.abs(ai.right - scTargetOffset()) < 1.2;
+    return offRoad ? 0 : Math.min(8, car.speed * 0.8 + 2);
+  }
+  let target = settings.pace / 3.6;
+  // Wait gently for the race leader if they are far behind during full SC
+  const leader = leaderCar();
+  if (race.phase === "sc" && leader && leader.along !== null) {
+    const ahead = (ai.along - leader.along + course.length) % course.length;
+    if (ahead > CATCH_ZONE && ahead < course.length * 0.75) {
+      target *= BUNCH_SLOW_FACTOR;
+    }
+  }
+  const cap = courseValue(course.speedCap, ai.along + 0.2 * car.speed);
+  target = Math.min(target, cap);
+  // Keep clear of any slow or stopped car directly ahead on the SC's path
+  const sight = FOLLOW_GAP + 0.5 * car.speed + (car.speed * car.speed) / (2 * FOLLOW_BRAKE);
+  for (const other of Object.values(cars)) {
+    if (other === car || !isDriving(other)) continue;
+    if (Math.hypot(other.x - car.x, other.y - car.y) > sight) continue;
+    const rel = beside(car, other);
+    if (rel.ahead <= 0 || Math.abs(rel.right) > CAR_WIDTH) continue;
+    const room = rel.ahead - FOLLOW_GAP;
+    const safe = room > 0 ? Math.sqrt(Math.max(0, other.speed * other.speed + 2 * FOLLOW_BRAKE * room)) : 0;
+    if (safe < target) target = safe;
+  }
+  return Math.max(0, target);
+}
+
+function scSteer(car) {
+  const way = car.speed > ROLLING ? car.direction : car.heading;
+  const mid = (way + (ai.turning * STEER_LAG) / 2) * DEGREE;
+  const dist = car.speed * STEER_LAG;
+  const soon = { x: car.x - dist * Math.sin(mid), y: car.y + dist * Math.cos(mid), heading: way + ai.turning * STEER_LAG };
+  const look = clamp(LOOK_TIME * car.speed, LOOK_MIN, LOOK_MAX);
+  const aim = coursePoint(ai.along + dist + look, scTargetOffset());
+  const { right, ahead } = beside(soon, aim);
+  if (ahead <= 0) return right < 0 ? -1 : 1;
+  const bend = (2 * right) / (right * right + ahead * ahead);
+  const drift = car.speed > ROLLING ? angleBetween(car.heading, car.direction) : 0;
+  const counter = Math.sign(drift) * Math.max(0, Math.abs(drift) - FREE_DRIFT);
+  return clamp((Math.atan(WHEELBASE * bend) / DEGREE + counter) / FULL_LOCK, -1, 1);
+}
+
+function scPedals(car, target) {
+  if (target < 0.5) {
+    ai.trim = 0;
+    return { throttle: 0, brake: 0.45 };
+  }
+  const missing = target - car.speed;
+  const push = SPEED_GAIN * missing + ai.trim;
+  if (push > -COASTING && push < FULL_THROTTLE) {
+    ai.trim = clamp(ai.trim + (TRIM_RATE * UPDATE_TIME * missing) / 1000, 0, TRIM_MAX);
+  }
+  const brake = clamp((-COASTING - push) / FULL_BRAKE, 0, 1);
+  const throttle = clamp(push / FULL_THROTTLE, 0, 1);
+  return { throttle, brake };
+}
+
+function stepAiSc(car) {
+  if (!course || ai.plid !== car.plid) return;
+  if (ai.state === "idle" || ai.state === "parked") return;
+  ai.clock++;
+  const loc = locateOnCourse(car, ai.along);
+  const found = Math.abs(loc.right) > MAX_JUMP / 2 ? locateOnCourse(car) : loc;
+  const prevAlong = ai.lastAlong;
+  ai.along = found.along;
+  ai.right = found.right;
+  ai.lastAlong = found.along;
+  car.along = found.along;
+  car.right = found.right;
+
+  // Detect SC crossing start/finish line on its own path
+  if (prevAlong !== null && prevAlong > course.length * 0.75 && ai.along < course.length * 0.25) {
+    handleScLapCompleted();
+  }
+
+  ai.turning = (angleBetween(car.heading, ai.heading) * 1000) / UPDATE_TIME;
+  ai.heading = car.heading;
+
+  if (ai.state === "backing") {
+    if ((ai.clock - ai.since) * UPDATE_TIME < BACK_TIME) {
+      const steer = -Math.sign(scSteer(car) || 1) * 0.7;
+      sendAiControls({ steer, throttle: 0.45, brake: 0, ...(ai.lightsOn ? { siren: 1 } : {}) });
+      return;
+    }
+    aiControl(car.plid, "gear");
+    ai.standing = 0;
+    ai.state = "driving";
+    ai.since = ai.clock;
+    return;
+  }
+
+  if (ai.state === "parking") {
+    if (car.speed < 0.8 && Math.abs(ai.right - scTargetOffset()) < 1.5) {
+      aiControl(car.plid, "stop");
+      aiControl(car.plid, { indicators: "off" });
+      ai.state = "parked";
+      ai.sent = null;
+      return;
+    }
+    const steer = scSteer(car);
+    const wanted = scWantedSpeed(car);
+    sendAiControls({ steer, ...scPedals(car, wanted) });
+    return;
+  }
+
+  const steer = scSteer(car);
+  const wanted = scWantedSpeed(car);
+  const controls = { steer, ...scPedals(car, wanted), ...(ai.lightsOn ? { siren: 1 } : {}) };
+  sendAiControls(controls);
+
+  ai.standing = car.speed < 0.8 && wanted >= 3 ? ai.standing + 1 : 0;
+  if (ai.standing * UPDATE_TIME >= STUCK_TIME) {
+    aiControl(car.plid, "gear", -1);
+    ai.state = "backing";
+    ai.since = ai.clock;
+    ai.turning = 0;
+  }
+}
+
+// ---- Safety Car Lifecycle
+
+function snapshotOrder() {
+  const racers = racingCars();
+  racers.forEach((car) => trackAlongOf(car));
+  racers.sort((a, b) => progressOf(b) - progressOf(a));
+  race.order = racers.map((car) => car.plid);
+  for (const car of Object.values(cars)) {
+    car.speedingSince = 0;
+    car.overtakeOf = null;
+    car.scPassWarnedAt = 0;
+  }
+}
+
+function deploySafetyCar(reason, forceKind = null) {
+  if (race.phase !== "green") return false;
+  buildCourse();
+  const wantedKind = forceKind || settings.mode;
+  const candidate = wantedKind === "sc" && course ? pickScCar() : null;
+  const usePhysical = Boolean(candidate && startAiSc(candidate));
+
+  race.phase = usePhysical ? "sc" : "vsc";
+  race.kind = usePhysical ? "SC" : "VSC";
+  race.scPlid = usePhysical ? candidate.plid : null;
+  race.deployedAt = Date.now();
+  race.reason = reason;
+  race.scLapsDone = 0;
+  race.scLapsTarget = settings.scLaps;
+  race.vscEndsAt = usePhysical ? 0 : race.deployedAt + settings.scLaps * VSC_LAP_TIME;
+  race.incidents = [];
+  snapshotOrder();
+
+  const at = formatDateTime("yyyy-mm-dd hh:nn");
+  try {
+    race.deploymentId = dbQuery(
+      SQL.addDeployment,
+      at,
+      trackName() || "-",
+      race.kind,
+      reason,
+      race.scLapsTarget,
+      0,
+    )[0].id;
+  } catch (e) {
+    log(`Could not log deployment: ${e.message}`);
+    race.deploymentId = 0;
+  }
+
+  if (usePhysical) {
+    announce(`${YELLOW}SAFETY CAR DEPLOYED${WHITE} — ${reason} (limit ${settings.pace} km/h, no overtaking)`);
+    showPhaseBanner(`${YELLOW}SAFETY CAR DEPLOYED`, `No overtaking | Limit ${settings.pace} km/h`);
+  } else {
+    const secs = Math.round((race.vscEndsAt - race.deployedAt) / 1000);
+    announce(`${YELLOW}VIRTUAL SAFETY CAR${WHITE} — ${reason} (limit ${settings.pace} km/h for ${secs} s)`);
+    showPhaseBanner(`${YELLOW}VIRTUAL SAFETY CAR`, `No overtaking | Limit ${settings.pace} km/h`);
+  }
+  refreshAll();
+  return true;
+}
+
+function callSafetyCarIn(manual = false) {
+  if (race.phase === "vsc") {
+    resumeGreen(manual ? "VSC ended" : "VSC period complete");
+    return true;
+  }
+  if (race.phase !== "sc") return false;
+  race.phase = "ending";
+  if (race.scPlid !== null) setScLights(race.scPlid, false);
+  announce(`${YELLOW}SAFETY CAR IN THIS LAP${WHITE} — hold position until green flag`);
+  showPhaseBanner(`${YELLOW}SAFETY CAR IN THIS LAP`, "Prepare for green flag restart");
+  refreshAll();
+  return true;
+}
+
+function resumeGreen(note = "Green flag") {
+  if (race.phase === "green") return false;
+  const wasPhysical = race.scPlid !== null;
+  race.phase = "green";
+  race.greenAt = Date.now();
+  if (wasPhysical) stopAiSc(true);
+  race.scPlid = null;
+  race.order = [];
+  for (const car of Object.values(cars)) {
+    car.speedingSince = 0;
+    car.overtakeOf = null;
+  }
+  if (race.deploymentId) {
+    try {
+      dbExec(SQL.updateDeployment, Math.max(1, race.scLapsDone), race.violationCount, race.deploymentId);
+    } catch (e) {
+      log(`Could not update deployment: ${e.message}`);
+    }
+    race.deploymentId = 0;
+  }
+  announce(`${GREEN}GREEN FLAG!${WHITE} ${note} — race resumed`);
+  showPhaseBanner(`${GREEN}GREEN FLAG!`, "Race resumed — go!");
+  refreshAll();
+  return true;
+}
+
+function handleScLapCompleted() {
+  if (race.phase === "sc") {
+    race.scLapsDone++;
+    if (race.scLapsDone >= race.scLapsTarget) {
+      callSafetyCarIn(false);
+    } else {
+      refreshAll();
+    }
+  } else if (race.phase === "ending") {
+    race.scLapsDone++;
+    resumeGreen("Safety Car in");
+  }
+}
+
+// ---- Incident Detection
+
+function autoArmed() {
+  if (!settings.auto || race.phase !== "green") return false;
+  return Date.now() - race.greenAt >= RESTART_GRACE;
+}
+
+function recordMinorIncident(text) {
+  if (!autoArmed()) return;
+  const now = Date.now();
+  race.incidents = race.incidents.filter((item) => now - item.at <= INCIDENT_WINDOW);
+  race.incidents.push({ at: now, text });
+  if (race.incidents.length >= INCIDENT_COUNT) {
+    deploySafetyCar(`Multiple incidents: ${text}`);
+  }
+}
+
+// ---- Policing Under SC / VSC
+
+function speedLimitFor(car) {
+  if (race.phase === "vsc") return settings.pace;
+  const sc = race.scPlid !== null ? cars[race.scPlid] : null;
+  if (!sc || !course || car.along === null || sc.along === null) return settings.pace;
+  const behindSc = (sc.along - car.along + course.length) % course.length;
+  if (behindSc <= QUEUE_ZONE || behindSc > course.length * 0.85) return settings.pace;
+  return settings.pace + CATCH_MARGIN;
+}
+
+function recordViolation(car, kind, detail) {
+  const now = Date.now();
+  if (car.lastPenaltyAt[kind] && now - car.lastPenaltyAt[kind] < VIOLATION_COOLDOWN) return;
+  car.lastPenaltyAt[kind] = now;
+  race.violationCount++;
+  const clean = plainName(car.name, 20);
+  race.violationByDriver[clean] = (race.violationByDriver[clean] || 0) + 1;
+
+  if (race.deploymentId) {
+    try {
+      dbExec(SQL.addViolation, race.deploymentId, clean, kind, detail);
+      dbExec(SQL.updateDeployment, Math.max(1, race.scLapsDone), race.violationCount, race.deploymentId);
+    } catch (e) {
+      log(`Could not save violation: ${e.message}`);
+    }
+  }
+
+  const label = kind === "speed" ? "speeding under SC" : kind === "sc_pass" ? "overtaking the Safety Car" : "illegal overtake";
+  announce(`${RED}SC Violation:${WHITE} ${car.name}${WHITE} — ${label} (${detail})`);
+  if (car.ucid >= 0 && !car.ai) {
+    showDriverBanner(car.ucid, `${RED}SC VIOLATION!`, `${label}: ${detail}`);
+  }
+  if (settings.penalties && isHost() && !car.ai && car.ucid >= 0) {
+    const user = userName(car.ucid);
+    if (user) {
+      sendCommand(`/p_dt ${user}`);
+      log(`Issued drive-through to ${user} for ${label}`);
+    }
+  }
+  refreshAll();
+}
+
+function policeSpeed(car, now) {
+  if (now - race.deployedAt < SLOW_DOWN_TIME) {
+    car.speedingSince = 0;
+    return;
+  }
+  const kmh = car.speed * 3.6;
+  const limit = speedLimitFor(car);
+  if (kmh > limit + SPEED_GRACE) {
+    if (!car.speedingSince) car.speedingSince = now;
+    if (now - car.speedingSince >= SPEED_VIOLATION_TIME) {
+      recordViolation(car, "speed", `${Math.round(kmh)} in ${limit} km/h`);
+      car.speedingSince = now;
+    }
+  } else {
+    car.speedingSince = 0;
+  }
+}
+
+function policeOvertaking(now) {
+  if (race.phase === "green" || !course) return;
+  const sc = race.scPlid !== null ? cars[race.scPlid] : null;
+
+  // Check overtaking the Safety Car itself (during sc phase, while SC is moving)
+  if (sc && race.phase === "sc" && sc.speed * 3.6 >= SLOW_CAR_SPEED && sc.along !== null) {
+    for (const car of racingCars()) {
+      if (car.along === null) continue;
+      const aheadOfSc = shorterWay(car.along - sc.along, course.length);
+      if (aheadOfSc > PASS_MARGIN && aheadOfSc < 40 && car.speed > sc.speed + 1) {
+        if (now - car.scPassWarnedAt > VIOLATION_COOLDOWN) {
+          car.scPassWarnedAt = now;
+          recordViolation(car, "sc_pass", "passed Safety Car");
+        }
+      }
+    }
+  }
+
+  // Check racing cars overtaking each other relative to the deployment snapshot
+  const activeOrder = race.order.filter((plid) => {
+    const c = cars[plid];
+    return c && isDriving(c) && c.plid !== race.scPlid && c.along !== null;
+  });
+
+  for (let i = 0; i < activeOrder.length; i++) {
+    const behindCar = cars[activeOrder[i]];
+    let passedTarget = null;
+    for (let j = 0; j < i; j++) {
+      const aheadCar = cars[activeOrder[j]];
+      if (aheadCar.speed * 3.6 < SLOW_CAR_SPEED) continue; // allowed to pass a stopped/crawling car
+      const delta = progressOf(behindCar) - progressOf(aheadCar);
+      if (delta > PASS_MARGIN && delta < course.length * 0.5) {
+        passedTarget = aheadCar;
+        break;
+      }
+    }
+    if (passedTarget) {
+      if (!behindCar.overtakeOf || behindCar.overtakeOf.plid !== passedTarget.plid) {
+        behindCar.overtakeOf = { plid: passedTarget.plid, name: plainName(passedTarget.name, 14), since: now };
+        if (behindCar.ucid >= 0 && !behindCar.ai) {
+          sendMessage(behindCar.ucid, `${RED}No overtaking!${WHITE} Give back the place to ${passedTarget.name}`);
+        }
+      } else if (now - behindCar.overtakeOf.since >= GIVE_BACK_TIME) {
+        recordViolation(behindCar, "overtake", `passed ${behindCar.overtakeOf.name}`);
+        // Accept new order after penalising so it does not loop on the same pass
+        const idxA = race.order.indexOf(passedTarget.plid);
+        const idxB = race.order.indexOf(behindCar.plid);
+        if (idxA >= 0 && idxB > idxA) {
+          race.order.splice(idxB, 1);
+          race.order.splice(idxA, 0, behindCar.plid);
+        }
+        behindCar.overtakeOf = null;
+      }
+    } else {
+      behindCar.overtakeOf = null;
+    }
+  }
+}
+
+// ---- Screens & Formatting
+
+function announce(text) {
+  sendMessage(255, text);
+}
+
+function sessionOf(ucid) {
+  if (!sessions[ucid]) {
+    sessions[ucid] = { page: 0, bannerText: "", bannerSub: "", bannerUntil: 0, alertShown: false };
+  }
+  return sessions[ucid];
+}
+
+function showPhaseBanner(title, sub) {
+  const until = Date.now() + BANNER_TIME;
+  for (const key in sessions) {
+    const ucid = Number(key);
+    const s = sessions[ucid];
+    s.bannerText = title;
+    s.bannerSub = sub;
+    s.bannerUntil = until;
+    setValue(ucid, "banner", title);
+    setValue(ucid, "bannerSub", sub);
+    if (!showing(ucid, "Alert")) show(ucid, "Alert");
+    s.alertShown = true;
+  }
+}
+
+function showDriverBanner(ucid, title, sub) {
+  if (ucid < 0 || !sessions[ucid]) return;
+  const s = sessions[ucid];
+  s.bannerText = title;
+  s.bannerSub = sub;
+  s.bannerUntil = Date.now() + BANNER_TIME;
+  setValue(ucid, "banner", title);
+  setValue(ucid, "bannerSub", sub);
+  if (!showing(ucid, "Alert")) show(ucid, "Alert");
+  s.alertShown = true;
+}
+
+function flagText() {
+  if (race.phase === "sc") {
+    const lap = Math.min(race.scLapsDone + 1, race.scLapsTarget);
+    return `${YELLOW}SAFETY CAR${DEFAULT} | Lap ${lap}/${race.scLapsTarget} | ${settings.pace} km/h`;
+  }
+  if (race.phase === "ending") {
+    return `${YELLOW}SC IN THIS LAP${DEFAULT} | Prepare for green`;
+  }
+  if (race.phase === "vsc") {
+    const left = Math.max(0, Math.ceil((race.vscEndsAt - Date.now()) / 1000));
+    return `${YELLOW}VSC${DEFAULT} | ${left} s left | ${settings.pace} km/h`;
+  }
+  const sc = pickScCar();
+  if (!settings.auto) return `${GREEN}GREEN${DEFAULT} | Auto SC off`;
+  if (sc && settings.mode === "sc") return `${GREEN}GREEN${DEFAULT} | SC: ${plainName(sc.name, 12)} ready`;
+  return `${GREEN}GREEN${DEFAULT} | ${settings.mode === "vsc" ? "VSC ready" : "Safety Car ready"}`;
+}
+
+function driverText(ucid) {
+  const car = ownCarOf(ucid);
+  if (race.phase === "green") {
+    const inc = race.incidents.length;
+    if (!car) return "Join track to race";
+    return `Auto: ${settings.auto ? "on" : "off"} | Pace: ${settings.pace} km/h${inc ? ` | ${inc} alert` : ""}`;
+  }
+  if (!car || !isDriving(car)) return `${YELLOW}Track neutralised${DEFAULT} | Limit ${settings.pace} km/h`;
+  if (car.overtakeOf) {
+    const left = Math.max(0, Math.ceil((GIVE_BACK_TIME - (Date.now() - car.overtakeOf.since)) / 1000));
+    return `${RED}GIVE BACK PLACE to ${car.overtakeOf.name} (${left}s)!`;
+  }
+  const kmh = Math.round(car.speed * 3.6);
+  const limit = speedLimitFor(car);
+  const diff = kmh - limit;
+  const sc = race.scPlid !== null ? cars[race.scPlid] : null;
+  let extra = "";
+  if (sc && course && sc.along !== null && car.along !== null) {
+    const gap = Math.round((sc.along - car.along + course.length) % course.length);
+    extra = gap < course.length * 0.5 ? ` | ${gap} m to SC` : " | Ahead of SC";
+  } else if (race.phase === "ending") {
+    extra = " | Hold for green";
+  }
+  if (diff > SPEED_GRACE) return `${RED}SLOW DOWN +${diff} km/h!${DEFAULT}${extra}`;
+  if (diff > 0) return `${YELLOW}LIMIT +${diff} km/h${DEFAULT}${extra}`;
+  return `${GREEN}OK ${diff} km/h${DEFAULT}${extra}`;
+}
+
+function updateBannerFor(ucid, now) {
+  const s = sessionOf(ucid);
+  const car = ownCarOf(ucid);
+  // Live urgent warning overrides timed phase banner
+  if (race.phase !== "green" && car && isDriving(car)) {
+    if (car.overtakeOf) {
+      setValue(ucid, "banner", `${RED}ILLEGAL OVERTAKE!`);
+      setValue(ucid, "bannerSub", `Give back place to ${car.overtakeOf.name}`);
+      if (!showing(ucid, "Alert")) show(ucid, "Alert");
+      s.alertShown = true;
+      return;
+    }
+    const kmh = Math.round(car.speed * 3.6);
+    const limit = speedLimitFor(car);
+    if (now - race.deployedAt >= SLOW_DOWN_TIME && kmh > limit + SPEED_GRACE) {
+      setValue(ucid, "banner", `${RED}SLOW DOWN! +${kmh - limit} km/h`);
+      setValue(ucid, "bannerSub", `Limit ${limit} km/h under ${race.kind}`);
+      if (!showing(ucid, "Alert")) show(ucid, "Alert");
+      s.alertShown = true;
+      return;
+    }
+  }
+  if (s.bannerUntil > now) {
+    setValue(ucid, "banner", s.bannerText);
+    setValue(ucid, "bannerSub", s.bannerSub);
+    if (!showing(ucid, "Alert")) show(ucid, "Alert");
+    s.alertShown = true;
+  } else if (s.alertShown || showing(ucid, "Alert")) {
+    hide(ucid, "Alert");
+    s.alertShown = false;
+  }
+}
+
+function stateText() {
+  if (race.phase === "sc") {
+    const lap = Math.min(race.scLapsDone + 1, race.scLapsTarget);
+    return `${YELLOW}Safety Car (lap ${lap} of ${race.scLapsTarget})`;
+  }
+  if (race.phase === "ending") return `${YELLOW}SC in this lap`;
+  if (race.phase === "vsc") {
+    const left = Math.max(0, Math.ceil((race.vscEndsAt - Date.now()) / 1000));
+    return `${YELLOW}Virtual SC (${left} s left)`;
+  }
+  return `${GREEN}Green flag`;
+}
+
+function scCarText() {
+  if (race.scPlid !== null && cars[race.scPlid]) {
+    const sc = cars[race.scPlid];
+    return `${plainName(sc.name, 14)} (${sc.model}) ${Math.round(sc.speed * 3.6)} km/h`;
+  }
+  const cand = pickScCar();
+  if (!cand) return "None (VSC fallback)";
+  if (settings.mode === "vsc") return `${plainName(cand.name, 14)} (VSC mode)`;
+  return `${plainName(cand.name, 14)} (${cand.model}) standby`;
+}
+
+function violationsText() {
+  if (!race.violationCount) return "0 in this race";
+  const top = Object.entries(race.violationByDriver)
+    .sort((a, b) => b[1] - a[1])
+    .slice(0, 2)
+    .map(([name, n]) => `${name.slice(0, 10)}: ${n}`)
+    .join(", ");
+  return `${race.violationCount} (${top})`;
+}
+
+function refreshGlobals() {
+  setGlobal("flag", flagText());
+  setGlobal("state", stateText());
+  setGlobal("scCar", scCarText());
+  setGlobal("trigger", race.reason.slice(0, 38));
+  setGlobal("violations", violationsText());
+  setGlobal("auto", settings.auto ? "on" : "off");
+  setGlobal("mode", settings.mode === "sc" ? "Full SC" : "VSC");
+  setGlobal("penalties", settings.penalties ? "on" : "off");
+  setGlobal("pace", String(settings.pace));
+  setGlobal("scLaps", String(settings.scLaps));
+}
+
+function refreshAll() {
+  refreshGlobals();
+  const now = Date.now();
+  for (const key in sessions) {
+    const ucid = Number(key);
+    setValue(ucid, "driver", driverText(ucid));
+    updateBannerFor(ucid, now);
+    if (showing(ucid, "History")) fillHistory(ucid);
+  }
+}
+
+function setRow(ucid, prefix, row, cols) {
+  for (const col in cols) setValue(ucid, prefix + row + col, cols[col]);
+}
+
+function fillHistory(ucid) {
+  const rows = dbQuery(SQL.listDeployments);
+  const pages = Math.max(1, Math.ceil(rows.length / LIST_ROWS));
+  const s = sessionOf(ucid);
+  s.page = clamp(s.page, 0, pages - 1);
+  setValue(ucid, "page", `${s.page + 1}/${pages}`);
+  const slice = rows.slice(s.page * LIST_ROWS, (s.page + 1) * LIST_ROWS);
+  for (let i = 0; i < LIST_ROWS; i++) {
+    const item = slice[i];
+    setRow(
+      ucid,
+      "h",
+      i + 1,
+      item
+        ? {
+            track: item.track.slice(0, 6),
+            kind: item.kind,
+            reason: item.reason.slice(0, 30),
+            viol: String(item.violations),
+          }
+        : { track: "", kind: "", reason: "", viol: "" },
+    );
+  }
+}
+
+// ---- Menu & Rights
+
+function canControl(ucid) {
+  return !isHost() || ucid === 0 || isAdmin(ucid);
+}
+
+function tell(ucid, text) {
+  setValue(ucid, "status", text);
+  if (!MENUS.some((menu) => showing(ucid, menu))) sendMessage(ucid, text);
+}
+
+function requireRights(ucid) {
+  if (canControl(ucid)) return true;
+  tell(ucid, `${RED}Only the host or an admin can change Safety Car controls`);
+  return false;
+}
+
+let confirmState = { ucid: -1, what: "", at: 0 };
+function confirmed(ucid, what) {
+  const again =
+    confirmState.ucid === ucid && confirmState.what === what && Date.now() - confirmState.at <= CONFIRM_TIME;
+  confirmState = again ? { ucid: -1, what: "", at: 0 } : { ucid, what, at: Date.now() };
+  if (!again) tell(ucid, `Click again to ${what}`);
+  return again;
+}
+
+function openMain(ucid) {
+  setValue(ucid, "status", "");
+  refreshGlobals();
+  show(ucid, "Main");
+}
+
+function openHistory(ucid) {
+  setValue(ucid, "status", "");
+  sessionOf(ucid).page = 0;
+  fillHistory(ucid);
+  show(ucid, "History");
+}
+
+function deployClick(ucid) {
+  if (!requireRights(ucid)) return;
+  if (race.phase !== "green") {
+    tell(ucid, "Safety Car is already active");
+    return;
+  }
+  deploySafetyCar("Manual deploy");
+  tell(ucid, `${YELLOW}${race.kind} deployed`);
+}
+
+function recallClick(ucid) {
+  if (!requireRights(ucid)) return;
+  if (race.phase === "green") {
+    tell(ucid, "Track is already green");
+    return;
+  }
+  if (race.phase === "ending") {
+    resumeGreen("Manual green flag");
+    tell(ucid, `${GREEN}Green flag resumed`);
+  } else {
+    callSafetyCarIn(true);
+    tell(ucid, race.phase === "green" ? `${GREEN}Green flag resumed` : `${YELLOW}Safety Car in this lap`);
+  }
+}
+
+function pickAiClick(ucid) {
+  if (!requireRights(ucid)) return;
+  if (race.phase !== "green") {
+    tell(ucid, "Cannot change Safety Car while deployed");
+    return;
+  }
+  const ais = localAiCars();
+  if (!ais.length) {
+    tell(ucid, "Add an AI driver to use a physical Safety Car");
+    return;
+  }
+  const idx = ais.findIndex((car) => car.plid === race.preferredScPlid);
+  const next = ais[(idx + 1) % ais.length];
+  race.preferredScPlid = next.plid;
+  refreshGlobals();
+  tell(ucid, `Safety Car set to ${plainName(next.name, 16)}`);
+}
+
+function autoClick(ucid) {
+  if (!requireRights(ucid)) return;
+  saveSetting("auto", !settings.auto);
+  refreshAll();
+  tell(ucid, `Auto-deploy ${settings.auto ? "enabled" : "disabled"}`);
+}
+
+function modeClick(ucid) {
+  if (!requireRights(ucid)) return;
+  saveSetting("mode", settings.mode === "sc" ? "vsc" : "sc");
+  refreshAll();
+  tell(ucid, `Mode set to ${settings.mode === "sc" ? "Full Safety Car" : "Virtual Safety Car"}`);
+}
+
+function penaltiesClick(ucid) {
+  if (!requireRights(ucid)) return;
+  saveSetting("penalties", !settings.penalties);
+  refreshAll();
+  tell(ucid, `Server penalties ${settings.penalties ? "enabled" : "disabled"}`);
+}
+
+function setPace(ucid, value) {
+  const clamped = clamp(Math.round(value), MIN_PACE, MAX_PACE);
+  saveSetting("pace", clamped);
+  refreshAll();
+  tell(ucid, `Pace set to ${clamped} km/h`);
+}
+
+function slowerClick(ucid) {
+  if (!requireRights(ucid)) return;
+  setPace(ucid, settings.pace - PACE_STEP);
+}
+
+function fasterClick(ucid) {
+  if (!requireRights(ucid)) return;
+  setPace(ucid, settings.pace + PACE_STEP);
+}
+
+function paceTyped(ucid, clickId, cflags, text) {
+  if (!requireRights(ucid)) return;
+  const num = parseInt(text, 10);
+  if (Number.isNaN(num)) {
+    tell(ucid, `${RED}Enter a speed between ${MIN_PACE} and ${MAX_PACE}`);
+    return;
+  }
+  setPace(ucid, num);
+}
+
+function lapsClick(ucid) {
+  if (!requireRights(ucid)) return;
+  const next = settings.scLaps >= MAX_LAPS ? MIN_LAPS : settings.scLaps + 1;
+  saveSetting("scLaps", next);
+  refreshAll();
+  tell(ucid, `Safety Car laps set to ${next}`);
+}
+
+function previousClick(ucid) {
+  const s = sessionOf(ucid);
+  if (s.page > 0) s.page--;
+  fillHistory(ucid);
+}
+
+function nextClick(ucid) {
+  const s = sessionOf(ucid);
+  s.page++;
+  fillHistory(ucid);
+}
+
+function clearClick(ucid) {
+  if (!requireRights(ucid)) return;
+  if (!confirmed(ucid, "clear the Safety Car log")) return;
+  dbExec(SQL.clearHistory);
+  sessionOf(ucid).page = 0;
+  fillHistory(ucid);
+  tell(ucid, "Log cleared");
+}
+
+// ---- Events
+
+function onSessionStart(ucid) {
+  sessionOf(ucid);
+  refreshGlobals();
+  setValue(ucid, "driver", driverText(ucid));
+}
+
+function onSessionEnd(ucid) {
+  delete sessions[ucid];
+}
+
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "sc") return false;
+  const parts = (params || "").trim().split(/\s+/).filter(Boolean);
+  const sub = (parts[0] || "").toLowerCase();
+  if (!sub) {
+    openMain(ucid);
+    return true;
+  }
+  if (sub === "hud") {
+    if (showing(ucid, "Hud")) hide(ucid, "Hud");
+    else show(ucid, "Hud");
+    return true;
+  }
+  if (sub === "log") {
+    openHistory(ucid);
+    return true;
+  }
+  if (!requireRights(ucid)) return true;
+  if (sub === "deploy") {
+    if (!deploySafetyCar("Manual deploy")) sendMessage(ucid, "Safety Car is already active");
+    return true;
+  }
+  if (sub === "vsc") {
+    if (!deploySafetyCar("Manual VSC", "vsc")) sendMessage(ucid, "Safety Car is already active");
+    return true;
+  }
+  if (sub === "in" || sub === "recall") {
+    if (!callSafetyCarIn(true)) sendMessage(ucid, "Track is already green");
+    return true;
+  }
+  if (sub === "green") {
+    if (!resumeGreen("Manual green flag")) sendMessage(ucid, "Track is already green");
+    return true;
+  }
+  if (sub === "auto") {
+    saveSetting("auto", !settings.auto);
+    refreshAll();
+    sendMessage(ucid, `Auto-deploy ${settings.auto ? "on" : "off"}`);
+    return true;
+  }
+  if (sub === "pace" && parts[1]) {
+    const num = parseInt(parts[1], 10);
+    if (!Number.isNaN(num)) setPace(ucid, num);
+    else sendMessage(ucid, `${RED}Usage: /i sc pace <${MIN_PACE}-${MAX_PACE}>`);
+    return true;
+  }
+  sendMessage(ucid, `${CYAN}Commands:${WHITE} /i sc [deploy|vsc|in|green|pace N|auto|hud|log]`);
+  return true;
+}
+
+function onPlayerJoin(plid, ucid, name, car, inRace, isAi) {
+  addCar(plid, ucid, name, car, isAi, inRace);
+  refreshGlobals();
+}
+
+function onPlayerLeave(plid) {
+  if (race.scPlid === plid) {
+    race.scPlid = null;
+    ai.plid = null;
+    ai.state = "idle";
+    if (race.phase === "sc" || race.phase === "ending") {
+      race.phase = "vsc";
+      race.kind = "VSC";
+      race.vscEndsAt = Date.now() + VSC_LAP_TIME;
+      announce(`${YELLOW}Safety Car left — switching to Virtual Safety Car`);
+    }
+  }
+  if (race.preferredScPlid === plid) race.preferredScPlid = null;
+  delete cars[plid];
+  race.order = race.order.filter((id) => id !== plid);
+  refreshAll();
+}
+
+function onRaceStart() {
+  buildCourse();
+  race.phase = "green";
+  race.deployedAt = 0;
+  race.greenAt = 0;
+  race.deploymentId = 0;
+  race.scPlid = null;
+  race.scLapsDone = 0;
+  race.vscEndsAt = 0;
+  race.incidents = [];
+  race.order = [];
+  race.violationCount = 0;
+  race.violationByDriver = {};
+  race.reason = "None yet";
+  ai.plid = null;
+  ai.state = "idle";
+  ai.sent = null;
+  ai.lightsOn = false;
+  for (const car of Object.values(cars)) {
+    car.inPits = false;
+    car.yellowSince = 0;
+    car.speedingSince = 0;
+    car.overtakeOf = null;
+    car.heldBySc = false;
+    car.lastPenaltyAt = {};
+  }
+  refreshAll();
+}
+
+function onRaceEnd() {
+  if (race.phase !== "green") resumeGreen("Race ended");
+}
+
+function onPitLane(plid, what) {
+  const car = cars[plid];
+  if (!car) return;
+  if (what === "exit") car.inPits = false;
+  else if (what === "enter") {
+    car.inPits = true;
+    car.speedingSince = 0;
+    car.overtakeOf = null;
+  }
+}
+
+function onLap(plid) {
+  const car = cars[plid];
+  if (!car) return;
+  // Backup lap counter if a physical SC's crossing was reported by LFS before path wrap
+  if (plid === race.scPlid && course === null) {
+    handleScLapCompleted();
+  }
+}
+
+function onContact(plid1, plid2, closingSpeed) {
+  const c1 = carAt(plid1);
+  const c2 = carAt(plid2);
+  if (plid1 === race.scPlid || plid2 === race.scPlid) return;
+  const key = `con:${Math.min(plid1, plid2)}:${Math.max(plid1, plid2)}`;
+  if (repeated(key)) return;
+  const label = `Contact: ${plainName(c1.name, 12)} & ${plainName(c2.name, 12)} (${Math.round(closingSpeed)} m/s)`;
+  if (closingSpeed >= CRASH_SPEED) {
+    if (autoArmed()) deploySafetyCar(label);
+  } else if (closingSpeed >= INCIDENT_SPEED) {
+    recordMinorIncident(label);
+  }
+}
+
+function onObjectHit(plid, closingSpeed) {
+  if (plid === race.scPlid) return;
+  const car = carAt(plid);
+  if (repeated(`obj:${plid}`)) return;
+  const label = `Crash: ${plainName(car.name, 14)} (${Math.round(closingSpeed)} m/s)`;
+  if (closingSpeed >= WALL_SPEED) {
+    if (autoArmed()) deploySafetyCar(label);
+  } else if (closingSpeed >= INCIDENT_SPEED) {
+    recordMinorIncident(label);
+  }
+}
+
+function onHotlapViolation(plid, kind, speed) {
+  if (kind !== "wall" || plid === race.scPlid) return;
+  const car = carAt(plid);
+  if (repeated(`wall:${plid}`)) return;
+  const label = `Wall hit: ${plainName(car.name, 14)} (${Math.round(speed)} m/s)`;
+  if (speed >= WALL_SPEED) {
+    if (autoArmed()) deploySafetyCar(label);
+  } else if (speed >= INCIDENT_SPEED) {
+    recordMinorIncident(label);
+  }
+}
+
+function onCarFlag(plid, flag, raised) {
+  if (flag !== "yellow" || plid === race.scPlid) return;
+  const car = carAt(plid);
+  car.yellowSince = raised ? Date.now() : 0;
+}
+
+function onAiInfo(plid, gear) {
+  if (plid !== ai.plid) return;
+  if (ai.state === "driving" && gear <= 0) {
+    aiControl(plid, "shiftUp", 1, LEVER_TIME);
+  }
+}
+
+function onCarUpdate(plid, position, lap, speed, x, y, heading, direction) {
+  const car = carAt(plid);
+  car.position = position;
+  car.lap = lap;
+  car.speed = speed / 3.6;
+  car.x = x;
+  car.y = y;
+  car.heading = heading;
+  car.direction = direction;
+  car.seen = Date.now();
+  if (car.inPits && speed > 15) car.inPits = false;
+
+  if (!course && trackName()) buildCourse();
+  if (plid === ai.plid && ai.state !== "idle" && ai.state !== "parked") {
+    stepAiSc(car);
+    return;
+  }
+  if (course) trackAlongOf(car);
+  if (race.phase !== "green" && plid !== race.scPlid && isDriving(car)) {
+    policeSpeed(car, car.seen);
+  }
+}
+
+function onTimer() {
+  const now = Date.now();
+  if (!course && trackName()) buildCourse();
+
+  // Check sustained yellow flags for auto-deployment
+  if (autoArmed()) {
+    for (const car of Object.values(cars)) {
+      if (car.plid === race.scPlid || !car.yellowSince) continue;
+      if (now - car.yellowSince >= YELLOW_TIME) {
+        deploySafetyCar(`Yellow flag: ${plainName(car.name, 16)}`);
+        break;
+      }
+    }
+  }
+
+  // Check VSC expiry
+  if (race.phase === "vsc" && now >= race.vscEndsAt) {
+    resumeGreen("VSC complete");
+  }
+
+  // Police overtaking once per second during SC / VSC
+  if (race.phase !== "green") {
+    policeOvertaking(now);
+  }
+
+  refreshAll();
+}
+]]></script>
+  <test><![CDATA[
+// Test of safetycar.lfsproj: auto-deploy triggers, AI Safety Car driving via trackPath/aiControl,
+// VSC fallback, speed & overtake policing, menu/settings/SQLite log persistence, and host mode.
+fastClock();
+
+// ---- 1. Initial HUD, menus and text fit
+
+startLfs("BL1");
+joinMe();
+checkShown("HUD shows green flag at start", /GREEN/);
+checkFit("HUD at start");
+
+click("SC");
+checkShown("Main menu opens from HUD button", "Safety Car");
+checkFit("Main menu");
+
+click("Log");
+checkShown("History menu opens from Main", "Safety Car log");
+checkFit("History menu");
+click("Close");
+
+// ---- 2. Physical AI Safety Car: full lifecycle in the emulator (deploy -> drive laps -> SC in -> green -> park)
+
+startLfs("BL1");
+joinMe();
+aiDrive(1, 3);
+const [ai1, ai2] = aiDrivers(2, 4);
+raceStart("race", 10);
+wait(6000); // let cars roll off the grid
+
+typeLine("/i sc deploy");
+checkShown("SC deployed banner shows", "SAFETY CAR DEPLOYED");
+checkShown("HUD shows Safety Car lap 1/2", /SAFETY CAR.*Lap 1\/2/);
+check("SC lights turned on (hazards, headlights, extraLight)",
+  aiInput(ai2, "indicators") === "hazard" &&
+  aiInput(ai2, "headlights") === "high" &&
+  aiInput(ai2, "extraLight") === true
+);
+
+// Wait a couple of seconds and check that the script actively steers and pedals the AI SC with siren
+wait(2000);
+check("AI Safety Car has steering, pedals and siren active",
+  aiInput(ai2, "steer") !== null &&
+  aiInput(ai2, "throttle") !== null &&
+  aiInput(ai2, "siren") === 1
+);
+
+// Let the AI Safety Car drive 2 full laps, trigger SC IN THIS LAP, then finish the ending lap -> GREEN FLAG
+const endingReached = waitFor(() => /SC IN THIS LAP/.test(plain(button(200))), 120000);
+check("AI Safety Car completes target laps and calls SC in this lap", endingReached);
+check("SC lights turn off when called in",
+  aiInput(ai2, "indicators") === "off" &&
+  aiInput(ai2, "extraLight") === false
+);
+
+const greenReached = waitFor(() => /GREEN/.test(plain(button(200))), 90000);
+check("Safety Car finishes ending lap and resumes green flag", greenReached);
+checkSaid("green flag announced", /GREEN FLAG/);
+
+// After green flag, the SC parks itself off-line
+const parked = waitFor(() => aiInput(ai2, "stop") !== null, 30000);
+check("Safety Car parks off-line after green flag", parked);
+
+// ---- 3. Auto-deployment triggers: heavy contact, multi-incident, wall hit, yellow flag, restart grace
+
+startLfs("BL1");
+joinMe();
+playerJoin(2, 0, "AI 1", { car: "XFG", ai: true });
+carUpdate(ovalCar(1, 100, 120, { position: 1 }), ovalCar(2, 60, 110, { position: 2 }));
+
+// Heavy contact triggers immediately
+contact(1, 2, 16, 12, 4);
+checkShown("heavy contact deploys Safety Car", /SAFETY CAR/);
+checkSaid("contact reason announced", /Contact:.*16 m\/s/);
+
+// Recall -> green -> restart grace blocks immediate re-deploy
+typeLine("/i sc green");
+checkShown("manual green resumes race", /GREEN/);
+contact(1, 2, 18, 15, 3);
+checkButton("restart grace prevents immediate re-deploy", 200, /GREEN/);
+
+// After grace period expires, two minor incidents within window deploy SC
+wait(16000);
+contact(1, 2, 9, 6, 3);
+checkButton("single minor contact does not deploy SC yet", 200, /GREEN/);
+wait(3500);
+objectHit(1, 10);
+checkShown("second minor incident deploys SC", /SAFETY CAR/);
+checkSaid("multiple incidents reason announced", /Multiple incidents/);
+
+// Wall hit >= 18 m/s deploys SC
+typeLine("/i sc green");
+wait(16000);
+hotlapViolation(1, "wall", 22);
+checkShown("heavy wall hit deploys SC", /SAFETY CAR/);
+checkSaid("wall hit reason announced", /Wall hit/);
+
+// Sustained yellow flag deploys SC
+typeLine("/i sc green");
+wait(16000);
+carUpdate({ ...ovalCar(1, 120, 0), flags: ["yellow"] });
+wait(3000);
+checkButton("short yellow flag does not deploy SC", 200, /GREEN/);
+wait(3500);
+checkShown("sustained yellow flag deploys SC", /SAFETY CAR/);
+checkSaid("yellow flag reason announced", /Yellow flag/);
+
+carUpdate(ovalCar(1, 120, 90, { position: 1 })); // the yellow flag is down
+
+// Auto-deploy off ignores crashes
+typeLine("/i sc green");
+wait(16000);
+typeLine("/i sc auto");
+contact(1, 2, 20, 15, 5);
+checkButton("with auto off, heavy crash does not deploy SC", 200, /GREEN/);
+typeLine("/i sc auto"); // restore on
+
+// ---- 4. Virtual Safety Car (VSC) fallback, explicit VSC, and SC disconnect fallback
+
+startLfs("BL1");
+joinMe();
+carUpdate(ovalCar(1, 100, 120, { position: 1 }));
+typeLine("/i sc deploy");
+checkShown("with no AI car, deploy falls back to VSC", /VSC/);
+checkShown("VSC banner shows", "VIRTUAL SAFETY CAR");
+wait(62000);
+checkShown("VSC expires back to green flag", /GREEN/);
+
+// Explicit VSC even with an AI car present
+playerJoin(2, 0, "AI 1", { car: "XFG", ai: true });
+carUpdate(ovalCar(1, 100, 120, { position: 1 }), ovalCar(2, 60, 100, { position: 2 }));
+typeLine("/i sc vsc");
+checkShown("explicit /i sc vsc runs VSC with AI present", /VSC/);
+typeLine("/i sc in");
+checkShown("/i sc in ends VSC immediately", /GREEN/);
+
+// Physical SC leaving mid-deployment falls back gracefully to VSC
+typeLine("/i sc deploy");
+checkShown("physical SC deployed", /SAFETY CAR/);
+playerLeave(2);
+checkShown("SC disconnect switches to VSC", /VSC/);
+checkSaid("switch to VSC announced", /switching to Virtual Safety Car/);
+
+// ---- 5. Policing: Speeding, Illegal Overtake, Passing Slow Car, Passing SC
+
+startLfs("BL1");
+joinMe();
+playerJoin(2, -1, "Rival", { car: "XFG" });
+playerJoin(3, 0, "AI SC", { car: "XFG", ai: true });
+// Put Rival ahead of Me, and AI SC ahead of both
+carUpdate(
+  ovalCar(3, 250, 90, { position: 1 }),
+  ovalCar(2, 200, 90, { position: 2 }),
+  ovalCar(1, 170, 90, { position: 3 }),
+);
+typeLine("/i sc deploy");
+checkShown("SC deployed for policing test", /SAFETY CAR/);
+
+// Respecting pace speed shows OK
+driveFor(2000, () => [
+  ovalCar(3, 280, 90, { position: 1 }),
+  ovalCar(2, 220, 88, { position: 2 }),
+  ovalCar(1, 190, 85, { position: 3 }),
+]);
+checkShown("respecting speed shows OK on HUD", /OK -5 km\/h/);
+
+// After slow-down grace, speeding triggers SLOW DOWN warning and then violation
+wait(5000);
+messages({ clear: true });
+driveFor(5000, (ms) => {
+  const m = (ms / 1000) * 35;
+  return [
+    ovalCar(3, 300 + m * 0.7, 90, { position: 1 }),
+    ovalCar(2, 240 + m * 0.7, 88, { position: 2 }),
+    ovalCar(1, 190 + m * 0.7, 130, { position: 3 }),
+  ];
+});
+checkSaid("sustained speeding records a violation", /SC Violation:.*speeding under SC/);
+
+// Illegal overtake of moving Rival (who was ahead at deployment)
+messages({ clear: true });
+driveFor(2000, () => [
+  ovalCar(3, 450, 90, { position: 1 }),
+  ovalCar(2, 360, 80, { position: 3 }),
+  ovalCar(1, 380, 85, { position: 2 }),
+]);
+checkSaid("overtaking moving car warns to give back place", /No overtaking!.*Give back/);
+checkShown("HUD warns to give back place", /GIVE BACK PLACE/);
+driveFor(8500, () => [
+  ovalCar(3, 460, 90, { position: 1 }),
+  ovalCar(2, 365, 80, { position: 3 }),
+  ovalCar(1, 390, 85, { position: 2 }),
+]);
+checkSaid("not returning place records illegal overtake violation", /SC Violation:.*illegal overtake/);
+
+// Passing a stopped/slow car (< 25 km/h) is allowed!
+typeLine("/i sc green");
+carUpdate(
+  ovalCar(3, 250, 90, { position: 1 }),
+  ovalCar(2, 200, 10, { position: 2 }),
+  ovalCar(1, 170, 80, { position: 3 }),
+);
+typeLine("/i sc deploy");
+messages({ clear: true });
+driveFor(3000, () => [
+  ovalCar(3, 280, 90, { position: 1 }),
+  ovalCar(2, 200, 10, { position: 3 }),
+  ovalCar(1, 220, 80, { position: 2 }),
+]);
+checkNotSaid("passing a slow/stopped car is allowed", /No overtaking/);
+
+// Overtaking the moving Safety Car itself triggers immediate violation
+messages({ clear: true });
+driveFor(1500, () => [
+  ovalCar(3, 280, 85, { position: 2 }),
+  ovalCar(1, 295, 95, { position: 1 }),
+]);
+checkSaid("passing the Safety Car records violation", /SC Violation:.*overtaking the Safety Car/);
+
+// ---- 6. Menu controls, settings persistence, and History SQLite log
+
+typeLine("/i sc green");
+typeLine("/i sc");
+click("+");
+checkShown("pace increased to 100", "100 km/h");
+typeIn(/100 km\/h/, "110");
+checkShown("pace typed to 110", "110 km/h");
+click(/SC laps:/);
+checkShown("SC laps cycled to 3", "SC laps: 3");
+click(/Mode:/);
+checkShown("mode toggled to VSC", "Mode: VSC");
+click(/Penalties:/);
+checkShown("penalties toggled on", "Penalties: on");
+
+// Check History table shows our logged deployments
+click("Log");
+const rows = tableRows();
+check("History log has deployments recorded", rows.length > 0);
+check("History log shows track and kind", rows[0], /BL1/);
+checkFit("History menu with rows");
+
+// Clear requires double-click confirmation
+click("Clear");
+checkShown("first Clear asks for confirmation", /Click again to clear/);
+click("Clear");
+check("second Clear empties the history table", tableRows().length, 0);
+click("Close");
+
+// Restart LFS and verify settings persisted in SQLite
+startLfs("BL1");
+joinMe();
+typeLine("/i sc");
+checkShown("pace persisted across runs", "110 km/h");
+checkShown("SC laps persisted across runs", "SC laps: 3");
+checkShown("mode persisted across runs", "Mode: VSC");
+checkShown("penalties persisted across runs", "Penalties: on");
+// Restore defaults for host test
+click(/Mode:/); // back to Full SC
+click(/SC laps:/);
+click(/SC laps:/);
+click(/SC laps:/);
+click(/SC laps:/); // 3->4->5->1->2
+typeIn(/110 km\/h/, "90");
+click("Close");
+
+// ---- 7. Host mode: shared HUD/banners, guest rights, admin rights, and /p_dt penalties
+
+startLfs({ track: "BL1", host: true });
+connectionJoin(0, "host", "Host");
+connectionJoin(5, "guest", "Guest", { remote: true });
+playerJoin(1, 0, "Host", { car: "XFG" });
+playerJoin(2, 5, "Guest", { car: "XFG" });
+playerJoin(3, 0, "AI SC", { car: "XFG", ai: true });
+carUpdate(
+  ovalCar(3, 250, 90, { position: 1 }),
+  ovalCar(1, 200, 90, { position: 2 }),
+  ovalCar(2, 160, 90, { position: 3 }),
+);
+
+checkButton("guest sees HUD in host mode", 200, /GREEN/, 5);
+typeLine("/i sc deploy", 5);
+checkButton("guest cannot deploy SC", 200, /GREEN/, 5);
+checkSaid("guest gets permission message", /5:.*Only the host or an admin/);
+
+// Promote guest to admin: now they can deploy!
+adminChange(5, true);
+wait(5500);
+typeLine("/i sc deploy", 5);
+checkButton("admin guest can deploy SC", 200, /SAFETY CAR/, 5);
+checkButton("guest sees Alert banner in host mode", 210, /SAFETY CAR DEPLOYED/, 5);
+
+// With penalties enabled in host mode, speeding by guest issues /p_dt guest
+wait(6500);
+messages({ clear: true });
+driveFor(4500, () => [
+  ovalCar(3, 280, 90, { position: 1 }),
+  ovalCar(1, 220, 88, { position: 2 }),
+  ovalCar(2, 180, 140, { position: 3 }),
+]);
+checkSaid("host mode sends /p_dt penalty command for speeding guest", "/p_dt guest");
+
+// ---- 8. Reload resilience
+
+reload();
+carUpdate(ovalCar(1, 220, 90, { position: 2 }));
+checkShown("HUD continues working after reload", /GREEN/);
+]]></test>
+</project>

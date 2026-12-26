@@ -1,0 +1,939 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="seasonState" value="Season"/>
+  <value name="seasonTitle" value="Season"/>
+  <value name="roundTitle" value="Round"/>
+  <value name="page" value="1/1"/>
+  <value name="s1place" value=""/>
+  <value name="s1name" value=""/>
+  <value name="s1points" value=""/>
+  <value name="s1gap" value=""/>
+  <value name="s1wins" value=""/>
+  <value name="s1podiums" value=""/>
+  <value name="s1rounds" value=""/>
+  <value name="s2place" value=""/>
+  <value name="s2name" value=""/>
+  <value name="s2points" value=""/>
+  <value name="s2gap" value=""/>
+  <value name="s2wins" value=""/>
+  <value name="s2podiums" value=""/>
+  <value name="s2rounds" value=""/>
+  <value name="s3place" value=""/>
+  <value name="s3name" value=""/>
+  <value name="s3points" value=""/>
+  <value name="s3gap" value=""/>
+  <value name="s3wins" value=""/>
+  <value name="s3podiums" value=""/>
+  <value name="s3rounds" value=""/>
+  <value name="s4place" value=""/>
+  <value name="s4name" value=""/>
+  <value name="s4points" value=""/>
+  <value name="s4gap" value=""/>
+  <value name="s4wins" value=""/>
+  <value name="s4podiums" value=""/>
+  <value name="s4rounds" value=""/>
+  <value name="s5place" value=""/>
+  <value name="s5name" value=""/>
+  <value name="s5points" value=""/>
+  <value name="s5gap" value=""/>
+  <value name="s5wins" value=""/>
+  <value name="s5podiums" value=""/>
+  <value name="s5rounds" value=""/>
+  <value name="s6place" value=""/>
+  <value name="s6name" value=""/>
+  <value name="s6points" value=""/>
+  <value name="s6gap" value=""/>
+  <value name="s6wins" value=""/>
+  <value name="s6podiums" value=""/>
+  <value name="s6rounds" value=""/>
+  <value name="s7place" value=""/>
+  <value name="s7name" value=""/>
+  <value name="s7points" value=""/>
+  <value name="s7gap" value=""/>
+  <value name="s7wins" value=""/>
+  <value name="s7podiums" value=""/>
+  <value name="s7rounds" value=""/>
+  <value name="s8place" value=""/>
+  <value name="s8name" value=""/>
+  <value name="s8points" value=""/>
+  <value name="s8gap" value=""/>
+  <value name="s8wins" value=""/>
+  <value name="s8podiums" value=""/>
+  <value name="s8rounds" value=""/>
+  <value name="status" value=""/>
+  <value name="c1no" value=""/>
+  <value name="c1track" value=""/>
+  <value name="c1laps" value=""/>
+  <value name="c1state" value=""/>
+  <value name="c1winner" value=""/>
+  <value name="c2no" value=""/>
+  <value name="c2track" value=""/>
+  <value name="c2laps" value=""/>
+  <value name="c2state" value=""/>
+  <value name="c2winner" value=""/>
+  <value name="c3no" value=""/>
+  <value name="c3track" value=""/>
+  <value name="c3laps" value=""/>
+  <value name="c3state" value=""/>
+  <value name="c3winner" value=""/>
+  <value name="c4no" value=""/>
+  <value name="c4track" value=""/>
+  <value name="c4laps" value=""/>
+  <value name="c4state" value=""/>
+  <value name="c4winner" value=""/>
+  <value name="c5no" value=""/>
+  <value name="c5track" value=""/>
+  <value name="c5laps" value=""/>
+  <value name="c5state" value=""/>
+  <value name="c5winner" value=""/>
+  <value name="c6no" value=""/>
+  <value name="c6track" value=""/>
+  <value name="c6laps" value=""/>
+  <value name="c6state" value=""/>
+  <value name="c6winner" value=""/>
+  <value name="c7no" value=""/>
+  <value name="c7track" value=""/>
+  <value name="c7laps" value=""/>
+  <value name="c7state" value=""/>
+  <value name="c7winner" value=""/>
+  <value name="c8no" value=""/>
+  <value name="c8track" value=""/>
+  <value name="c8laps" value=""/>
+  <value name="c8state" value=""/>
+  <value name="c8winner" value=""/>
+  <value name="r1place" value=""/>
+  <value name="r1name" value=""/>
+  <value name="r1car" value=""/>
+  <value name="r1time" value=""/>
+  <value name="r1best" value=""/>
+  <value name="r1points" value=""/>
+  <value name="r2place" value=""/>
+  <value name="r2name" value=""/>
+  <value name="r2car" value=""/>
+  <value name="r2time" value=""/>
+  <value name="r2best" value=""/>
+  <value name="r2points" value=""/>
+  <value name="r3place" value=""/>
+  <value name="r3name" value=""/>
+  <value name="r3car" value=""/>
+  <value name="r3time" value=""/>
+  <value name="r3best" value=""/>
+  <value name="r3points" value=""/>
+  <value name="r4place" value=""/>
+  <value name="r4name" value=""/>
+  <value name="r4car" value=""/>
+  <value name="r4time" value=""/>
+  <value name="r4best" value=""/>
+  <value name="r4points" value=""/>
+  <value name="r5place" value=""/>
+  <value name="r5name" value=""/>
+  <value name="r5car" value=""/>
+  <value name="r5time" value=""/>
+  <value name="r5best" value=""/>
+  <value name="r5points" value=""/>
+  <value name="r6place" value=""/>
+  <value name="r6name" value=""/>
+  <value name="r6car" value=""/>
+  <value name="r6time" value=""/>
+  <value name="r6best" value=""/>
+  <value name="r6points" value=""/>
+  <value name="r7place" value=""/>
+  <value name="r7name" value=""/>
+  <value name="r7car" value=""/>
+  <value name="r7time" value=""/>
+  <value name="r7best" value=""/>
+  <value name="r7points" value=""/>
+  <value name="r8place" value=""/>
+  <value name="r8name" value=""/>
+  <value name="r8car" value=""/>
+  <value name="r8time" value=""/>
+  <value name="r8best" value=""/>
+  <value name="r8points" value=""/>
+  <screen name="Standings" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="14" top="34" width="172" height="144" bstyle="32">
+        <element type="text" id="1" left="16" top="36" width="168" height="14" bstyle="17" text="{seasonTitle}"/>
+        <element type="text" id="2" left="33" top="52" width="60" height="8" bstyle="65" text="Driver"/>
+        <element type="text" id="3" left="93" top="52" width="20" height="8" bstyle="129" text="Points"/>
+        <element type="text" id="4" left="113" top="52" width="18" height="8" bstyle="129" text="Gap"/>
+        <element type="text" id="5" left="131" top="52" width="15" height="8" bstyle="129" text="Wins"/>
+        <element type="text" id="6" left="146" top="52" width="20" height="8" bstyle="129" text="Podiums"/>
+        <element type="text" id="7" left="166" top="52" width="16" height="8" bstyle="129" text="Races"/>
+        <element type="text" id="100" left="18" top="62" width="12" height="8" bstyle="128" text="{s1place}"/>
+        <element type="text" id="102" left="33" top="62" width="60" height="8" bstyle="64" text="{s1name}"/>
+        <element type="text" id="103" left="93" top="62" width="20" height="8" bstyle="128" text="{s1points}"/>
+        <element type="text" id="104" left="113" top="62" width="18" height="8" bstyle="128" text="{s1gap}"/>
+        <element type="text" id="105" left="131" top="62" width="15" height="8" bstyle="128" text="{s1wins}"/>
+        <element type="text" id="106" left="146" top="62" width="20" height="8" bstyle="128" text="{s1podiums}"/>
+        <element type="text" id="107" left="166" top="62" width="16" height="8" bstyle="128" text="{s1rounds}"/>
+        <element type="text" id="110" left="18" top="72" width="12" height="8" bstyle="128" text="{s2place}"/>
+        <element type="text" id="112" left="33" top="72" width="60" height="8" bstyle="64" text="{s2name}"/>
+        <element type="text" id="113" left="93" top="72" width="20" height="8" bstyle="128" text="{s2points}"/>
+        <element type="text" id="114" left="113" top="72" width="18" height="8" bstyle="128" text="{s2gap}"/>
+        <element type="text" id="115" left="131" top="72" width="15" height="8" bstyle="128" text="{s2wins}"/>
+        <element type="text" id="116" left="146" top="72" width="20" height="8" bstyle="128" text="{s2podiums}"/>
+        <element type="text" id="117" left="166" top="72" width="16" height="8" bstyle="128" text="{s2rounds}"/>
+        <element type="text" id="120" left="18" top="82" width="12" height="8" bstyle="128" text="{s3place}"/>
+        <element type="text" id="122" left="33" top="82" width="60" height="8" bstyle="64" text="{s3name}"/>
+        <element type="text" id="123" left="93" top="82" width="20" height="8" bstyle="128" text="{s3points}"/>
+        <element type="text" id="124" left="113" top="82" width="18" height="8" bstyle="128" text="{s3gap}"/>
+        <element type="text" id="125" left="131" top="82" width="15" height="8" bstyle="128" text="{s3wins}"/>
+        <element type="text" id="126" left="146" top="82" width="20" height="8" bstyle="128" text="{s3podiums}"/>
+        <element type="text" id="127" left="166" top="82" width="16" height="8" bstyle="128" text="{s3rounds}"/>
+        <element type="text" id="130" left="18" top="92" width="12" height="8" bstyle="128" text="{s4place}"/>
+        <element type="text" id="132" left="33" top="92" width="60" height="8" bstyle="64" text="{s4name}"/>
+        <element type="text" id="133" left="93" top="92" width="20" height="8" bstyle="128" text="{s4points}"/>
+        <element type="text" id="134" left="113" top="92" width="18" height="8" bstyle="128" text="{s4gap}"/>
+        <element type="text" id="135" left="131" top="92" width="15" height="8" bstyle="128" text="{s4wins}"/>
+        <element type="text" id="136" left="146" top="92" width="20" height="8" bstyle="128" text="{s4podiums}"/>
+        <element type="text" id="137" left="166" top="92" width="16" height="8" bstyle="128" text="{s4rounds}"/>
+        <element type="text" id="140" left="18" top="102" width="12" height="8" bstyle="128" text="{s5place}"/>
+        <element type="text" id="142" left="33" top="102" width="60" height="8" bstyle="64" text="{s5name}"/>
+        <element type="text" id="143" left="93" top="102" width="20" height="8" bstyle="128" text="{s5points}"/>
+        <element type="text" id="144" left="113" top="102" width="18" height="8" bstyle="128" text="{s5gap}"/>
+        <element type="text" id="145" left="131" top="102" width="15" height="8" bstyle="128" text="{s5wins}"/>
+        <element type="text" id="146" left="146" top="102" width="20" height="8" bstyle="128" text="{s5podiums}"/>
+        <element type="text" id="147" left="166" top="102" width="16" height="8" bstyle="128" text="{s5rounds}"/>
+        <element type="text" id="150" left="18" top="112" width="12" height="8" bstyle="128" text="{s6place}"/>
+        <element type="text" id="152" left="33" top="112" width="60" height="8" bstyle="64" text="{s6name}"/>
+        <element type="text" id="153" left="93" top="112" width="20" height="8" bstyle="128" text="{s6points}"/>
+        <element type="text" id="154" left="113" top="112" width="18" height="8" bstyle="128" text="{s6gap}"/>
+        <element type="text" id="155" left="131" top="112" width="15" height="8" bstyle="128" text="{s6wins}"/>
+        <element type="text" id="156" left="146" top="112" width="20" height="8" bstyle="128" text="{s6podiums}"/>
+        <element type="text" id="157" left="166" top="112" width="16" height="8" bstyle="128" text="{s6rounds}"/>
+        <element type="text" id="160" left="18" top="122" width="12" height="8" bstyle="128" text="{s7place}"/>
+        <element type="text" id="162" left="33" top="122" width="60" height="8" bstyle="64" text="{s7name}"/>
+        <element type="text" id="163" left="93" top="122" width="20" height="8" bstyle="128" text="{s7points}"/>
+        <element type="text" id="164" left="113" top="122" width="18" height="8" bstyle="128" text="{s7gap}"/>
+        <element type="text" id="165" left="131" top="122" width="15" height="8" bstyle="128" text="{s7wins}"/>
+        <element type="text" id="166" left="146" top="122" width="20" height="8" bstyle="128" text="{s7podiums}"/>
+        <element type="text" id="167" left="166" top="122" width="16" height="8" bstyle="128" text="{s7rounds}"/>
+        <element type="text" id="170" left="18" top="132" width="12" height="8" bstyle="128" text="{s8place}"/>
+        <element type="text" id="172" left="33" top="132" width="60" height="8" bstyle="64" text="{s8name}"/>
+        <element type="text" id="173" left="93" top="132" width="20" height="8" bstyle="128" text="{s8points}"/>
+        <element type="text" id="174" left="113" top="132" width="18" height="8" bstyle="128" text="{s8gap}"/>
+        <element type="text" id="175" left="131" top="132" width="15" height="8" bstyle="128" text="{s8wins}"/>
+        <element type="text" id="176" left="146" top="132" width="20" height="8" bstyle="128" text="{s8podiums}"/>
+        <element type="text" id="177" left="166" top="132" width="16" height="8" bstyle="128" text="{s8rounds}"/>
+        <element type="text" id="8" left="18" top="154" width="164" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="9" left="18" top="164" width="28" height="10" bstyle="44" text="Calendar" onclick="openCalendar"/>
+        <element type="button" id="10" left="48" top="164" width="40" height="10" bstyle="43" text="Other season" onclick="seasonClick"/>
+        <element type="button" id="11" left="90" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="12" left="102" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="13" left="122" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="14" left="160" top="164" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Calendar" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="14" top="34" width="172" height="144" bstyle="32">
+        <element type="text" id="1" left="16" top="36" width="168" height="14" bstyle="17" text="{seasonTitle}"/>
+        <element type="button" id="2" left="76" top="144" width="52" height="8" bstyle="43" text="Add rounds..." typein="60" caption="Tracks and laps, as BL1 5 SO1R 4" ontype="addTyped"/>
+        <element type="button" id="3" left="130" top="144" width="52" height="8" bstyle="43" text="New season..." typein="24" caption="The new season's name" ontype="newTyped"/>
+        <element type="text" id="4" left="18" top="52" width="14" height="8" bstyle="1" text="No"/>
+        <element type="text" id="5" left="35" top="52" width="22" height="8" bstyle="65" text="Track"/>
+        <element type="text" id="6" left="57" top="52" width="16" height="8" bstyle="129" text="Laps"/>
+        <element type="text" id="7" left="79" top="52" width="32" height="8" bstyle="65" text="Driven"/>
+        <element type="text" id="8" left="111" top="52" width="71" height="8" bstyle="65" text="Winner"/>
+        <element type="button" id="100" left="18" top="62" width="14" height="8" bstyle="43" text="{c1no}" onclick="roundClick"/>
+        <element type="text" id="102" left="35" top="62" width="22" height="8" bstyle="64" text="{c1track}"/>
+        <element type="text" id="103" left="57" top="62" width="16" height="8" bstyle="128" text="{c1laps}"/>
+        <element type="text" id="105" left="79" top="62" width="32" height="8" bstyle="64" text="{c1state}"/>
+        <element type="text" id="106" left="111" top="62" width="71" height="8" bstyle="64" text="{c1winner}"/>
+        <element type="button" id="110" left="18" top="72" width="14" height="8" bstyle="43" text="{c2no}" onclick="roundClick"/>
+        <element type="text" id="112" left="35" top="72" width="22" height="8" bstyle="64" text="{c2track}"/>
+        <element type="text" id="113" left="57" top="72" width="16" height="8" bstyle="128" text="{c2laps}"/>
+        <element type="text" id="115" left="79" top="72" width="32" height="8" bstyle="64" text="{c2state}"/>
+        <element type="text" id="116" left="111" top="72" width="71" height="8" bstyle="64" text="{c2winner}"/>
+        <element type="button" id="120" left="18" top="82" width="14" height="8" bstyle="43" text="{c3no}" onclick="roundClick"/>
+        <element type="text" id="122" left="35" top="82" width="22" height="8" bstyle="64" text="{c3track}"/>
+        <element type="text" id="123" left="57" top="82" width="16" height="8" bstyle="128" text="{c3laps}"/>
+        <element type="text" id="125" left="79" top="82" width="32" height="8" bstyle="64" text="{c3state}"/>
+        <element type="text" id="126" left="111" top="82" width="71" height="8" bstyle="64" text="{c3winner}"/>
+        <element type="button" id="130" left="18" top="92" width="14" height="8" bstyle="43" text="{c4no}" onclick="roundClick"/>
+        <element type="text" id="132" left="35" top="92" width="22" height="8" bstyle="64" text="{c4track}"/>
+        <element type="text" id="133" left="57" top="92" width="16" height="8" bstyle="128" text="{c4laps}"/>
+        <element type="text" id="135" left="79" top="92" width="32" height="8" bstyle="64" text="{c4state}"/>
+        <element type="text" id="136" left="111" top="92" width="71" height="8" bstyle="64" text="{c4winner}"/>
+        <element type="button" id="140" left="18" top="102" width="14" height="8" bstyle="43" text="{c5no}" onclick="roundClick"/>
+        <element type="text" id="142" left="35" top="102" width="22" height="8" bstyle="64" text="{c5track}"/>
+        <element type="text" id="143" left="57" top="102" width="16" height="8" bstyle="128" text="{c5laps}"/>
+        <element type="text" id="145" left="79" top="102" width="32" height="8" bstyle="64" text="{c5state}"/>
+        <element type="text" id="146" left="111" top="102" width="71" height="8" bstyle="64" text="{c5winner}"/>
+        <element type="button" id="150" left="18" top="112" width="14" height="8" bstyle="43" text="{c6no}" onclick="roundClick"/>
+        <element type="text" id="152" left="35" top="112" width="22" height="8" bstyle="64" text="{c6track}"/>
+        <element type="text" id="153" left="57" top="112" width="16" height="8" bstyle="128" text="{c6laps}"/>
+        <element type="text" id="155" left="79" top="112" width="32" height="8" bstyle="64" text="{c6state}"/>
+        <element type="text" id="156" left="111" top="112" width="71" height="8" bstyle="64" text="{c6winner}"/>
+        <element type="button" id="160" left="18" top="122" width="14" height="8" bstyle="43" text="{c7no}" onclick="roundClick"/>
+        <element type="text" id="162" left="35" top="122" width="22" height="8" bstyle="64" text="{c7track}"/>
+        <element type="text" id="163" left="57" top="122" width="16" height="8" bstyle="128" text="{c7laps}"/>
+        <element type="text" id="165" left="79" top="122" width="32" height="8" bstyle="64" text="{c7state}"/>
+        <element type="text" id="166" left="111" top="122" width="71" height="8" bstyle="64" text="{c7winner}"/>
+        <element type="button" id="170" left="18" top="132" width="14" height="8" bstyle="43" text="{c8no}" onclick="roundClick"/>
+        <element type="text" id="172" left="35" top="132" width="22" height="8" bstyle="64" text="{c8track}"/>
+        <element type="text" id="173" left="57" top="132" width="16" height="8" bstyle="128" text="{c8laps}"/>
+        <element type="text" id="175" left="79" top="132" width="32" height="8" bstyle="64" text="{c8state}"/>
+        <element type="text" id="176" left="111" top="132" width="71" height="8" bstyle="64" text="{c8winner}"/>
+        <element type="text" id="9" left="18" top="154" width="164" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="10" left="18" top="164" width="30" height="10" bstyle="44" text="Standings" onclick="openStandings"/>
+        <element type="button" id="11" left="50" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="12" left="62" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="13" left="82" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="14" left="160" top="164" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Round" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="14" top="34" width="172" height="144" bstyle="32">
+        <element type="text" id="1" left="16" top="36" width="168" height="14" bstyle="17" text="{roundTitle}"/>
+        <element type="text" id="2" left="33" top="52" width="58" height="8" bstyle="65" text="Driver"/>
+        <element type="text" id="3" left="91" top="52" width="20" height="8" bstyle="65" text="Car"/>
+        <element type="text" id="4" left="111" top="52" width="32" height="8" bstyle="129" text="Time"/>
+        <element type="text" id="5" left="143" top="52" width="24" height="8" bstyle="129" text="Best lap"/>
+        <element type="text" id="6" left="167" top="52" width="15" height="8" bstyle="129" text="Points"/>
+        <element type="text" id="100" left="18" top="62" width="12" height="8" bstyle="128" text="{r1place}"/>
+        <element type="text" id="102" left="33" top="62" width="58" height="8" bstyle="64" text="{r1name}"/>
+        <element type="text" id="103" left="91" top="62" width="20" height="8" bstyle="64" text="{r1car}"/>
+        <element type="text" id="104" left="111" top="62" width="32" height="8" bstyle="128" text="{r1time}"/>
+        <element type="text" id="105" left="143" top="62" width="24" height="8" bstyle="128" text="{r1best}"/>
+        <element type="text" id="106" left="167" top="62" width="15" height="8" bstyle="128" text="{r1points}"/>
+        <element type="text" id="110" left="18" top="72" width="12" height="8" bstyle="128" text="{r2place}"/>
+        <element type="text" id="112" left="33" top="72" width="58" height="8" bstyle="64" text="{r2name}"/>
+        <element type="text" id="113" left="91" top="72" width="20" height="8" bstyle="64" text="{r2car}"/>
+        <element type="text" id="114" left="111" top="72" width="32" height="8" bstyle="128" text="{r2time}"/>
+        <element type="text" id="115" left="143" top="72" width="24" height="8" bstyle="128" text="{r2best}"/>
+        <element type="text" id="116" left="167" top="72" width="15" height="8" bstyle="128" text="{r2points}"/>
+        <element type="text" id="120" left="18" top="82" width="12" height="8" bstyle="128" text="{r3place}"/>
+        <element type="text" id="122" left="33" top="82" width="58" height="8" bstyle="64" text="{r3name}"/>
+        <element type="text" id="123" left="91" top="82" width="20" height="8" bstyle="64" text="{r3car}"/>
+        <element type="text" id="124" left="111" top="82" width="32" height="8" bstyle="128" text="{r3time}"/>
+        <element type="text" id="125" left="143" top="82" width="24" height="8" bstyle="128" text="{r3best}"/>
+        <element type="text" id="126" left="167" top="82" width="15" height="8" bstyle="128" text="{r3points}"/>
+        <element type="text" id="130" left="18" top="92" width="12" height="8" bstyle="128" text="{r4place}"/>
+        <element type="text" id="132" left="33" top="92" width="58" height="8" bstyle="64" text="{r4name}"/>
+        <element type="text" id="133" left="91" top="92" width="20" height="8" bstyle="64" text="{r4car}"/>
+        <element type="text" id="134" left="111" top="92" width="32" height="8" bstyle="128" text="{r4time}"/>
+        <element type="text" id="135" left="143" top="92" width="24" height="8" bstyle="128" text="{r4best}"/>
+        <element type="text" id="136" left="167" top="92" width="15" height="8" bstyle="128" text="{r4points}"/>
+        <element type="text" id="140" left="18" top="102" width="12" height="8" bstyle="128" text="{r5place}"/>
+        <element type="text" id="142" left="33" top="102" width="58" height="8" bstyle="64" text="{r5name}"/>
+        <element type="text" id="143" left="91" top="102" width="20" height="8" bstyle="64" text="{r5car}"/>
+        <element type="text" id="144" left="111" top="102" width="32" height="8" bstyle="128" text="{r5time}"/>
+        <element type="text" id="145" left="143" top="102" width="24" height="8" bstyle="128" text="{r5best}"/>
+        <element type="text" id="146" left="167" top="102" width="15" height="8" bstyle="128" text="{r5points}"/>
+        <element type="text" id="150" left="18" top="112" width="12" height="8" bstyle="128" text="{r6place}"/>
+        <element type="text" id="152" left="33" top="112" width="58" height="8" bstyle="64" text="{r6name}"/>
+        <element type="text" id="153" left="91" top="112" width="20" height="8" bstyle="64" text="{r6car}"/>
+        <element type="text" id="154" left="111" top="112" width="32" height="8" bstyle="128" text="{r6time}"/>
+        <element type="text" id="155" left="143" top="112" width="24" height="8" bstyle="128" text="{r6best}"/>
+        <element type="text" id="156" left="167" top="112" width="15" height="8" bstyle="128" text="{r6points}"/>
+        <element type="text" id="160" left="18" top="122" width="12" height="8" bstyle="128" text="{r7place}"/>
+        <element type="text" id="162" left="33" top="122" width="58" height="8" bstyle="64" text="{r7name}"/>
+        <element type="text" id="163" left="91" top="122" width="20" height="8" bstyle="64" text="{r7car}"/>
+        <element type="text" id="164" left="111" top="122" width="32" height="8" bstyle="128" text="{r7time}"/>
+        <element type="text" id="165" left="143" top="122" width="24" height="8" bstyle="128" text="{r7best}"/>
+        <element type="text" id="166" left="167" top="122" width="15" height="8" bstyle="128" text="{r7points}"/>
+        <element type="text" id="170" left="18" top="132" width="12" height="8" bstyle="128" text="{r8place}"/>
+        <element type="text" id="172" left="33" top="132" width="58" height="8" bstyle="64" text="{r8name}"/>
+        <element type="text" id="173" left="91" top="132" width="20" height="8" bstyle="64" text="{r8car}"/>
+        <element type="text" id="174" left="111" top="132" width="32" height="8" bstyle="128" text="{r8time}"/>
+        <element type="text" id="175" left="143" top="132" width="24" height="8" bstyle="128" text="{r8best}"/>
+        <element type="text" id="176" left="167" top="132" width="15" height="8" bstyle="128" text="{r8points}"/>
+        <element type="text" id="7" left="18" top="154" width="164" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="8" left="18" top="164" width="20" height="10" bstyle="43" text="Back" onclick="backClick"/>
+        <element type="button" id="9" left="40" top="164" width="36" height="10" bstyle="43" text="Drive again" onclick="redoClick"/>
+        <element type="button" id="10" left="78" top="164" width="24" height="10" bstyle="43" text="Remove" onclick="removeClick"/>
+        <element type="button" id="11" left="104" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="12" left="116" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="13" left="136" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="14" left="160" top="164" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="SeasonHud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="140" top="0" width="96" height="8" bstyle="32" text="{seasonState}"/>
+      <element type="button" id="201" left="237" top="0" width="24" height="8" bstyle="43" text="Season" onclick="openStandings"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// season: a championship with a calendar of races, points and standings; every driver in the results counts, AI too
+
+const POINTS = [25, 18, 15, 12, 10, 8, 6, 4, 2, 1]; // for the places 1, 2, 3...
+const FASTEST_LAP_POINTS = 1; // for the fastest lap, to a driver who scored
+const FINISHED_PART = 0.5; // of the cars that started: with fewer results a race that is left does not count
+const LIST_ROWS = 8;
+const CONFIRM_TIME = 5000; // ms in which a second click acts
+const MENUS = ["Standings", "Calendar", "Round"];
+const DEFAULTS = { season: 0 }; // season: the id of the season being driven
+
+// ---- Database
+
+dbExec(`
+  CREATE TABLE IF NOT EXISTS seasons (id INTEGER PRIMARY KEY, name TEXT, created TEXT);
+  CREATE TABLE IF NOT EXISTS rounds (id INTEGER PRIMARY KEY, season INTEGER, track TEXT, laps INTEGER, done TEXT);
+  CREATE TABLE IF NOT EXISTS results (round INTEGER, driver TEXT, car TEXT, place INTEGER, ms INTEGER, best INTEGER,
+    laps INTEGER, penalty INTEGER, disqualified INTEGER, points INTEGER, ai INTEGER, PRIMARY KEY (round, driver));
+`);
+
+const SQL = {
+  seasons: "SELECT * FROM seasons ORDER BY id",
+  addSeason: "INSERT INTO seasons (name, created) VALUES (?, ?) RETURNING id",
+  rounds:
+    "SELECT r.*, (SELECT driver FROM results WHERE round = r.id AND place = 1) AS winner FROM rounds r " +
+    "WHERE season = ? ORDER BY id",
+  addRound: "INSERT INTO rounds (season, track, laps) VALUES (?, ?, ?)",
+  removeRound: "DELETE FROM results WHERE round = ?; DELETE FROM rounds WHERE id = ?",
+  closeRound: "UPDATE rounds SET done = ? WHERE id = ?",
+  clearRound: "DELETE FROM results WHERE round = ?",
+  result: "INSERT OR REPLACE INTO results VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)",
+  points: "UPDATE results SET points = ? WHERE round = ? AND driver = ?",
+  // Those in the table by their place, then the ones without one
+  roundResults: "SELECT * FROM results WHERE round = ? ORDER BY place = 0, place, driver",
+  seasonResults:
+    "SELECT results.* FROM results JOIN rounds ON rounds.id = results.round " +
+    "WHERE rounds.season = ? AND rounds.done IS NOT NULL ORDER BY rounds.id",
+};
+
+// ---- Saved settings
+
+// A saved JSON object, empty when there is none or it cannot be read
+function readSaved(name) {
+  try {
+    return JSON.parse(loadData(name) || "{}");
+  } catch (e) {
+    log(`${name}: ${e.message}`);
+    return {};
+  }
+}
+
+const settings = { ...DEFAULTS, ...readSaved("settings") };
+
+function saveSettings() {
+  saveData("settings", JSON.stringify(settings));
+}
+
+// ---- The cars
+
+const cars = {}; // the cars in the race, by plid
+
+// A car joined, or an update of one known (it left its garage, maybe in another model); ai: an AI driver
+function addCar(plid, ucid, name, model, ai) {
+  cars[plid] = {
+    plid,
+    ucid,
+    name,
+    model,
+    ai,
+    x: 0,
+    y: 0,
+    speed: 0,
+    heading: 0,
+    direction: 0,
+    position: 0,
+    lap: 0,
+    seen: 0, // Date.now() of its last position, 0 for none
+    inPits: false,
+  };
+  return cars[plid];
+}
+
+// The car of a plid, made from what LFS tells when its joining was not seen
+function carAt(plid) {
+  return cars[plid] || addCar(plid, driverUCID(plid), driverName(plid), carModel(plid), carDetails(plid)?.ai);
+}
+
+// Keeps a car's place from onCarUpdate's arguments
+function moveCar(plid, position, lap, speed, x, y, heading, direction) {
+  return Object.assign(carAt(plid), { position, lap, speed, x, y, heading, direction, seen: Date.now() });
+}
+
+// ---- Texts
+
+// A time in ms as m:ss.mmm
+function formatTime(ms) {
+  const time = Math.max(0, Math.round(ms));
+  return `${Math.floor(time / 60000)}:${((time % 60000) / 1000).toFixed(3).padStart(6, "0")}`;
+}
+
+// A name without its colour codes, cut to `length` characters
+function plainName(name, length = 24) {
+  return name.replace(/\^\d/g, "").slice(0, length);
+}
+
+// ---- Tables
+
+// Fills the rows 1 to `count` of a table, the values <prefix><row><column>: toRow gives an item's columns, the rows
+// past the items are emptied
+function fillRows(ucid, prefix, count, columns, items, toRow) {
+  for (let r = 1; r <= count; r++) {
+    const row = r <= items.length ? toRow(items[r - 1], r) : {};
+    for (const column of columns) setValue(ucid, prefix + r + column, String(row[column] ?? ""));
+  }
+}
+
+// The row (from 0) of a clicked cell: the cells of row r have the IDs 100 + 10 r and up
+function clickedRow(clickId) {
+  return Math.floor((clickId - 100) / 10);
+}
+
+// Pages of a list that fills a menu's table; the script's refreshList() shows it
+let page = 0;
+let listed = []; // the items on the page shown
+
+// Shows the page of the items: its rows, the values <prefix><row><column>, and its number, {page}
+function showPage(items, size, prefix, columns, toRow) {
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  page = Math.min(Math.max(0, page), pages - 1);
+  listed = items.slice(page * size, (page + 1) * size);
+  setValue(0, "page", `${page + 1}/${pages}`);
+  fillRows(0, prefix, size, columns, listed, (item, r) => toRow(item, page * size + r));
+}
+
+function previousClick() {
+  page--;
+  refreshList();
+}
+
+function nextClick() {
+  page++;
+  refreshList();
+}
+
+// Tells the driver in the status line of the menu that is open (MENUS), else by a message
+function tell(text) {
+  setValue(0, "status", text);
+  if (!MENUS.some((menu) => showing(0, menu))) sendMessage(0, text);
+}
+
+// Whether a click repeats the one before within CONFIRM_TIME; the first one asks for it. `what` tells what is done
+let asked = { what: "", at: 0 };
+function confirmed(what) {
+  const again = asked.what === what && Date.now() - asked.at <= CONFIRM_TIME;
+  asked = again ? { what: "", at: 0 } : { what, at: Date.now() };
+  if (!again) tell(`Click again to ${what}`);
+  return again;
+}
+
+// ---- Season and calendar
+
+let season = null; // the season driven, a row of seasons
+let rounds = []; // its calendar
+let standings = []; // its drivers, the leader first
+
+// Reads the season of an id, else the newest
+function loadSeason(id) {
+  const all = dbQuery(SQL.seasons);
+  season = all.find((s) => s.id === id) || all[all.length - 1] || null;
+  if (season && settings.season !== season.id) {
+    settings.season = season.id;
+    saveSettings();
+  }
+  loadRounds();
+}
+
+function loadRounds() {
+  rounds = season ? dbQuery(SQL.rounds, season.id).map((round, i) => ({ ...round, number: i + 1 })) : [];
+  standings = season ? rank(dbQuery(SQL.seasonResults, season.id)) : [];
+}
+
+function newSeason(name) {
+  if (!name) return tell("Give the season a name: /i season new Winter cup");
+  loadSeason(dbQuery(SQL.addSeason, name.slice(0, 24), formatDateTime("yyyy-mm-dd"))[0].id);
+  tell(`${season.name} made: add its rounds, as BL1 5 (track, laps)`);
+}
+
+// Adds rounds from a text such as "BL1 5 SO1R 4 KY3": tracks, each with its laps when a number follows
+function addRounds(text) {
+  if (!season) return tell("Make a season first: /i season new name");
+  const words = text
+    .toUpperCase()
+    .split(/[\s,]+/)
+    .filter(Boolean);
+  const added = [];
+  for (const word of words) {
+    if (/^\d+$/.test(word) && added.length) added[added.length - 1].laps = parseInt(word, 10);
+    else if (/^[A-Z]{2}\d[A-Z]?$/.test(word)) added.push({ track: word, laps: 0 });
+    else return tell(`${word} is no track: give tracks as BL1 or SO4R`);
+  }
+  if (!added.length) return tell("Give a track and its laps, as BL1 5");
+  for (const round of added) dbExec(SQL.addRound, season.id, round.track, round.laps);
+  loadRounds();
+  tell(`${added.length} added: ${rounds.length} rounds`);
+}
+
+// ---- Points
+
+function pointsFor(place) {
+  return POINTS[place - 1] || 0;
+}
+
+// The points of a round's results: by place, and the fastest lap's to a driver who scored
+function setPoints(round) {
+  const results = dbQuery(SQL.roundResults, round.id);
+  const timed = results.filter((r) => r.best > 0 && !r.disqualified);
+  const fastest = Math.min(...timed.map((r) => r.best));
+  for (const r of results) {
+    const placed = r.disqualified ? 0 : pointsFor(r.place);
+    const extra = placed && r.best === fastest ? FASTEST_LAP_POINTS : 0;
+    dbExec(SQL.points, placed + extra, round.id, r.driver);
+  }
+}
+
+// The standings of results: points, then the most wins, second places and so on
+function rank(results) {
+  const drivers = {};
+  for (const r of results) {
+    const driver = (drivers[r.driver] ??= { name: r.driver, ai: r.ai, points: 0, rounds: 0, places: [] });
+    driver.points += r.points;
+    driver.rounds++;
+    driver.ai = r.ai;
+    if (r.place && !r.disqualified) driver.places[r.place] = (driver.places[r.place] || 0) + 1;
+  }
+  return Object.values(drivers).sort((a, b) => {
+    if (a.points !== b.points) return b.points - a.points;
+    for (let place = 1; place < Math.max(a.places.length, b.places.length); place++) {
+      const more = (b.places[place] || 0) - (a.places[place] || 0);
+      if (more) return more;
+    }
+    return a.name.localeCompare(b.name);
+  });
+}
+
+// ---- The race
+
+let racing = null; // { round, cars, results, before }: the round being driven, its cars and results, the
+// season's results before it; null in any other race
+
+// A race started: the first round to come on this track is driven by it
+function startRound(laps, count) {
+  const track = trackName().toUpperCase();
+  const round = rounds.find((r) => !r.done && r.track === track);
+  racing = round ? { round, cars: count, results: 0, before: dbQuery(SQL.seasonResults, season.id) } : null;
+  if (!round) return;
+  dbExec(SQL.clearRound, round.id);
+  const other = round.laps && laps && round.laps !== laps ? ` ^3(the calendar says ${round.laps} laps)` : "";
+  sendMessage(0, `^3${season.name}^8: round ${round.number} of ${rounds.length}, ${track}${other}`);
+}
+
+// The race is over or left: the round is done when enough of the cars have a result, else it stays to be driven
+function endRound() {
+  if (!racing) return;
+  const { round, cars: count, results } = racing;
+  racing = null;
+  if (!results || results < count * FINISHED_PART) {
+    dbExec(SQL.clearRound, round.id);
+    if (results) sendMessage(0, `Round ${round.number} was left early: it does not count`);
+    return;
+  }
+  setPoints(round);
+  dbExec(SQL.closeRound, formatDateTime("yyyy-mm-dd"), round.id);
+  loadRounds();
+  const place = standings.findIndex((driver) => driver.name === playerName(0)) + 1;
+  const mine = place ? `, you are P${place} with ${standings[place - 1].points}` : "";
+  sendMessage(0, `^3Round ${round.number} done^8: ${standings[0].name}^8 leads with ${standings[0].points}${mine}`);
+  if (rounds.every((r) => r.done)) sendMessage(0, `^2${season.name} is over: ${standings[0].name}^2 is the champion`);
+  refreshList();
+}
+
+// The standings if the race ended with the cars where they are now
+function liveStandings() {
+  const now = Object.values(cars).filter((car) => car.position > 0);
+  return rank([
+    ...racing.before,
+    ...now.map((car) => ({ driver: car.name, ai: car.ai, points: pointsFor(car.position), place: car.position })),
+  ]);
+}
+
+// ---- Screens
+
+const STANDING_COLUMNS = ["place", "name", "points", "gap", "wins", "podiums", "rounds"];
+const ROUND_COLUMNS = ["no", "track", "laps", "state", "winner"];
+const RESULT_COLUMNS = ["place", "name", "car", "time", "best", "points"];
+let shownRound = null; // the round of the menu Round
+
+function nameOf(driver, ai) {
+  return (driver === playerName(0) ? "^3" : "") + plainName(driver, 20) + (ai ? " ^7AI" : "");
+}
+
+function refreshHud() {
+  let text = "No season: /i season new name";
+  if (racing) {
+    const table = liveStandings();
+    const place = table.findIndex((driver) => driver.name === playerName(0)) + 1;
+    text = `Round ${racing.round.number}/${rounds.length}`;
+    if (place) text += `  now P${place} with ${table[place - 1].points}`;
+  } else if (season) {
+    const next = rounds.find((round) => !round.done);
+    if (next) text = `${season.name}: next ${next.track}${next.laps ? `, ${next.laps} laps` : ""}`;
+    else text = rounds.length ? `${season.name} is over` : `${season.name}: no rounds yet`;
+  }
+  setValue(0, "seasonState", text);
+}
+
+// The table of the menu that is open
+function refreshList() {
+  setValue(0, "seasonTitle", season ? season.name : "No season");
+  if (showing(0, "Standings")) {
+    showPage(standings, LIST_ROWS, "s", STANDING_COLUMNS, (driver, place) => ({
+      place,
+      name: nameOf(driver.name, driver.ai),
+      points: driver.points,
+      gap: place > 1 ? driver.points - standings[0].points : "",
+      wins: driver.places[1] || "",
+      podiums: [1, 2, 3].reduce((sum, p) => sum + (driver.places[p] || 0), 0) || "",
+      rounds: driver.rounds,
+    }));
+  } else if (showing(0, "Calendar")) {
+    const next = rounds.find((round) => !round.done);
+    showPage(rounds, LIST_ROWS, "c", ROUND_COLUMNS, (round) => ({
+      no: round.number,
+      track: round.track,
+      laps: round.laps || "",
+      state: round.done || (round === next ? "^2next" : ""),
+      winner: round.done && round.winner ? nameOf(round.winner, 0) : "",
+    }));
+  } else if (showing(0, "Round") && shownRound) {
+    showPage(dbQuery(SQL.roundResults, shownRound.id), LIST_ROWS, "r", RESULT_COLUMNS, (r) => ({
+      place: r.disqualified ? "DSQ" : r.place || "-",
+      name: nameOf(r.driver, r.ai),
+      car: r.car,
+      time: formatTime(r.ms) + (r.penalty ? ` ^1+${r.penalty}s` : ""),
+      best: r.best ? formatTime(r.best) : "",
+      points: r.points || "",
+    }));
+  }
+}
+
+function openMenu(name, status) {
+  page = 0;
+  show(0, name);
+  setValue(0, "status", status);
+  refreshList();
+}
+
+function openStandings() {
+  const done = rounds.filter((round) => round.done).length;
+  openMenu("Standings", season ? `${done} of ${rounds.length} rounds driven` : "Make a season in the calendar");
+}
+
+function openCalendar() {
+  openMenu("Calendar", season ? "Click a round for its results" : "Type a name in New season");
+}
+
+// The other seasons, one after the other
+function seasonClick() {
+  const all = dbQuery(SQL.seasons);
+  if (racing) return tell("Not during a round");
+  if (all.length < 2) return tell("There is no other season");
+  loadSeason(all[(all.findIndex((s) => s.id === season.id) + 1) % all.length].id);
+  openStandings();
+  refreshHud();
+}
+
+function newTyped(ucid, clickId, cflags, text) {
+  if (racing) return tell("Not during a round");
+  newSeason(text.trim());
+  refreshList();
+  refreshHud();
+}
+
+function addTyped(ucid, clickId, cflags, text) {
+  addRounds(text);
+  refreshList();
+  refreshHud();
+}
+
+function roundClick(ucid, clickId) {
+  const round = listed[clickedRow(clickId)];
+  if (!round) return;
+  shownRound = round;
+  setValue(0, "roundTitle", `Round ${round.number}: ${round.track}`);
+  openMenu("Round", round.done ? `Driven on ${round.done}` : "Not driven yet");
+}
+
+// Back over the calendar's other tables: a menu's history does not refresh them
+function backClick() {
+  openCalendar();
+}
+
+function redoClick() {
+  if (!shownRound || !shownRound.done) return tell("This round is still to be driven");
+  if (!confirmed("drop its results and drive it again")) return;
+  dbExec(SQL.clearRound, shownRound.id);
+  dbExec(SQL.closeRound, null, shownRound.id);
+  loadRounds();
+  openCalendar();
+  refreshHud();
+}
+
+function removeClick() {
+  if (!shownRound || !confirmed("take this round off the calendar")) return;
+  if (racing && racing.round.id === shownRound.id) racing = null;
+  dbExec(SQL.removeRound, shownRound.id, shownRound.id);
+  loadRounds();
+  openCalendar();
+  refreshHud();
+}
+
+// ---- Events
+
+loadSeason(settings.season);
+
+function onSessionStart() {
+  refreshHud();
+}
+
+// /i season opens the standings; /i season new name, add BL1 5 SO1 4, calendar
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "season") return false;
+  const [what, ...rest] = params.trim().split(/\s+/);
+  const given = rest.join(" ");
+  if (what.toLowerCase() === "new") newTyped(ucid, 0, 0, given);
+  else if (what.toLowerCase() === "add") addTyped(ucid, 0, 0, given);
+  else if (what.toLowerCase() === "calendar") openCalendar();
+  else openStandings();
+  return true;
+}
+
+function onTimer() {
+  refreshHud();
+}
+
+function onPlayerJoin(plid, ucid, name, model, inRace, ai) {
+  addCar(plid, ucid, name, model, ai);
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+}
+
+function onCarUpdate(...place) {
+  moveCar(...place);
+}
+
+function onRaceStart(kind, laps, minutes, count) {
+  endRound();
+  for (const car of Object.values(cars)) car.position = 0;
+  if (kind === "race" && season) startRound(laps, count);
+  refreshHud();
+}
+
+function onResult(plid, name, car, position, ms, best, laps, penalty, disqualified) {
+  if (!racing) return;
+  const ai = !!cars[plid]?.ai; // not known of a driver who has left
+  dbExec(SQL.result, racing.round.id, name, car, position, ms, best, laps, penalty, disqualified, ai);
+  racing.results = dbQuery(SQL.roundResults, racing.round.id).length;
+}
+
+function onRaceEnd() {
+  endRound();
+  refreshHud();
+}
+]]></script>
+  <test><![CDATA[
+// The test of season.lfsproj: a season of three rounds with an AI driver and a driver of another computer: points,
+// fastest laps, a disqualification, a race on a track with no round, one left early, the live standings, the champion,
+// equal points, what is kept for the second run, and an AI driver of another computer.
+// Run it: LfsUIRunnerCon.exe season.lfsproj test=1
+
+const DRIVERS = { 1: "Me", 2: "AI 1", 3: "^1Bob", 4: "Robot" };
+
+function joinAll() {
+  joinMe();
+  connectionJoin(4, "bob", "^1Bob", { remote: true });
+  playerJoin(2, 0, DRIVERS[2], { ai: true });
+  playerJoin(3, 4, DRIVERS[3]);
+}
+
+// A race on a track: order has the cars as they finish, bestLaps by car
+function race(track, order, bestLaps) {
+  setTrack(track);
+  raceStart("race", 5);
+  order.forEach((plid, i) => result(plid, DRIVERS[plid], "XFG", i + 1, 301000 + 1000 * i, { bestLap: bestLaps[plid] }));
+  raceEnd();
+}
+
+// ================= Run 1
+startLfs();
+joinAll();
+checkShown("no season at first", /No season/);
+typeLine("/i season add BL1 5");
+checkSaid("rounds need a season", /Make a season first/);
+typeLine("/i season new Winter cup");
+typeLine("/i season add BL1 5 so1r");
+typeLine("/i season calendar");
+typeIn(/^Add rounds/, "BL1 3, NOWHERE 2");
+checkShown("a text that is no track is refused", /NOWHERE is no track/);
+typeIn(/^Add rounds/, "KY1 3");
+checkShown("the calendar has three rounds", /3 rounds/);
+checkShown("the next one is marked", "next");
+checkShown("and on the HUD", /Winter cup: next BL1, 5 laps/);
+checkFit("Calendar");
+
+// ---- Round 1: I win, the AI driver is second with the fastest lap
+race("BL1", [1, 2, 3], { 1: 61000, 2: 60000, 3: 62000 });
+checkSaid("the race start tells the round", /Winter cup: round 1 of 3, BL1/);
+checkSaid("its end the leader", /Round 1 done: Me leads with 25, you are P1 with 25/);
+checkShown("the winner is in the calendar", "Me");
+click("Standings");
+check("the winner has 25 points", tableRows(), "1 Me 25 1 1 1");
+check("the AI driver is in the standings, with the fastest lap", tableRows(), "2 AI 1 AI 19 -6 1 1");
+check("the other computer's driver too", tableRows(), "3 Bob 15 -10 1 1");
+checkFit("Standings");
+
+// ---- A race on a track with no round left, and one left with a single result
+messages({ clear: true });
+race("BL1", [2, 1, 3], { 1: 61000, 2: 60000, 3: 62000 });
+check("a race on another track is no round", messages().join(" / "), "");
+race("SO1R", [2], { 2: 60000 });
+checkSaid("a race left early does not count", /Round 2 was left early/);
+
+// ---- Round 2: live standings, then the AI driver wins; I am disqualified. A restart ends the round as well
+setTrack("SO1R");
+raceStart();
+carUpdate({ plid: 1, position: 3 }, { plid: 2, position: 1 }, { plid: 3, position: 2 });
+checkShown("the HUD shows the standings as the race stands", /Round 2\/3  now P2 with 40/);
+result(2, "AI 1", "XFG", 1, 300000, { bestLap: 60000 });
+result(3, "^1Bob", "XFG", 2, 301000, { bestLap: 61000, penaltySeconds: 30 });
+result(0, "Me", "XFG", 0, 302000, { bestLap: 59000, disqualified: true });
+raceStart();
+check("a disqualified driver gets nothing", tableRows(), "3 Me 25 -20 1 1 2");
+check("the AI driver leads", tableRows(), "1 AI 1 AI 45 1 2 2");
+check("Bob is second", tableRows(), "2 Bob 33 -12 2 2");
+click("Calendar");
+click(110);
+checkShown("a round shows its results", /Round 2: SO1R/);
+checkShown("with penalties", /\+30s/);
+checkShown("and disqualified drivers", "DSQ");
+checkFit("Round");
+
+// ================= Run 2, on the same data: the last round
+startLfs();
+joinAll();
+checkShown("the season goes on after a restart", /Winter cup: next KY1, 3 laps/);
+race("KY1", [1, 3, 2], { 1: 60000, 2: 61000, 3: 62000 });
+checkSaid("other laps than the calendar's are told", /the calendar says 3 laps/);
+checkSaid("the last round makes the champion", /Winter cup is over: AI 1 is the champion/);
+typeLine("/i season");
+check("equal points are ranked by wins and places", tableRows(), /^3 Bob 51/);
+check("the final points", tableRows(), /^1 AI 1 AI 60/);
+click("Calendar");
+click(120);
+click("Drive again");
+click("Drive again");
+checkShown("a round can be driven again", /Winter cup: next KY1/);
+typeIn(/^New season/, "Summer cup");
+click("Standings");
+click("Other season");
+checkShown("the seasons are kept side by side", "Winter cup");
+
+// ---- The round driven again, with an AI driver of another computer
+playerJoin(4, 4, DRIVERS[4], { ai: true });
+race("KY1", [4, 1, 2, 3], { 1: 61000, 2: 62000, 3: 63000, 4: 60000 });
+check("an AI driver of another computer is marked too", tableRows(), /^4 Robot AI 26/);
+]]></test>
+</project>

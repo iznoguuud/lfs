@@ -1,0 +1,1037 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="car" value=""/>
+  <value name="b1name" value=""/>
+  <value name="b1laps" value=""/>
+  <value name="b1lap" value=""/>
+  <value name="b1spread" value=""/>
+  <value name="b1to100" value=""/>
+  <value name="b1brake" value=""/>
+  <value name="b1a" value=""/>
+  <value name="b1b" value=""/>
+  <value name="b2name" value=""/>
+  <value name="b2laps" value=""/>
+  <value name="b2lap" value=""/>
+  <value name="b2spread" value=""/>
+  <value name="b2to100" value=""/>
+  <value name="b2brake" value=""/>
+  <value name="b2a" value=""/>
+  <value name="b2b" value=""/>
+  <value name="b3name" value=""/>
+  <value name="b3laps" value=""/>
+  <value name="b3lap" value=""/>
+  <value name="b3spread" value=""/>
+  <value name="b3to100" value=""/>
+  <value name="b3brake" value=""/>
+  <value name="b3a" value=""/>
+  <value name="b3b" value=""/>
+  <value name="b4name" value=""/>
+  <value name="b4laps" value=""/>
+  <value name="b4lap" value=""/>
+  <value name="b4spread" value=""/>
+  <value name="b4to100" value=""/>
+  <value name="b4brake" value=""/>
+  <value name="b4a" value=""/>
+  <value name="b4b" value=""/>
+  <value name="b5name" value=""/>
+  <value name="b5laps" value=""/>
+  <value name="b5lap" value=""/>
+  <value name="b5spread" value=""/>
+  <value name="b5to100" value=""/>
+  <value name="b5brake" value=""/>
+  <value name="b5a" value=""/>
+  <value name="b5b" value=""/>
+  <value name="b6name" value=""/>
+  <value name="b6laps" value=""/>
+  <value name="b6lap" value=""/>
+  <value name="b6spread" value=""/>
+  <value name="b6to100" value=""/>
+  <value name="b6brake" value=""/>
+  <value name="b6a" value=""/>
+  <value name="b6b" value=""/>
+  <value name="b7name" value=""/>
+  <value name="b7laps" value=""/>
+  <value name="b7lap" value=""/>
+  <value name="b7spread" value=""/>
+  <value name="b7to100" value=""/>
+  <value name="b7brake" value=""/>
+  <value name="b7a" value=""/>
+  <value name="b7b" value=""/>
+  <value name="b8name" value=""/>
+  <value name="b8laps" value=""/>
+  <value name="b8lap" value=""/>
+  <value name="b8spread" value=""/>
+  <value name="b8to100" value=""/>
+  <value name="b8brake" value=""/>
+  <value name="b8a" value=""/>
+  <value name="b8b" value=""/>
+  <value name="status" value=""/>
+  <value name="page" value=""/>
+  <value name="first" value=""/>
+  <value name="second" value=""/>
+  <value name="c1test" value=""/>
+  <value name="c1a" value=""/>
+  <value name="c1na" value=""/>
+  <value name="c1b" value=""/>
+  <value name="c1nb" value=""/>
+  <value name="c1diff" value=""/>
+  <value name="c1verdict" value=""/>
+  <value name="c2test" value=""/>
+  <value name="c2a" value=""/>
+  <value name="c2na" value=""/>
+  <value name="c2b" value=""/>
+  <value name="c2nb" value=""/>
+  <value name="c2diff" value=""/>
+  <value name="c2verdict" value=""/>
+  <value name="c3test" value=""/>
+  <value name="c3a" value=""/>
+  <value name="c3na" value=""/>
+  <value name="c3b" value=""/>
+  <value name="c3nb" value=""/>
+  <value name="c3diff" value=""/>
+  <value name="c3verdict" value=""/>
+  <value name="c4test" value=""/>
+  <value name="c4a" value=""/>
+  <value name="c4na" value=""/>
+  <value name="c4b" value=""/>
+  <value name="c4nb" value=""/>
+  <value name="c4diff" value=""/>
+  <value name="c4verdict" value=""/>
+  <value name="c5test" value=""/>
+  <value name="c5a" value=""/>
+  <value name="c5na" value=""/>
+  <value name="c5b" value=""/>
+  <value name="c5nb" value=""/>
+  <value name="c5diff" value=""/>
+  <value name="c5verdict" value=""/>
+  <value name="c6test" value=""/>
+  <value name="c6a" value=""/>
+  <value name="c6na" value=""/>
+  <value name="c6b" value=""/>
+  <value name="c6nb" value=""/>
+  <value name="c6diff" value=""/>
+  <value name="c6verdict" value=""/>
+  <value name="setup" value=""/>
+  <value name="last" value=""/>
+  <screen name="Bench" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="10" top="34" width="188" height="144" bstyle="32">
+        <element type="text" id="1" left="12" top="36" width="184" height="14" bstyle="17" text="Setups of {car}"/>
+        <element type="text" id="20" left="13" top="52" width="52" height="8" bstyle="65" text="Setup"/>
+        <element type="text" id="21" left="65" top="52" width="16" height="8" bstyle="129" text="Laps"/>
+        <element type="text" id="22" left="81" top="52" width="30" height="8" bstyle="129" text="Mean lap"/>
+        <element type="text" id="23" left="111" top="52" width="20" height="8" bstyle="129" text="Spread"/>
+        <element type="text" id="24" left="131" top="52" width="18" height="8" bstyle="129" text="0-100"/>
+        <element type="text" id="25" left="149" top="52" width="20" height="8" bstyle="129" text="100-0"/>
+        <element type="button" id="100" left="13" top="62" width="52" height="8" bstyle="72" text="{b1name}" onclick="useClick"/>
+        <element type="text" id="101" left="65" top="62" width="16" height="8" bstyle="128" text="{b1laps}"/>
+        <element type="text" id="102" left="81" top="62" width="30" height="8" bstyle="128" text="{b1lap}"/>
+        <element type="text" id="103" left="111" top="62" width="20" height="8" bstyle="128" text="{b1spread}"/>
+        <element type="text" id="104" left="131" top="62" width="18" height="8" bstyle="128" text="{b1to100}"/>
+        <element type="text" id="105" left="149" top="62" width="20" height="8" bstyle="128" text="{b1brake}"/>
+        <element type="button" id="106" left="169" top="62" width="12" height="8" bstyle="11" text="{b1a}" onclick="firstClick"/>
+        <element type="button" id="107" left="181" top="62" width="12" height="8" bstyle="11" text="{b1b}" onclick="secondClick"/>
+        <element type="button" id="110" left="13" top="72" width="52" height="8" bstyle="72" text="{b2name}" onclick="useClick"/>
+        <element type="text" id="111" left="65" top="72" width="16" height="8" bstyle="128" text="{b2laps}"/>
+        <element type="text" id="112" left="81" top="72" width="30" height="8" bstyle="128" text="{b2lap}"/>
+        <element type="text" id="113" left="111" top="72" width="20" height="8" bstyle="128" text="{b2spread}"/>
+        <element type="text" id="114" left="131" top="72" width="18" height="8" bstyle="128" text="{b2to100}"/>
+        <element type="text" id="115" left="149" top="72" width="20" height="8" bstyle="128" text="{b2brake}"/>
+        <element type="button" id="116" left="169" top="72" width="12" height="8" bstyle="11" text="{b2a}" onclick="firstClick"/>
+        <element type="button" id="117" left="181" top="72" width="12" height="8" bstyle="11" text="{b2b}" onclick="secondClick"/>
+        <element type="button" id="120" left="13" top="82" width="52" height="8" bstyle="72" text="{b3name}" onclick="useClick"/>
+        <element type="text" id="121" left="65" top="82" width="16" height="8" bstyle="128" text="{b3laps}"/>
+        <element type="text" id="122" left="81" top="82" width="30" height="8" bstyle="128" text="{b3lap}"/>
+        <element type="text" id="123" left="111" top="82" width="20" height="8" bstyle="128" text="{b3spread}"/>
+        <element type="text" id="124" left="131" top="82" width="18" height="8" bstyle="128" text="{b3to100}"/>
+        <element type="text" id="125" left="149" top="82" width="20" height="8" bstyle="128" text="{b3brake}"/>
+        <element type="button" id="126" left="169" top="82" width="12" height="8" bstyle="11" text="{b3a}" onclick="firstClick"/>
+        <element type="button" id="127" left="181" top="82" width="12" height="8" bstyle="11" text="{b3b}" onclick="secondClick"/>
+        <element type="button" id="130" left="13" top="92" width="52" height="8" bstyle="72" text="{b4name}" onclick="useClick"/>
+        <element type="text" id="131" left="65" top="92" width="16" height="8" bstyle="128" text="{b4laps}"/>
+        <element type="text" id="132" left="81" top="92" width="30" height="8" bstyle="128" text="{b4lap}"/>
+        <element type="text" id="133" left="111" top="92" width="20" height="8" bstyle="128" text="{b4spread}"/>
+        <element type="text" id="134" left="131" top="92" width="18" height="8" bstyle="128" text="{b4to100}"/>
+        <element type="text" id="135" left="149" top="92" width="20" height="8" bstyle="128" text="{b4brake}"/>
+        <element type="button" id="136" left="169" top="92" width="12" height="8" bstyle="11" text="{b4a}" onclick="firstClick"/>
+        <element type="button" id="137" left="181" top="92" width="12" height="8" bstyle="11" text="{b4b}" onclick="secondClick"/>
+        <element type="button" id="140" left="13" top="102" width="52" height="8" bstyle="72" text="{b5name}" onclick="useClick"/>
+        <element type="text" id="141" left="65" top="102" width="16" height="8" bstyle="128" text="{b5laps}"/>
+        <element type="text" id="142" left="81" top="102" width="30" height="8" bstyle="128" text="{b5lap}"/>
+        <element type="text" id="143" left="111" top="102" width="20" height="8" bstyle="128" text="{b5spread}"/>
+        <element type="text" id="144" left="131" top="102" width="18" height="8" bstyle="128" text="{b5to100}"/>
+        <element type="text" id="145" left="149" top="102" width="20" height="8" bstyle="128" text="{b5brake}"/>
+        <element type="button" id="146" left="169" top="102" width="12" height="8" bstyle="11" text="{b5a}" onclick="firstClick"/>
+        <element type="button" id="147" left="181" top="102" width="12" height="8" bstyle="11" text="{b5b}" onclick="secondClick"/>
+        <element type="button" id="150" left="13" top="112" width="52" height="8" bstyle="72" text="{b6name}" onclick="useClick"/>
+        <element type="text" id="151" left="65" top="112" width="16" height="8" bstyle="128" text="{b6laps}"/>
+        <element type="text" id="152" left="81" top="112" width="30" height="8" bstyle="128" text="{b6lap}"/>
+        <element type="text" id="153" left="111" top="112" width="20" height="8" bstyle="128" text="{b6spread}"/>
+        <element type="text" id="154" left="131" top="112" width="18" height="8" bstyle="128" text="{b6to100}"/>
+        <element type="text" id="155" left="149" top="112" width="20" height="8" bstyle="128" text="{b6brake}"/>
+        <element type="button" id="156" left="169" top="112" width="12" height="8" bstyle="11" text="{b6a}" onclick="firstClick"/>
+        <element type="button" id="157" left="181" top="112" width="12" height="8" bstyle="11" text="{b6b}" onclick="secondClick"/>
+        <element type="button" id="160" left="13" top="122" width="52" height="8" bstyle="72" text="{b7name}" onclick="useClick"/>
+        <element type="text" id="161" left="65" top="122" width="16" height="8" bstyle="128" text="{b7laps}"/>
+        <element type="text" id="162" left="81" top="122" width="30" height="8" bstyle="128" text="{b7lap}"/>
+        <element type="text" id="163" left="111" top="122" width="20" height="8" bstyle="128" text="{b7spread}"/>
+        <element type="text" id="164" left="131" top="122" width="18" height="8" bstyle="128" text="{b7to100}"/>
+        <element type="text" id="165" left="149" top="122" width="20" height="8" bstyle="128" text="{b7brake}"/>
+        <element type="button" id="166" left="169" top="122" width="12" height="8" bstyle="11" text="{b7a}" onclick="firstClick"/>
+        <element type="button" id="167" left="181" top="122" width="12" height="8" bstyle="11" text="{b7b}" onclick="secondClick"/>
+        <element type="button" id="170" left="13" top="132" width="52" height="8" bstyle="72" text="{b8name}" onclick="useClick"/>
+        <element type="text" id="171" left="65" top="132" width="16" height="8" bstyle="128" text="{b8laps}"/>
+        <element type="text" id="172" left="81" top="132" width="30" height="8" bstyle="128" text="{b8lap}"/>
+        <element type="text" id="173" left="111" top="132" width="20" height="8" bstyle="128" text="{b8spread}"/>
+        <element type="text" id="174" left="131" top="132" width="18" height="8" bstyle="128" text="{b8to100}"/>
+        <element type="text" id="175" left="149" top="132" width="20" height="8" bstyle="128" text="{b8brake}"/>
+        <element type="button" id="176" left="169" top="132" width="12" height="8" bstyle="11" text="{b8a}" onclick="firstClick"/>
+        <element type="button" id="177" left="181" top="132" width="12" height="8" bstyle="11" text="{b8b}" onclick="secondClick"/>
+        <element type="text" id="9" left="14" top="146" width="180" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="10" left="14" top="164" width="30" height="10" bstyle="44" text="Compare" onclick="openCompare"/>
+        <element type="button" id="11" left="46" top="164" width="28" height="10" bstyle="43" text="Forget" onclick="forgetClick"/>
+        <element type="button" id="12" left="78" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="13" left="90" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="14" left="110" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="15" left="172" top="164" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Compare" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="10" top="34" width="188" height="128" bstyle="32">
+        <element type="text" id="1" left="12" top="36" width="184" height="14" bstyle="17" text="A or B?"/>
+        <element type="text" id="2" left="14" top="52" width="180" height="8" bstyle="64" text="{first}"/>
+        <element type="text" id="3" left="14" top="60" width="180" height="8" bstyle="64" text="{second}"/>
+        <element type="text" id="21" left="45" top="72" width="30" height="8" bstyle="129" text="A"/>
+        <element type="text" id="22" left="75" top="72" width="14" height="8" bstyle="129" text="Runs"/>
+        <element type="text" id="23" left="89" top="72" width="30" height="8" bstyle="129" text="B"/>
+        <element type="text" id="24" left="119" top="72" width="14" height="8" bstyle="129" text="Runs"/>
+        <element type="text" id="25" left="133" top="72" width="24" height="8" bstyle="129" text="A to B"/>
+        <element type="text" id="100" left="13" top="82" width="32" height="8" bstyle="64" text="{c1test}"/>
+        <element type="text" id="101" left="45" top="82" width="30" height="8" bstyle="128" text="{c1a}"/>
+        <element type="text" id="102" left="75" top="82" width="14" height="8" bstyle="128" text="{c1na}"/>
+        <element type="text" id="103" left="89" top="82" width="30" height="8" bstyle="128" text="{c1b}"/>
+        <element type="text" id="104" left="119" top="82" width="14" height="8" bstyle="128" text="{c1nb}"/>
+        <element type="text" id="105" left="133" top="82" width="24" height="8" bstyle="128" text="{c1diff}"/>
+        <element type="text" id="106" left="157" top="82" width="38" height="8" bstyle="128" text="{c1verdict}"/>
+        <element type="text" id="110" left="13" top="92" width="32" height="8" bstyle="64" text="{c2test}"/>
+        <element type="text" id="111" left="45" top="92" width="30" height="8" bstyle="128" text="{c2a}"/>
+        <element type="text" id="112" left="75" top="92" width="14" height="8" bstyle="128" text="{c2na}"/>
+        <element type="text" id="113" left="89" top="92" width="30" height="8" bstyle="128" text="{c2b}"/>
+        <element type="text" id="114" left="119" top="92" width="14" height="8" bstyle="128" text="{c2nb}"/>
+        <element type="text" id="115" left="133" top="92" width="24" height="8" bstyle="128" text="{c2diff}"/>
+        <element type="text" id="116" left="157" top="92" width="38" height="8" bstyle="128" text="{c2verdict}"/>
+        <element type="text" id="120" left="13" top="102" width="32" height="8" bstyle="64" text="{c3test}"/>
+        <element type="text" id="121" left="45" top="102" width="30" height="8" bstyle="128" text="{c3a}"/>
+        <element type="text" id="122" left="75" top="102" width="14" height="8" bstyle="128" text="{c3na}"/>
+        <element type="text" id="123" left="89" top="102" width="30" height="8" bstyle="128" text="{c3b}"/>
+        <element type="text" id="124" left="119" top="102" width="14" height="8" bstyle="128" text="{c3nb}"/>
+        <element type="text" id="125" left="133" top="102" width="24" height="8" bstyle="128" text="{c3diff}"/>
+        <element type="text" id="126" left="157" top="102" width="38" height="8" bstyle="128" text="{c3verdict}"/>
+        <element type="text" id="130" left="13" top="112" width="32" height="8" bstyle="64" text="{c4test}"/>
+        <element type="text" id="131" left="45" top="112" width="30" height="8" bstyle="128" text="{c4a}"/>
+        <element type="text" id="132" left="75" top="112" width="14" height="8" bstyle="128" text="{c4na}"/>
+        <element type="text" id="133" left="89" top="112" width="30" height="8" bstyle="128" text="{c4b}"/>
+        <element type="text" id="134" left="119" top="112" width="14" height="8" bstyle="128" text="{c4nb}"/>
+        <element type="text" id="135" left="133" top="112" width="24" height="8" bstyle="128" text="{c4diff}"/>
+        <element type="text" id="136" left="157" top="112" width="38" height="8" bstyle="128" text="{c4verdict}"/>
+        <element type="text" id="140" left="13" top="122" width="32" height="8" bstyle="64" text="{c5test}"/>
+        <element type="text" id="141" left="45" top="122" width="30" height="8" bstyle="128" text="{c5a}"/>
+        <element type="text" id="142" left="75" top="122" width="14" height="8" bstyle="128" text="{c5na}"/>
+        <element type="text" id="143" left="89" top="122" width="30" height="8" bstyle="128" text="{c5b}"/>
+        <element type="text" id="144" left="119" top="122" width="14" height="8" bstyle="128" text="{c5nb}"/>
+        <element type="text" id="145" left="133" top="122" width="24" height="8" bstyle="128" text="{c5diff}"/>
+        <element type="text" id="146" left="157" top="122" width="38" height="8" bstyle="128" text="{c5verdict}"/>
+        <element type="text" id="150" left="13" top="132" width="32" height="8" bstyle="64" text="{c6test}"/>
+        <element type="text" id="151" left="45" top="132" width="30" height="8" bstyle="128" text="{c6a}"/>
+        <element type="text" id="152" left="75" top="132" width="14" height="8" bstyle="128" text="{c6na}"/>
+        <element type="text" id="153" left="89" top="132" width="30" height="8" bstyle="128" text="{c6b}"/>
+        <element type="text" id="154" left="119" top="132" width="14" height="8" bstyle="128" text="{c6nb}"/>
+        <element type="text" id="155" left="133" top="132" width="24" height="8" bstyle="128" text="{c6diff}"/>
+        <element type="text" id="156" left="157" top="132" width="38" height="8" bstyle="128" text="{c6verdict}"/>
+        <element type="text" id="9" left="14" top="144" width="126" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="10" left="142" top="150" width="20" height="10" bstyle="43" text="Back" onclick="openBench"/>
+        <element type="button" id="11" left="172" top="150" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="BenchHud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="134" top="0" width="132" height="8" bstyle="32" text="{setup}"/>
+      <element type="text" id="201" left="134" top="8" width="132" height="8" bstyle="32" text="{last}"/>
+      <element type="button" id="202" left="267" top="0" width="22" height="8" bstyle="43" text="Name" typein="20" caption="Name of the setup you drive" ontype="nameTyped"/>
+      <element type="button" id="203" left="267" top="8" width="22" height="8" bstyle="43" text="Bench" onclick="openBench"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// testbench: keeps what a car does with each of its setups (laps, top speed, acceleration, braking), and tells whether
+// two setups differ by more than one run differs from the next
+
+const UPDATE_INTERVAL = 20; // ms between car updates, which the runs are measured from when LFS sends no physics
+const PHYSICS_TIME = 1000; // ms after the last physics in which car updates are not measured
+const GAP_TIME = 500; // ms without a reading after which a run is lost
+const JUMP = 40; // km/h between two readings that no car gains or loses: it was put elsewhere
+const STANDING = 1; // km/h up to which the car stands
+const SPRINT_SPEED = 100; // km/h to accelerate to and to brake from
+const SPRINT_METRES = 400; // of the standing start
+const LIFT = 5; // km/h lost since the highest speed after which a start is given up
+const RISE = 2; // km/h gained since the lowest speed after which braking is
+const BRAKE_LEAST = 5; // m/s² of a stop on the average: less was no full braking
+const BRAKE_MOST = 30; // and more was no braking
+const SLOW_LAP = 1.05; // of the setup's best lap on the track: slower ones do not count
+const RUNS_LEAST = 3; // runs of each setup before two are compared
+const NAME_LENGTH = 20;
+const LIST_ROWS = 8;
+const CONFIRM_TIME = 5000; // ms in which a second click acts
+const MENUS = ["Bench", "Compare"];
+const ASK_NAME = "^3LFS sent a setup without a name: type it with Name";
+
+// What is measured: its title, unit, digits, whether less is better, and whether it belongs to a track
+const TESTS = {
+  lap: { title: "Lap", unit: "s", digits: 3, less: true, track: true },
+  top: { title: "Top speed", unit: "km/h", digits: 1, less: false, track: true },
+  to100: { title: "0-100 km/h", unit: "s", digits: 2, less: true, track: false },
+  m400: { title: "400 m", unit: "s", digits: 2, less: true, track: false },
+  brake: { title: "100-0 km/h", unit: "m", digits: 1, less: true, track: false },
+};
+
+// ---- Database
+
+dbExec(`CREATE TABLE IF NOT EXISTS runs
+  (id INTEGER PRIMARY KEY, car TEXT, setup TEXT, test TEXT, track TEXT, value REAL, at TEXT);
+CREATE INDEX IF NOT EXISTS runs_setup ON runs (car, setup, test);
+CREATE TABLE IF NOT EXISTS prints (car TEXT, text TEXT, setup TEXT, PRIMARY KEY (car, text))`);
+
+const SQL = {
+  add: "INSERT INTO runs (car, setup, test, track, value, at) VALUES (?, ?, ?, ?, ?, ?)",
+  values: "SELECT value FROM runs WHERE car = ? AND setup = ? AND test = ? AND (? = '' OR track = ?) ORDER BY id",
+  setups: "SELECT setup FROM runs WHERE car = ? GROUP BY setup ORDER BY max(id) DESC",
+  forget: "DELETE FROM runs WHERE car = ? AND setup = ?",
+  forgetPrints: "DELETE FROM prints WHERE car = ? AND setup = ?",
+  addPrint: "INSERT OR REPLACE INTO prints (car, text, setup) VALUES (?, ?, ?)",
+  print: "SELECT setup FROM prints WHERE car = ? AND text = ?",
+};
+
+// ---- Saved names
+
+// A saved JSON object, empty when there is none or it cannot be read
+function readSaved(name) {
+  try {
+    return JSON.parse(loadData(name) || "{}");
+  } catch (e) {
+    log(`${name}: ${e.message}`);
+    return {};
+  }
+}
+
+const active = readSaved("active"); // the setup each car was driven with last, by its code
+let sent = ""; // the newest setup LFS sent of the driver's car, while it has no name
+let sentModel = ""; // the car it is of
+let isSentDriven = false; // the car has left the garage with it: the next time it can be another
+
+// ---- The cars
+
+const cars = {}; // the cars in the race, by plid
+
+// A car joined, or an update of one known (it left its garage, maybe in another model); ai: an AI driver
+function addCar(plid, ucid, name, model, ai) {
+  cars[plid] = {
+    plid,
+    ucid,
+    name,
+    model,
+    ai,
+    x: 0,
+    y: 0,
+    speed: 0,
+    heading: 0,
+    direction: 0,
+    position: 0,
+    lap: 0,
+    seen: 0, // Date.now() of its last position, 0 for none
+    inPits: false,
+  };
+  return cars[plid];
+}
+
+// The car of a plid, made from what LFS tells when its joining was not seen
+function carAt(plid) {
+  return cars[plid] || addCar(plid, driverUCID(plid), driverName(plid), carModel(plid), carDetails(plid)?.ai);
+}
+
+// Keeps a car's place from onCarUpdate's arguments
+function moveCar(plid, position, lap, speed, x, y, heading, direction) {
+  return Object.assign(carAt(plid), { position, lap, speed, x, y, heading, direction, seen: Date.now() });
+}
+
+// Whether a car is driven by this computer's driver, not by one of their AI drivers
+function isMine(car) {
+  return car.ucid === 0 && !car.ai;
+}
+
+function myCar() {
+  return Object.values(cars).find(isMine);
+}
+
+// Whether a plid is the driver's own car
+function isMyPlid(plid) {
+  return cars[plid] !== undefined && isMine(cars[plid]);
+}
+
+function setupNow() {
+  return active[myCar()?.model] || "";
+}
+
+// Takes a setup's name for the driver's car
+function useSetup(name) {
+  const car = myCar();
+  if (!car) return tell("Join the race first: a setup belongs to a car");
+  active[car.model] = name;
+  saveData("active", JSON.stringify(active));
+  sent = "";
+  isSentDriven = false;
+  loseRuns();
+  lap = null;
+  lastRun = "";
+  refreshHud();
+  refreshList();
+  if (name) tell(`Setup: ${name}`);
+}
+
+// ---- Runs
+
+let last = { time: 0, speed: 0, source: "" }; // the reading before
+let start = null; // a standing start: { time: null while standing, metres, top, sprinted }
+let braking = null; // from SPRINT_SPEED: { metres, low }
+let lap = null; // the lap being driven, null when it does not count: { top }
+let lastRun = "";
+let physicsAt = 0; // Date.now() of the newest physics of the driver's car
+let physicsTime = 0; // and LFS's time of it: always 0 when OutSim Opts leave the time out
+
+function loseRuns() {
+  start = braking = null;
+}
+
+// Keeps a run's value and shows it with the mean so far
+function record(test, value) {
+  const { title, unit, digits } = TESTS[test];
+  const { model } = myCar();
+  const setup = setupNow();
+  lastRun = `${title}: ^3${value.toFixed(digits)} ${unit}`;
+  if (setup) {
+    dbExec(SQL.add, model, setup, test, trackName(), value, formatDateTime("yyyy-mm-dd hh:nn"));
+    const { n, mean } = runsOf(model, setup, test);
+    if (n > 1) lastRun += `^8, mean ${mean.toFixed(digits)} of ${n}`;
+  } else lastRun += "^8, not kept: name the setup";
+  log(`${title} ${value.toFixed(digits)} ${unit}, ${model} ${setup || "(no name)"} on ${trackName()}`);
+  refreshHud();
+  refreshList();
+}
+
+// The time in ms at which the speed passed a value since the reading before
+function passedAt(time, speed, value) {
+  return last.time + ((time - last.time) * (value - last.speed)) / (speed - last.speed);
+}
+
+// A standing start: the time to SPRINT_SPEED and over SPRINT_METRES
+function followStart(time, speed, metres) {
+  if (speed <= STANDING) {
+    start = { time: null, metres: 0, top: 0, sprinted: false };
+    return;
+  }
+  if (!start) return;
+  start.time ??= passedAt(time, speed, STANDING);
+  start.top = Math.max(start.top, speed);
+  if (speed < start.top - LIFT) {
+    start = null;
+    return;
+  }
+  if (!start.sprinted && speed >= SPRINT_SPEED) {
+    start.sprinted = true;
+    record("to100", (passedAt(time, speed, SPRINT_SPEED) - start.time) / 1000);
+  }
+  start.metres += metres;
+  if (start.metres < SPRINT_METRES) return;
+  const over = ((start.metres - SPRINT_METRES) / metres) * (time - last.time);
+  record("m400", (time - over - start.time) / 1000);
+  start = null;
+}
+
+// Braking from SPRINT_SPEED to a stop: its metres
+function followBraking(time, speed, metres) {
+  if (last.speed > SPRINT_SPEED && speed <= SPRINT_SPEED) {
+    const part = (time - passedAt(time, speed, SPRINT_SPEED)) / (time - last.time);
+    braking = { metres: metres * part, low: speed };
+  } else if (braking) {
+    braking.metres += metres;
+    if (speed > braking.low + RISE) {
+      braking = null;
+      return;
+    }
+    braking.low = Math.min(braking.low, speed);
+  }
+  if (!braking || speed > STANDING) return;
+  const force = (SPRINT_SPEED / 3.6) ** 2 / (2 * braking.metres);
+  if (force >= BRAKE_LEAST && force <= BRAKE_MOST) record("brake", braking.metres);
+  braking = null;
+}
+
+// Measures from one reading of the speed to the next, in ms and km/h; the physics and the car updates count apart
+function follow(time, speed, source) {
+  const ms = time - last.time;
+  const jumped = Math.abs(speed - last.speed) > JUMP;
+  if (source !== last.source || ms < 0 || ms > GAP_TIME || jumped) loseRuns();
+  else if (ms === 0) return;
+  else {
+    const metres = (((speed + last.speed) / 2 / 3.6) * ms) / 1000;
+    followStart(time, speed, metres);
+    followBraking(time, speed, metres);
+    if (lap) lap.top = Math.max(lap.top, speed);
+  }
+  last = { time, speed, source };
+}
+
+// ---- Comparing
+
+function average(numbers) {
+  return numbers.reduce((sum, n) => sum + n, 0) / numbers.length;
+}
+
+// The runs of a setup in a test, on this track when they belong to one: { n, mean, spread }, the spread their standard
+// deviation. Laps slower than SLOW_LAP of the best are left out
+function runsOf(model, setup, test) {
+  const track = TESTS[test].track ? trackName() : "";
+  let list = dbQuery(SQL.values, model, setup, test, track, track).map((row) => row.value);
+  if (test === "lap") list = list.filter((value) => value <= Math.min(...list) * SLOW_LAP);
+  if (!list.length) return { n: 0, mean: null, spread: null };
+  const mean = average(list);
+  const squares = list.reduce((sum, n) => sum + (n - mean) ** 2, 0);
+  return { n: list.length, mean, spread: list.length > 1 ? Math.sqrt(squares / (list.length - 1)) : null };
+}
+
+// Student's t that chance exceeds in one of 20 comparisons, by the degrees of freedom from which it holds
+const T_LIMITS = [
+  [100, 1.98],
+  [60, 2.0],
+  [30, 2.04],
+  [20, 2.09],
+  [15, 2.13],
+  [12, 2.18],
+  [10, 2.23],
+  [8, 2.31],
+  [7, 2.36],
+  [6, 2.45],
+  [5, 2.57],
+  [4, 2.78],
+  [3, 3.18],
+  [2, 4.3],
+  [0, 12.71],
+];
+
+// Whether two setups' runs differ by more than their spread explains (Welch's t-test)
+function differ(a, b) {
+  const errorA = a.spread ** 2 / a.n;
+  const errorB = b.spread ** 2 / b.n;
+  const error = errorA + errorB;
+  if (error === 0) return a.mean !== b.mean;
+  const freedom = error ** 2 / (errorA ** 2 / (a.n - 1) + errorB ** 2 / (b.n - 1));
+  const limit = T_LIMITS.find(([from]) => freedom >= from)[1];
+  return Math.abs(a.mean - b.mean) / Math.sqrt(error) > limit;
+}
+
+function verdict(test, a, b) {
+  const more = Math.max(RUNS_LEAST - a.n, RUNS_LEAST - b.n);
+  if (more > 0) return `${more} more run${more === 1 ? "" : "s"}`;
+  if (!differ(a, b)) return "too close";
+  return a.mean < b.mean === TESTS[test].less ? "^2A is better" : "^2B is better";
+}
+
+// ---- Screens
+
+const BENCH_COLUMNS = ["name", "laps", "lap", "spread", "to100", "brake", "a", "b"];
+const COMPARE_COLUMNS = ["test", "a", "na", "b", "nb", "diff", "verdict"];
+
+let chosen = { a: "", b: "" }; // the setups to compare, of the car myModel
+let myModel = "";
+
+function refreshHud() {
+  const setup = setupNow();
+  const text = setup ? `Setup: ${setup}` : "^3Name your setup to keep its runs";
+  setValue(0, "setup", myCar() ? text : "Testbench: not in a race");
+  setValue(0, "last", lastRun);
+}
+
+// Fills the rows 1 to `count` of a table, the values <prefix><row><column>: toRow gives an item's columns, the rows
+// past the items are emptied
+function fillRows(ucid, prefix, count, columns, items, toRow) {
+  for (let r = 1; r <= count; r++) {
+    const row = r <= items.length ? toRow(items[r - 1], r) : {};
+    for (const column of columns) setValue(ucid, prefix + r + column, String(row[column] ?? ""));
+  }
+}
+
+// The row (from 0) of a clicked cell: the cells of row r have the IDs 100 + 10 r and up
+function clickedRow(clickId) {
+  return Math.floor((clickId - 100) / 10);
+}
+
+// Pages of a list that fills a menu's table; the script's refreshList() shows it
+let page = 0;
+let listed = []; // the items on the page shown
+
+// Shows the page of the items: its rows, the values <prefix><row><column>, and its number, {page}
+function showPage(items, size, prefix, columns, toRow) {
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  page = Math.min(Math.max(0, page), pages - 1);
+  listed = items.slice(page * size, (page + 1) * size);
+  setValue(0, "page", `${page + 1}/${pages}`);
+  fillRows(0, prefix, size, columns, listed, (item, r) => toRow(item, page * size + r));
+}
+
+function previousClick() {
+  page--;
+  refreshList();
+}
+
+function nextClick() {
+  page++;
+  refreshList();
+}
+
+// Tells the driver in the status line of the menu that is open (MENUS), else by a message
+function tell(text) {
+  setValue(0, "status", text);
+  if (!MENUS.some((menu) => showing(0, menu))) sendMessage(0, text);
+}
+
+// Whether a click repeats the one before within CONFIRM_TIME; the first one asks for it. `what` tells what is done
+let asked = { what: "", at: 0 };
+function confirmed(what) {
+  const again = asked.what === what && Date.now() - asked.at <= CONFIRM_TIME;
+  asked = again ? { what: "", at: 0 } : { what, at: Date.now() };
+  if (!again) tell(`Click again to ${what}`);
+  return again;
+}
+
+function fixed(value, digits) {
+  return value === null ? "" : value.toFixed(digits);
+}
+
+function benchRow(setup) {
+  const { model } = myCar();
+  const laps = runsOf(model, setup, "lap");
+  return {
+    name: (setup === setupNow() ? "^3" : "") + setup,
+    laps: laps.n,
+    lap: fixed(laps.mean, TESTS.lap.digits),
+    spread: fixed(laps.spread, 2),
+    to100: fixed(runsOf(model, setup, "to100").mean, TESTS.to100.digits),
+    brake: fixed(runsOf(model, setup, "brake").mean, TESTS.brake.digits),
+    a: (setup === chosen.a ? "^2" : "") + "A",
+    b: (setup === chosen.b ? "^2" : "") + "B",
+  };
+}
+
+function compareRow(test) {
+  const { model } = myCar();
+  const { title, unit, digits } = TESTS[test];
+  const a = runsOf(model, chosen.a, test);
+  const b = runsOf(model, chosen.b, test);
+  const diff = a.n && b.n ? b.mean - a.mean : null;
+  return {
+    test: title,
+    a: a.n ? `${fixed(a.mean, digits)} ${unit}` : "",
+    na: a.n,
+    b: b.n ? `${fixed(b.mean, digits)} ${unit}` : "",
+    nb: b.n,
+    diff: diff === null ? "" : (diff > 0 ? "+" : "") + diff.toFixed(digits),
+    verdict: verdict(test, a, b),
+  };
+}
+
+// How evenly the laps of both were driven
+function spreadRow() {
+  const [a, b] = [chosen.a, chosen.b].map((setup) => runsOf(myCar().model, setup, "lap").spread);
+  return { test: "Lap spread", a: a === null ? "" : `${fixed(a, 3)} s`, b: b === null ? "" : `${fixed(b, 3)} s` };
+}
+
+// The table of the menu that is open
+function refreshList() {
+  const car = myCar();
+  if (showing(0, "Bench")) {
+    const setups = car ? dbQuery(SQL.setups, car.model).map((row) => row.setup) : [];
+    showPage(setups, LIST_ROWS, "b", BENCH_COLUMNS, benchRow);
+  } else if (showing(0, "Compare")) {
+    const rows = car ? [...Object.keys(TESTS), "spread"] : [];
+    const toRow = (test) => (test === "spread" ? spreadRow() : compareRow(test));
+    fillRows(0, "c", rows.length, COMPARE_COLUMNS, rows, toRow);
+  }
+}
+
+function openBench() {
+  page = 0;
+  setValue(0, "car", myCar()?.model || "your car");
+  show(0, "Bench");
+  setValue(0, "status", "Click a name to drive it, A and B to compare two");
+  refreshList();
+}
+
+function openCompare() {
+  if (!myCar() || !chosen.a || !chosen.b || chosen.a === chosen.b) return tell("Click A of one setup and B of another");
+  setValue(0, "first", `A: ${chosen.a}`);
+  setValue(0, "second", `B: ${chosen.b}`);
+  show(0, "Compare");
+  setValue(0, "status", `Laps and top speed on ${trackName()}`);
+  refreshList();
+}
+
+function useClick(ucid, clickId) {
+  const setup = listed[clickedRow(clickId)];
+  if (setup) useSetup(setup);
+}
+
+function choose(side, clickId) {
+  const setup = listed[clickedRow(clickId)];
+  if (!setup) return;
+  chosen[side] = setup;
+  refreshList();
+}
+
+function firstClick(ucid, clickId) {
+  choose("a", clickId);
+}
+
+function secondClick(ucid, clickId) {
+  choose("b", clickId);
+}
+
+// A name typed belongs to the setup LFS sent, when that waits for one
+function nameSetup(text) {
+  const name = text.replace(/\^/g, "").trim().slice(0, NAME_LENGTH);
+  if (!name) return;
+  if (sent && myCar()) dbExec(SQL.addPrint, myCar().model, sent, name);
+  useSetup(name);
+}
+
+function nameTyped(ucid, clickId, cflags, text) {
+  nameSetup(text);
+}
+
+function forgetClick() {
+  const setup = setupNow();
+  if (!setup) return tell("Click the name of the setup to forget first");
+  if (!confirmed(`forget the runs of ${setup}`)) return;
+  const { model } = myCar();
+  dbExec(SQL.forget, model, setup);
+  dbExec(SQL.forgetPrints, model, setup);
+  for (const side in chosen) if (chosen[side] === setup) chosen[side] = "";
+  useSetup("");
+  openBench();
+}
+
+// ---- Events
+
+setCarUpdateInterval(UPDATE_INTERVAL);
+
+const details = {}; // what LFS told of the driver's car when it last left the garage, by the car's code
+
+// Tells when the car's details changed since it was driven last, which means another setup
+function checkDetails(car) {
+  const told = carDetails(car.plid);
+  if (!told) return;
+  const { addedMass, restriction, tractionControl, abs, symmetricWheels, tyres } = told;
+  const now = JSON.stringify([addedMass, restriction, tractionControl, abs, symmetricWheels, tyres]);
+  const changed = details[car.model] !== undefined && details[car.model] !== now;
+  details[car.model] = now;
+  if (sent) tell(ASK_NAME);
+  else if (changed && setupNow()) tell(`^3The car has changed: is it still ${setupNow()}?`);
+}
+
+function onSessionStart() {
+  refreshHud();
+}
+
+// /i bench opens the setups, /i bench NAME names the one driven
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "bench") return false;
+  if (params.trim()) nameSetup(params);
+  else openBench();
+  return true;
+}
+
+function onTimer() {
+  refreshHud();
+}
+
+function onPlayerJoin(plid, ucid, name, model, inRace, ai) {
+  const car = addCar(plid, ucid, name, model, ai);
+  if (!isMine(car)) return;
+  if (myModel !== model) chosen = { a: "", b: "" };
+  myModel = model;
+  loseRuns();
+  lap = null;
+  lastRun = "";
+  if (isSentDriven || (sent && sentModel !== model)) sent = "";
+  isSentDriven = sent !== "";
+  checkDetails(car);
+  refreshHud();
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+  refreshHud();
+}
+
+// A setup LFS sent: one with a name is taken, another waits for one. Until then the name in use stays, as it may be its
+function onSetup(plid, model, fuel, text) {
+  if (!isMyPlid(plid)) return;
+  const known = dbQuery(SQL.print, model, text)[0]?.setup;
+  if (known) {
+    sent = "";
+    if (known !== setupNow()) useSetup(known);
+    return;
+  }
+  sent = text;
+  sentModel = model;
+  isSentDriven = false;
+  tell(ASK_NAME);
+}
+
+function onCarUpdate(plid, position, lapNow, speed, x, y, heading, direction) {
+  const car = moveCar(plid, position, lapNow, speed, x, y, heading, direction);
+  if (isMine(car) && Date.now() - physicsAt > PHYSICS_TIME) follow(car.seen, speed, "updates");
+}
+
+function onPhysics(data) {
+  if (!data.time || data.time === physicsTime || !isMyPlid(data.plid)) return;
+  physicsTime = data.time;
+  physicsAt = Date.now();
+  follow(data.time, data.speed, "physics");
+}
+
+// The first lap of a race begins standing, one through the pits is not a whole one: only the lap after counts
+function onLap(plid, ms) {
+  if (!isMine(carAt(plid))) return;
+  if (lap) {
+    record("lap", ms / 1000);
+    if (lap.top) record("top", lap.top);
+  }
+  lap = { top: 0 };
+}
+
+function onRaceStart() {
+  lap = null;
+}
+
+// What spoils the lap and the run in progress of the driver's car
+function spoil(plid) {
+  if (!isMyPlid(plid)) return;
+  lap = null;
+  loseRuns();
+}
+
+function onPitLane(plid) {
+  spoil(plid);
+}
+
+function onCarReset(plid) {
+  spoil(plid);
+}
+
+function onContact(plid1, plid2) {
+  spoil(plid1);
+  spoil(plid2);
+}
+
+function onObjectHit(plid) {
+  spoil(plid);
+}
+
+function onHotlapViolation(plid) {
+  spoil(plid);
+}
+]]></script>
+  <test><![CDATA[
+// The test of testbench.lfsproj: standing starts, stops and laps of known times with two setups, each measure and the
+// verdicts of the comparison, setups recognised when LFS sends them, and measuring from the car positions alone.
+// Run it: LfsUIRunnerCon.exe testbench.lfsproj test=1
+
+fastClock(); // what it waits for passes at once
+
+const STEP = 50; // ms between two moments of LFS's physics
+let time = 1000; // ms, LFS's
+
+function moment(metresPerSecond) {
+  time += STEP;
+  physics({ time, velocity: [0, metresPerSecond, 0] });
+}
+
+// A standing start with an even acceleration in m/s², until 400 m are driven
+function startAt(acceleration) {
+  for (let i = 0; i < 4; i++) moment(0);
+  for (let s = 0; (acceleration * s * s) / 2 < 420; s += STEP / 1000) moment(acceleration * s);
+}
+
+// Braking from 110 km/h to a stop with an even deceleration
+function brakeAt(deceleration) {
+  for (let v = 110 / 3.6; v > 0; v -= (deceleration * STEP) / 1000) moment(v);
+  moment(0);
+}
+
+const sprintTime = (acceleration) => (99 / 3.6 / acceleration).toFixed(2); // s from 1 to 100 km/h
+const seen = () => plain(button(201)); // the last run on the HUD
+
+// ================= Run 1
+startLfs();
+joinMe();
+carUpdate({ plid: 1 });
+check("the car's positions come often", carUpdateInterval(), 20);
+checkButton("a setup needs a name", 200, "Name your setup to keep its runs");
+startAt(5);
+checkButton("without one a run shows but is not kept", 201, /^400 m: 12\.\d\d s, not kept: name the setup$/);
+check("nothing is kept", dbQuery("SELECT count(*) AS n FROM runs")[0].n, 0);
+checkFit("the HUD without a name");
+
+// ---- Setup A
+typeIn("Name", "Soft ^1springs");
+checkButton("the name typed, without colours", 200, "Setup: Soft 1springs");
+typeLine("/i bench Soft");
+checkButton("or by command", 200, "Setup: Soft");
+const runs = (test) => dbQuery("SELECT value FROM runs WHERE test = ? ORDER BY id DESC", test)[0].value;
+startAt(5);
+checkNear("0-100 km/h", runs("to100"), Number(sprintTime(5)), 0.02);
+checkNear("400 m", runs("m400"), Math.sqrt(800 / 5) - 1 / 3.6 / 5, 0.03);
+brakeAt(10);
+checkNear("100-0 km/h", runs("brake"), (100 / 3.6) ** 2 / 20, 0.3);
+checkButton("the first run on the HUD", 201, /^100-0 km\/h: 38\.\d m$/);
+startAt(5.05);
+startAt(4.95);
+check("the mean after it", seen(), /^400 m: 12\.\d\d s, mean 12\.\d\d of 3$/);
+checkFit("the HUD with a mean");
+
+// ---- What is no run
+const count = () => dbQuery("SELECT count(*) AS n FROM runs")[0].n;
+const before = count();
+playerJoin(2, 0, "AI 1", { ai: true });
+for (let v = 110 / 3.6; v > 0; v -= 0.5) physics({ plid: 2, time: (time += STEP), velocity: [0, v, 0] });
+check("another car viewed is not measured", count(), before);
+brakeAt(3);
+check("rolling out is no braking", count(), before);
+for (let i = 0; i < 4; i++) moment(0);
+for (const v of [5, 10, 15, 20, 15, 20, 25, 28, 30]) moment(v);
+check("a start with the throttle lifted does not count", count(), before);
+moment(30);
+moment(28);
+moment(26);
+objectHit(1);
+moment(0);
+check("nor does a stop at a wall", count(), before);
+
+// ---- Laps
+lap(1, 75000);
+check("the first lap does not count", count(), before);
+for (const ms of [60000, 60100, 59900, 70000]) {
+  moment(55);
+  lap(1, ms);
+}
+check("the laps after it do", dbQuery("SELECT count(*) AS n FROM runs WHERE test = 'lap'")[0].n, 4);
+check("with the top speed", runs("top").toFixed(1), "198.0");
+pitLane(1, "enter");
+lap(1, 90000);
+check("one through the pits does not", runs("lap"), 70);
+
+// ---- Setup B: a better start, the same laps
+typeLine("/i bench Hard");
+for (const a of [5.5, 5.55, 5.45]) startAt(a);
+brakeAt(10);
+lap(1, 75000);
+for (const ms of [60050, 59950, 60100]) lap(1, ms);
+click("Bench");
+check("the setups of the car", tableRows()[0], "Hard 3 60.033 0.08 5.00 38.6 A B");
+check("a slow lap is left out of the mean", tableRows()[1], "Soft 3 60.000 0.10 5.50 38.6 A B");
+checkFit("Bench");
+click("Compare");
+checkShown("comparing needs two", "Click A of one setup and B of another");
+click(116); // A of Soft
+click(107); // B of Hard
+click("Compare");
+const row = (test) => tableRows().find((text) => text.startsWith(test));
+check("the laps are alike", row("Lap 6"), "Lap 60.000 s 3 60.033 s 3 +0.033 too close");
+check("the start is better", row("0-100"), "0-100 km/h 5.50 s 3 5.00 s 3 -0.50 B is better");
+check("one stop each tells nothing", row("100-0"), /2 more runs$/);
+check("how even the laps were", row("Lap spread"), "Lap spread 0.100 s 0.076 s");
+checkFit("Compare");
+click("Back");
+
+// ---- Setups LFS sends
+setup(1, "XFG", 50, "AB12");
+checkShown("a setup without a name is asked for", "LFS sent a setup without a name: type it with Name");
+checkButton("the name in use stays until then", 200, "Setup: Hard");
+typeIn("Name", "Rain");
+click(/^Hard/);
+checkButton("a click takes a setup", 200, "Setup: Hard");
+setup(1, "XFG", 50, "AB12");
+checkButton("one sent before is recognised", 200, "Setup: Rain");
+setup(1, "XFG", 50, "CD34");
+click(/^Hard/);
+check(
+  "a click names no setup sent",
+  dbQuery("SELECT setup FROM prints")
+    .map((print) => print.setup)
+    .join(),
+  "Rain",
+);
+setup(1, "XFG", 50, "AB12");
+playerJoin(1, 0, "Me", "XFG", { addedMass: 20 });
+checkShown("a car that has changed is told", "The car has changed: is it still Rain?");
+
+setup(1, "XFG", 50, "EF56");
+playerJoin(1, 0, "Me", "XFG", { addedMass: 30 });
+checkShown("a setup sent in the garage still waits on the track", "LFS sent a setup without a name: type it with Name");
+typeIn("Name", "Wet");
+click(/^Hard/);
+setup(1, "XFG", 50, "EF56");
+checkButton("and is known by the name typed there", 200, "Setup: Wet");
+setup(1, "XFG", 50, "AA11");
+playerJoin(1, 0, "Me", "XFG", { addedMass: 30 });
+playerJoin(1, 0, "Me", "XFG", { addedMass: 30 });
+typeIn("Name", "Other");
+check("but not after the next garage", dbQuery("SELECT count(*) AS n FROM prints WHERE setup = 'Other'")[0].n, 0);
+
+// ---- Forgetting
+click(/^Soft/);
+click("Forget");
+checkShown("forgetting asks first", "Click again to forget the runs of Soft");
+click("Forget");
+check("and then forgets", dbQuery("SELECT count(*) AS n FROM runs WHERE setup = 'Soft'")[0].n, 0);
+click(/^Hard/);
+playerJoin(1, 0, "Me", "XRG");
+checkButton("another car has its own setups", 200, "Name your setup to keep its runs");
+
+// ================= Run 2, in single player and without LFS's physics
+startLfs("SO1");
+connectionJoin(0, "", "Me");
+playerJoin(1, 0, "Me", { inRace: true });
+playerJoin(2, 0, "AI 1", { ai: true });
+checkButton("the setup driven last is kept", 200, "Setup: Hard");
+driveFor(
+  200,
+  () => [
+    { plid: 1, speed: 0 },
+    { plid: 2, speed: 90 },
+  ],
+  20,
+);
+const updates = (ms) => {
+  physics({ velocity: [0, ms * 0.015, 0] }); // OutSim Opts without the time: nothing to measure by
+  return { plid: 1, speed: ms * 0.054 };
+};
+driveFor(2200, updates, 20);
+checkNear("the positions are enough", runs("to100"), 99 / 54, 0.08);
+click("Bench");
+checkButton("laps belong to their track", 101, "0");
+playerLeave(1);
+checkButton("out of the race", 200, "Testbench: not in a race");
+]]></test>
+</project>

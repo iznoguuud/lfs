@@ -1,0 +1,1085 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="car" value=""/>
+  <value name="g1no" value=""/>
+  <value name="g1at" value=""/>
+  <value name="g1kmh" value=""/>
+  <value name="g1then" value=""/>
+  <value name="g1you" value=""/>
+  <value name="g1count" value=""/>
+  <value name="g1good" value=""/>
+  <value name="g2no" value=""/>
+  <value name="g2at" value=""/>
+  <value name="g2kmh" value=""/>
+  <value name="g2then" value=""/>
+  <value name="g2you" value=""/>
+  <value name="g2count" value=""/>
+  <value name="g2good" value=""/>
+  <value name="g3no" value=""/>
+  <value name="g3at" value=""/>
+  <value name="g3kmh" value=""/>
+  <value name="g3then" value=""/>
+  <value name="g3you" value=""/>
+  <value name="g3count" value=""/>
+  <value name="g3good" value=""/>
+  <value name="g4no" value=""/>
+  <value name="g4at" value=""/>
+  <value name="g4kmh" value=""/>
+  <value name="g4then" value=""/>
+  <value name="g4you" value=""/>
+  <value name="g4count" value=""/>
+  <value name="g4good" value=""/>
+  <value name="g5no" value=""/>
+  <value name="g5at" value=""/>
+  <value name="g5kmh" value=""/>
+  <value name="g5then" value=""/>
+  <value name="g5you" value=""/>
+  <value name="g5count" value=""/>
+  <value name="g5good" value=""/>
+  <value name="g6no" value=""/>
+  <value name="g6at" value=""/>
+  <value name="g6kmh" value=""/>
+  <value name="g6then" value=""/>
+  <value name="g6you" value=""/>
+  <value name="g6count" value=""/>
+  <value name="g6good" value=""/>
+  <value name="g7no" value=""/>
+  <value name="g7at" value=""/>
+  <value name="g7kmh" value=""/>
+  <value name="g7then" value=""/>
+  <value name="g7you" value=""/>
+  <value name="g7count" value=""/>
+  <value name="g7good" value=""/>
+  <value name="status" value=""/>
+  <value name="l1no" value=""/>
+  <value name="l1time" value=""/>
+  <value name="l1good" value=""/>
+  <value name="l1early" value=""/>
+  <value name="l1late" value=""/>
+  <value name="l1full" value=""/>
+  <value name="l1coast" value=""/>
+  <value name="l1both" value=""/>
+  <value name="l1spin" value=""/>
+  <value name="l1over" value=""/>
+  <value name="l2no" value=""/>
+  <value name="l2time" value=""/>
+  <value name="l2good" value=""/>
+  <value name="l2early" value=""/>
+  <value name="l2late" value=""/>
+  <value name="l2full" value=""/>
+  <value name="l2coast" value=""/>
+  <value name="l2both" value=""/>
+  <value name="l2spin" value=""/>
+  <value name="l2over" value=""/>
+  <value name="l3no" value=""/>
+  <value name="l3time" value=""/>
+  <value name="l3good" value=""/>
+  <value name="l3early" value=""/>
+  <value name="l3late" value=""/>
+  <value name="l3full" value=""/>
+  <value name="l3coast" value=""/>
+  <value name="l3both" value=""/>
+  <value name="l3spin" value=""/>
+  <value name="l3over" value=""/>
+  <value name="l4no" value=""/>
+  <value name="l4time" value=""/>
+  <value name="l4good" value=""/>
+  <value name="l4early" value=""/>
+  <value name="l4late" value=""/>
+  <value name="l4full" value=""/>
+  <value name="l4coast" value=""/>
+  <value name="l4both" value=""/>
+  <value name="l4spin" value=""/>
+  <value name="l4over" value=""/>
+  <value name="l5no" value=""/>
+  <value name="l5time" value=""/>
+  <value name="l5good" value=""/>
+  <value name="l5early" value=""/>
+  <value name="l5late" value=""/>
+  <value name="l5full" value=""/>
+  <value name="l5coast" value=""/>
+  <value name="l5both" value=""/>
+  <value name="l5spin" value=""/>
+  <value name="l5over" value=""/>
+  <value name="l6no" value=""/>
+  <value name="l6time" value=""/>
+  <value name="l6good" value=""/>
+  <value name="l6early" value=""/>
+  <value name="l6late" value=""/>
+  <value name="l6full" value=""/>
+  <value name="l6coast" value=""/>
+  <value name="l6both" value=""/>
+  <value name="l6spin" value=""/>
+  <value name="l6over" value=""/>
+  <value name="l7no" value=""/>
+  <value name="l7time" value=""/>
+  <value name="l7good" value=""/>
+  <value name="l7early" value=""/>
+  <value name="l7late" value=""/>
+  <value name="l7full" value=""/>
+  <value name="l7coast" value=""/>
+  <value name="l7both" value=""/>
+  <value name="l7spin" value=""/>
+  <value name="l7over" value=""/>
+  <value name="l8no" value=""/>
+  <value name="l8time" value=""/>
+  <value name="l8good" value=""/>
+  <value name="l8early" value=""/>
+  <value name="l8late" value=""/>
+  <value name="l8full" value=""/>
+  <value name="l8coast" value=""/>
+  <value name="l8both" value=""/>
+  <value name="l8spin" value=""/>
+  <value name="l8over" value=""/>
+  <value name="page" value=""/>
+  <value name="point" value=""/>
+  <value name="last" value=""/>
+  <value name="summary" value=""/>
+  <value name="light" value=""/>
+  <screen name="Shifts" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="18" top="34" width="164" height="134" bstyle="32">
+        <element type="text" id="1" left="20" top="36" width="160" height="14" bstyle="17" text="Shift points of {car}"/>
+        <element type="text" id="20" left="22" top="52" width="18" height="8" bstyle="129" text="Gear"/>
+        <element type="text" id="21" left="40" top="52" width="28" height="8" bstyle="129" text="Shift at"/>
+        <element type="text" id="22" left="68" top="52" width="22" height="8" bstyle="129" text="km/h"/>
+        <element type="text" id="23" left="90" top="52" width="24" height="8" bstyle="129" text="Then"/>
+        <element type="text" id="24" left="114" top="52" width="24" height="8" bstyle="129" text="You"/>
+        <element type="text" id="25" left="138" top="52" width="20" height="8" bstyle="129" text="Shifts"/>
+        <element type="text" id="26" left="158" top="52" width="20" height="8" bstyle="129" text="Good"/>
+        <element type="text" id="100" left="22" top="62" width="18" height="8" bstyle="128" text="{g1no}"/>
+        <element type="text" id="101" left="40" top="62" width="28" height="8" bstyle="128" text="{g1at}"/>
+        <element type="text" id="102" left="68" top="62" width="22" height="8" bstyle="128" text="{g1kmh}"/>
+        <element type="text" id="103" left="90" top="62" width="24" height="8" bstyle="128" text="{g1then}"/>
+        <element type="text" id="104" left="114" top="62" width="24" height="8" bstyle="128" text="{g1you}"/>
+        <element type="text" id="105" left="138" top="62" width="20" height="8" bstyle="128" text="{g1count}"/>
+        <element type="text" id="106" left="158" top="62" width="20" height="8" bstyle="128" text="{g1good}"/>
+        <element type="text" id="110" left="22" top="72" width="18" height="8" bstyle="128" text="{g2no}"/>
+        <element type="text" id="111" left="40" top="72" width="28" height="8" bstyle="128" text="{g2at}"/>
+        <element type="text" id="112" left="68" top="72" width="22" height="8" bstyle="128" text="{g2kmh}"/>
+        <element type="text" id="113" left="90" top="72" width="24" height="8" bstyle="128" text="{g2then}"/>
+        <element type="text" id="114" left="114" top="72" width="24" height="8" bstyle="128" text="{g2you}"/>
+        <element type="text" id="115" left="138" top="72" width="20" height="8" bstyle="128" text="{g2count}"/>
+        <element type="text" id="116" left="158" top="72" width="20" height="8" bstyle="128" text="{g2good}"/>
+        <element type="text" id="120" left="22" top="82" width="18" height="8" bstyle="128" text="{g3no}"/>
+        <element type="text" id="121" left="40" top="82" width="28" height="8" bstyle="128" text="{g3at}"/>
+        <element type="text" id="122" left="68" top="82" width="22" height="8" bstyle="128" text="{g3kmh}"/>
+        <element type="text" id="123" left="90" top="82" width="24" height="8" bstyle="128" text="{g3then}"/>
+        <element type="text" id="124" left="114" top="82" width="24" height="8" bstyle="128" text="{g3you}"/>
+        <element type="text" id="125" left="138" top="82" width="20" height="8" bstyle="128" text="{g3count}"/>
+        <element type="text" id="126" left="158" top="82" width="20" height="8" bstyle="128" text="{g3good}"/>
+        <element type="text" id="130" left="22" top="92" width="18" height="8" bstyle="128" text="{g4no}"/>
+        <element type="text" id="131" left="40" top="92" width="28" height="8" bstyle="128" text="{g4at}"/>
+        <element type="text" id="132" left="68" top="92" width="22" height="8" bstyle="128" text="{g4kmh}"/>
+        <element type="text" id="133" left="90" top="92" width="24" height="8" bstyle="128" text="{g4then}"/>
+        <element type="text" id="134" left="114" top="92" width="24" height="8" bstyle="128" text="{g4you}"/>
+        <element type="text" id="135" left="138" top="92" width="20" height="8" bstyle="128" text="{g4count}"/>
+        <element type="text" id="136" left="158" top="92" width="20" height="8" bstyle="128" text="{g4good}"/>
+        <element type="text" id="140" left="22" top="102" width="18" height="8" bstyle="128" text="{g5no}"/>
+        <element type="text" id="141" left="40" top="102" width="28" height="8" bstyle="128" text="{g5at}"/>
+        <element type="text" id="142" left="68" top="102" width="22" height="8" bstyle="128" text="{g5kmh}"/>
+        <element type="text" id="143" left="90" top="102" width="24" height="8" bstyle="128" text="{g5then}"/>
+        <element type="text" id="144" left="114" top="102" width="24" height="8" bstyle="128" text="{g5you}"/>
+        <element type="text" id="145" left="138" top="102" width="20" height="8" bstyle="128" text="{g5count}"/>
+        <element type="text" id="146" left="158" top="102" width="20" height="8" bstyle="128" text="{g5good}"/>
+        <element type="text" id="150" left="22" top="112" width="18" height="8" bstyle="128" text="{g6no}"/>
+        <element type="text" id="151" left="40" top="112" width="28" height="8" bstyle="128" text="{g6at}"/>
+        <element type="text" id="152" left="68" top="112" width="22" height="8" bstyle="128" text="{g6kmh}"/>
+        <element type="text" id="153" left="90" top="112" width="24" height="8" bstyle="128" text="{g6then}"/>
+        <element type="text" id="154" left="114" top="112" width="24" height="8" bstyle="128" text="{g6you}"/>
+        <element type="text" id="155" left="138" top="112" width="20" height="8" bstyle="128" text="{g6count}"/>
+        <element type="text" id="156" left="158" top="112" width="20" height="8" bstyle="128" text="{g6good}"/>
+        <element type="text" id="160" left="22" top="122" width="18" height="8" bstyle="128" text="{g7no}"/>
+        <element type="text" id="161" left="40" top="122" width="28" height="8" bstyle="128" text="{g7at}"/>
+        <element type="text" id="162" left="68" top="122" width="22" height="8" bstyle="128" text="{g7kmh}"/>
+        <element type="text" id="163" left="90" top="122" width="24" height="8" bstyle="128" text="{g7then}"/>
+        <element type="text" id="164" left="114" top="122" width="24" height="8" bstyle="128" text="{g7you}"/>
+        <element type="text" id="165" left="138" top="122" width="20" height="8" bstyle="128" text="{g7count}"/>
+        <element type="text" id="166" left="158" top="122" width="20" height="8" bstyle="128" text="{g7good}"/>
+        <element type="text" id="9" left="22" top="136" width="156" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="10" left="22" top="154" width="24" height="10" bstyle="44" text="Laps" onclick="openLaps"/>
+        <element type="button" id="11" left="48" top="154" width="36" height="10" bstyle="43" text="Forget car" onclick="forgetClick"/>
+        <element type="button" id="12" left="156" top="154" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Laps" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="10" top="34" width="188" height="144" bstyle="32">
+        <element type="text" id="1" left="12" top="36" width="184" height="14" bstyle="17" text="Your laps"/>
+        <element type="text" id="20" left="11" top="52" width="14" height="8" bstyle="129" text="Lap"/>
+        <element type="text" id="21" left="25" top="52" width="32" height="8" bstyle="129" text="Time"/>
+        <element type="text" id="22" left="57" top="52" width="22" height="8" bstyle="129" text="Good"/>
+        <element type="text" id="23" left="79" top="52" width="18" height="8" bstyle="129" text="Early"/>
+        <element type="text" id="24" left="97" top="52" width="16" height="8" bstyle="129" text="Late"/>
+        <element type="text" id="25" left="113" top="52" width="18" height="8" bstyle="129" text="Full%"/>
+        <element type="text" id="26" left="131" top="52" width="18" height="8" bstyle="129" text="Coast"/>
+        <element type="text" id="27" left="149" top="52" width="16" height="8" bstyle="129" text="Both"/>
+        <element type="text" id="28" left="165" top="52" width="16" height="8" bstyle="129" text="Spin"/>
+        <element type="text" id="29" left="181" top="52" width="14" height="8" bstyle="129" text="Over"/>
+        <element type="text" id="100" left="11" top="62" width="14" height="8" bstyle="128" text="{l1no}"/>
+        <element type="text" id="101" left="25" top="62" width="32" height="8" bstyle="128" text="{l1time}"/>
+        <element type="text" id="102" left="57" top="62" width="22" height="8" bstyle="128" text="{l1good}"/>
+        <element type="text" id="103" left="79" top="62" width="18" height="8" bstyle="128" text="{l1early}"/>
+        <element type="text" id="104" left="97" top="62" width="16" height="8" bstyle="128" text="{l1late}"/>
+        <element type="text" id="105" left="113" top="62" width="18" height="8" bstyle="128" text="{l1full}"/>
+        <element type="text" id="106" left="131" top="62" width="18" height="8" bstyle="128" text="{l1coast}"/>
+        <element type="text" id="107" left="149" top="62" width="16" height="8" bstyle="128" text="{l1both}"/>
+        <element type="text" id="108" left="165" top="62" width="16" height="8" bstyle="128" text="{l1spin}"/>
+        <element type="text" id="109" left="181" top="62" width="14" height="8" bstyle="128" text="{l1over}"/>
+        <element type="text" id="110" left="11" top="72" width="14" height="8" bstyle="128" text="{l2no}"/>
+        <element type="text" id="111" left="25" top="72" width="32" height="8" bstyle="128" text="{l2time}"/>
+        <element type="text" id="112" left="57" top="72" width="22" height="8" bstyle="128" text="{l2good}"/>
+        <element type="text" id="113" left="79" top="72" width="18" height="8" bstyle="128" text="{l2early}"/>
+        <element type="text" id="114" left="97" top="72" width="16" height="8" bstyle="128" text="{l2late}"/>
+        <element type="text" id="115" left="113" top="72" width="18" height="8" bstyle="128" text="{l2full}"/>
+        <element type="text" id="116" left="131" top="72" width="18" height="8" bstyle="128" text="{l2coast}"/>
+        <element type="text" id="117" left="149" top="72" width="16" height="8" bstyle="128" text="{l2both}"/>
+        <element type="text" id="118" left="165" top="72" width="16" height="8" bstyle="128" text="{l2spin}"/>
+        <element type="text" id="119" left="181" top="72" width="14" height="8" bstyle="128" text="{l2over}"/>
+        <element type="text" id="120" left="11" top="82" width="14" height="8" bstyle="128" text="{l3no}"/>
+        <element type="text" id="121" left="25" top="82" width="32" height="8" bstyle="128" text="{l3time}"/>
+        <element type="text" id="122" left="57" top="82" width="22" height="8" bstyle="128" text="{l3good}"/>
+        <element type="text" id="123" left="79" top="82" width="18" height="8" bstyle="128" text="{l3early}"/>
+        <element type="text" id="124" left="97" top="82" width="16" height="8" bstyle="128" text="{l3late}"/>
+        <element type="text" id="125" left="113" top="82" width="18" height="8" bstyle="128" text="{l3full}"/>
+        <element type="text" id="126" left="131" top="82" width="18" height="8" bstyle="128" text="{l3coast}"/>
+        <element type="text" id="127" left="149" top="82" width="16" height="8" bstyle="128" text="{l3both}"/>
+        <element type="text" id="128" left="165" top="82" width="16" height="8" bstyle="128" text="{l3spin}"/>
+        <element type="text" id="129" left="181" top="82" width="14" height="8" bstyle="128" text="{l3over}"/>
+        <element type="text" id="130" left="11" top="92" width="14" height="8" bstyle="128" text="{l4no}"/>
+        <element type="text" id="131" left="25" top="92" width="32" height="8" bstyle="128" text="{l4time}"/>
+        <element type="text" id="132" left="57" top="92" width="22" height="8" bstyle="128" text="{l4good}"/>
+        <element type="text" id="133" left="79" top="92" width="18" height="8" bstyle="128" text="{l4early}"/>
+        <element type="text" id="134" left="97" top="92" width="16" height="8" bstyle="128" text="{l4late}"/>
+        <element type="text" id="135" left="113" top="92" width="18" height="8" bstyle="128" text="{l4full}"/>
+        <element type="text" id="136" left="131" top="92" width="18" height="8" bstyle="128" text="{l4coast}"/>
+        <element type="text" id="137" left="149" top="92" width="16" height="8" bstyle="128" text="{l4both}"/>
+        <element type="text" id="138" left="165" top="92" width="16" height="8" bstyle="128" text="{l4spin}"/>
+        <element type="text" id="139" left="181" top="92" width="14" height="8" bstyle="128" text="{l4over}"/>
+        <element type="text" id="140" left="11" top="102" width="14" height="8" bstyle="128" text="{l5no}"/>
+        <element type="text" id="141" left="25" top="102" width="32" height="8" bstyle="128" text="{l5time}"/>
+        <element type="text" id="142" left="57" top="102" width="22" height="8" bstyle="128" text="{l5good}"/>
+        <element type="text" id="143" left="79" top="102" width="18" height="8" bstyle="128" text="{l5early}"/>
+        <element type="text" id="144" left="97" top="102" width="16" height="8" bstyle="128" text="{l5late}"/>
+        <element type="text" id="145" left="113" top="102" width="18" height="8" bstyle="128" text="{l5full}"/>
+        <element type="text" id="146" left="131" top="102" width="18" height="8" bstyle="128" text="{l5coast}"/>
+        <element type="text" id="147" left="149" top="102" width="16" height="8" bstyle="128" text="{l5both}"/>
+        <element type="text" id="148" left="165" top="102" width="16" height="8" bstyle="128" text="{l5spin}"/>
+        <element type="text" id="149" left="181" top="102" width="14" height="8" bstyle="128" text="{l5over}"/>
+        <element type="text" id="150" left="11" top="112" width="14" height="8" bstyle="128" text="{l6no}"/>
+        <element type="text" id="151" left="25" top="112" width="32" height="8" bstyle="128" text="{l6time}"/>
+        <element type="text" id="152" left="57" top="112" width="22" height="8" bstyle="128" text="{l6good}"/>
+        <element type="text" id="153" left="79" top="112" width="18" height="8" bstyle="128" text="{l6early}"/>
+        <element type="text" id="154" left="97" top="112" width="16" height="8" bstyle="128" text="{l6late}"/>
+        <element type="text" id="155" left="113" top="112" width="18" height="8" bstyle="128" text="{l6full}"/>
+        <element type="text" id="156" left="131" top="112" width="18" height="8" bstyle="128" text="{l6coast}"/>
+        <element type="text" id="157" left="149" top="112" width="16" height="8" bstyle="128" text="{l6both}"/>
+        <element type="text" id="158" left="165" top="112" width="16" height="8" bstyle="128" text="{l6spin}"/>
+        <element type="text" id="159" left="181" top="112" width="14" height="8" bstyle="128" text="{l6over}"/>
+        <element type="text" id="160" left="11" top="122" width="14" height="8" bstyle="128" text="{l7no}"/>
+        <element type="text" id="161" left="25" top="122" width="32" height="8" bstyle="128" text="{l7time}"/>
+        <element type="text" id="162" left="57" top="122" width="22" height="8" bstyle="128" text="{l7good}"/>
+        <element type="text" id="163" left="79" top="122" width="18" height="8" bstyle="128" text="{l7early}"/>
+        <element type="text" id="164" left="97" top="122" width="16" height="8" bstyle="128" text="{l7late}"/>
+        <element type="text" id="165" left="113" top="122" width="18" height="8" bstyle="128" text="{l7full}"/>
+        <element type="text" id="166" left="131" top="122" width="18" height="8" bstyle="128" text="{l7coast}"/>
+        <element type="text" id="167" left="149" top="122" width="16" height="8" bstyle="128" text="{l7both}"/>
+        <element type="text" id="168" left="165" top="122" width="16" height="8" bstyle="128" text="{l7spin}"/>
+        <element type="text" id="169" left="181" top="122" width="14" height="8" bstyle="128" text="{l7over}"/>
+        <element type="text" id="170" left="11" top="132" width="14" height="8" bstyle="128" text="{l8no}"/>
+        <element type="text" id="171" left="25" top="132" width="32" height="8" bstyle="128" text="{l8time}"/>
+        <element type="text" id="172" left="57" top="132" width="22" height="8" bstyle="128" text="{l8good}"/>
+        <element type="text" id="173" left="79" top="132" width="18" height="8" bstyle="128" text="{l8early}"/>
+        <element type="text" id="174" left="97" top="132" width="16" height="8" bstyle="128" text="{l8late}"/>
+        <element type="text" id="175" left="113" top="132" width="18" height="8" bstyle="128" text="{l8full}"/>
+        <element type="text" id="176" left="131" top="132" width="18" height="8" bstyle="128" text="{l8coast}"/>
+        <element type="text" id="177" left="149" top="132" width="16" height="8" bstyle="128" text="{l8both}"/>
+        <element type="text" id="178" left="165" top="132" width="16" height="8" bstyle="128" text="{l8spin}"/>
+        <element type="text" id="179" left="181" top="132" width="14" height="8" bstyle="128" text="{l8over}"/>
+        <element type="text" id="9" left="14" top="146" width="180" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="10" left="14" top="164" width="24" height="10" bstyle="44" text="Shifts" onclick="openShifts"/>
+        <element type="button" id="11" left="42" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="12" left="54" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="13" left="74" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="14" left="172" top="164" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="ShiftHud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="134" top="0" width="132" height="8" bstyle="32" text="{point}"/>
+      <element type="text" id="201" left="134" top="8" width="132" height="8" bstyle="32" text="{last}"/>
+      <element type="text" id="202" left="134" top="16" width="132" height="8" bstyle="32" text="{summary}"/>
+      <element type="button" id="203" left="267" top="0" width="22" height="8" bstyle="43" text="Shifts" onclick="openShifts"/>
+      <element type="button" id="204" left="267" top="8" width="22" height="8" bstyle="43" text="Laps" onclick="openLaps"/>
+      <element type="text" id="205" left="160" top="40" width="80" height="20" bstyle="0" text="{light}"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// shifter: learns an engine's torque and the gears' ratios from LFS's physics, works out the rpm to shift up at, lights
+// a shift light in time for it, and tells how every lap was shifted and pedalled
+
+const RPM_STEP = 100; // rpm between two readings kept of the torque curve
+const TORQUE_RATE = 0.2; // part of a kept torque that a new reading replaces
+const STEP_NEAR = 0.2; // how near a reading must be to a step: 1 on it, 0 midway to the next
+const RATIO_RATE = 0.002; // and at least of a gear's ratio, whose first readings out of the garage count for more
+const RATIO_STEADY = 0.01; // part a ratio may change by within RATE_TIME: more, and the clutch or the wheels slip
+const POINT_STEP = 10; // rpm between the places looked at for a shift point
+const FULL = 0.95; // throttle from which it counts as full
+const RELEASED = 0.05; // of a pedal's travel up to which it counts as not pressed
+const OVERLAP = 0.1; // of throttle and brake from which both count as pressed together
+const SETTLE_TIME = 300; // ms in a gear before its readings count: the clutch and the wheels settle
+const GRIP_SLIP = 0.03; // slip ratio up to which the wheels grip, so that rpm and speed give the gear's ratio
+const SPIN_SLIP = 0.25; // slip ratio from which a wheel spins
+const SLOW = 20; // km/h under which nothing is measured
+const PULL_RISE = 1000; // rpm a pull at full throttle rises by at least for its end to count
+const PULLS = 10; // the newest pulls whose ends are kept
+const LIMIT_PULLS = 3; // pulls that must end near the highest rpm for it to count as the engine's limit
+const LIMIT_NEAR = 150; // rpm that count as near
+const LIMIT_MARGIN = 100; // rpm before the limit to shift at when the next gear never pulls harder
+const OVER_REV = 200; // rpm above the limit that are an over-rev: a shift down too early
+const SHIFT_NEAR = 200; // rpm beside the shift point that are a good shift
+const SHIFT_TIME = 1000; // ms from full throttle in a gear to the next gear, for a shift up to be judged
+const LIGHT_TIMES = [600, 350, 150]; // ms before the shift point at which the light's stages come; the last: shift
+const LIGHTS = ["", "^2||||", "^3||||||||", "^1SHIFT"];
+const RATE_TIME = 150; // ms over which the rise of the rpm is measured
+const GAP_TIME = 200; // ms without physics after which the times begin anew
+const QUIET_TIME = 3000; // ms without physics after which the HUD says so
+const SEEN_PART = 0.9; // of a lap's time that must have been seen for its figures to be whole
+const SAVE_TICKS = 10; // s between two savings
+const LIST_ROWS = 8;
+const GEARS = 7;
+const CONFIRM_TIME = 5000; // ms in which a second click acts
+const MENUS = ["Shifts", "Laps"];
+
+// ---- Saved engines
+
+// A saved JSON object, empty when there is none or it cannot be read
+function readSaved(name) {
+  try {
+    return JSON.parse(loadData(name) || "{}");
+  } catch (e) {
+    log(`${name}: ${e.message}`);
+    return {};
+  }
+}
+
+// What is known of an engine, by the car's code and its intake restriction: { torque: { step: Nm }, ratios:
+// { gear: rpm per km/h }, pulls: the rpm the newest pulls ended at, limit: the highest rpm the engine reaches,
+// light: the rpm LFS's own light comes on at }, both 0 while unknown
+const engines = readSaved("engines");
+let unsaved = false;
+
+function saveEngines() {
+  if (!unsaved) return;
+  unsaved = false;
+  saveData("engines", JSON.stringify(engines));
+}
+
+// ---- The cars
+
+const cars = {}; // the cars in the race, by plid
+
+// A car joined, or an update of one known (it left its garage, maybe in another model); ai: an AI driver
+function addCar(plid, ucid, name, model, ai) {
+  cars[plid] = {
+    plid,
+    ucid,
+    name,
+    model,
+    ai,
+    x: 0,
+    y: 0,
+    speed: 0,
+    heading: 0,
+    direction: 0,
+    position: 0,
+    lap: 0,
+    seen: 0, // Date.now() of its last position, 0 for none
+    inPits: false,
+  };
+  return cars[plid];
+}
+
+// The car of a plid, made from what LFS tells when its joining was not seen
+function carAt(plid) {
+  return cars[plid] || addCar(plid, driverUCID(plid), driverName(plid), carModel(plid), carDetails(plid)?.ai);
+}
+
+// Whether a car is driven by this computer's driver, not by one of their AI drivers
+function isMine(car) {
+  return car.ucid === 0 && !car.ai;
+}
+
+function myCar() {
+  return Object.values(cars).find(isMine);
+}
+
+// Whether a plid is the driver's own car
+function isMyPlid(plid) {
+  return cars[plid] !== undefined && isMine(cars[plid]);
+}
+
+// ---- The engine
+
+let engineKey = ""; // the driver's car now, "" for none
+let readings = {}; // of each gear's ratio since the car left the garage
+let points = {}; // the shift point of each gear: { rpm, then } or { missing }, what is not known yet
+
+function engine() {
+  return engines[engineKey];
+}
+
+function useEngine(car) {
+  const restriction = carDetails(car.plid)?.restriction || 0;
+  engineKey = car.model + (restriction ? `-${restriction}` : "");
+  engines[engineKey] ??= { torque: {}, ratios: {}, pulls: [], limit: 0, light: 0 };
+  readings = {};
+  clearShifts();
+  findPoints();
+}
+
+// Moves a kept number towards a new reading, or starts it
+function learn(table, key, reading, rate) {
+  table[key] = table[key] === undefined ? reading : table[key] + (reading - table[key]) * rate;
+  unsaved = true;
+}
+
+// The torque at full throttle at an rpm, between the two steps beside it; null when neither is known
+function torqueAt(rpm) {
+  const { torque } = engine();
+  const step = Math.floor(rpm / RPM_STEP);
+  const low = torque[step] ?? torque[step + 1];
+  const high = torque[step + 1] ?? torque[step];
+  return low === undefined ? null : low + (high - low) * (rpm / RPM_STEP - step);
+}
+
+function highestRpm() {
+  return Math.max(0, ...Object.keys(engine().torque).map(Number)) * RPM_STEP;
+}
+
+// Takes the end of a pull into the engine's limit: the highest end of the newest pulls, once LIMIT_PULLS of them are
+// near it, so that a single one cannot set it. It only rises, as pulls that end lower were shifted before the limit
+function learnLimit(rpm) {
+  const known = engine();
+  known.pulls = [rpm, ...known.pulls].slice(0, PULLS);
+  const top = Math.max(...known.pulls);
+  const near = known.pulls.filter((end) => end >= top - LIMIT_NEAR).length;
+  if (near >= LIMIT_PULLS) known.limit = Math.max(known.limit, top);
+  unsaved = true;
+}
+
+// The rpm to shift up at from a gear. At one speed two gears push the car as their torque times their ratio, so the
+// next gear is the better one from the rpm on at which it pushes as hard; the air holds both back alike. When it never
+// does, the gear is held to the rpm of LFS's own light, else to just before the limit
+function findPoint(gear) {
+  const { ratios, light, limit } = engine();
+  if (!ratios[gear]) return { missing: `gear ${gear} not driven yet` };
+  if (!ratios[gear + 1]) return { missing: `gear ${gear + 1} not driven yet` };
+  const drop = ratios[gear + 1] / ratios[gear];
+  let found = 0;
+  for (let rpm = highestRpm(); rpm > 0; rpm -= POINT_STEP) {
+    const now = torqueAt(rpm);
+    const next = torqueAt(rpm * drop);
+    if (now === null || next === null || next * drop < now) break;
+    found = rpm;
+  }
+  const last = limit && limit - LIMIT_MARGIN;
+  // A limit the engine was seen well above is not its own yet
+  if (last && highestRpm() <= limit + LIMIT_NEAR) found = Math.min(found, last);
+  const rpm = found || light || last;
+  return rpm ? { rpm, then: rpm * drop } : { missing: "rev it out at full throttle" };
+}
+
+function findPoints() {
+  points = {};
+  for (let gear = 1; gear <= GEARS; gear++) points[gear] = findPoint(gear);
+}
+
+// ---- Shifts and pedals
+
+// What a lap sums up: shifts by how they were, over-revs, and ms seen, at full throttle, on no pedal, on both, spinning
+function newLap() {
+  return { moved: false, good: 0, early: 0, late: 0, over: 0, seen: 0, full: 0, coast: 0, both: 0, spin: 0 };
+}
+
+let lap = newLap();
+let laps = []; // the laps driven in this run, the newest first, each with its number and time in ms
+let shifts = {}; // of each gear in this run: { count, rpm: their sum, judged, good }
+let lastShift = "";
+let current = null; // the gear in: { gear, since, rpm, at: the last moment at full throttle, from, top: its pull }
+let recent = []; // the newest { time, rpm, ratio }, over RATE_TIME
+let lastTime = 0; // of the physics
+let physicsAt = 0; // Date.now() of the newest physics of the driver's car
+let incomplete = false; // LFS sends the physics without the engine's torque or the wheels
+let isOver = false; // the rpm are above the limit now
+
+function clearShifts() {
+  shifts = {};
+  lastShift = "";
+  current = null;
+  recent = [];
+}
+
+// Judges a shift up from a gear at an rpm
+function judgeShift(gear, rpm) {
+  const sum = (shifts[gear] ??= { count: 0, rpm: 0, judged: 0, good: 0 });
+  sum.count++;
+  sum.rpm += rpm;
+  lastShift = `${gear} to ${gear + 1} at ${Math.round(rpm)}`;
+  const point = points[gear].rpm;
+  if (!point) return;
+  sum.judged++;
+  const late = Math.round(rpm - point);
+  if (Math.abs(late) <= SHIFT_NEAR) {
+    sum.good++;
+    lap.good++;
+    lastShift += ": ^2good";
+  } else {
+    lap[late > 0 ? "late" : "early"]++;
+    lastShift += `: ^1${Math.abs(late)} ${late > 0 ? "late" : "early"}`;
+  }
+}
+
+// Ends a pull at full throttle
+function endPull() {
+  if (current.top - current.from >= PULL_RISE) learnLimit(Math.round(current.top));
+  current.from = current.top = 0;
+}
+
+// Follows the gear lever and the pulls. Neutral between two gears belongs to the gear left. A pull begins when the gear
+// has settled: right after a shift down the wheels turn the engine up, not its own power
+function followGears(data) {
+  if (current && data.gear === current.gear) {
+    if (data.throttle >= FULL && data.clutch <= RELEASED) {
+      if (data.time - current.since >= SETTLE_TIME) {
+        if (!current.top) current.from = data.rpm;
+        current.top = Math.max(current.top, data.rpm);
+      }
+      current.rpm = data.rpm;
+      current.at = data.time;
+    } else endPull();
+    return;
+  }
+  if (current) endPull();
+  if (data.gear === 0) return;
+  if (current && current.gear > 0 && data.gear === current.gear + 1 && data.time - current.at <= SHIFT_TIME) {
+    judgeShift(current.gear, current.rpm);
+    setValue(0, "last", lastShift);
+  }
+  current = { gear: data.gear, since: data.time, rpm: 0, at: -SHIFT_TIME, from: 0, top: 0 };
+}
+
+function keepRecent({ time, rpm, speed }) {
+  recent.push({ time, rpm, ratio: rpm / speed });
+  while (recent[0].time < time - RATE_TIME) recent.shift();
+}
+
+// Whether the engine turns with the wheels, and the wheels with the road: the ratio of rpm and speed stays the same
+function isGripping(data) {
+  const ratio = data.rpm / data.speed;
+  if (data.wheels.some((wheel) => Math.abs(wheel.slipRatio) > GRIP_SLIP)) return false;
+  return recent.length > 2 && recent.every((moment) => Math.abs(moment.ratio / ratio - 1) <= RATIO_STEADY);
+}
+
+// Learns from a moment in which the engine and the wheels turn together
+function learnEngine(data) {
+  if (data.gear < 1 || data.clutch > RELEASED || data.speed < SLOW) return;
+  if (current.gear !== data.gear || data.time - current.since < SETTLE_TIME) return;
+  // Falling rpm at full throttle are above what the engine reaches by itself
+  if (data.throttle >= FULL && data.maxTorque > 0 && data.rpm >= recent[0].rpm) {
+    // A reading counts for the step it is nearest to, the less the farther it is from it
+    const step = Math.round(data.rpm / RPM_STEP);
+    const near = 1 - 2 * Math.abs(data.rpm / RPM_STEP - step);
+    if (near >= STEP_NEAR) learn(engine().torque, step, data.maxTorque, TORQUE_RATE * near);
+  }
+  if (!isGripping(data)) return;
+  readings[data.gear] = (readings[data.gear] ?? 0) + 1;
+  learn(engine().ratios, data.gear, data.rpm / data.speed, Math.max(RATIO_RATE, 1 / readings[data.gear]));
+}
+
+// The lap begins with the first movement: the wait on the grid is no part of it
+function measurePedals(data, ms) {
+  lap.moved ||= data.speed >= SLOW;
+  if (!lap.moved) return;
+  lap.seen += ms;
+  if (data.throttle >= FULL) lap.full += ms;
+  if (data.throttle >= OVERLAP && data.brake >= OVERLAP) lap.both += ms;
+  if (data.speed < SLOW) return;
+  if (data.throttle <= RELEASED && data.brake <= RELEASED) lap.coast += ms;
+  // A wheel that slips and still pushes the car spins; one that slips and holds it back is braked
+  if (data.wheels.some((wheel) => wheel.driveForce > 0 && Math.abs(wheel.slipRatio) >= SPIN_SLIP)) lap.spin += ms;
+  const { limit } = engine();
+  // Under its own power, in a pull, an engine only shows that its limit is higher
+  const over = limit > 0 && data.rpm > limit + OVER_REV && !(current?.top - current?.from >= PULL_RISE);
+  if (over && !isOver) lap.over++;
+  isOver = over;
+}
+
+// The stage of the light: how soon the rpm reach the gear's shift point as they rise now
+function lightStage(data) {
+  const point = points[data.gear]?.rpm;
+  if (!point || data.throttle < 0.5 || data.clutch > RELEASED) return 0;
+  if (data.rpm >= point) return LIGHT_TIMES.length;
+  const ms = data.time - recent[0].time;
+  const rise = data.rpm - recent[0].rpm;
+  if (ms <= 0 || rise <= 0) return 0;
+  const left = ((point - data.rpm) * ms) / rise;
+  return LIGHT_TIMES.filter((time) => left <= time).length;
+}
+
+// ---- Screens
+
+const GEAR_COLUMNS = ["no", "at", "kmh", "then", "you", "count", "good"];
+const LAP_COLUMNS = ["no", "time", "good", "early", "late", "full", "coast", "both", "spin", "over"];
+
+// A time in ms as m:ss.mmm
+function formatTime(ms) {
+  const time = Math.max(0, Math.round(ms));
+  return `${Math.floor(time / 60000)}:${((time % 60000) / 1000).toFixed(3).padStart(6, "0")}`;
+}
+
+function seconds(ms) {
+  return (ms / 1000).toFixed(1);
+}
+
+function pointText() {
+  if (!myCar()) return "Shifter: not in a race";
+  if (incomplete) return "OutSim Opts 1ff is needed in cfg.txt";
+  if (Date.now() - physicsAt > QUIET_TIME) return "No physics: OutSim on? Driver's view?";
+  const gear = current?.gear || 0;
+  if (gear < 1) return `Shifter: ${engineKey}`;
+  const { rpm, missing } = points[gear];
+  return `Gear ${gear}: ${rpm ? `shift at ^3${Math.round(rpm)}` : missing}`;
+}
+
+function lapText() {
+  const newest = laps[0];
+  if (!newest) return "";
+  const { no, good, early, late, coast, both } = newest;
+  const all = good + early + late;
+  return `Lap ${no}: ${good} of ${all} shifts good, coast ${seconds(coast)} s, both pedals ${seconds(both)} s`;
+}
+
+function refreshHud() {
+  setValue(0, "point", pointText());
+  setValue(0, "last", lastShift);
+  setValue(0, "summary", lapText());
+}
+
+// Fills the rows 1 to `count` of a table, the values <prefix><row><column>: toRow gives an item's columns, the rows
+// past the items are emptied
+function fillRows(ucid, prefix, count, columns, items, toRow) {
+  for (let r = 1; r <= count; r++) {
+    const row = r <= items.length ? toRow(items[r - 1], r) : {};
+    for (const column of columns) setValue(ucid, prefix + r + column, String(row[column] ?? ""));
+  }
+}
+
+// Pages of a list that fills a menu's table; the script's refreshList() shows it
+let page = 0;
+let listed = []; // the items on the page shown
+
+// Shows the page of the items: its rows, the values <prefix><row><column>, and its number, {page}
+function showPage(items, size, prefix, columns, toRow) {
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  page = Math.min(Math.max(0, page), pages - 1);
+  listed = items.slice(page * size, (page + 1) * size);
+  setValue(0, "page", `${page + 1}/${pages}`);
+  fillRows(0, prefix, size, columns, listed, (item, r) => toRow(item, page * size + r));
+}
+
+function previousClick() {
+  page--;
+  refreshList();
+}
+
+function nextClick() {
+  page++;
+  refreshList();
+}
+
+// Tells the driver in the status line of the menu that is open (MENUS), else by a message
+function tell(text) {
+  setValue(0, "status", text);
+  if (!MENUS.some((menu) => showing(0, menu))) sendMessage(0, text);
+}
+
+// Whether a click repeats the one before within CONFIRM_TIME; the first one asks for it. `what` tells what is done
+let asked = { what: "", at: 0 };
+function confirmed(what) {
+  const again = asked.what === what && Date.now() - asked.at <= CONFIRM_TIME;
+  asked = again ? { what: "", at: 0 } : { what, at: Date.now() };
+  if (!again) tell(`Click again to ${what}`);
+  return again;
+}
+
+function gearRow(gear) {
+  const { rpm, then } = points[gear];
+  const ratio = engine().ratios[gear];
+  const mine = shifts[gear];
+  if (!ratio && !mine) return {};
+  return {
+    no: gear,
+    at: rpm ? Math.round(rpm) : "",
+    kmh: rpm ? Math.round(rpm / ratio) : "",
+    then: rpm ? Math.round(then) : "",
+    you: mine ? Math.round(mine.rpm / mine.count) : "",
+    count: mine ? mine.count : "",
+    good: mine?.judged ? `${Math.round((100 * mine.good) / mine.judged)}%` : "",
+  };
+}
+
+function lapRow(driven) {
+  const { no, ms, good, early, late, seen, full, coast, both, spin, over } = driven;
+  return {
+    no: (seen < ms * SEEN_PART ? "*" : "") + no,
+    time: formatTime(ms),
+    good: `${good}/${good + early + late}`,
+    early,
+    late,
+    full: seen ? Math.round((100 * full) / seen) : "",
+    coast: seconds(coast),
+    both: seconds(both),
+    spin: seconds(spin),
+    over,
+  };
+}
+
+// The table of the menu that is open
+function refreshList() {
+  if (showing(0, "Shifts")) {
+    const gears = engine() ? Array.from({ length: GEARS }, (_, i) => i + 1) : [];
+    fillRows(0, "g", GEARS, GEAR_COLUMNS, gears, gearRow);
+  } else if (showing(0, "Laps")) showPage(laps, LIST_ROWS, "l", LAP_COLUMNS, lapRow);
+}
+
+function openShifts() {
+  setValue(0, "car", engineKey || "your car");
+  show(0, "Shifts");
+  const known = engine() ? highestRpm() : 0;
+  setValue(0, "status", known ? `Torque known up to ${known} rpm` : "Drive every gear out at full throttle");
+  refreshList();
+}
+
+function openLaps() {
+  page = 0;
+  show(0, "Laps");
+  setValue(0, "status", "Coast, both and spin in s; * a lap not seen whole");
+  refreshList();
+}
+
+function forgetClick() {
+  const car = myCar();
+  if (!car || !confirmed(`forget what is known of ${engineKey}`)) return;
+  delete engines[engineKey];
+  useEngine(car);
+  unsaved = true;
+  saveEngines();
+  openShifts();
+}
+
+// ---- Events
+
+let ticks = 0;
+
+function onSessionStart() {
+  refreshHud();
+}
+
+function onSessionEnd() {
+  saveEngines();
+}
+
+// /i shift opens the shift points, /i shift laps the laps
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "shift") return false;
+  if (params.trim().toLowerCase() === "laps") openLaps();
+  else openShifts();
+  return true;
+}
+
+function onTimer() {
+  if (engine()) findPoints();
+  if (Date.now() - physicsAt > GAP_TIME) setValue(0, "light", "");
+  refreshHud();
+  refreshList();
+  if (++ticks % SAVE_TICKS === 0) saveEngines();
+}
+
+function onPlayerJoin(plid, ucid, name, model, inRace, ai) {
+  const car = addCar(plid, ucid, name, model, ai);
+  if (!isMine(car)) return;
+  useEngine(car);
+  lap = newLap();
+}
+
+function onPlayerLeave(plid) {
+  const mine = isMyPlid(plid);
+  delete cars[plid];
+  if (!mine) return;
+  engineKey = "";
+  saveEngines();
+  refreshHud();
+}
+
+function onRaceStart() {
+  lap = newLap();
+}
+
+function onLap(plid, ms, total, lapsDone) {
+  if (!isMine(carAt(plid))) return;
+  laps.unshift({ ...lap, no: lapsDone, ms });
+  lap = newLap();
+  refreshHud();
+  refreshList();
+}
+
+function onPhysics(data) {
+  if (!isMyPlid(data.plid)) return; // in single player they are of the car viewed
+  if (!engine()) useEngine(myCar());
+  physicsAt = Date.now();
+  incomplete = !data.time || data.maxTorque === undefined || !data.wheels || data.throttle === undefined;
+  if (incomplete) return;
+  const ms = data.time - lastTime;
+  lastTime = data.time;
+  if (ms <= 0 || ms > GAP_TIME) {
+    current = null;
+    recent = [];
+  }
+  keepRecent(data);
+  followGears(data);
+  if (current) learnEngine(data);
+  if (ms > 0 && ms <= GAP_TIME) measurePedals(data, ms);
+  setValue(0, "light", LIGHTS[lightStage(data)]);
+}
+
+// The dashboard tells LFS's own shift light: the rpm it comes on at stand in for a shift point that cannot be worked
+// out. Only a pull tells them: after a shift down it comes on above them
+let gauge = { plid: 0, gear: 0, rpm: 0, lit: true };
+function onGauges(plid, gear, speed, rpm, throttle, brake, clutch, fuel, lights) {
+  const lit = lights.includes("shift");
+  const pulls = throttle >= FULL && gear === gauge.gear && rpm > gauge.rpm;
+  if (lit && !gauge.lit && pulls && plid === gauge.plid && engine() && isMyPlid(plid)) {
+    engine().light = Math.round(rpm);
+    unsaved = true;
+  }
+  gauge = { plid, gear, rpm, lit };
+}
+]]></script>
+  <test><![CDATA[
+// The test of shifter.lfsproj: an engine with a known torque curve and four gears of known ratios is driven, and the
+// shift points, the light, the judged shifts and the pedals of a lap are compared with what they must be.
+// Run it: LfsUIRunnerCon.exe shifter.lfsproj test=1
+
+fastClock(); // what it waits for passes at once
+
+const RATIOS = [0, 100, 60, 42, 32, 21]; // rpm per km/h of the gears
+const LIMIT = 7500;
+const torque = (rpm) => 200 * (1 - ((rpm - 4500) / 5000) ** 2);
+
+// The rpm from which the next gear pushes harder, worked out apart from the project; 0 for never
+function crossing(gear) {
+  const drop = RATIOS[gear + 1] / RATIOS[gear];
+  for (let rpm = 4500; rpm <= LIMIT; rpm++) if (torque(rpm * drop) * drop >= torque(rpm)) return rpm;
+  return 0;
+}
+
+let time = 1000; // ms, LFS's
+
+// One moment of driving, 20 ms after the one before
+function moment(gear, rpm, { slip = 0.02, ...more } = {}) {
+  time += 20;
+  const wheel = { touching: true, slipRatio: slip, driveForce: 3000 };
+  const speed = (rpm / (RATIOS[gear] || 60)) * (1 - slip); // the wheels turn faster than the road
+  physics({
+    time,
+    gear,
+    rpm,
+    velocity: [0, speed / 3.6, 0],
+    throttle: 1,
+    maxTorque: torque(rpm),
+    wheels: [wheel, wheel, wheel, wheel],
+    ...more,
+  });
+}
+
+// Full throttle in a gear from an rpm to another, 50 rpm a moment; gives the texts of the light on the way
+function pull(gear, from, to) {
+  const lights = [];
+  for (let i = 0; i < 16; i++) moment(gear, from, { throttle: 0.5 }); // the gear settles
+  for (let rpm = from; rpm <= to; rpm += 50) {
+    moment(gear, rpm);
+    const text = plain(button(205));
+    if (text !== lights[lights.length - 1]) lights.push(text);
+  }
+  return lights;
+}
+
+// A shift up at an rpm: a pull, neutral, the next gear
+function shiftAt(gear, rpm) {
+  pull(gear, rpm - 1500, rpm);
+  for (let i = 0; i < 5; i++) moment(0, rpm - 500, { throttle: 0, clutch: 1 });
+  moment(gear + 1, (rpm * RATIOS[gear + 1]) / RATIOS[gear], { throttle: 0.5 });
+}
+
+function rest(ms, pedals) {
+  for (let gone = 0; gone < ms; gone += 20) moment(3, 5000, pedals);
+}
+
+// ================= Run 1
+startLfs();
+joinMe();
+playerJoin(2, 0, "AI 1", { ai: true });
+wait(1100);
+checkButton("without physics the HUD says why", 200, "No physics: OutSim on? Driver's view?");
+checkFit("the HUD without physics");
+
+// ---- Learning
+pull(1, 2000, LIMIT);
+wait(1100);
+checkButton("a gear waits for the next one", 200, "Gear 1: gear 2 not driven yet");
+for (const gear of [2, 3, 4]) pull(gear, 3000, 5000);
+pull(1, 2000, 5000);
+wait(1100);
+checkButton("a gear the next never beats waits for the limit", 200, "Gear 1: rev it out at full throttle");
+pull(2, 3000, LIMIT);
+pull(3, 3000, LIMIT);
+moment(3, 5000, { throttle: 0 }); // the third pull ends
+wait(1100);
+typeLine("/i shift");
+for (const gear of [2, 3]) {
+  const at = Number(plain(button(91 + 10 * gear)));
+  checkNear(`gear ${gear} shifts where the next pushes as hard`, at, crossing(gear), 40);
+  checkNear(`gear ${gear}'s speed there`, Number(button(92 + 10 * gear)), (at / RATIOS[gear]) * 0.98, 1);
+  checkNear(`and the rpm after`, Number(button(93 + 10 * gear)), (at * RATIOS[gear + 1]) / RATIOS[gear], 2);
+}
+check("gear 1 never does", crossing(1), 0);
+checkButton("so it shifts just before the limit of three pulls", 101, String(LIMIT - 100));
+checkButton("the last gear has no point", 131, "");
+checkFit("Shifts");
+
+// ---- What must not move the points
+const pointsNow = () => [101, 111, 121].map((id) => Number(plain(button(id))));
+const points = pointsNow();
+for (let i = 0; i < 12; i++) {
+  pull(1, 5800, LIMIT - 150);
+  moment(1, 4000, { throttle: 0 });
+}
+for (let i = 0; i < 70; i++) moment(2, 5000, { throttle: 0.8, slip: 0.09 });
+for (let i = 0; i < 2; i++) {
+  moment(2, 4000);
+  for (const rpm of [6500, 7300, 8100, 8900]) moment(1, rpm); // a shift down with the foot down
+  for (let rpm = 8850; rpm >= LIMIT; rpm -= 50) moment(1, rpm);
+}
+wait(1100);
+check("early shifts, slip and over-revs do not", pointsNow().join(" "), points.join(" "));
+
+// ---- The light: 50 rpm in 20 ms are 2500 a second
+const lights = pull(2, 4000, LIMIT);
+check("the light comes in stages", lights.join(" "), " |||| |||||||| SHIFT");
+moment(2, 6000, { throttle: 0 });
+checkButton("and goes with the throttle", 205, "");
+
+// ---- Shifts, counted from leaving the garage on
+playerJoin(1, 0, "Me");
+shiftAt(2, 7250);
+checkButton("a good shift", 201, "2 to 3 at 7250: good");
+shiftAt(2, 6500);
+checkButton("an early one", 201, /^2 to 3 at 6500: [78]\d\d early$/);
+moment(1, 7000, { throttle: 0.5 });
+shiftAt(3, LIMIT);
+wait(1100);
+checkButton("the open menu counts them by itself", 125, "1");
+checkButton("a late one", 201, /^3 to 4 at 7500: [2-6]\d\d late$/);
+click("Shifts");
+check("a gear's shifts are counted", [104, 105, 106].map((id) => plain(button(id + 10))).join(" "), "6875 2 50%");
+
+// ---- A lap of known pedals
+lap(1, 60000); // what was driven before ends here
+rest(1000, { throttle: 0 });
+rest(600, { throttle: 0.5, brake: 0.5 });
+rest(400, { throttle: 0.6, slip: 0.5 });
+rest(2000, {});
+moment(2, LIMIT + 300, { throttle: 0 });
+moment(2, LIMIT + 300, { throttle: 0 });
+physics({
+  time: time + 20,
+  plid: 2,
+  gear: 1,
+  rpm: 3000,
+  velocity: [0, 14, 0],
+  throttle: 0,
+  wheels: [{}, {}, {}, {}],
+});
+lap(1, 4040, { lapsDone: 2 });
+checkButton("the lap on the HUD", 202, "Lap 2: 0 of 0 shifts good, coast 1.0 s, both pedals 0.6 s");
+checkFit("the HUD after a lap");
+typeLine("/i shift laps");
+check("the lap in the list", tableRows()[0], "2 0:04.040 0/0 0 0 50 1.0 0.6 0.4 1");
+check("a lap not seen whole has a star", tableRows()[1], /^\*1 1:00\.000 1\/3 1 1 /);
+checkFit("Laps");
+
+// ---- The wait on the grid is no part of a lap
+raceStart("race", 5);
+for (let i = 0; i < 100; i++) moment(1, 0, { throttle: 0 });
+for (let rpm = 2500; rpm < 7500; rpm += 50) moment(1, rpm);
+lap(1, 2000, { lapsDone: 3 });
+check("a lap at full throttle after the grid", tableRows()[0], "3 0:02.000 0/0 0 0 100 0.0 0.0 0.0 0");
+
+// ---- Another car viewed
+moment(4, 5000, { plid: 2 });
+wait(1100);
+checkButton("another car viewed is not learned from", 200, /^Gear 1/);
+
+// ---- A gear whose next one pushes harder only just before the limit
+pull(5, 3000, 5000);
+pull(4, 3000, LIMIT);
+wait(1100);
+typeLine("/i shift");
+check("the next gear is the better one from there on", crossing(4) > LIMIT - 100);
+checkButton("but there is time to shift before the limit", 131, String(LIMIT - 100));
+
+// ================= Run 2, in single player, where LFS tells no user name
+startLfs();
+connectionJoin(0, "", "Me");
+playerJoin(1, 0, "Me", { inRace: true });
+moment(2, 4000, { throttle: 0.5 });
+wait(1100);
+checkButton("the engine is still known", 200, /^Gear 2: shift at 7[23]\d\d$/);
+gauges(1, { gear: 1, rpm: 7000, throttle: 1 });
+wait(50);
+gauges(1, { gear: 1, rpm: 7300, throttle: 1, lights: ["shift"] });
+gauges(1, { gear: 2, rpm: 5000 });
+wait(50);
+gauges(1, { gear: 1, rpm: 7900, lights: ["shift"] }); // a shift down too early
+wait(1100);
+typeLine("/i shift");
+wait(1100);
+click("Laps");
+click("Shifts");
+checkButton("LFS's own light stands in for the limit", 101, "7300");
+playerJoin(1, 0, "Me", "XRG");
+moment(2, 4000, { throttle: 0.5 });
+wait(1100);
+checkButton("another car is learned anew", 200, "Gear 2: gear 2 not driven yet");
+shiftAt(2, 7000);
+pull(3, 3000, LIMIT);
+pull(2, 3000, LIMIT);
+wait(1100);
+shiftAt(2, 7250);
+typeLine("/i shift");
+const counted = [114, 115, 116].map((id) => plain(button(id))).join(" ");
+check("a shift before the point was known is counted, not judged", counted, "7125 2 100%");
+playerJoin(1, 0, "Me", "XFG");
+typeLine("/i shift");
+click("Forget car");
+checkShown("forgetting asks first", /Click again to forget/);
+click("Forget car");
+checkShown("and then forgets", "Drive every gear out at full throttle");
+check("for good", loadData("engines").includes('"XFG":{"torque":{},'));
+playerLeave(1);
+checkButton("out of the race", 200, "Shifter: not in a race");
+]]></test>
+</project>

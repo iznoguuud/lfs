@@ -1,0 +1,726 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="dailyText" value="Daily challenge"/>
+  <value name="dailyDay" value=""/>
+  <value name="goal1" value=""/>
+  <value name="goal2" value=""/>
+  <value name="goal3" value=""/>
+  <value name="dailyBest" value=""/>
+  <value name="month" value=""/>
+  <value name="w1mo" value=""/>
+  <value name="w1tu" value=""/>
+  <value name="w1we" value=""/>
+  <value name="w1th" value=""/>
+  <value name="w1fr" value=""/>
+  <value name="w1sa" value=""/>
+  <value name="w1su" value=""/>
+  <value name="w2mo" value=""/>
+  <value name="w2tu" value=""/>
+  <value name="w2we" value=""/>
+  <value name="w2th" value=""/>
+  <value name="w2fr" value=""/>
+  <value name="w2sa" value=""/>
+  <value name="w2su" value=""/>
+  <value name="w3mo" value=""/>
+  <value name="w3tu" value=""/>
+  <value name="w3we" value=""/>
+  <value name="w3th" value=""/>
+  <value name="w3fr" value=""/>
+  <value name="w3sa" value=""/>
+  <value name="w3su" value=""/>
+  <value name="w4mo" value=""/>
+  <value name="w4tu" value=""/>
+  <value name="w4we" value=""/>
+  <value name="w4th" value=""/>
+  <value name="w4fr" value=""/>
+  <value name="w4sa" value=""/>
+  <value name="w4su" value=""/>
+  <value name="w5mo" value=""/>
+  <value name="w5tu" value=""/>
+  <value name="w5we" value=""/>
+  <value name="w5th" value=""/>
+  <value name="w5fr" value=""/>
+  <value name="w5sa" value=""/>
+  <value name="w5su" value=""/>
+  <value name="w6mo" value=""/>
+  <value name="w6tu" value=""/>
+  <value name="w6we" value=""/>
+  <value name="w6th" value=""/>
+  <value name="w6fr" value=""/>
+  <value name="w6sa" value=""/>
+  <value name="w6su" value=""/>
+  <value name="status" value=""/>
+  <value name="dailyState" value=""/>
+  <screen name="Daily" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="18" top="34" width="164" height="162" bstyle="32">
+        <element type="text" id="1" left="20" top="36" width="160" height="14" bstyle="17" text="{dailyDay}"/>
+        <element type="text" id="2" left="22" top="52" width="156" height="8" bstyle="64" text="{goal1}"/>
+        <element type="text" id="3" left="22" top="60" width="156" height="8" bstyle="64" text="{goal2}"/>
+        <element type="text" id="4" left="22" top="68" width="156" height="8" bstyle="64" text="{goal3}"/>
+        <element type="text" id="5" left="22" top="78" width="156" height="8" bstyle="64" text="^3{dailyBest}"/>
+        <element type="button" id="6" left="22" top="90" width="16" height="8" bstyle="43" text="&lt;" onclick="earlierClick"/>
+        <element type="text" id="7" left="40" top="90" width="102" height="8" bstyle="32" text="{month}"/>
+        <element type="button" id="8" left="144" top="90" width="16" height="8" bstyle="43" text="&gt;" onclick="laterClick"/>
+        <element type="text" id="9" left="22" top="100" width="20" height="8" bstyle="1" text="Mo"/>
+        <element type="text" id="10" left="42" top="100" width="20" height="8" bstyle="1" text="Tu"/>
+        <element type="text" id="11" left="62" top="100" width="20" height="8" bstyle="1" text="We"/>
+        <element type="text" id="12" left="82" top="100" width="20" height="8" bstyle="1" text="Th"/>
+        <element type="text" id="13" left="102" top="100" width="20" height="8" bstyle="1" text="Fr"/>
+        <element type="text" id="14" left="122" top="100" width="20" height="8" bstyle="1" text="Sa"/>
+        <element type="text" id="15" left="142" top="100" width="20" height="8" bstyle="1" text="Su"/>
+        <element type="button" id="100" left="22" top="110" width="20" height="8" bstyle="40" text="{w1mo}" onclick="dayClick"/>
+        <element type="button" id="101" left="42" top="110" width="20" height="8" bstyle="40" text="{w1tu}" onclick="dayClick"/>
+        <element type="button" id="102" left="62" top="110" width="20" height="8" bstyle="40" text="{w1we}" onclick="dayClick"/>
+        <element type="button" id="103" left="82" top="110" width="20" height="8" bstyle="40" text="{w1th}" onclick="dayClick"/>
+        <element type="button" id="104" left="102" top="110" width="20" height="8" bstyle="40" text="{w1fr}" onclick="dayClick"/>
+        <element type="button" id="105" left="122" top="110" width="20" height="8" bstyle="40" text="{w1sa}" onclick="dayClick"/>
+        <element type="button" id="106" left="142" top="110" width="20" height="8" bstyle="40" text="{w1su}" onclick="dayClick"/>
+        <element type="button" id="110" left="22" top="120" width="20" height="8" bstyle="40" text="{w2mo}" onclick="dayClick"/>
+        <element type="button" id="111" left="42" top="120" width="20" height="8" bstyle="40" text="{w2tu}" onclick="dayClick"/>
+        <element type="button" id="112" left="62" top="120" width="20" height="8" bstyle="40" text="{w2we}" onclick="dayClick"/>
+        <element type="button" id="113" left="82" top="120" width="20" height="8" bstyle="40" text="{w2th}" onclick="dayClick"/>
+        <element type="button" id="114" left="102" top="120" width="20" height="8" bstyle="40" text="{w2fr}" onclick="dayClick"/>
+        <element type="button" id="115" left="122" top="120" width="20" height="8" bstyle="40" text="{w2sa}" onclick="dayClick"/>
+        <element type="button" id="116" left="142" top="120" width="20" height="8" bstyle="40" text="{w2su}" onclick="dayClick"/>
+        <element type="button" id="120" left="22" top="130" width="20" height="8" bstyle="40" text="{w3mo}" onclick="dayClick"/>
+        <element type="button" id="121" left="42" top="130" width="20" height="8" bstyle="40" text="{w3tu}" onclick="dayClick"/>
+        <element type="button" id="122" left="62" top="130" width="20" height="8" bstyle="40" text="{w3we}" onclick="dayClick"/>
+        <element type="button" id="123" left="82" top="130" width="20" height="8" bstyle="40" text="{w3th}" onclick="dayClick"/>
+        <element type="button" id="124" left="102" top="130" width="20" height="8" bstyle="40" text="{w3fr}" onclick="dayClick"/>
+        <element type="button" id="125" left="122" top="130" width="20" height="8" bstyle="40" text="{w3sa}" onclick="dayClick"/>
+        <element type="button" id="126" left="142" top="130" width="20" height="8" bstyle="40" text="{w3su}" onclick="dayClick"/>
+        <element type="button" id="130" left="22" top="140" width="20" height="8" bstyle="40" text="{w4mo}" onclick="dayClick"/>
+        <element type="button" id="131" left="42" top="140" width="20" height="8" bstyle="40" text="{w4tu}" onclick="dayClick"/>
+        <element type="button" id="132" left="62" top="140" width="20" height="8" bstyle="40" text="{w4we}" onclick="dayClick"/>
+        <element type="button" id="133" left="82" top="140" width="20" height="8" bstyle="40" text="{w4th}" onclick="dayClick"/>
+        <element type="button" id="134" left="102" top="140" width="20" height="8" bstyle="40" text="{w4fr}" onclick="dayClick"/>
+        <element type="button" id="135" left="122" top="140" width="20" height="8" bstyle="40" text="{w4sa}" onclick="dayClick"/>
+        <element type="button" id="136" left="142" top="140" width="20" height="8" bstyle="40" text="{w4su}" onclick="dayClick"/>
+        <element type="button" id="140" left="22" top="150" width="20" height="8" bstyle="40" text="{w5mo}" onclick="dayClick"/>
+        <element type="button" id="141" left="42" top="150" width="20" height="8" bstyle="40" text="{w5tu}" onclick="dayClick"/>
+        <element type="button" id="142" left="62" top="150" width="20" height="8" bstyle="40" text="{w5we}" onclick="dayClick"/>
+        <element type="button" id="143" left="82" top="150" width="20" height="8" bstyle="40" text="{w5th}" onclick="dayClick"/>
+        <element type="button" id="144" left="102" top="150" width="20" height="8" bstyle="40" text="{w5fr}" onclick="dayClick"/>
+        <element type="button" id="145" left="122" top="150" width="20" height="8" bstyle="40" text="{w5sa}" onclick="dayClick"/>
+        <element type="button" id="146" left="142" top="150" width="20" height="8" bstyle="40" text="{w5su}" onclick="dayClick"/>
+        <element type="button" id="150" left="22" top="160" width="20" height="8" bstyle="40" text="{w6mo}" onclick="dayClick"/>
+        <element type="button" id="151" left="42" top="160" width="20" height="8" bstyle="40" text="{w6tu}" onclick="dayClick"/>
+        <element type="button" id="152" left="62" top="160" width="20" height="8" bstyle="40" text="{w6we}" onclick="dayClick"/>
+        <element type="button" id="153" left="82" top="160" width="20" height="8" bstyle="40" text="{w6th}" onclick="dayClick"/>
+        <element type="button" id="154" left="102" top="160" width="20" height="8" bstyle="40" text="{w6fr}" onclick="dayClick"/>
+        <element type="button" id="155" left="122" top="160" width="20" height="8" bstyle="40" text="{w6sa}" onclick="dayClick"/>
+        <element type="button" id="156" left="142" top="160" width="20" height="8" bstyle="40" text="{w6su}" onclick="dayClick"/>
+        <element type="text" id="16" left="22" top="172" width="156" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="17" left="156" top="182" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="DailyHud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="124" top="0" width="128" height="8" bstyle="32" text="{dailyText}"/>
+      <element type="text" id="201" left="124" top="8" width="128" height="8" bstyle="32" text="{dailyState}"/>
+      <element type="button" id="202" left="253" top="0" width="24" height="8" bstyle="43" text="Daily" onclick="openDaily"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// daily: a challenge a day, the same for everyone who drives that day, with medals, streaks and a calendar
+
+const DAY_OFFSET = 0; // days added to today's date, to try another day
+const FORCED_KIND = ""; // a challenge's kind to have every day, to try it; empty: the date picks
+const EASY = 0.8; // the goals of an easy day, as a part of a normal one's
+const NORMAL = 1;
+const HARD = 1.3; // and of a hard one's
+const JUMP = 100; // metres between two updates: the car was moved, not driven
+const FAST = 100; // km/h of the challenge to stay fast
+const STEADY = 0.01; // of a lap time: two laps nearer than that to each other are steady
+const MEDALS = [
+  // by number of goals reached
+  { name: "no medal", colour: "^8" },
+  { name: "bronze", colour: "^1" },
+  { name: "silver", colour: "^7" },
+  { name: "gold", colour: "^3" },
+];
+
+// The kinds of challenge: its text with the goal, the goals for bronze, silver and gold on a normal day, the step
+// they are rounded to, the unit
+const KINDS = {
+  laps: { text: (n) => `Drive ${n} clean laps`, goals: [4, 8, 15], step: 1, unit: "laps" },
+  steady: { text: (n) => `Drive ${n} steady laps in a row`, goals: [3, 5, 8], step: 1, unit: "laps" },
+  distance: { text: (n) => `Drive ${n} km`, goals: [15, 35, 70], step: 1, unit: "km" },
+  clean: { text: (n) => `Drive ${n} km without touching anything`, goals: [6, 15, 30], step: 1, unit: "km" },
+  fast: { text: (n) => `Stay over ${FAST} km/h for ${n} s`, goals: [15, 30, 60], step: 1, unit: "s" },
+  speed: { text: (n) => `Reach ${n} km/h`, goals: [130, 160, 190], step: 5, unit: "km/h" },
+  improve: { text: (n) => `Beat your first lap of the day by ${n} s`, goals: [0.3, 0.8, 1.5], step: 0.1, unit: "s" },
+  places: { text: (n) => `Win ${n} places in one race`, goals: [1, 3, 6], step: 1, unit: "places" },
+};
+
+// ---- Database
+
+dbExec("CREATE TABLE IF NOT EXISTS days (day INTEGER PRIMARY KEY, kind TEXT, value REAL, medal INTEGER)");
+
+const SQL = {
+  day: "SELECT * FROM days WHERE day = ?",
+  save: "INSERT OR REPLACE INTO days VALUES (?, ?, ?, ?)",
+  medals: "SELECT day, medal, value, kind FROM days WHERE medal > 0 ORDER BY day",
+};
+
+// ---- The cars
+
+const cars = {}; // the cars in the race, by plid
+
+// A car joined, or an update of one known (it left its garage, maybe in another model)
+function addCar(plid, ucid, name, model) {
+  cars[plid] = {
+    plid,
+    ucid,
+    name,
+    model,
+    x: 0,
+    y: 0,
+    speed: 0,
+    heading: 0,
+    direction: 0,
+    position: 0,
+    lap: 0,
+    seen: 0, // Date.now() of its last position, 0 for none
+    inPits: false,
+  };
+  return cars[plid];
+}
+
+// The car of a plid, made from what LFS tells when its joining was not seen
+function carAt(plid) {
+  return cars[plid] || addCar(plid, driverUCID(plid), driverName(plid), carModel(plid));
+}
+
+// Keeps a car's place from onCarUpdate's arguments
+function moveCar(plid, position, lap, speed, x, y, heading, direction) {
+  return Object.assign(carAt(plid), { position, lap, speed, x, y, heading, direction, seen: Date.now() });
+}
+
+// Whether a car is driven by this computer's driver, not by one of their AI drivers
+function isMine(car) {
+  return car.ucid === 0 && car.name === playerName(0);
+}
+
+// Whether a plid is the driver's own car
+function isMyPlid(plid) {
+  return cars[plid] !== undefined && isMine(cars[plid]);
+}
+
+// ---- Tables
+
+// Fills the rows 1 to `count` of a table, the values <prefix><row><column>: toRow gives an item's columns, the rows
+// past the items are emptied
+function fillRows(ucid, prefix, count, columns, items, toRow) {
+  for (let r = 1; r <= count; r++) {
+    const row = r <= items.length ? toRow(items[r - 1], r) : {};
+    for (const column of columns) setValue(ucid, prefix + r + column, String(row[column] ?? ""));
+  }
+}
+
+// The row (from 0) of a clicked cell: the cells of row r have the IDs 100 + 10 r and up
+function clickedRow(clickId) {
+  return Math.floor((clickId - 100) / 10);
+}
+
+// ---- Days
+// A day is its number since 1970-01-01, so that the next one is 1 more
+
+const DAY_MS = 86400000;
+
+function today() {
+  const [year, month, day] = formatDateTime("yyyy-mm-dd").split("-").map(Number);
+  return Date.UTC(year, month - 1, day) / DAY_MS + DAY_OFFSET;
+}
+
+function dateOf(day) {
+  const date = new Date(day * DAY_MS);
+  return {
+    year: date.getUTCFullYear(),
+    month: date.getUTCMonth(),
+    day: date.getUTCDate(),
+    weekday: (date.getUTCDay() + 6) % 7,
+  };
+}
+
+const MONTHS = "January February March April May June July August September October November December".split(" ");
+
+function dayText(day) {
+  const date = dateOf(day);
+  return `${date.day} ${MONTHS[date.month]}`;
+}
+
+// ---- The challenge of a day
+
+// Random numbers from 0 to 1 that a seed always gives alike (mulberry32)
+function randomFrom(seed) {
+  let state = seed >>> 0;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let mixed = Math.imul(state ^ (state >>> 15), state | 1);
+    mixed ^= mixed + Math.imul(mixed ^ (mixed >>> 7), mixed | 61);
+    return ((mixed ^ (mixed >>> 14)) >>> 0) / 4294967296;
+  };
+}
+
+// The kinds in the order of a round of days: each comes once, shuffled by the round's number
+function kindsOfRound(round) {
+  const random = randomFrom(round * 7919);
+  const kinds = Object.keys(KINDS);
+  for (let i = kinds.length - 1; i > 0; i--) {
+    const other = Math.floor(random() * (i + 1));
+    [kinds[i], kinds[other]] = [kinds[other], kinds[i]];
+  }
+  return kinds;
+}
+
+function kindOfDay(day) {
+  const count = Object.keys(KINDS).length;
+  const round = Math.floor(day / count);
+  const kinds = kindsOfRound(round);
+  // The round's first kind is not the last one's of the round before: no kind comes on two days in a row
+  if (kinds[0] === kindsOfRound(round - 1)[count - 1]) kinds.push(kinds.shift());
+  return kinds[day % count];
+}
+
+// A day's challenge: { day, kind, level, goals }
+function challengeOf(day) {
+  const kind = FORCED_KIND || kindOfDay(day);
+  const levels = [
+    { name: "easy", part: EASY },
+    { name: "normal", part: NORMAL },
+    { name: "hard", part: HARD },
+  ];
+  const level = levels[Math.floor(randomFrom(day)() * levels.length)];
+  const { goals, step } = KINDS[kind];
+  const rounded = [];
+  for (const goal of goals) {
+    // Rounding must not make two medals one
+    const least = rounded.length ? rounded[rounded.length - 1] + step : step;
+    rounded.push(Math.max(least, Math.round((goal * level.part) / step) * step));
+  }
+  return { day, kind, level: level.name, goals: rounded.map((goal) => Math.round(goal * 10) / 10) };
+}
+
+function medalFor(challenge, value) {
+  return challenge.goals.filter((goal) => value >= goal).length;
+}
+
+// ---- Today
+
+let challenge = null;
+let value = 0; // what was reached today
+let medal = 0;
+let unsaved = false;
+
+function startDay(day) {
+  challenge = challengeOf(day);
+  const row = dbQuery(SQL.day, day)[0];
+  const same = row && row.kind === challenge.kind;
+  value = same ? row.value : 0;
+  medal = same ? row.medal : 0;
+  unsaved = false;
+  clearCounts();
+  countMedals();
+}
+
+// Something of a kind was done, `reached` in its unit: it counts when it is today's challenge and more than before
+function reach(kind, reached) {
+  if (kind !== challenge.kind || reached <= value) return;
+  value = reached;
+  unsaved = true;
+  const now = medalFor(challenge, value);
+  if (now <= medal) return;
+  medal = now;
+  save();
+  countMedals();
+  const days = streak.now > 1 ? `, ${streak.now} days in a row` : "";
+  sendMessage(0, `^3Daily challenge^8: ${MEDALS[medal].colour}${MEDALS[medal].name}^8 for ${amount(value)}${days}`);
+  refresh();
+}
+
+function save() {
+  unsaved = false;
+  dbExec(SQL.save, challenge.day, challenge.kind, Math.round(value * 1000) / 1000, medal);
+}
+
+// ---- Streaks
+
+let medals = {}; // the days with a medal: { day, medal, value, kind }
+let streak = { now: 0, best: 0 }; // days in a row with a medal: up to today or yesterday, and the longest
+
+function countMedals() {
+  const rows = dbQuery(SQL.medals);
+  medals = Object.fromEntries(rows.map((row) => [row.day, row]));
+  let run = 0;
+  let best = 0;
+  let last = null;
+  for (const { day } of rows) {
+    run = last !== null && day === last + 1 ? run + 1 : 1;
+    best = Math.max(best, run);
+    last = day;
+  }
+  // Today's challenge may still be to come: a streak up to yesterday holds
+  streak = { now: last !== null && last >= challenge.day - 1 ? run : 0, best };
+}
+
+// ---- What is counted while driving
+
+let counts = {};
+
+function clearCounts() {
+  counts = {
+    laps: 0, // clean laps done
+    row: 1, // steady laps in a row
+    lastLap: null, // the time of the lap before, for the steady ones
+    firstLaps: {}, // by track and car the first clean lap of the day
+    metres: 0,
+    cleanMetres: 0, // since something was touched
+    fastFrom: null, // since when the car has been fast
+    start: null, // the place the race was started from
+  };
+}
+
+let clean = false; // whether the lap being driven was seen from its start and has touched nothing
+
+// Goes on counting laps and metres where the day stood when the script was loaded again
+function resumeCounts() {
+  if (challenge.kind === "laps") counts.laps = value;
+  if (challenge.kind === "distance") counts.metres = value * 1000;
+}
+
+function countLap(car, ms) {
+  if (!clean) {
+    counts.lastLap = null;
+    return;
+  }
+  reach("laps", ++counts.laps);
+  const steady = counts.lastLap !== null && Math.abs(ms - counts.lastLap) <= counts.lastLap * STEADY;
+  counts.row = steady ? counts.row + 1 : 1;
+  counts.lastLap = ms;
+  reach("steady", counts.row);
+  const key = `${trackName()} ${car.model}`;
+  if (counts.firstLaps[key] === undefined) counts.firstLaps[key] = ms;
+  else reach("improve", Math.floor((counts.firstLaps[key] - ms) / 10) / 100);
+}
+
+function countDriving(from, car) {
+  const metres = Math.hypot(car.x - from.x, car.y - from.y);
+  if (metres > JUMP) return;
+  counts.metres += metres;
+  counts.cleanMetres += metres;
+  reach("distance", counts.metres / 1000);
+  reach("clean", counts.cleanMetres / 1000);
+  reach("speed", car.speed);
+  if (car.speed < FAST) counts.fastFrom = null;
+  else {
+    counts.fastFrom ??= car.seen;
+    reach("fast", (car.seen - counts.fastFrom) / 1000);
+  }
+}
+
+// The driver's car touched something
+function touched(plid) {
+  if (!isMyPlid(plid)) return;
+  clean = false;
+  counts.cleanMetres = 0;
+}
+
+// ---- Screens
+
+const WEEK = ["mo", "tu", "we", "th", "fr", "sa", "su"];
+const WEEKS = 6;
+let monthsBack = 0; // how many months before this one the calendar shows
+let firstShown = 0; // the day in the calendar's first cell
+
+function amount(reached) {
+  const { step, unit } = KINDS[challenge.kind];
+  return `${step < 1 ? reached.toFixed(2) : Math.floor(reached * 10) / 10} ${unit}`;
+}
+
+function refresh() {
+  const { kind, goals, level } = challenge;
+  const next = goals[Math.min(medal, goals.length - 1)];
+  const state =
+    medal === goals.length
+      ? "^3gold"
+      : `${amount(value)}${medal ? `, ${MEDALS[medal].colour}${MEDALS[medal].name}` : ""}`;
+  setValue(0, "dailyText", KINDS[kind].text(next));
+  setValue(0, "dailyState", `${state}^8   streak ${streak.now}`);
+  setValue(0, "dailyDay", `${dayText(challenge.day)}: ${level} day`);
+  goals.forEach((goal, i) =>
+    setValue(
+      0,
+      `goal${i + 1}`,
+      `${medal > i ? MEDALS[i + 1].colour : "^8"}${MEDALS[i + 1].name}: ${KINDS[kind].text(goal)}`,
+    ),
+  );
+  setValue(0, "dailyBest", `Today ${amount(value)}   streak ${streak.now}, longest ${streak.best}`);
+}
+
+// The month's days in weeks from Monday, each in its medal's colour
+function refreshCalendar() {
+  const now = dateOf(challenge.day);
+  const first = Date.UTC(now.year, now.month - monthsBack, 1) / DAY_MS;
+  const month = dateOf(first);
+  firstShown = first - month.weekday;
+  setValue(0, "month", `${MONTHS[month.month]} ${month.year}`);
+  const weeks = Array.from({ length: WEEKS }, (none, week) => firstShown + 7 * week);
+  fillRows(0, "w", WEEKS, WEEK, weeks, (monday) =>
+    Object.fromEntries(WEEK.map((column, i) => [column, cellText(monday + i, month.month)])),
+  );
+}
+
+function cellText(day, month) {
+  const date = dateOf(day);
+  if (date.month !== month) return "";
+  const won = medals[day];
+  const text = `${won ? MEDALS[won.medal].colour : "^8"}${date.day}${won ? " *" : ""}`;
+  return day === challenge.day ? `${won ? "" : "^2"}>${text}` : text;
+}
+
+function openDaily() {
+  monthsBack = 0;
+  refresh();
+  refreshCalendar();
+  setValue(0, "status", "Click a day for its challenge");
+  show(0, "Daily");
+}
+
+function monthClick(step) {
+  monthsBack = Math.max(0, monthsBack + step);
+  refreshCalendar();
+}
+
+function earlierClick() {
+  monthClick(1);
+}
+
+function laterClick() {
+  monthClick(-1);
+}
+
+// A day of the calendar: the cells' IDs are 100 + 10 a week + the weekday
+function dayClick(ucid, clickId) {
+  const day = firstShown + 7 * clickedRow(clickId) + ((clickId - 100) % 10);
+  const its = challengeOf(day);
+  const won = medals[day];
+  if (day > challenge.day) return setValue(0, "status", `${dayText(day)} is still to come`);
+  const got = won ? `${MEDALS[won.medal].colour}${MEDALS[won.medal].name}` : "no medal";
+  setValue(0, "status", `${dayText(day)}: ${KINDS[its.kind].text(its.goals[0])}: ${got}`);
+}
+
+// ---- Events
+
+startDay(today());
+resumeCounts();
+
+function onSessionStart() {
+  refresh();
+}
+
+function onCommand(ucid, name) {
+  if (name.toLowerCase() !== "daily") return false;
+  openDaily();
+  return true;
+}
+
+function onTimer() {
+  if (unsaved) save();
+  const day = today();
+  if (day !== challenge.day) {
+    startDay(day);
+    sendMessage(0, `^3A new daily challenge^8: ${KINDS[challenge.kind].text(challenge.goals[0])}`);
+    if (showing(0, "Daily")) refreshCalendar();
+  }
+  refresh();
+}
+
+function onPlayerJoin(plid, ucid, name, model) {
+  if (!isMine(addCar(plid, ucid, name, model))) return;
+  clean = false;
+  counts.start = null;
+}
+
+function onPlayerLeave(plid) {
+  touched(plid);
+  delete cars[plid];
+}
+
+function onRaceStart(kind) {
+  clean = false;
+  counts.start = kind === "race" ? 0 : null; // 0: the place comes with the first position
+  for (const car of Object.values(cars)) Object.assign(car, { seen: 0, position: 0 });
+}
+
+function onLap(plid, ms) {
+  const car = cars[plid];
+  if (!car || !isMine(car)) return;
+  countLap(car, ms);
+  clean = true;
+}
+
+function onContact(plid1, plid2) {
+  touched(plid1);
+  touched(plid2);
+}
+
+function onObjectHit(plid) {
+  touched(plid);
+}
+
+function onHotlapViolation(plid) {
+  touched(plid);
+}
+
+function onCarReset(plid) {
+  touched(plid);
+}
+
+function onPitLane(plid) {
+  if (isMyPlid(plid)) clean = false;
+}
+
+function onResult(plid, name, car, position, ms, best, laps, penalty, disqualified) {
+  if (name !== playerName(0) || !counts.start || !position || disqualified) return;
+  reach("places", counts.start - position);
+}
+
+function onCarUpdate(...place) {
+  const from = { ...carAt(place[0]) };
+  const car = moveCar(...place);
+  if (!isMine(car)) return;
+  if (counts.start === 0) counts.start = car.position;
+  if (from.seen) countDriving(from, car);
+}
+]]></script>
+  <test><![CDATA[
+// The test of daily.lfsproj: from day to day (the script's settings changed for each start) each of the eight kinds
+// of challenge with its medal, the streak and its end, the count kept on the same day, the calendar, and that a date
+// always has the same challenge.
+// Run it: LfsUIRunnerCon.exe daily.lfsproj test=1
+
+fastClock(); // what it waits for passes at once
+
+// A day offset days from today with a challenge of a kind, its goals at part of a normal day's, whatever its level
+let driven = 0;
+function startDay(offset, kind, part = 1) {
+  settings({ DAY_OFFSET: offset, FORCED_KIND: kind, EASY: part, NORMAL: part, HARD: part });
+  start();
+}
+function start() {
+  startLfs();
+  joinMe();
+  playerJoin(2, 0, "AI 1", { ai: true });
+  driven = 0;
+}
+
+// Drives metres at once, in updates 90 m apart
+function drive(metres) {
+  for (const end = driven + metres; driven < end; driven += 90) {
+    carUpdate({ plid: 1, x: 0, y: (driven % 9000) - 4500, speed: 90 });
+  }
+}
+const laps = (...lapTimes) => lapTimes.forEach((lapTime) => lap(1, lapTime));
+
+// ================= Today: a speed
+startDay(0, "speed");
+checkShown("the day's challenge is on the HUD", "Reach 130 km/h");
+checkShown("without a streak", /streak 0$/);
+carUpdate({ plid: 1, x: 0, y: 0, speed: 100 }, { plid: 2, x: 9, y: 0, speed: 200 });
+carUpdate({ plid: 1, x: 0, y: 5, speed: 125 });
+checkShown("what was reached so far", /^12[45](\.\d)? km\/h   streak 0$/);
+carUpdate({ plid: 1, x: 0, y: 9, speed: 165 });
+checkSaid("a goal reached gives its medal", /Daily challenge: silver for 16[45]/);
+checkShown("the next goal follows", "Reach 190 km/h");
+typeLine("/i daily");
+const [, month, day, year] = String(new Date()).split(" ");
+checkShown("the calendar has the medal on today", `>${Number(day)} *`);
+checkShown("and the month", new RegExp(`^${month}\\w* ${year}$`));
+checkShown("the goals are listed", "gold: Reach 190 km/h");
+checkFit("Daily");
+
+// ================= The next day: clean laps. The first lap was not seen whole, one touched the wall
+startDay(1, "laps");
+checkShown("yesterday's medal holds the streak", "0 laps   streak 1");
+laps(60000, 60000, 60000);
+hotlapViolation(1, "wall");
+laps(60000, 60000);
+checkShown("only clean laps count", "3 laps   streak 1");
+laps(60000);
+checkSaid("a medal the day after makes a streak", /bronze for 4 laps, 2 days in a row/);
+
+// ---- Loaded again on the same day, the count goes on
+startDay(1, "laps");
+checkShown("the day's count and medal are kept", "4 laps, bronze   streak 2");
+laps(60000, 60000);
+checkShown("and go on", /^5 laps, bronze/);
+
+// ================= The other kinds
+startDay(2, "distance");
+drive(15300);
+checkSaid("a distance", /bronze for 15(\.\d)? km, 3 days in a row/);
+
+// ---- A day left out ends the streak; the longest one is kept
+startDay(4, "improve");
+checkShown("a day without a medal ends the streak", /streak 0$/);
+laps(70000, 61000, 60900, 60100);
+checkSaid("beating the day's first lap", /silver for 0\.90 s/);
+typeLine("/i daily");
+checkShown("the longest streak is kept", /streak 1, longest 3$/);
+
+startDay(5, "steady");
+laps(70000, 60000, 60500, 61400, 61000, 61100);
+checkSaid("steady laps in a row", /bronze for 3 laps/);
+
+startDay(6, "places");
+raceStart();
+carUpdate({ plid: 1, x: 0, y: 0, speed: 10, position: 8 });
+result(1, "Me", "XFG", 4, 300000);
+checkSaid("places won in a race", /silver for 4 places/);
+
+// ---- Goals at a tenth of a normal day's: 2 s and 1 km
+startDay(7, "fast", 0.1);
+const fast = (ms, from) => driveFor(ms, (gone) => ({ plid: 1, x: 0, y: from + gone / 25, speed: 120 }));
+fast(1100, 0);
+carUpdate({ plid: 1, x: 0, y: 45, speed: 90 });
+fast(1700, 45);
+checkNotSaid("slowing down starts the time anew", /for \d/);
+fast(700, 113);
+checkSaid("staying fast", /bronze for 2(\.\d)? s/);
+
+startDay(8, "clean", 0.1);
+drive(900);
+objectHit(1);
+drive(900);
+checkNotSaid("touching something starts the metres anew", /for \d/);
+drive(300);
+checkSaid("a clean distance", /bronze for 1(\.\d)? km, 5 days in a row/);
+
+// ================= Without a kind forced the date picks it: the same each time, and never twice in a row
+settings({});
+
+// The challenges of two weeks of last month, from the calendar
+function picked() {
+  start();
+  typeLine("/i daily");
+  click("<");
+  return [110, 111, 112, 113, 114, 115, 116, 120, 121, 122, 123, 124, 125, 126].map((clickId) => {
+    click(clickId);
+    return texts().findLast((text) => /^\d+ [A-Z]\w+: /.test(text));
+  });
+}
+const first = picked();
+check("a date always has the same challenge", picked().join("|"), first.join("|"));
+const kinds = first.map((text) =>
+  text
+    .replace(/^[^:]*: /, "")
+    .replace(/[\d.]+/g, "n")
+    .replace(/:.*/, ""),
+);
+check("the kind changes every day", kinds.filter((kind, i) => i && kind === kinds[i - 1]).join("|"), "");
+check("two weeks have every kind but one or two", new Set(kinds).size >= 6);
+]]></test>
+</project>

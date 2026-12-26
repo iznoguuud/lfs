@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="hud" value="^8Stop on a road, then press Start"/>
+  <value name="state" value="Ready"/>
+  <value name="mine" value="No run of yours yet"/>
+  <value name="b1p" value=""/>
+  <value name="b1n" value=""/>
+  <value name="b1c" value=""/>
+  <value name="b1t" value=""/>
+  <value name="b2p" value=""/>
+  <value name="b2n" value=""/>
+  <value name="b2c" value=""/>
+  <value name="b2t" value=""/>
+  <value name="b3p" value=""/>
+  <value name="b3n" value=""/>
+  <value name="b3c" value=""/>
+  <value name="b3t" value=""/>
+  <value name="b4p" value=""/>
+  <value name="b4n" value=""/>
+  <value name="b4c" value=""/>
+  <value name="b4t" value=""/>
+  <value name="b5p" value=""/>
+  <value name="b5n" value=""/>
+  <value name="b5c" value=""/>
+  <value name="b5t" value=""/>
+  <value name="b6p" value=""/>
+  <value name="b6n" value=""/>
+  <value name="b6c" value=""/>
+  <value name="b6t" value=""/>
+  <screen name="Board" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="16" top="36" width="172" height="128" bstyle="32">
+        <element type="text" id="1" left="20" top="40" width="164" height="14" bstyle="17" text="Slalom"/>
+        <element type="text" id="2" left="20" top="56" width="164" height="10" bstyle="64" text="{state}"/>
+        <element type="text" id="3" left="20" top="66" width="164" height="10" bstyle="64" text="{mine}"/>
+        <element type="text" id="4" left="36" top="80" width="76" height="8" bstyle="65" text="Best runs"/>
+        <element type="text" id="5" left="112" top="80" width="36" height="8" bstyle="129" text="Car"/>
+        <element type="text" id="6" left="148" top="80" width="36" height="8" bstyle="129" text="Time"/>
+        <element type="text" id="10" left="20" top="90" width="16" height="8" bstyle="64" text="{b1p}"/>
+        <element type="text" id="11" left="36" top="90" width="76" height="8" bstyle="64" text="{b1n}"/>
+        <element type="text" id="12" left="112" top="90" width="36" height="8" bstyle="128" text="{b1c}"/>
+        <element type="text" id="13" left="148" top="90" width="36" height="8" bstyle="128" text="{b1t}"/>
+        <element type="text" id="14" left="20" top="98" width="16" height="8" bstyle="64" text="{b2p}"/>
+        <element type="text" id="15" left="36" top="98" width="76" height="8" bstyle="64" text="{b2n}"/>
+        <element type="text" id="16" left="112" top="98" width="36" height="8" bstyle="128" text="{b2c}"/>
+        <element type="text" id="17" left="148" top="98" width="36" height="8" bstyle="128" text="{b2t}"/>
+        <element type="text" id="18" left="20" top="106" width="16" height="8" bstyle="64" text="{b3p}"/>
+        <element type="text" id="19" left="36" top="106" width="76" height="8" bstyle="64" text="{b3n}"/>
+        <element type="text" id="20" left="112" top="106" width="36" height="8" bstyle="128" text="{b3c}"/>
+        <element type="text" id="21" left="148" top="106" width="36" height="8" bstyle="128" text="{b3t}"/>
+        <element type="text" id="22" left="20" top="114" width="16" height="8" bstyle="64" text="{b4p}"/>
+        <element type="text" id="23" left="36" top="114" width="76" height="8" bstyle="64" text="{b4n}"/>
+        <element type="text" id="24" left="112" top="114" width="36" height="8" bstyle="128" text="{b4c}"/>
+        <element type="text" id="25" left="148" top="114" width="36" height="8" bstyle="128" text="{b4t}"/>
+        <element type="text" id="26" left="20" top="122" width="16" height="8" bstyle="64" text="{b5p}"/>
+        <element type="text" id="27" left="36" top="122" width="76" height="8" bstyle="64" text="{b5n}"/>
+        <element type="text" id="28" left="112" top="122" width="36" height="8" bstyle="128" text="{b5c}"/>
+        <element type="text" id="29" left="148" top="122" width="36" height="8" bstyle="128" text="{b5t}"/>
+        <element type="text" id="30" left="20" top="130" width="16" height="8" bstyle="64" text="{b6p}"/>
+        <element type="text" id="31" left="36" top="130" width="76" height="8" bstyle="64" text="{b6n}"/>
+        <element type="text" id="32" left="112" top="130" width="36" height="8" bstyle="128" text="{b6c}"/>
+        <element type="text" id="33" left="148" top="130" width="36" height="8" bstyle="128" text="{b6t}"/>
+        <element type="button" id="40" left="20" top="146" width="60" height="14" bstyle="44" text="Start" onclick="startClick"/>
+        <element type="button" id="41" left="150" top="146" width="34" height="14" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Hud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="126" top="0" width="124" height="8" bstyle="32" text="{hud}"/>
+      <element type="button" id="201" left="250" top="0" width="24" height="8" bstyle="44" text="Start" onclick="startClick"/>
+      <element type="button" id="202" left="274" top="0" width="24" height="8" bstyle="43" text="Board" onclick="boardClick"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// A slalom on any road: cones are put along the middle of it before the car, with a start and a finish. They are passed
+// on alternating sides, the first one on either; a cone that is hit and one passed on the wrong side cost seconds.
+// The cones go again after the run.
+
+// ---- Settings
+const CONES = 8; // setting: Cones of a slalom [3 to 20]
+const SPACING = 18; // setting: Metres between two cones [10 to 40]
+const COLOR = "red"; // setting: Their colour [red, blue, lightBlue, green, orange, white, yellow]
+const HIT_PENALTY = 1; // setting: Seconds for a cone that was hit [0 to 10]
+const MISS_PENALTY = 3; // setting: Seconds for one passed on the wrong side [0 to 30]
+const LEAD = 30; // metres from the car to the start
+const GATE = 4; // metres from the middle to the posts of the start and the finish, where the road is as wide
+const STANDING = 2; // km/h a car may have as the cones are put
+const UPDATE = 20; // ms between car updates in a run: a line is timed between two of them
+const HUD_INTERVAL = 200; // ms between two changes of the time shown
+const GIVE_UP = 120000; // ms after which a run that was not finished is over
+const JUMP = 40; // metres between two updates: the car was put elsewhere
+const CONES_STAY = 4000; // ms they stay after the finish, so that none goes under a car
+const ROWS = 6; // of the board
+
+// ---- State
+const FINISH = SPACING * (CONES + 1); // metres from the start
+const COURSE = `${CONES}x${SPACING}`; // times are compared on the same one only
+const cars = {}; // by plid: plid, ucid, name, car, speed, along (null before the first update)
+let run = null; // { car, base, cones, last, began, side, hits, missed, asked, shown }; a cone: { at, number, hit }
+let clearAt = 0; // when the cones of the last run go, 0: none are there
+let road = { track: "", path: null, along: [] }; // the track's path and the metres of each node of its lap
+
+dbExec("CREATE TABLE IF NOT EXISTS runs (user TEXT, name TEXT, car TEXT, course TEXT, time INTEGER, at INTEGER)");
+
+// ---- Texts
+const seconds = (ms) => `${(ms / 1000).toFixed(2)} s`;
+const userOf = (ucid) => userName(ucid) || playerName(ucid);
+const tell = (ucid, text) => setValue(ucid, "hud", text);
+
+function fillBoard() {
+  const best = dbQuery(
+    "SELECT name, car, MIN(time) AS time FROM runs WHERE course = ? GROUP BY user ORDER BY 3 LIMIT ?",
+    COURSE,
+    ROWS,
+  );
+  for (let r = 1; r <= ROWS; r++) {
+    const row = best[r - 1];
+    setGlobal(`b${r}p`, row ? `${r}.` : "");
+    setGlobal(`b${r}n`, row ? row.name : "");
+    setGlobal(`b${r}c`, row ? row.car : "");
+    setGlobal(`b${r}t`, row ? seconds(row.time) : "");
+  }
+}
+
+function fillMine(ucid) {
+  const sql = "SELECT COUNT(*) AS n, MIN(time) AS best FROM runs WHERE course = ? AND user = ?";
+  const [mine] = dbQuery(sql, COURSE, userOf(ucid));
+  setValue(ucid, "mine", mine.n ? `Your best of ${mine.n}: ${seconds(mine.best)}` : "No run of yours yet");
+}
+
+// ---- The road
+function pathNow() {
+  if (road.track === trackName()) return road.path;
+  const path = trackPath();
+  road = { track: trackName(), path: path?.lap.length ? path : null, along: [] };
+  let metres = 0;
+  road.path?.lap.forEach((number, i) => {
+    if (i > 0) metres += Math.hypot(...apart(path.nodes[path.lap[i - 1]], path.nodes[number]));
+    road.along.push(metres);
+  });
+  return road.path;
+}
+
+const apart = (a, b) => [b.x - a.x, b.y - a.y];
+
+// The place so many metres along the lap, and to the right of the middle: { x, y, direction, left, right }, the last two
+// the metres to the road's edges
+function roadAt(along, aside = 0) {
+  const { nodes, lap, length } = road.path;
+  const metres = ((along % length) + length) % length;
+  let i = road.along.findLastIndex((from) => from <= metres);
+  if (i < 0) i = 0;
+  const [node, next] = [nodes[lap[i]], nodes[lap[(i + 1) % lap.length]]];
+  const [dx, dy] = apart(node, next);
+  const part = (metres - road.along[i]) / (Math.hypot(dx, dy) || 1);
+  const angle = (node.direction * Math.PI) / 180;
+  return {
+    x: node.x + dx * part + Math.cos(angle) * aside,
+    y: node.y + dy * part + Math.sin(angle) * aside,
+    direction: node.direction,
+    left: node.roadLeft,
+    right: node.roadRight,
+  };
+}
+
+// Metres from one place of the lap on to another, below 0 when that is behind
+function ahead(from, to) {
+  const { length } = road.path;
+  const metres = (((to - from) % length) + length) % length;
+  return metres > length / 2 ? metres - length : metres;
+}
+
+// ---- The course
+function placeGate(at, color) {
+  const { left, right } = roadAt(at);
+  for (const aside of [-Math.min(GATE, left - 0.5), Math.min(GATE, right - 0.5)]) {
+    const { x, y, direction } = roadAt(at, aside);
+    placeObject("post", x, y, direction, { color });
+  }
+}
+
+// The cones for a start so many metres along the lap: [{ at, number, hit }], at in metres from the start
+function placeCones(start) {
+  placeGate(start, "green");
+  placeGate(start + FINISH, "red");
+  return Array.from({ length: CONES }, (_, i) => {
+    const at = SPACING * (i + 1);
+    const { x, y, direction } = roadAt(start + at);
+    return { at, number: placeObject("cone", x, y, direction, { color: COLOR }), hit: false };
+  });
+}
+
+function clearCones() {
+  removeObject();
+  clearAt = 0;
+}
+
+// ---- A run
+function begin(ucid) {
+  if (run) return sendMessage(ucid, "^3Slalom: ^8somebody is driving one");
+  const car = Object.values(cars).find((one) => one.ucid === ucid && one.along !== null);
+  if (!pathNow()) return sendMessage(ucid, "^3Slalom: ^8this track has no lap to put cones on");
+  if (!car || car.speed > STANDING)
+    return sendMessage(ucid, "^3Slalom: ^8stop on the road first, the cones come before you");
+  const taken = Object.values(cars).some((one) => {
+    const metres = one !== car && one.along !== null ? ahead(car.along, one.along) : -1;
+    return metres > 0 && metres < LEAD + FINISH;
+  });
+  if (taken) return sendMessage(ucid, "^3Slalom: ^8another car is on the road ahead");
+  clearCones();
+  const base = car.along + LEAD;
+  const cones = placeCones(base);
+  if (!cones[0].number) return clearCones(); // LFS before 0.8: the log tells it
+  run = { car, base, cones, last: null, began: 0, side: 0, hits: 0, missed: 0, asked: Date.now(), shown: 0 };
+  setCarUpdateInterval(UPDATE);
+  tell(ucid, `^7${CONES} cones: pass them ^3left and right^7 in turn`);
+  setGlobal("state", `${car.name}^8 is driving`);
+}
+
+// Between two updates: where the car crossed the line at so many metres, null when it did not: { time, right }
+function crossed(at, from, to) {
+  if (from.metres >= at || to.metres < at) return null;
+  const part = (at - from.metres) / (to.metres - from.metres);
+  return { time: from.time + part * (to.time - from.time), right: from.right + part * (to.right - from.right) };
+}
+
+function drive(now) {
+  const { last, cones } = run;
+  run.last = now;
+  if (!last) return;
+  if (Math.abs(now.metres - last.metres) > JUMP) return callOff("^8The car was put elsewhere");
+  run.began ||= crossed(0, last, now)?.time ?? 0;
+  if (!run.began) return;
+  for (const cone of cones) {
+    const pass = crossed(cone.at, last, now);
+    if (!pass) continue;
+    const side = Math.sign(pass.right) || 1;
+    if (side === run.side) run.missed++;
+    run.side = side;
+  }
+  const end = crossed(FINISH, last, now);
+  if (end) return finish(end.time - run.began);
+  if (now.time - run.shown < HUD_INTERVAL) return;
+  run.shown = now.time;
+  tell(run.car.ucid, `^2${((now.time - run.began) / 1000).toFixed(1)} s^7${faults()}`);
+}
+
+const faults = () => (run.hits ? `, ^1${run.hits} hit` : "") + (run.missed ? `^7, ^1${run.missed} missed` : "");
+
+function finish(driven) {
+  const { car, hits, missed } = run;
+  const time = Math.round(driven + 1000 * (hits * HIT_PENALTY + missed * MISS_PENALTY));
+  const [{ best }] = dbQuery("SELECT MIN(time) AS best FROM runs WHERE course = ?", COURSE);
+  dbExec("INSERT INTO runs VALUES (?, ?, ?, ?, ?, ?)", userOf(car.ucid), car.name, car.car, COURSE, time, Date.now());
+  tell(car.ucid, `^7Slalom ^2${seconds(time)}^7${faults()}`);
+  sendMessage(best === null || time < best ? 255 : car.ucid, `^3Slalom: ^8${car.name}^8 ${seconds(time)}`);
+  setGlobal("state", `${car.name}^8: ${seconds(time)}`);
+  stopRun();
+  fillMine(car.ucid);
+  fillBoard();
+}
+
+function callOff(why) {
+  tell(run.car.ucid, why);
+  setGlobal("state", "Ready");
+  stopRun();
+}
+
+function stopRun() {
+  run = null;
+  clearAt = Date.now() + CONES_STAY;
+  setCarUpdateInterval(0);
+}
+
+// ---- Buttons and commands
+function startClick(ucid) {
+  begin(ucid);
+}
+
+function boardClick(ucid) {
+  fillMine(ucid);
+  show(ucid, "Board");
+}
+
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "slalom") return false;
+  const what = params.trim().toLowerCase();
+  if (what === "start") begin(ucid);
+  else if (what === "off" && run?.car.ucid === ucid) callOff("^8The slalom is off");
+  else boardClick(ucid);
+  return true;
+}
+
+// ---- Events
+function onPlayerJoin(plid, ucid, name, car, inRace, ai) {
+  cars[plid] = { plid, ucid: ai ? -1 : ucid, name, car, speed: 0, along: null };
+}
+
+function onPlayerLeave(plid) {
+  if (run?.car.plid === plid) callOff("^8The slalom is off");
+  delete cars[plid];
+}
+
+function onCarReset(plid) {
+  if (run?.car.plid === plid) callOff("^8The car was reset: the slalom is off");
+}
+
+function onRaceStart() {
+  if (run) callOff("^8The race start ended the slalom");
+}
+
+function onCarUpdate(plid, position, lap, speed, x, y) {
+  const car = cars[plid];
+  if (!car) return;
+  const place = pathNow() && trackPosition(x, y);
+  car.speed = speed;
+  car.along = place ? place.along : null;
+  if (run?.car !== car || !place) return;
+  drive({ time: Date.now(), metres: ahead(run.base, place.along), right: place.right });
+}
+
+// The same cone can be told more than once, as it rolls under the car
+function onObjectHit(plid, closingSpeed, x, y, object) {
+  const cone = run?.car.plid === plid && run.cones.find((one) => one.number === object);
+  if (!cone || cone.hit) return;
+  cone.hit = true;
+  run.hits++;
+}
+
+function onTimer() {
+  if (run && Date.now() - run.asked > GIVE_UP) callOff("^8The slalom took too long");
+  if (clearAt && Date.now() >= clearAt) clearCones();
+}
+
+fillBoard();
+]]></script>
+  <test><![CDATA[
+// The test of slalom.lfsproj: where the cones are, a clean run, one with a hit and a wrong side, what calls it off and
+// the best times of the next run.
+
+settings({ CONES: 4, SPACING: 15, COLOR: "blue" });
+fastClock();
+startLfs("BL1");
+joinMe();
+
+const FROM = 10; // metres along the circuit where the car stands
+const FIRST = FROM + 30 + 15; // the first cone
+const stand = () => driveFor(200, () => ovalCar(1, FROM, 0), 20);
+// At 54 km/h past the finish, this much to the right of the middle at so many metres
+const weave = (metres) => 2 * Math.sin((Math.PI * (metres - FIRST + 7.5)) / 15);
+const go = (right, ms = 8000) =>
+  driveFor(ms, (gone) => ovalCar(1, FROM + 0.015 * gone, 54, right(FROM + 0.015 * gone)), 20);
+const cones = () => objects().filter((o) => o.kind === "cone");
+
+// ---- Only from a standstill
+click("Start");
+checkSaid("not before the car is known", /stop on the road first/);
+messages({ clear: true });
+driveFor(100, () => ovalCar(1, FROM, 60), 20);
+click("Start");
+checkSaid("nor while it drives", /stop on the road first/);
+check("no cones", objects().length, 0);
+
+// ---- The cones, and a clean run
+stand();
+click("Start");
+checkFit("the HUD");
+check("four cones and two gates", `${cones().length} ${objects().length}`, "4 8");
+check("in the colour of the settings", cones()[0].color, "blue");
+const second = ovalPlace(FIRST + 15);
+checkNear("on the middle of the road", Math.hypot(cones()[1].x - second.x, cones()[1].y - second.y), 0, 0.3);
+check("the updates come quickly", carUpdateInterval(), 20);
+click("Start");
+checkSaid("no second one meanwhile", /somebody is driving/);
+go(weave);
+check("the time, from line to line", plain(button(200)), "Slalom 5.00 s");
+checkSaid("the best one is told to all", "Slalom: Me 5.00 s");
+wait(3000);
+check("the cones stay for a moment", cones().length, 4);
+wait(3000);
+check("and go", objects().length, 0);
+
+// ---- Faults
+stand();
+click("Start");
+const hit = cones()[1];
+go(weave, 3000);
+objectHit(1, 5, hit.x, hit.y);
+objectHit(1, 3, hit.x, hit.y);
+objectHit(1, 3, 900, 900);
+driveFor(5000, (gone) => ovalCar(1, 55 + 0.015 * gone, 54, 2), 20);
+const text = plain(button(200));
+check("a cone hit counts once, and one side three times", text, /^Slalom \d+\.\d\d s, 1 hit, 3 missed$/);
+checkNear("with their seconds", parseFloat(text.slice(7)), 5 + 1 + 3 * 3, 0.05);
+checkFit("the HUD with both");
+
+// ---- The board
+click("Board");
+check("the best of each driver", tableRows(10, 4, 6)[0], /^1\. Me XFG 5\.00 s$/);
+checkButton("my best", 3, "Your best of 2: 5.00 s");
+checkFit("the menu");
+click("Close");
+
+// ---- What calls it off
+stand();
+typeLine("/i slalom start");
+check("by the command too", cones().length, 4);
+typeLine("/i slalom off");
+checkShown("called off", "The slalom is off");
+wait(6000);
+check("the cones go then too", objects().length, 0);
+stand();
+click("Start");
+go(weave, 2500);
+carReset(1);
+checkShown("a reset ends it", /The car was reset/);
+stand();
+click("Start");
+go(weave, 2500);
+raceStart("race", 3);
+checkShown("so does a race start", /The race start ended/);
+wait(6000);
+playerJoin(2, 0, "Two", "XRG", { ai: true });
+messages({ clear: true });
+driveFor(200, () => [ovalCar(1, FROM, 0), ovalCar(2, FROM + 50, 0)], 20);
+click("Start");
+checkSaid("not with a car on the course", /another car is on the road ahead/);
+playerLeave(2);
+stand();
+click("Start");
+check("the cones are there", cones().length, 4);
+reload();
+check("they go with the script", objects().length, 0);
+
+// ---- The next run
+startLfs("BL1");
+connectionJoin(0, "me", "Me");
+click("Board");
+checkButton("the times are kept", 3, "Your best of 2: 5.00 s");
+
+// ---- On a server in host mode: a guest's own slalom
+startLfs({ track: "BL1", host: true });
+connectionJoin(5, "guest", "Guest", { remote: true });
+playerJoin(1, 5, "Guest", "XRG");
+stand();
+typeLine("!slalom start", 5);
+check("a guest's cones", cones().length, 4);
+go(weave);
+checkShown("and their time", "Slalom 5.00 s", 5);
+]]></test>
+</project>

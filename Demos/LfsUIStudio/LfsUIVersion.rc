@@ -1,0 +1,57 @@
+/* The version resource of LfsUI Studio, LfsUI Runner and LfsUI Runner Console: one product version for the
+   three programs. Compiled three times by build.ps1 with brcc32 (Delphi's resource compiler), each program
+   linking its own .res: LfsUIStudioVersion.res, LfsUIRunnerVersion.res (-dRUNNER) and
+   LfsUIRunnerConVersion.res (-dRUNNERCON).
+   The version is set here only, by its four numbers: build.ps1 reads them, makes the text of them, which it gives
+   brcc32 as LFSUI_VERSION_TEXT (-d), and gives it back.
+   The text is not stringized from the numbers here: brcc32 5.40 puts a 0x01 character after a #x it
+   expands, which Windows shows as boxes in the version text. */
+
+#define LFSUI_MAJOR   1
+#define LFSUI_MINOR   1
+#define LFSUI_RELEASE 4
+#define LFSUI_BUILD   0
+
+#ifdef RUNNERCON
+#define LFSUI_DESCRIPTION "LfsUI Runner Console\0"
+#define LFSUI_NAME "LfsUIRunnerCon\0"
+#define LFSUI_EXE "LfsUIRunnerCon.exe\0"
+#else
+#ifdef RUNNER
+#define LFSUI_DESCRIPTION "LfsUI Runner\0"
+#define LFSUI_NAME "LfsUIRunner\0"
+#define LFSUI_EXE "LfsUIRunner.exe\0"
+#else
+#define LFSUI_DESCRIPTION "LfsUI Studio\0"
+#define LFSUI_NAME "LfsUIStudio\0"
+#define LFSUI_EXE "LfsUIStudio.exe\0"
+#endif
+#endif
+
+1 VERSIONINFO
+FILEVERSION LFSUI_MAJOR, LFSUI_MINOR, LFSUI_RELEASE, LFSUI_BUILD
+PRODUCTVERSION LFSUI_MAJOR, LFSUI_MINOR, LFSUI_RELEASE, LFSUI_BUILD
+FILEFLAGSMASK 0x3F
+FILEFLAGS 0x0
+FILEOS 0x40004
+FILETYPE 0x1
+FILESUBTYPE 0x0
+{
+  BLOCK "StringFileInfo"
+  {
+    BLOCK "040904E4"
+    {
+      VALUE "FileDescription", LFSUI_DESCRIPTION
+      VALUE "FileVersion", LFSUI_VERSION_TEXT
+      VALUE "InternalName", LFSUI_NAME
+      VALUE "LegalCopyright", "Copyright (C) 2026 iznoguuud\0"
+      VALUE "OriginalFilename", LFSUI_EXE
+      VALUE "ProductName", "LfsUI Studio\0"
+      VALUE "ProductVersion", LFSUI_VERSION_TEXT
+    }
+  }
+  BLOCK "VarFileInfo"
+  {
+    VALUE "Translation", 0x0409, 1252
+  }
+}

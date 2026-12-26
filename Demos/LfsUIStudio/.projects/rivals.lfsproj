@@ -1,0 +1,806 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="rivalNear" value="No rival near"/>
+  <value name="rivalName" value="Rival"/>
+  <value name="page" value="1/1"/>
+  <value name="v1name" value=""/>
+  <value name="v1races" value=""/>
+  <value name="v1passes" value=""/>
+  <value name="v1battles" value=""/>
+  <value name="v1contacts" value=""/>
+  <value name="v1faults" value=""/>
+  <value name="v2name" value=""/>
+  <value name="v2races" value=""/>
+  <value name="v2passes" value=""/>
+  <value name="v2battles" value=""/>
+  <value name="v2contacts" value=""/>
+  <value name="v2faults" value=""/>
+  <value name="v3name" value=""/>
+  <value name="v3races" value=""/>
+  <value name="v3passes" value=""/>
+  <value name="v3battles" value=""/>
+  <value name="v3contacts" value=""/>
+  <value name="v3faults" value=""/>
+  <value name="v4name" value=""/>
+  <value name="v4races" value=""/>
+  <value name="v4passes" value=""/>
+  <value name="v4battles" value=""/>
+  <value name="v4contacts" value=""/>
+  <value name="v4faults" value=""/>
+  <value name="v5name" value=""/>
+  <value name="v5races" value=""/>
+  <value name="v5passes" value=""/>
+  <value name="v5battles" value=""/>
+  <value name="v5contacts" value=""/>
+  <value name="v5faults" value=""/>
+  <value name="v6name" value=""/>
+  <value name="v6races" value=""/>
+  <value name="v6passes" value=""/>
+  <value name="v6battles" value=""/>
+  <value name="v6contacts" value=""/>
+  <value name="v6faults" value=""/>
+  <value name="v7name" value=""/>
+  <value name="v7races" value=""/>
+  <value name="v7passes" value=""/>
+  <value name="v7battles" value=""/>
+  <value name="v7contacts" value=""/>
+  <value name="v7faults" value=""/>
+  <value name="v8name" value=""/>
+  <value name="v8races" value=""/>
+  <value name="v8passes" value=""/>
+  <value name="v8battles" value=""/>
+  <value name="v8contacts" value=""/>
+  <value name="v8faults" value=""/>
+  <value name="status" value=""/>
+  <value name="m1at" value=""/>
+  <value name="m1track" value=""/>
+  <value name="m1what" value=""/>
+  <value name="m2at" value=""/>
+  <value name="m2track" value=""/>
+  <value name="m2what" value=""/>
+  <value name="m3at" value=""/>
+  <value name="m3track" value=""/>
+  <value name="m3what" value=""/>
+  <value name="m4at" value=""/>
+  <value name="m4track" value=""/>
+  <value name="m4what" value=""/>
+  <value name="m5at" value=""/>
+  <value name="m5track" value=""/>
+  <value name="m5what" value=""/>
+  <value name="m6at" value=""/>
+  <value name="m6track" value=""/>
+  <value name="m6what" value=""/>
+  <value name="m7at" value=""/>
+  <value name="m7track" value=""/>
+  <value name="m7what" value=""/>
+  <value name="m8at" value=""/>
+  <value name="m8track" value=""/>
+  <value name="m8what" value=""/>
+  <screen name="Rivals" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="14" top="34" width="172" height="144" bstyle="32">
+        <element type="text" id="1" left="16" top="36" width="168" height="14" bstyle="17" text="Rivals: you against each driver"/>
+        <element type="text" id="2" left="18" top="52" width="60" height="8" bstyle="65" text="Driver"/>
+        <element type="text" id="3" left="78" top="52" width="20" height="8" bstyle="129" text="Races"/>
+        <element type="text" id="4" left="98" top="52" width="21" height="8" bstyle="129" text="Passes"/>
+        <element type="text" id="5" left="119" top="52" width="21" height="8" bstyle="129" text="Battles"/>
+        <element type="text" id="6" left="140" top="52" width="22" height="8" bstyle="129" text="Contacts"/>
+        <element type="text" id="7" left="162" top="52" width="18" height="8" bstyle="129" text="Yours"/>
+        <element type="button" id="100" left="18" top="62" width="60" height="8" bstyle="107" text="{v1name}" onclick="rivalClick"/>
+        <element type="text" id="101" left="78" top="62" width="20" height="8" bstyle="128" text="{v1races}"/>
+        <element type="text" id="102" left="98" top="62" width="21" height="8" bstyle="128" text="{v1passes}"/>
+        <element type="text" id="103" left="119" top="62" width="21" height="8" bstyle="128" text="{v1battles}"/>
+        <element type="text" id="104" left="140" top="62" width="22" height="8" bstyle="128" text="{v1contacts}"/>
+        <element type="text" id="105" left="162" top="62" width="18" height="8" bstyle="128" text="{v1faults}"/>
+        <element type="button" id="110" left="18" top="72" width="60" height="8" bstyle="107" text="{v2name}" onclick="rivalClick"/>
+        <element type="text" id="111" left="78" top="72" width="20" height="8" bstyle="128" text="{v2races}"/>
+        <element type="text" id="112" left="98" top="72" width="21" height="8" bstyle="128" text="{v2passes}"/>
+        <element type="text" id="113" left="119" top="72" width="21" height="8" bstyle="128" text="{v2battles}"/>
+        <element type="text" id="114" left="140" top="72" width="22" height="8" bstyle="128" text="{v2contacts}"/>
+        <element type="text" id="115" left="162" top="72" width="18" height="8" bstyle="128" text="{v2faults}"/>
+        <element type="button" id="120" left="18" top="82" width="60" height="8" bstyle="107" text="{v3name}" onclick="rivalClick"/>
+        <element type="text" id="121" left="78" top="82" width="20" height="8" bstyle="128" text="{v3races}"/>
+        <element type="text" id="122" left="98" top="82" width="21" height="8" bstyle="128" text="{v3passes}"/>
+        <element type="text" id="123" left="119" top="82" width="21" height="8" bstyle="128" text="{v3battles}"/>
+        <element type="text" id="124" left="140" top="82" width="22" height="8" bstyle="128" text="{v3contacts}"/>
+        <element type="text" id="125" left="162" top="82" width="18" height="8" bstyle="128" text="{v3faults}"/>
+        <element type="button" id="130" left="18" top="92" width="60" height="8" bstyle="107" text="{v4name}" onclick="rivalClick"/>
+        <element type="text" id="131" left="78" top="92" width="20" height="8" bstyle="128" text="{v4races}"/>
+        <element type="text" id="132" left="98" top="92" width="21" height="8" bstyle="128" text="{v4passes}"/>
+        <element type="text" id="133" left="119" top="92" width="21" height="8" bstyle="128" text="{v4battles}"/>
+        <element type="text" id="134" left="140" top="92" width="22" height="8" bstyle="128" text="{v4contacts}"/>
+        <element type="text" id="135" left="162" top="92" width="18" height="8" bstyle="128" text="{v4faults}"/>
+        <element type="button" id="140" left="18" top="102" width="60" height="8" bstyle="107" text="{v5name}" onclick="rivalClick"/>
+        <element type="text" id="141" left="78" top="102" width="20" height="8" bstyle="128" text="{v5races}"/>
+        <element type="text" id="142" left="98" top="102" width="21" height="8" bstyle="128" text="{v5passes}"/>
+        <element type="text" id="143" left="119" top="102" width="21" height="8" bstyle="128" text="{v5battles}"/>
+        <element type="text" id="144" left="140" top="102" width="22" height="8" bstyle="128" text="{v5contacts}"/>
+        <element type="text" id="145" left="162" top="102" width="18" height="8" bstyle="128" text="{v5faults}"/>
+        <element type="button" id="150" left="18" top="112" width="60" height="8" bstyle="107" text="{v6name}" onclick="rivalClick"/>
+        <element type="text" id="151" left="78" top="112" width="20" height="8" bstyle="128" text="{v6races}"/>
+        <element type="text" id="152" left="98" top="112" width="21" height="8" bstyle="128" text="{v6passes}"/>
+        <element type="text" id="153" left="119" top="112" width="21" height="8" bstyle="128" text="{v6battles}"/>
+        <element type="text" id="154" left="140" top="112" width="22" height="8" bstyle="128" text="{v6contacts}"/>
+        <element type="text" id="155" left="162" top="112" width="18" height="8" bstyle="128" text="{v6faults}"/>
+        <element type="button" id="160" left="18" top="122" width="60" height="8" bstyle="107" text="{v7name}" onclick="rivalClick"/>
+        <element type="text" id="161" left="78" top="122" width="20" height="8" bstyle="128" text="{v7races}"/>
+        <element type="text" id="162" left="98" top="122" width="21" height="8" bstyle="128" text="{v7passes}"/>
+        <element type="text" id="163" left="119" top="122" width="21" height="8" bstyle="128" text="{v7battles}"/>
+        <element type="text" id="164" left="140" top="122" width="22" height="8" bstyle="128" text="{v7contacts}"/>
+        <element type="text" id="165" left="162" top="122" width="18" height="8" bstyle="128" text="{v7faults}"/>
+        <element type="button" id="170" left="18" top="132" width="60" height="8" bstyle="107" text="{v8name}" onclick="rivalClick"/>
+        <element type="text" id="171" left="78" top="132" width="20" height="8" bstyle="128" text="{v8races}"/>
+        <element type="text" id="172" left="98" top="132" width="21" height="8" bstyle="128" text="{v8passes}"/>
+        <element type="text" id="173" left="119" top="132" width="21" height="8" bstyle="128" text="{v8battles}"/>
+        <element type="text" id="174" left="140" top="132" width="22" height="8" bstyle="128" text="{v8contacts}"/>
+        <element type="text" id="175" left="162" top="132" width="18" height="8" bstyle="128" text="{v8faults}"/>
+        <element type="text" id="8" left="18" top="154" width="164" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="9" left="18" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="10" left="30" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="11" left="50" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="12" left="160" top="164" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Rival" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="14" top="34" width="172" height="144" bstyle="32">
+        <element type="text" id="1" left="16" top="36" width="168" height="14" bstyle="17" text="{rivalName}"/>
+        <element type="text" id="2" left="18" top="52" width="44" height="8" bstyle="65" text="When"/>
+        <element type="text" id="3" left="62" top="52" width="20" height="8" bstyle="65" text="Track"/>
+        <element type="text" id="4" left="82" top="52" width="100" height="8" bstyle="65" text="What"/>
+        <element type="text" id="100" left="18" top="62" width="44" height="8" bstyle="64" text="{m1at}"/>
+        <element type="text" id="101" left="62" top="62" width="20" height="8" bstyle="64" text="{m1track}"/>
+        <element type="text" id="102" left="82" top="62" width="100" height="8" bstyle="64" text="{m1what}"/>
+        <element type="text" id="110" left="18" top="72" width="44" height="8" bstyle="64" text="{m2at}"/>
+        <element type="text" id="111" left="62" top="72" width="20" height="8" bstyle="64" text="{m2track}"/>
+        <element type="text" id="112" left="82" top="72" width="100" height="8" bstyle="64" text="{m2what}"/>
+        <element type="text" id="120" left="18" top="82" width="44" height="8" bstyle="64" text="{m3at}"/>
+        <element type="text" id="121" left="62" top="82" width="20" height="8" bstyle="64" text="{m3track}"/>
+        <element type="text" id="122" left="82" top="82" width="100" height="8" bstyle="64" text="{m3what}"/>
+        <element type="text" id="130" left="18" top="92" width="44" height="8" bstyle="64" text="{m4at}"/>
+        <element type="text" id="131" left="62" top="92" width="20" height="8" bstyle="64" text="{m4track}"/>
+        <element type="text" id="132" left="82" top="92" width="100" height="8" bstyle="64" text="{m4what}"/>
+        <element type="text" id="140" left="18" top="102" width="44" height="8" bstyle="64" text="{m5at}"/>
+        <element type="text" id="141" left="62" top="102" width="20" height="8" bstyle="64" text="{m5track}"/>
+        <element type="text" id="142" left="82" top="102" width="100" height="8" bstyle="64" text="{m5what}"/>
+        <element type="text" id="150" left="18" top="112" width="44" height="8" bstyle="64" text="{m6at}"/>
+        <element type="text" id="151" left="62" top="112" width="20" height="8" bstyle="64" text="{m6track}"/>
+        <element type="text" id="152" left="82" top="112" width="100" height="8" bstyle="64" text="{m6what}"/>
+        <element type="text" id="160" left="18" top="122" width="44" height="8" bstyle="64" text="{m7at}"/>
+        <element type="text" id="161" left="62" top="122" width="20" height="8" bstyle="64" text="{m7track}"/>
+        <element type="text" id="162" left="82" top="122" width="100" height="8" bstyle="64" text="{m7what}"/>
+        <element type="text" id="170" left="18" top="132" width="44" height="8" bstyle="64" text="{m8at}"/>
+        <element type="text" id="171" left="62" top="132" width="20" height="8" bstyle="64" text="{m8track}"/>
+        <element type="text" id="172" left="82" top="132" width="100" height="8" bstyle="64" text="{m8what}"/>
+        <element type="text" id="5" left="18" top="154" width="164" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="6" left="18" top="164" width="20" height="10" bstyle="43" text="Back" onclick="openRivals"/>
+        <element type="button" id="7" left="40" top="164" width="24" height="10" bstyle="43" text="Forget" onclick="forgetClick"/>
+        <element type="button" id="8" left="66" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="9" left="78" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="10" left="98" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="11" left="160" top="164" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="RivalHud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="128" top="0" width="118" height="8" bstyle="32" text="{rivalNear}"/>
+      <element type="button" id="201" left="247" top="0" width="24" height="8" bstyle="43" text="Rivals" onclick="openRivals"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// rivals: keeps what happens between the driver and each other one: passes, contacts, battles and race results
+
+const UPDATE_INTERVAL = 100; // ms between car updates
+const LOOK_INTERVAL = 500; // ms between two looks at the cars around
+const PASS_DISTANCE = 50; // metres between two cars that swap places on the track; farther apart it is no pass
+const PASS_HOLD = 2000; // ms a swap must last to count
+const BATTLE_GAP = 1000; // ms between two cars that battle
+const BATTLE_BREAK = 3000; // ms the gap may be larger without ending the battle
+const BATTLE_MIN = 10000; // ms from which a battle counts
+const CONTACT_SPEED = 1; // m/s of closing speed from which a contact counts
+const FAULT_PART = 0.7; // of the closing speed: the car that brought as much is to blame, else both
+const REPEAT_TIME = 3000; // ms in which contacts with the same car are one
+const HUD_GAP = 5000; // ms to the nearest rival shown
+const GAP_FROM = 10; // km/h from which a car counts as driving: standing still, no time tells a distance
+const TRAIL_TIME = 10000; // ms of driving a car's trail goes back
+const TRAIL_STEP = 5; // metres between two places of a trail
+const TRAIL_WIDTH = 15; // metres beside a trail that still count as on it
+const STALE_TIME = 2000; // ms without a position after which a car is not on the track
+const LIST_ROWS = 8;
+const CONFIRM_TIME = 5000; // ms in which a second click acts
+const MENUS = ["Rivals", "Rival"];
+
+// ---- Database
+// A meeting is one thing that happened with a rival. type: pass, contact, battle, race. won: 1 for the driver, 0 for
+// the rival, null for neither; of a contact 1 is the rival's fault. value: s of a battle, m/s of a contact, the
+// driver's place in a race
+
+dbExec(`
+  CREATE TABLE IF NOT EXISTS meetings (id INTEGER PRIMARY KEY, rival TEXT, type TEXT, won INTEGER, value REAL,
+    track TEXT, at TEXT);
+  CREATE INDEX IF NOT EXISTS meetings_rival ON meetings (rival);
+`);
+
+const SQL = {
+  add: "INSERT INTO meetings (rival, type, won, value, track, at) VALUES (?, ?, ?, ?, ?, ?)",
+  records: `SELECT rival, count(*) AS meetings,
+      sum(type = 'pass' AND won) AS passed, sum(type = 'pass' AND NOT won) AS lost,
+      sum(type = 'battle' AND won) AS battlesWon, sum(type = 'battle' AND NOT won) AS battlesLost,
+      sum(type = 'race' AND won) AS racesWon, sum(type = 'race' AND NOT won) AS racesLost,
+      sum(type = 'contact') AS contacts, sum(type = 'contact' AND won IS 0) AS faults
+    FROM meetings GROUP BY rival ORDER BY meetings DESC, rival`,
+  meetings: "SELECT * FROM meetings WHERE rival = ? ORDER BY id DESC",
+  forget: "DELETE FROM meetings WHERE rival = ?",
+};
+
+// ---- The cars
+
+const cars = {}; // the cars in the race, by plid
+
+// A car joined, or an update of one known (it left its garage, maybe in another model)
+function addCar(plid, ucid, name, model) {
+  cars[plid] = {
+    plid,
+    ucid,
+    name,
+    model,
+    x: 0,
+    y: 0,
+    speed: 0,
+    heading: 0,
+    direction: 0,
+    position: 0,
+    lap: 0,
+    seen: 0, // Date.now() of its last position, 0 for none
+    driven: 0, // ms it has driven, at GAP_FROM or faster
+    drivenAt: 0, // `seen` when that was last counted, 0 for never
+    inPits: false,
+  };
+  return cars[plid];
+}
+
+// The car of a plid, made from what LFS tells when its joining was not seen
+function carAt(plid) {
+  return cars[plid] || addCar(plid, driverUCID(plid), driverName(plid), carModel(plid));
+}
+
+// Keeps a car's place from onCarUpdate's arguments
+function moveCar(plid, position, lap, speed, x, y, heading, direction) {
+  return Object.assign(carAt(plid), { position, lap, speed, x, y, heading, direction, seen: Date.now() });
+}
+
+// Whether a car is driven by this computer's driver, not by one of their AI drivers
+function isMine(car) {
+  return car.ucid === 0 && car.name === playerName(0);
+}
+
+function myCar() {
+  return Object.values(cars).find(isMine);
+}
+
+// The difference of two angles in degrees, -180 to 180
+function angleBetween(a, b) {
+  return ((((a - b) % 360) + 540) % 360) - 180;
+}
+
+// ---- Trails and time gaps
+// A car's trail is where it was in the last TRAIL_TIME ms: a gap is how long ago one car was where another is now. Its
+// times are the car's own, car.driven: the ms it has driven, so that a stop or the wait on the grid is no part of a gap
+
+// Adds the car's place to its trail
+function extendTrail(car) {
+  if (car.speed >= GAP_FROM) car.driven += car.seen - (car.drivenAt || car.seen);
+  car.drivenAt = car.seen;
+  const trail = (car.trail ??= []);
+  const last = trail[trail.length - 1];
+  if (last && Math.hypot(car.x - last.x, car.y - last.y) < TRAIL_STEP) return;
+  trail.push({ x: car.x, y: car.y, t: car.driven, heading: car.heading });
+  while (trail.length > 1 && trail[0].t < car.driven - TRAIL_TIME) trail.shift();
+}
+
+// Whether a car is on the track now: LFS sends no positions of one in its garage
+function isDriving(car) {
+  return car.seen > Date.now() - STALE_TIME && !car.inPits;
+}
+
+// How long ago in ms of driving a car passed the place of another, driving the same way; null when it did not in its
+// trail, or is not there yet. The nearest place of its latest pass counts
+function timeSincePass(car, other) {
+  const trail = car.trail || [];
+  if (trail.length < 2) return null; // one place tells no pace
+  let best = null;
+  let least = TRAIL_WIDTH;
+  for (let i = trail.length - 1; i >= 0; i--) {
+    const p = trail[i];
+    const distance = Math.hypot(p.x - other.x, p.y - other.y);
+    if (distance < least && Math.abs(angleBetween(p.heading, other.heading)) < 90) {
+      least = distance;
+      // The part of the way still to go to this place, or gone since, at the speed the car then had
+      const next = trail[i + 1] || trail[i - 1];
+      const pace = Math.abs(next.t - p.t) / Math.max(1, Math.hypot(next.x - p.x, next.y - p.y));
+      const a = (p.heading * Math.PI) / 180;
+      const along = (other.x - p.x) * -Math.sin(a) + (other.y - p.y) * Math.cos(a);
+      best = car.driven - p.t - along * pace;
+    } else if (best !== null && distance > TRAIL_WIDTH * 2) break;
+  }
+  return best !== null && best >= 0 ? best : null;
+}
+
+// The nearest car by time: gapTo gives a car's gap in ms, null for none
+function nearest(me, gapTo) {
+  let found = null;
+  for (const other of Object.values(cars)) {
+    if (other === me || !isDriving(other)) continue;
+    const gap = gapTo(other);
+    if (gap !== null && (!found || gap < found.gap)) found = { car: other, gap };
+  }
+  return found;
+}
+
+// Whether the same key came within REPEAT_TIME before: LFS can report one contact or hit several times in a row
+const lastTime = {};
+function repeated(key) {
+  const now = Date.now();
+  const again = lastTime[key] !== undefined && now - lastTime[key] < REPEAT_TIME;
+  lastTime[key] = now;
+  return again;
+}
+
+// ---- Texts
+
+// A name without its colour codes, cut to `length` characters
+function plainName(name, length = 24) {
+  return name.replace(/\^\d/g, "").slice(0, length);
+}
+
+// ---- Tables
+
+// Fills the rows 1 to `count` of a table, the values <prefix><row><column>: toRow gives an item's columns, the rows
+// past the items are emptied
+function fillRows(ucid, prefix, count, columns, items, toRow) {
+  for (let r = 1; r <= count; r++) {
+    const row = r <= items.length ? toRow(items[r - 1], r) : {};
+    for (const column of columns) setValue(ucid, prefix + r + column, String(row[column] ?? ""));
+  }
+}
+
+// The row (from 0) of a clicked cell: the cells of row r have the IDs 100 + 10 r and up
+function clickedRow(clickId) {
+  return Math.floor((clickId - 100) / 10);
+}
+
+// Pages of a list that fills a menu's table; the script's refreshList() shows it
+let page = 0;
+let listed = []; // the items on the page shown
+
+// Shows the page of the items: its rows, the values <prefix><row><column>, and its number, {page}
+function showPage(items, size, prefix, columns, toRow) {
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  page = Math.min(Math.max(0, page), pages - 1);
+  listed = items.slice(page * size, (page + 1) * size);
+  setValue(0, "page", `${page + 1}/${pages}`);
+  fillRows(0, prefix, size, columns, listed, (item, r) => toRow(item, page * size + r));
+}
+
+function previousClick() {
+  page--;
+  refreshList();
+}
+
+function nextClick() {
+  page++;
+  refreshList();
+}
+
+// Tells the driver in the status line of the menu that is open (MENUS), else by a message
+function tell(text) {
+  setValue(0, "status", text);
+  if (!MENUS.some((menu) => showing(0, menu))) sendMessage(0, text);
+}
+
+// Whether a click repeats the one before within CONFIRM_TIME; the first one asks for it. `what` tells what is done
+let asked = { what: "", at: 0 };
+function confirmed(what) {
+  const again = asked.what === what && Date.now() - asked.at <= CONFIRM_TIME;
+  asked = again ? { what: "", at: 0 } : { what, at: Date.now() };
+  if (!again) tell(`Click again to ${what}`);
+  return again;
+}
+
+// ---- Records
+
+let records = {}; // by rival: what the SQL's columns hold
+
+function loadRecords() {
+  records = Object.fromEntries(dbQuery(SQL.records).map((row) => [row.rival, row]));
+}
+
+function meet(rival, type, won, value) {
+  const track = trackName();
+  dbExec(SQL.add, rival, type, won, value, track, formatDateTime("yyyy-mm-dd hh:nn"));
+  loadRecords();
+  refreshList();
+}
+
+// A record's figures of a kind as "3-1", the driver's first
+function score(record, won, lost) {
+  return record ? `${record[won]}-${record[lost]}` : "0-0";
+}
+
+// ---- On the track
+
+let racing = true; // whether places count: not in qualifying or practice. A race running at the start is taken as one
+
+// Follows who of the two is ahead by race position. The swap counts as a pass when both were near each other and it
+// lasts: other.ahead is the side known, other.swap the one that began, { at, near }
+function followPlaces(me, other) {
+  if (!me.position || !other.position) return;
+  const ahead = other.position < me.position;
+  if (other.ahead === undefined || other.ahead === ahead) {
+    other.ahead = ahead;
+    other.swap = null;
+    return;
+  }
+  const near = Math.hypot(me.x - other.x, me.y - other.y) <= PASS_DISTANCE;
+  other.swap ??= { at: me.seen, near };
+  if (me.seen - other.swap.at < PASS_HOLD) return;
+  other.ahead = ahead;
+  if (other.swap.near) {
+    meet(other.name, "pass", !ahead, null);
+    const text = ahead ? `^1${plainName(other.name)} passed you` : `^2You passed ${plainName(other.name)}`;
+    sendMessage(0, `${text}^8: ${score(records[other.name], "passed", "lost")}`);
+  }
+  other.swap = null;
+}
+
+// The time between two cars in ms, whichever is ahead; null with none, or while one of them stands
+function gapBetween(me, other) {
+  if (Math.min(me.speed, other.speed) < GAP_FROM) return null;
+  const gaps = [timeSincePass(other, me), timeSincePass(me, other)].filter((gap) => gap !== null);
+  return gaps.length ? Math.min(...gaps) : null;
+}
+
+// Follows a battle: it lasts while the two are within BATTLE_GAP; other.battle is { start, last }
+function followBattle(me, other) {
+  const gap = gapBetween(me, other);
+  if (gap !== null && gap <= BATTLE_GAP) {
+    other.battle ??= { start: me.seen };
+    other.battle.last = me.seen;
+  } else if (other.battle && me.seen - other.battle.last > BATTLE_BREAK) endBattle(me, other);
+}
+
+// The one ahead when a battle ends has won it
+function endBattle(me, other) {
+  const battle = other.battle;
+  other.battle = null;
+  if (!battle || battle.last - battle.start < BATTLE_MIN || !me.position || !other.position) return;
+  const won = me.position < other.position;
+  const seconds = Math.round((battle.last - battle.start) / 1000);
+  meet(other.name, "battle", won, seconds);
+  sendMessage(0, `${won ? "^2You won" : "^1You lost"} a battle of ${seconds} s with ${plainName(other.name)}`);
+}
+
+function endBattles() {
+  const me = myCar();
+  for (const other of Object.values(cars)) if (me && other !== me) endBattle(me, other);
+}
+
+// Forgets who was ahead of whom, for cars that were moved
+function forgetPlaces(car) {
+  const all = Object.values(cars);
+  for (const other of isMine(car) ? all : [car]) Object.assign(other, { ahead: undefined, swap: null });
+}
+
+function lookAround(me) {
+  for (const other of Object.values(cars)) {
+    if (other === me) continue;
+    if (!isDriving(other) || other.finished) endBattle(me, other);
+    else if (racing) {
+      followPlaces(me, other);
+      followBattle(me, other);
+    }
+  }
+}
+
+// ---- Results
+
+let results = {}; // the race's results by driver: the place, Infinity for one without
+
+// Compares the driver's result with every other one, once the race is over
+function endRace() {
+  const mine = results[playerName(0)];
+  const others = Object.keys(results).filter((name) => name !== playerName(0));
+  if (mine !== undefined) {
+    for (const name of others) {
+      const won = mine === results[name] ? null : mine < results[name];
+      meet(name, "race", won, mine === Infinity ? null : mine);
+    }
+  }
+  results = {};
+}
+
+// ---- Screens
+
+const RIVAL_COLUMNS = ["name", "races", "passes", "battles", "contacts", "faults"];
+const MEETING_COLUMNS = ["at", "track", "what"];
+let rival = ""; // the driver of the menu Rival
+
+const MEETING_TEXTS = {
+  pass: (won) => (won ? "^2You passed" : "^1Passed you"),
+  battle: (won, value) => `${won ? "^2Battle won" : "^1Battle lost"}^8, ${value} s`,
+  contact: (won, value) =>
+    `${won === null ? "Contact" : won ? "^2Contact, their fault" : "^1Contact, your fault"}^8, ${value} m/s`,
+  race: (won, value) => `${won ? "^2Ahead" : "^1Behind"}^8 in a race${value ? `, you P${value}` : ""}`,
+};
+
+function refreshHud(me) {
+  let text = "No rival near";
+  const found = me && isDriving(me) ? nearest(me, (other) => gapBetween(me, other)) : null;
+  if (found && found.gap <= HUD_GAP) {
+    const { car, gap } = found;
+    const record = records[car.name];
+    const battle = car.battle ? me.seen - car.battle.start : 0;
+    const races = score(record, "racesWon", "racesLost");
+    text = `${battle >= BATTLE_MIN ? "^3Battle^8 " : ""}${plainName(car.name, 14)} ${(gap / 1000).toFixed(1)} s  `;
+    text += `passes ${score(record, "passed", "lost")}  races ${races}`;
+  }
+  setValue(0, "rivalNear", text);
+}
+
+// The table of the menu that is open
+function refreshList() {
+  if (showing(0, "Rivals")) {
+    showPage(Object.values(records), LIST_ROWS, "v", RIVAL_COLUMNS, (record) => ({
+      name: plainName(record.rival, 22),
+      races: score(record, "racesWon", "racesLost"),
+      passes: score(record, "passed", "lost"),
+      battles: score(record, "battlesWon", "battlesLost"),
+      contacts: record.contacts || "",
+      faults: record.faults || "",
+    }));
+  } else if (showing(0, "Rival")) {
+    showPage(dbQuery(SQL.meetings, rival), LIST_ROWS, "m", MEETING_COLUMNS, (m) => ({
+      at: m.at,
+      track: m.track,
+      what: MEETING_TEXTS[m.type](m.won, m.value),
+    }));
+  }
+}
+
+function openRivals() {
+  page = 0;
+  show(0, "Rivals");
+  setValue(0, "status", "Click a rival for what happened between you");
+  refreshList();
+}
+
+function rivalClick(ucid, clickId) {
+  const record = listed[clickedRow(clickId)];
+  if (!record) return;
+  rival = record.rival;
+  page = 0;
+  show(0, "Rival");
+  setValue(0, "rivalName", `You and ${plainName(rival)}`);
+  setValue(0, "status", `Races ${score(record, "racesWon", "racesLost")}, passes ${score(record, "passed", "lost")}`);
+  refreshList();
+}
+
+function forgetClick() {
+  if (!confirmed(`forget ${plainName(rival)}`)) return;
+  dbExec(SQL.forget, rival);
+  loadRecords();
+  openRivals();
+}
+
+// ---- Events
+
+setCarUpdateInterval(UPDATE_INTERVAL);
+loadRecords();
+
+function onSessionStart() {
+  refreshHud(null);
+}
+
+function onCommand(ucid, name) {
+  if (name.toLowerCase() !== "rivals") return false;
+  openRivals();
+  return true;
+}
+
+function onTimer() {
+  refreshHud(myCar());
+}
+
+function onPlayerJoin(plid, ucid, name, model) {
+  addCar(plid, ucid, name, model);
+}
+
+function onPlayerLeave(plid) {
+  const me = myCar();
+  const car = cars[plid];
+  if (car && me === car) endBattles();
+  else if (car && me) endBattle(me, car);
+  delete cars[plid];
+}
+
+function onRaceStart(kind) {
+  endBattles();
+  endRace();
+  racing = kind === "race";
+  for (const car of Object.values(cars)) Object.assign(car, { trail: [], inPits: false, finished: false, position: 0 });
+  for (const car of Object.values(cars)) forgetPlaces(car);
+}
+
+function onRaceEnd() {
+  endBattles();
+  endRace();
+}
+
+function onPitLane(plid, what) {
+  const car = cars[plid];
+  if (!car) return;
+  if (isMine(car)) endBattles();
+  car.inPits = what !== "exit";
+  forgetPlaces(car);
+}
+
+function onCarReset(plid) {
+  if (cars[plid]) forgetPlaces(cars[plid]);
+}
+
+function onFinish(plid) {
+  const car = cars[plid];
+  if (!car) return;
+  if (isMine(car)) endBattles();
+  car.finished = true;
+}
+
+function onResult(plid, name, car, position, ms, best, laps, penalty, disqualified) {
+  if (racing) results[name] = position && !disqualified ? position : Infinity;
+}
+
+function onContact(plid1, plid2, closing, approach1, approach2) {
+  const [car1, car2] = [cars[plid1], cars[plid2]];
+  if (!car1 || !car2 || closing < CONTACT_SPEED || isMine(car1) === isMine(car2)) return;
+  const other = isMine(car1) ? car2 : car1;
+  if (repeated(other.plid)) return;
+  const [mine, theirs] = isMine(car1) ? [approach1, approach2] : [approach2, approach1];
+  const both = Math.max(0, mine) + Math.max(0, theirs);
+  const theirFault = both > 0 && theirs / both >= FAULT_PART;
+  const myFault = both > 0 && mine / both >= FAULT_PART;
+  meet(other.name, "contact", theirFault ? true : myFault ? false : null, Math.round(closing * 10) / 10);
+}
+
+let lookedAt = 0; // when the cars around were last looked at
+
+function onCarUpdate(...place) {
+  const car = moveCar(...place);
+  extendTrail(car);
+  if (!isMine(car) || car.inPits || car.finished || car.seen - lookedAt < LOOK_INTERVAL) return;
+  lookedAt = car.seen;
+  lookAround(car);
+}
+]]></script>
+  <test><![CDATA[
+// The test of rivals.lfsproj: a race against a driver of another computer and an AI driver: a pass, a swap that does
+// not last, one far apart, a battle (its times shortened here), contacts of each kind of fault, results, a qualifying
+// session, the records kept for the second run, and a stop and a standing start, which are no battle and no gap.
+// Run it: LfsUIRunnerCon.exe rivals.lfsproj test=1
+
+fastClock(); // what it waits for passes at once
+
+// A rival's figures in the menu: races, passes, battles, contacts, the driver's faults
+function checkRival(name, rival, figures) {
+  typeLine("/i rivals");
+  const row = [0, 1, 2, 3, 4, 5, 6, 7].map((r) => 100 + 10 * r).find((clickId) => button(clickId) === rival);
+  const cells = row ? [1, 2, 3, 4, 5].map((column) => button(row + column) ?? "") : [`no ${rival}`];
+  check(name, cells.join(" ").trim(), figures);
+}
+
+function joinAll(options = {}) {
+  joinMe(options);
+  connectionJoin(4, "bob", "^1Bob", { remote: true });
+  playerJoin(2, 4, "^1Bob", options);
+  playerJoin(3, 0, "AI 1", { ...options, ai: true });
+}
+
+// The three for ms milliseconds at 60 m/s: Bob from bobFrom to bobTo metres ahead of me, the AI driver ai metres
+let driven = 200;
+function drivePack(ms, bobFrom, bobTo = bobFrom, ai = -150) {
+  driveFor(
+    ms,
+    (gone) => {
+      const me = driven + 0.06 * gone;
+      const ahead = [0, bobFrom + ((bobTo - bobFrom) * gone) / ms, ai];
+      const position = (metres) => 1 + ahead.filter((other) => other > metres).length;
+      return ahead.map((metres, i) =>
+        ovalCar(i + 1, me + metres, 216, { right: i === 1 ? 2 : 0, position: position(metres), lap: 1 }),
+      );
+    },
+    60,
+  );
+  driven += 0.06 * ms;
+}
+
+// ================= Run 1
+settings({ BATTLE_MIN: 5000, BATTLE_BREAK: 1000 });
+startLfs();
+joinAll();
+raceStart();
+checkShown("no rival at first", /No rival near/);
+
+// ---- Bob is ahead; I pass him and stay there; a swap back that does not last is no pass
+drivePack(2500, 30);
+checkShown("the nearest rival, with the gap and the record", /^Bob 0\.[56] s  passes 0-0  races 0-0$/);
+drivePack(3500, 30, -30);
+checkNotSaid("a swap counts only once it lasts", /passed/);
+drivePack(1500, -30);
+checkSaid("a pass is told, with the score", /You passed Bob: 1-0/);
+checkShown("a long fight is a battle", /^Battle Bob 0\.[56] s  passes 1-0/);
+checkFit("Hud");
+
+// ---- I get away: the battle is over and won. The AI driver, far off, changes places without passing
+drivePack(2200, -120);
+checkSaid("the battle is won by who is ahead at its end", /You won a battle of [678] s with Bob/);
+drivePack(3000, -120, -120, 250);
+checkNotSaid("a swap far apart is no pass", /AI 1/);
+checkRival("the menu has the figures", "Bob", "0-0 1-0 1-0");
+
+// ---- Contacts: his fault, repeated at once, mine, and one of nobody
+contact(2, 1, { approach1: 10 });
+contact(2, 1, { approach1: 8 });
+contact(1, 3, { approach1: 10 });
+contact(2, 3, { approach1: 10 });
+checkRival("a contact is counted once", "Bob", "0-0 1-0 1-0 1");
+checkRival("one of my fault as mine", "AI 1", "0-0 0-0 0-0 1 1");
+
+// ---- Results: I am ahead of Bob, behind the AI driver
+result(3, "AI 1", "XFG", 1, 300000);
+result(1, "Me", "XFG", 2, 301000);
+result(2, "^1Bob", "XFG", 3, 302000);
+raceEnd();
+checkRival("the race is won against Bob", "Bob", "1-0 1-0 1-0 1");
+checkRival("and lost against the AI driver", "AI 1", "0-1 0-0 0-0 1 1");
+checkFit("Rivals");
+click("Bob");
+checkShown("a rival's menu tells what happened", "You passed");
+checkShown("the contact's fault", "Contact, their fault, 10 m/s");
+checkShown("and the race", "Ahead in a race, you P2");
+checkFit("Rival");
+
+// ================= Run 2, on the same data: qualifying makes no passes and no results
+startLfs();
+joinAll({ inRace: true });
+raceStart("qualifying", 0, 10);
+drivePack(1000, 20);
+drivePack(3500, -20);
+result(1, "Me", "XFG", 1, 60000);
+result(2, "^1Bob", "XFG", 2, 61000);
+raceEnd();
+checkRival("the records are kept, qualifying adds nothing", "Bob", "1-0 1-0 1-0 1");
+click("Bob");
+click("Forget");
+click("Forget");
+checkNotShown("a rival can be forgotten", "Bob");
+click("Close");
+
+// ---- Close to Bob, a stop of 7 s and off again: standing beside each other is no battle, and its time no gap
+raceStart();
+const stopped = driven + 0.06 * 1500;
+drivePack(1500, 10);
+const hud = [];
+driveFor(10500, (gone) => {
+  const t = Math.max(0, gone - 7000) / 1000;
+  const [me, speed] = [stopped + 2.5 * t * t, 18 * t]; // 5 m/s2
+  hud.push(plain(button(200)));
+  return [ovalCar(1, me, speed, { position: 2, lap: 1 }), ovalCar(2, me + 10, speed, { position: 1, lap: 1 })];
+});
+const wrongHud = hud.filter((text) => !/^(No rival near|Bob [0-2]\.\d s .*)$/.test(text));
+check("no wrong gap by a stop", [...new Set(wrongHud)].join(", "), "");
+checkShown("the gap is back once they drive", /^Bob [01]\.\d s/);
+raceEnd();
+checkNotSaid("standing beside each other is no battle", /battle/);
+]]></test>
+</project>

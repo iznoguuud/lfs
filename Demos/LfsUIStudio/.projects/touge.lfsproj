@@ -1,0 +1,2138 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="hudTop" value="^3TOUGE ^8| Ready — open Touge to start"/>
+  <value name="hudSub" value="^8Needs 2 cars driving on track"/>
+  <value name="barLeft" value="^6PASS"/>
+  <value name="barTrack" value=""/>
+  <value name="barRight" value="^2+50m"/>
+  <value name="banner" value=""/>
+  <value name="duelInfo" value="Pick Lead and Chase from cars on track"/>
+  <value name="status" value=""/>
+  <value name="page" value="1/1"/>
+  <value name="setWins" value="Best of 3"/>
+  <value name="setEscape" value="Gap 50m"/>
+  <value name="setDist" value="1 lap"/>
+  <value name="setStart" value="Start"/>
+  <value name="c1name" value=""/>
+  <value name="c1car" value=""/>
+  <value name="c1role" value=""/>
+  <value name="c2name" value=""/>
+  <value name="c2car" value=""/>
+  <value name="c2role" value=""/>
+  <value name="c3name" value=""/>
+  <value name="c3car" value=""/>
+  <value name="c3role" value=""/>
+  <value name="c4name" value=""/>
+  <value name="c4car" value=""/>
+  <value name="c4role" value=""/>
+  <value name="c5name" value=""/>
+  <value name="c5car" value=""/>
+  <value name="c5role" value=""/>
+  <value name="c6name" value=""/>
+  <value name="c6car" value=""/>
+  <value name="c6role" value=""/>
+  <value name="boardStatus" value=""/>
+  <value name="boardFilter" value="All tracks"/>
+  <value name="boardPage" value="1/1"/>
+  <value name="s1rank" value=""/>
+  <value name="s1name" value=""/>
+  <value name="s1w" value=""/>
+  <value name="s1l" value=""/>
+  <value name="s1pct" value=""/>
+  <value name="s1strk" value=""/>
+  <value name="s2rank" value=""/>
+  <value name="s2name" value=""/>
+  <value name="s2w" value=""/>
+  <value name="s2l" value=""/>
+  <value name="s2pct" value=""/>
+  <value name="s2strk" value=""/>
+  <value name="s3rank" value=""/>
+  <value name="s3name" value=""/>
+  <value name="s3w" value=""/>
+  <value name="s3l" value=""/>
+  <value name="s3pct" value=""/>
+  <value name="s3strk" value=""/>
+  <value name="s4rank" value=""/>
+  <value name="s4name" value=""/>
+  <value name="s4w" value=""/>
+  <value name="s4l" value=""/>
+  <value name="s4pct" value=""/>
+  <value name="s4strk" value=""/>
+  <value name="s5rank" value=""/>
+  <value name="s5name" value=""/>
+  <value name="s5w" value=""/>
+  <value name="s5l" value=""/>
+  <value name="s5pct" value=""/>
+  <value name="s5strk" value=""/>
+  <value name="s6rank" value=""/>
+  <value name="s6name" value=""/>
+  <value name="s6w" value=""/>
+  <value name="s6l" value=""/>
+  <value name="s6pct" value=""/>
+  <value name="s6strk" value=""/>
+  <value name="s7rank" value=""/>
+  <value name="s7name" value=""/>
+  <value name="s7w" value=""/>
+  <value name="s7l" value=""/>
+  <value name="s7pct" value=""/>
+  <value name="s7strk" value=""/>
+  <value name="s8rank" value=""/>
+  <value name="s8name" value=""/>
+  <value name="s8w" value=""/>
+  <value name="s8l" value=""/>
+  <value name="s8pct" value=""/>
+  <value name="s8strk" value=""/>
+  <value name="histStatus" value=""/>
+  <value name="histPage" value="1/1"/>
+  <value name="h1trk" value=""/>
+  <value name="h1win" value=""/>
+  <value name="h1scr" value=""/>
+  <value name="h1los" value=""/>
+  <value name="h2trk" value=""/>
+  <value name="h2win" value=""/>
+  <value name="h2scr" value=""/>
+  <value name="h2los" value=""/>
+  <value name="h3trk" value=""/>
+  <value name="h3win" value=""/>
+  <value name="h3scr" value=""/>
+  <value name="h3los" value=""/>
+  <value name="h4trk" value=""/>
+  <value name="h4win" value=""/>
+  <value name="h4scr" value=""/>
+  <value name="h4los" value=""/>
+  <value name="h5trk" value=""/>
+  <value name="h5win" value=""/>
+  <value name="h5scr" value=""/>
+  <value name="h5los" value=""/>
+  <value name="h6trk" value=""/>
+  <value name="h6win" value=""/>
+  <value name="h6scr" value=""/>
+  <value name="h6los" value=""/>
+  <value name="h7trk" value=""/>
+  <value name="h7win" value=""/>
+  <value name="h7scr" value=""/>
+  <value name="h7los" value=""/>
+  <value name="h8trk" value=""/>
+  <value name="h8win" value=""/>
+  <value name="h8scr" value=""/>
+  <value name="h8los" value=""/>
+  <screen name="Touge" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="14" top="30" width="176" height="144" bstyle="32">
+        <element type="text" id="1" left="16" top="32" width="172" height="14" bstyle="17" text="Touge Cat &amp; Mouse"/>
+        <element type="text" id="2" left="18" top="48" width="168" height="8" bstyle="64" text="{duelInfo}"/>
+        <element type="text" id="21" left="18" top="58" width="60" height="8" bstyle="65" text="Driver"/>
+        <element type="text" id="22" left="80" top="58" width="18" height="8" bstyle="65" text="Car"/>
+        <element type="text" id="23" left="100" top="58" width="44" height="8" bstyle="65" text="Role"/>
+        <element type="text" id="100" left="18" top="68" width="60" height="8" bstyle="64" text="{c1name}"/>
+        <element type="text" id="101" left="80" top="68" width="18" height="8" bstyle="64" text="{c1car}"/>
+        <element type="text" id="102" left="100" top="68" width="44" height="8" bstyle="64" text="{c1role}"/>
+        <element type="button" id="103" left="146" top="68" width="18" height="8" bstyle="43" text="Lead" onclick="pickLeadClick"/>
+        <element type="button" id="104" left="166" top="68" width="20" height="8" bstyle="43" text="Chase" onclick="pickChaseClick"/>
+        <element type="text" id="110" left="18" top="78" width="60" height="8" bstyle="64" text="{c2name}"/>
+        <element type="text" id="111" left="80" top="78" width="18" height="8" bstyle="64" text="{c2car}"/>
+        <element type="text" id="112" left="100" top="78" width="44" height="8" bstyle="64" text="{c2role}"/>
+        <element type="button" id="113" left="146" top="78" width="18" height="8" bstyle="43" text="Lead" onclick="pickLeadClick"/>
+        <element type="button" id="114" left="166" top="78" width="20" height="8" bstyle="43" text="Chase" onclick="pickChaseClick"/>
+        <element type="text" id="120" left="18" top="88" width="60" height="8" bstyle="64" text="{c3name}"/>
+        <element type="text" id="121" left="80" top="88" width="18" height="8" bstyle="64" text="{c3car}"/>
+        <element type="text" id="122" left="100" top="88" width="44" height="8" bstyle="64" text="{c3role}"/>
+        <element type="button" id="123" left="146" top="88" width="18" height="8" bstyle="43" text="Lead" onclick="pickLeadClick"/>
+        <element type="button" id="124" left="166" top="88" width="20" height="8" bstyle="43" text="Chase" onclick="pickChaseClick"/>
+        <element type="text" id="130" left="18" top="98" width="60" height="8" bstyle="64" text="{c4name}"/>
+        <element type="text" id="131" left="80" top="98" width="18" height="8" bstyle="64" text="{c4car}"/>
+        <element type="text" id="132" left="100" top="98" width="44" height="8" bstyle="64" text="{c4role}"/>
+        <element type="button" id="133" left="146" top="98" width="18" height="8" bstyle="43" text="Lead" onclick="pickLeadClick"/>
+        <element type="button" id="134" left="166" top="98" width="20" height="8" bstyle="43" text="Chase" onclick="pickChaseClick"/>
+        <element type="text" id="140" left="18" top="108" width="60" height="8" bstyle="64" text="{c5name}"/>
+        <element type="text" id="141" left="80" top="108" width="18" height="8" bstyle="64" text="{c5car}"/>
+        <element type="text" id="142" left="100" top="108" width="44" height="8" bstyle="64" text="{c5role}"/>
+        <element type="button" id="143" left="146" top="108" width="18" height="8" bstyle="43" text="Lead" onclick="pickLeadClick"/>
+        <element type="button" id="144" left="166" top="108" width="20" height="8" bstyle="43" text="Chase" onclick="pickChaseClick"/>
+        <element type="text" id="150" left="18" top="118" width="60" height="8" bstyle="64" text="{c6name}"/>
+        <element type="text" id="151" left="80" top="118" width="18" height="8" bstyle="64" text="{c6car}"/>
+        <element type="text" id="152" left="100" top="118" width="44" height="8" bstyle="64" text="{c6role}"/>
+        <element type="button" id="153" left="146" top="118" width="18" height="8" bstyle="43" text="Lead" onclick="pickLeadClick"/>
+        <element type="button" id="154" left="166" top="118" width="20" height="8" bstyle="43" text="Chase" onclick="pickChaseClick"/>
+        <element type="text" id="9" left="18" top="130" width="168" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="10" left="18" top="140" width="38" height="10" bstyle="43" text="{setWins}" onclick="winsClick"/>
+        <element type="button" id="11" left="58" top="140" width="34" height="10" bstyle="43" text="{setEscape}" onclick="escapeClick"/>
+        <element type="button" id="12" left="94" top="140" width="30" height="10" bstyle="43" text="{setDist}" onclick="distClick"/>
+        <element type="button" id="13" left="126" top="140" width="24" height="10" bstyle="43" text="Swap" onclick="swapClick"/>
+        <element type="button" id="20" left="152" top="140" width="34" height="10" bstyle="44" text="{setStart}" onclick="startClick"/>
+        <element type="button" id="14" left="18" top="158" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="15" left="30" top="158" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="16" left="50" top="158" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="17" left="72" top="158" width="44" height="10" bstyle="43" text="Standings" onclick="openStandings"/>
+        <element type="button" id="18" left="118" top="158" width="36" height="10" bstyle="43" text="History" onclick="openHistory"/>
+        <element type="button" id="19" left="156" top="158" width="30" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Standings" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="14" top="30" width="176" height="154" bstyle="32">
+        <element type="text" id="1" left="16" top="32" width="172" height="14" bstyle="17" text="Touge Standings"/>
+        <element type="text" id="21" left="18" top="48" width="12" height="8" bstyle="129" text="#"/>
+        <element type="text" id="22" left="32" top="48" width="66" height="8" bstyle="65" text="Driver"/>
+        <element type="text" id="23" left="100" top="48" width="18" height="8" bstyle="129" text="W"/>
+        <element type="text" id="24" left="120" top="48" width="18" height="8" bstyle="129" text="L"/>
+        <element type="text" id="25" left="140" top="48" width="22" height="8" bstyle="129" text="Win%"/>
+        <element type="text" id="26" left="164" top="48" width="22" height="8" bstyle="129" text="Strk"/>
+        <element type="text" id="100" left="18" top="58" width="12" height="8" bstyle="128" text="{s1rank}"/>
+        <element type="text" id="101" left="32" top="58" width="66" height="8" bstyle="64" text="{s1name}"/>
+        <element type="text" id="102" left="100" top="58" width="18" height="8" bstyle="128" text="{s1w}"/>
+        <element type="text" id="103" left="120" top="58" width="18" height="8" bstyle="128" text="{s1l}"/>
+        <element type="text" id="104" left="140" top="58" width="22" height="8" bstyle="128" text="{s1pct}"/>
+        <element type="text" id="105" left="164" top="58" width="22" height="8" bstyle="128" text="{s1strk}"/>
+        <element type="text" id="110" left="18" top="68" width="12" height="8" bstyle="128" text="{s2rank}"/>
+        <element type="text" id="111" left="32" top="68" width="66" height="8" bstyle="64" text="{s2name}"/>
+        <element type="text" id="112" left="100" top="68" width="18" height="8" bstyle="128" text="{s2w}"/>
+        <element type="text" id="113" left="120" top="68" width="18" height="8" bstyle="128" text="{s2l}"/>
+        <element type="text" id="114" left="140" top="68" width="22" height="8" bstyle="128" text="{s2pct}"/>
+        <element type="text" id="115" left="164" top="68" width="22" height="8" bstyle="128" text="{s2strk}"/>
+        <element type="text" id="120" left="18" top="78" width="12" height="8" bstyle="128" text="{s3rank}"/>
+        <element type="text" id="121" left="32" top="78" width="66" height="8" bstyle="64" text="{s3name}"/>
+        <element type="text" id="122" left="100" top="78" width="18" height="8" bstyle="128" text="{s3w}"/>
+        <element type="text" id="123" left="120" top="78" width="18" height="8" bstyle="128" text="{s3l}"/>
+        <element type="text" id="124" left="140" top="78" width="22" height="8" bstyle="128" text="{s3pct}"/>
+        <element type="text" id="125" left="164" top="78" width="22" height="8" bstyle="128" text="{s3strk}"/>
+        <element type="text" id="130" left="18" top="88" width="12" height="8" bstyle="128" text="{s4rank}"/>
+        <element type="text" id="131" left="32" top="88" width="66" height="8" bstyle="64" text="{s4name}"/>
+        <element type="text" id="132" left="100" top="88" width="18" height="8" bstyle="128" text="{s4w}"/>
+        <element type="text" id="133" left="120" top="88" width="18" height="8" bstyle="128" text="{s4l}"/>
+        <element type="text" id="134" left="140" top="88" width="22" height="8" bstyle="128" text="{s4pct}"/>
+        <element type="text" id="135" left="164" top="88" width="22" height="8" bstyle="128" text="{s4strk}"/>
+        <element type="text" id="140" left="18" top="98" width="12" height="8" bstyle="128" text="{s5rank}"/>
+        <element type="text" id="141" left="32" top="98" width="66" height="8" bstyle="64" text="{s5name}"/>
+        <element type="text" id="142" left="100" top="98" width="18" height="8" bstyle="128" text="{s5w}"/>
+        <element type="text" id="143" left="120" top="98" width="18" height="8" bstyle="128" text="{s5l}"/>
+        <element type="text" id="144" left="140" top="98" width="22" height="8" bstyle="128" text="{s5pct}"/>
+        <element type="text" id="145" left="164" top="98" width="22" height="8" bstyle="128" text="{s5strk}"/>
+        <element type="text" id="150" left="18" top="108" width="12" height="8" bstyle="128" text="{s6rank}"/>
+        <element type="text" id="151" left="32" top="108" width="66" height="8" bstyle="64" text="{s6name}"/>
+        <element type="text" id="152" left="100" top="108" width="18" height="8" bstyle="128" text="{s6w}"/>
+        <element type="text" id="153" left="120" top="108" width="18" height="8" bstyle="128" text="{s6l}"/>
+        <element type="text" id="154" left="140" top="108" width="22" height="8" bstyle="128" text="{s6pct}"/>
+        <element type="text" id="155" left="164" top="108" width="22" height="8" bstyle="128" text="{s6strk}"/>
+        <element type="text" id="160" left="18" top="118" width="12" height="8" bstyle="128" text="{s7rank}"/>
+        <element type="text" id="161" left="32" top="118" width="66" height="8" bstyle="64" text="{s7name}"/>
+        <element type="text" id="162" left="100" top="118" width="18" height="8" bstyle="128" text="{s7w}"/>
+        <element type="text" id="163" left="120" top="118" width="18" height="8" bstyle="128" text="{s7l}"/>
+        <element type="text" id="164" left="140" top="118" width="22" height="8" bstyle="128" text="{s7pct}"/>
+        <element type="text" id="165" left="164" top="118" width="22" height="8" bstyle="128" text="{s7strk}"/>
+        <element type="text" id="170" left="18" top="128" width="12" height="8" bstyle="128" text="{s8rank}"/>
+        <element type="text" id="171" left="32" top="128" width="66" height="8" bstyle="64" text="{s8name}"/>
+        <element type="text" id="172" left="100" top="128" width="18" height="8" bstyle="128" text="{s8w}"/>
+        <element type="text" id="173" left="120" top="128" width="18" height="8" bstyle="128" text="{s8l}"/>
+        <element type="text" id="174" left="140" top="128" width="22" height="8" bstyle="128" text="{s8pct}"/>
+        <element type="text" id="175" left="164" top="128" width="22" height="8" bstyle="128" text="{s8strk}"/>
+        <element type="text" id="9" left="18" top="140" width="168" height="8" bstyle="64" text="{boardStatus}"/>
+        <element type="button" id="10" left="18" top="152" width="50" height="10" bstyle="43" text="{boardFilter}" onclick="filterClick"/>
+        <element type="button" id="14" left="18" top="168" width="10" height="10" bstyle="43" text="&lt;" onclick="boardPrevClick"/>
+        <element type="text" id="15" left="30" top="168" width="18" height="10" bstyle="32" text="{boardPage}"/>
+        <element type="button" id="16" left="50" top="168" width="10" height="10" bstyle="43" text="&gt;" onclick="boardNextClick"/>
+        <element type="button" id="17" left="122" top="168" width="30" height="10" bstyle="43" text="Back" onclick="back"/>
+        <element type="button" id="19" left="156" top="168" width="30" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="History" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="14" top="30" width="176" height="144" bstyle="32">
+        <element type="text" id="1" left="16" top="32" width="172" height="14" bstyle="17" text="Recent Duels"/>
+        <element type="text" id="21" left="18" top="48" width="20" height="8" bstyle="65" text="Track"/>
+        <element type="text" id="22" left="40" top="48" width="58" height="8" bstyle="65" text="Winner"/>
+        <element type="text" id="23" left="100" top="48" width="22" height="8" bstyle="1" text="Score"/>
+        <element type="text" id="24" left="124" top="48" width="62" height="8" bstyle="65" text="Loser"/>
+        <element type="text" id="100" left="18" top="58" width="20" height="8" bstyle="64" text="{h1trk}"/>
+        <element type="text" id="101" left="40" top="58" width="58" height="8" bstyle="64" text="{h1win}"/>
+        <element type="text" id="102" left="100" top="58" width="22" height="8" bstyle="0" text="{h1scr}"/>
+        <element type="text" id="103" left="124" top="58" width="62" height="8" bstyle="64" text="{h1los}"/>
+        <element type="text" id="110" left="18" top="68" width="20" height="8" bstyle="64" text="{h2trk}"/>
+        <element type="text" id="111" left="40" top="68" width="58" height="8" bstyle="64" text="{h2win}"/>
+        <element type="text" id="112" left="100" top="68" width="22" height="8" bstyle="0" text="{h2scr}"/>
+        <element type="text" id="113" left="124" top="68" width="62" height="8" bstyle="64" text="{h2los}"/>
+        <element type="text" id="120" left="18" top="78" width="20" height="8" bstyle="64" text="{h3trk}"/>
+        <element type="text" id="121" left="40" top="78" width="58" height="8" bstyle="64" text="{h3win}"/>
+        <element type="text" id="122" left="100" top="78" width="22" height="8" bstyle="0" text="{h3scr}"/>
+        <element type="text" id="123" left="124" top="78" width="62" height="8" bstyle="64" text="{h3los}"/>
+        <element type="text" id="130" left="18" top="88" width="20" height="8" bstyle="64" text="{h4trk}"/>
+        <element type="text" id="131" left="40" top="88" width="58" height="8" bstyle="64" text="{h4win}"/>
+        <element type="text" id="132" left="100" top="88" width="22" height="8" bstyle="0" text="{h4scr}"/>
+        <element type="text" id="133" left="124" top="88" width="62" height="8" bstyle="64" text="{h4los}"/>
+        <element type="text" id="140" left="18" top="98" width="20" height="8" bstyle="64" text="{h5trk}"/>
+        <element type="text" id="141" left="40" top="98" width="58" height="8" bstyle="64" text="{h5win}"/>
+        <element type="text" id="142" left="100" top="98" width="22" height="8" bstyle="0" text="{h5scr}"/>
+        <element type="text" id="143" left="124" top="98" width="62" height="8" bstyle="64" text="{h5los}"/>
+        <element type="text" id="150" left="18" top="108" width="20" height="8" bstyle="64" text="{h6trk}"/>
+        <element type="text" id="151" left="40" top="108" width="58" height="8" bstyle="64" text="{h6win}"/>
+        <element type="text" id="152" left="100" top="108" width="22" height="8" bstyle="0" text="{h6scr}"/>
+        <element type="text" id="153" left="124" top="108" width="62" height="8" bstyle="64" text="{h6los}"/>
+        <element type="text" id="160" left="18" top="118" width="20" height="8" bstyle="64" text="{h7trk}"/>
+        <element type="text" id="161" left="40" top="118" width="58" height="8" bstyle="64" text="{h7win}"/>
+        <element type="text" id="162" left="100" top="118" width="22" height="8" bstyle="0" text="{h7scr}"/>
+        <element type="text" id="163" left="124" top="118" width="62" height="8" bstyle="64" text="{h7los}"/>
+        <element type="text" id="170" left="18" top="128" width="20" height="8" bstyle="64" text="{h8trk}"/>
+        <element type="text" id="171" left="40" top="128" width="58" height="8" bstyle="64" text="{h8win}"/>
+        <element type="text" id="172" left="100" top="128" width="22" height="8" bstyle="0" text="{h8scr}"/>
+        <element type="text" id="173" left="124" top="128" width="62" height="8" bstyle="64" text="{h8los}"/>
+        <element type="text" id="9" left="18" top="140" width="168" height="8" bstyle="64" text="{histStatus}"/>
+        <element type="button" id="14" left="18" top="158" width="10" height="10" bstyle="43" text="&lt;" onclick="histPrevClick"/>
+        <element type="text" id="15" left="30" top="158" width="18" height="10" bstyle="32" text="{histPage}"/>
+        <element type="button" id="16" left="50" top="158" width="10" height="10" bstyle="43" text="&gt;" onclick="histNextClick"/>
+        <element type="button" id="17" left="122" top="158" width="30" height="10" bstyle="43" text="Back" onclick="back"/>
+        <element type="button" id="19" left="156" top="158" width="30" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="TougeHud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="116" top="0" width="144" height="8" bstyle="32" text="{hudTop}"/>
+      <element type="button" id="201" left="262" top="0" width="26" height="8" bstyle="43" text="Touge" onclick="openTouge"/>
+      <element type="text" id="202" left="116" top="8" width="172" height="8" bstyle="32" text="{hudSub}"/>
+    </ui>
+  </screen>
+  <screen name="GapBar" kind="overlay">
+    <ui>
+      <element type="text" id="210" left="116" top="18" width="24" height="8" bstyle="32" text="{barLeft}"/>
+      <element type="text" id="211" left="140" top="18" width="124" height="8" bstyle="32" text="{barTrack}"/>
+      <element type="text" id="212" left="264" top="18" width="24" height="8" bstyle="32" text="{barRight}"/>
+    </ui>
+  </screen>
+  <screen name="Banner" kind="overlay">
+    <ui>
+      <element type="text" id="220" left="124" top="34" width="152" height="16" bstyle="32" text="{banner}"/>
+    </ui>
+  </screen>
+  <script>
+    <![CDATA[
+// touge: a 1v1 cat-and-mouse duel with a live gap bar along the track. The leader wins a round by pulling out past the
+// escape gap or defending past the attack zone to the finish; the chaser wins by overtaking or staying within the
+// attack zone at the finish. Roles swap each round; match records are kept in SQLite.
+
+const DEFAULTS = { wins: 1, escape: 1, dist: 0 }; // indices into WINS_OPTIONS, ESCAPE_OPTIONS, DIST_OPTIONS
+const WINS_OPTIONS = [1, 2, 3]; // round wins needed for the match
+const WINS_LABELS = ["1 round", "Best of 3", "Best of 5"];
+const ESCAPE_OPTIONS = [30, 50, 80]; // m the leader must pull ahead to escape
+const DIST_OPTIONS = [0, 500, 1000]; // m per round (0: one full lap)
+const DIST_LABELS = ["1 lap", "500m", "1km"];
+const ATTACK_GAP = 15; // m within which the chaser wins at the round finish
+const OVERTAKE_GAP = 3; // m the chaser must lead by to overtake
+const HOLD_TIME = 1500; // ms to hold an escape or overtake
+const STAGING_GAP = 50; // m max gap for rolling staging
+const MOVING_SPEED = 20; // km/h both cars must reach to stage
+const COUNTDOWN_TIME = 3000; // ms rolling countdown before GO
+const BREAK_TIME = 5000; // ms between rounds before staging the next
+const OVER_TIME = 8000; // ms match result stays on HUD
+const BANNER_TIME = 3000; // ms transient banner stays visible
+const CHALLENGE_TIME = 30000; // ms a host-mode challenge waits for acceptance
+const HARD_CONTACT = 6; // m/s closing speed for a rear-end ram foul
+const FORFEIT_CONTACT = 12; // m/s closing speed for an immediate ram forfeit
+const BLAME = 0.7; // chaser's share of closing speed to be blamed for a ram
+const REPEAT_TIME = 2000; // ms contact burst deduplication window
+const PAUSE_TIME = 1000; // ms without car updates before pausing round timers
+const STALE_TIME = 1500; // ms without car updates before a car counts as in garage
+const DEFAULT_OPEN_DIST = 1000; // m for 1-lap mode on open tracks with no trackPath
+const UPDATE_MS = 50; // ms car update interval for responsive gap bar
+const CAR_ROWS = 6;
+const BOARD_ROWS = 8;
+const HIST_ROWS = 8;
+const BAR_WIDTH = 28; // characters inside the visual gap bar
+const MAX_NAME = 16; // max plain characters shown for a driver name in tight cells
+
+const RED = "^1";
+const GREEN = "^2";
+const YELLOW = "^3";
+const CYAN = "^6";
+const WHITE = "^7";
+const DEF = "^8";
+
+setCarUpdateInterval(UPDATE_MS);
+
+// ---- Database and saved data
+
+dbExec(
+  "CREATE TABLE IF NOT EXISTS matches (" +
+    "id INTEGER PRIMARY KEY AUTOINCREMENT, " +
+    "played_at TEXT NOT NULL, " +
+    "track TEXT NOT NULL, " +
+    "winner_key TEXT NOT NULL, " +
+    "winner_name TEXT NOT NULL, " +
+    "winner_car TEXT NOT NULL, " +
+    "loser_key TEXT NOT NULL, " +
+    "loser_name TEXT NOT NULL, " +
+    "loser_car TEXT NOT NULL, " +
+    "winner_score INTEGER NOT NULL, " +
+    "loser_score INTEGER NOT NULL, " +
+    "escape_gap INTEGER NOT NULL, " +
+    "round_dist INTEGER NOT NULL)",
+);
+dbExec("CREATE INDEX IF NOT EXISTS idx_matches_track ON matches(track)");
+dbExec("CREATE INDEX IF NOT EXISTS idx_matches_winner ON matches(winner_key)");
+dbExec("CREATE INDEX IF NOT EXISTS idx_matches_loser ON matches(loser_key)");
+
+const SQL = {
+  insertMatch:
+    "INSERT INTO matches " +
+    "(played_at, track, winner_key, winner_name, winner_car, loser_key, loser_name, loser_car, " +
+    "winner_score, loser_score, escape_gap, round_dist) VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+  allMatches:
+    "SELECT id, played_at, track, winner_key, winner_name, winner_car, loser_key, loser_name, loser_car, " +
+    "winner_score, loser_score FROM matches ORDER BY id DESC",
+  trackMatches:
+    "SELECT id, played_at, track, winner_key, winner_name, winner_car, loser_key, loser_name, loser_car, " +
+    "winner_score, loser_score FROM matches WHERE track = ? ORDER BY id DESC",
+  h2h:
+    "SELECT winner_key, count(*) AS n FROM matches " +
+    "WHERE (winner_key = ? AND loser_key = ?) OR (winner_key = ? AND loser_key = ?) GROUP BY winner_key",
+};
+
+function readSaved(name) {
+  try {
+    return JSON.parse(loadData(name) || "{}");
+  } catch (e) {
+    return {};
+  }
+}
+
+function writeSaved(name, data) {
+  try {
+    saveData(name, JSON.stringify(data));
+  } catch (e) {
+    log("save failed: " + e.message);
+  }
+}
+
+const storedSettings = readSaved("settings");
+const settings = {
+  wins:
+    typeof storedSettings.wins === "number" && storedSettings.wins >= 0 && storedSettings.wins < WINS_OPTIONS.length
+      ? storedSettings.wins
+      : DEFAULTS.wins,
+  escape:
+    typeof storedSettings.escape === "number" &&
+    storedSettings.escape >= 0 &&
+    storedSettings.escape < ESCAPE_OPTIONS.length
+      ? storedSettings.escape
+      : DEFAULTS.escape,
+  dist:
+    typeof storedSettings.dist === "number" && storedSettings.dist >= 0 && storedSettings.dist < DIST_OPTIONS.length
+      ? storedSettings.dist
+      : DEFAULTS.dist,
+};
+
+let savedLocalUser = readSaved("profile").user || "";
+
+function saveSettings() {
+  writeSaved("settings", settings);
+}
+
+// ---- State
+
+const sessions = {}; // ucid -> { page, boardPage, histPage, filterTrack, leadPlid, chasePlid, status }
+const cars = {}; // plid -> { plid, ucid, name, car, ai, x, y, heading, speed, along, prevAlong, prevX, prevY, seen }
+const track = { name: "", path: null };
+const lastContact = {}; // key -> timestamp
+let lastCarTime = 0; // timestamp of most recent carUpdate from LFS
+let match = null; // active duel
+let pending = null; // pending host-mode challenge
+let bannerText = "";
+let bannerUntil = 0;
+let statsCache = null; // invalidated when a match is recorded
+
+// ---- Helpers
+
+function ensureSession(ucid) {
+  if (ucid < 0) return null;
+  if (!sessions[ucid]) {
+    sessions[ucid] = { page: 0, boardPage: 0, histPage: 0, filterTrack: false, leadPlid: 0, chasePlid: 0, status: "" };
+    if (!match && showing(ucid, "GapBar")) hide(ucid, "GapBar");
+    if (!bannerText && showing(ucid, "Banner")) hide(ucid, "Banner");
+  }
+  return sessions[ucid];
+}
+
+function stripColour(text) {
+  return String(text || "").replace(/\^[0-9]/g, "");
+}
+
+function shortName(name, limit = MAX_NAME) {
+  const plain = stripColour(name);
+  if (plain.length <= limit) return name;
+  let shown = 0;
+  let out = "";
+  for (let i = 0; i < name.length; i++) {
+    if (name[i] === "^" && i + 1 < name.length && name[i + 1] >= "0" && name[i + 1] <= "9") {
+      out += name.slice(i, i + 2);
+      i++;
+    } else if (shown < limit - 1) {
+      out += name[i];
+      shown++;
+    } else {
+      break;
+    }
+  }
+  return out + ".";
+}
+
+function hasRights(ucid) {
+  return !isHost() || ucid === 0 || isAdmin(ucid);
+}
+
+function driverKey(car) {
+  if (!car) return "";
+  if (car.ai) return "ai:" + stripColour(car.name);
+  if (car.ucid >= 0) {
+    const u = userName(car.ucid);
+    if (u) {
+      if (car.ucid === 0 && u !== savedLocalUser) {
+        savedLocalUser = u;
+        writeSaved("profile", { user: u });
+      }
+      return u;
+    }
+    if (car.ucid === 0 && savedLocalUser) return savedLocalUser;
+  }
+  return stripColour(car.name);
+}
+
+function ucidKey(ucid) {
+  const car = ownCarOf(ucid);
+  if (car) return driverKey(car);
+  const u = userName(ucid);
+  if (u) return u;
+  if (ucid === 0 && savedLocalUser) return savedLocalUser;
+  return stripColour(playerName(ucid));
+}
+
+function ownCarOf(ucid) {
+  for (const plid in cars) {
+    const c = cars[plid];
+    if (c.ucid === ucid && !c.ai) return c;
+  }
+  return null;
+}
+
+function sortedCars() {
+  return Object.values(cars).sort((a, b) => a.plid - b.plid);
+}
+
+function ensureTrack() {
+  const name = trackName() || "";
+  if (name && name !== track.name) {
+    const changed = track.name !== "";
+    track.name = name;
+    track.path = trackPath();
+    statsCache = null;
+    if (changed) {
+      for (const plid in cars) {
+        cars[plid].along = null;
+        cars[plid].prevAlong = null;
+        cars[plid].prevX = null;
+        cars[plid].prevY = null;
+      }
+      if (match) cancelMatch("Track changed");
+    }
+  }
+}
+
+function roundDistanceForTrack() {
+  const chosen = DIST_OPTIONS[settings.dist];
+  if (chosen > 0) return chosen;
+  ensureTrack();
+  if (track.path && track.path.length > 0) return Math.round(track.path.length);
+  return DEFAULT_OPEN_DIST;
+}
+
+function repeated(key) {
+  const now = Date.now();
+  const again = lastContact[key] !== undefined && now - lastContact[key] < REPEAT_TIME;
+  lastContact[key] = now;
+  return again;
+}
+
+function setRow(ucid, prefix, row, columns) {
+  for (const c in columns) setValue(ucid, prefix + row + c, columns[c]);
+}
+
+function setBanner(text, ms) {
+  bannerText = text;
+  bannerUntil = ms > 0 ? Date.now() + ms : 0;
+  setGlobal("banner", bannerText);
+  for (const u in sessions) {
+    const ucid = Number(u);
+    if (bannerText) {
+      if (!showing(ucid, "Banner")) show(ucid, "Banner");
+    } else if (showing(ucid, "Banner")) {
+      hide(ucid, "Banner");
+    }
+  }
+}
+
+function clearBanner() {
+  setBanner("", 0);
+}
+
+function setGapBarVisible(visible) {
+  for (const u in sessions) {
+    const ucid = Number(u);
+    if (visible) {
+      if (showing(ucid, "TougeHud") && !showing(ucid, "GapBar")) show(ucid, "GapBar");
+    } else if (showing(ucid, "GapBar")) {
+      hide(ucid, "GapBar");
+    }
+  }
+}
+
+// ---- Track geometry and gap calculation
+
+// Forward offset of `other` relative to `ref` along `ref`'s heading (metres, > 0 means ahead)
+function aheadOf(ref, other) {
+  const a = (ref.heading * Math.PI) / 180;
+  const dx = other.x - ref.x;
+  const dy = other.y - ref.y;
+  return dy * Math.cos(a) - dx * Math.sin(a);
+}
+
+function wrapDelta(delta, length) {
+  let d = delta;
+  if (d > length / 2) d -= length;
+  if (d < -length / 2) d += length;
+  return d;
+}
+
+// Signed gap in metres: positive when lead is ahead of chase, negative when chase is ahead
+function measureGap(leadCar, chaseCar) {
+  if (!leadCar || !chaseCar || !leadCar.seen || !chaseCar.seen) return null;
+  if (track.path && track.path.length > 0 && leadCar.along !== null && chaseCar.along !== null) {
+    return wrapDelta(leadCar.along - chaseCar.along, track.path.length);
+  }
+  return aheadOf(chaseCar, leadCar);
+}
+
+// ---- Statistics (SQLite)
+
+function recordMatch(winner, loser, escapeGap, roundDist) {
+  try {
+    dbExec(
+      SQL.insertMatch,
+      formatDateTime("yyyy-mm-dd hh:nn:ss"),
+      trackName() || "?",
+      winner.key,
+      winner.name,
+      winner.car,
+      loser.key,
+      loser.name,
+      loser.car,
+      winner.wins,
+      loser.wins,
+      escapeGap,
+      roundDist,
+    );
+    statsCache = null;
+  } catch (e) {
+    log("db write failed: " + e.message);
+  }
+}
+
+function getH2H(key1, key2) {
+  if (!key1 || !key2 || key1 === key2) return { a: 0, b: 0 };
+  try {
+    const rows = dbQuery(SQL.h2h, key1, key2, key2, key1);
+    let a = 0;
+    let b = 0;
+    for (const r of rows) {
+      if (r.winner_key === key1) a = r.n;
+      else if (r.winner_key === key2) b = r.n;
+    }
+    return { a, b };
+  } catch (e) {
+    return { a: 0, b: 0 };
+  }
+}
+
+function loadStandings(forTrack) {
+  const key = forTrack ? trackName() || "" : "*";
+  if (statsCache && statsCache.key === key) return statsCache.rows;
+  let rows = [];
+  try {
+    const matches = forTrack ? dbQuery(SQL.trackMatches, key) : dbQuery(SQL.allMatches);
+    const byDriver = {};
+    const ensure = (dKey, dName) => {
+      if (!byDriver[dKey]) byDriver[dKey] = { key: dKey, name: dName, wins: 0, losses: 0, streak: 0, streakDone: false };
+      return byDriver[dKey];
+    };
+    // Matches are ordered newest-first, so current win streak counts consecutive wins from index 0
+    for (const m of matches) {
+      const w = ensure(m.winner_key, m.winner_name);
+      const l = ensure(m.loser_key, m.loser_name);
+      w.wins++;
+      l.losses++;
+      if (!w.streakDone) w.streak++;
+      l.streakDone = true;
+    }
+    rows = Object.values(byDriver).sort((a, b) => {
+      if (b.wins !== a.wins) return b.wins - a.wins;
+      const pctA = a.wins / (a.wins + a.losses);
+      const pctB = b.wins / (b.wins + b.losses);
+      if (pctB !== pctA) return pctB - pctA;
+      return a.losses - b.losses;
+    });
+  } catch (e) {
+    log("db query failed: " + e.message);
+  }
+  statsCache = { key, rows };
+  return rows;
+}
+
+function loadHistory() {
+  try {
+    return dbQuery(SQL.allMatches);
+  } catch (e) {
+    log("db query failed: " + e.message);
+    return [];
+  }
+}
+
+// ---- Duel engine
+
+function leadOf(m) {
+  return m.leadIdx === 0 ? m.p1 : m.p2;
+}
+
+function chaseOf(m) {
+  return m.leadIdx === 0 ? m.p2 : m.p1;
+}
+
+function duelistIndex(m, plid) {
+  if (m.p1.plid === plid) return 0;
+  if (m.p2.plid === plid) return 1;
+  return -1;
+}
+
+function isHumanDuelist(duelist, ucid) {
+  return !duelist.ai && duelist.ucid === ucid && ucid >= 0;
+}
+
+function isDuelistUcid(m, ucid) {
+  return isHumanDuelist(m.p1, ucid) || isHumanDuelist(m.p2, ucid);
+}
+
+function makeDuelist(car) {
+  return {
+    plid: car.plid,
+    ucid: car.ucid,
+    ai: car.ai,
+    name: car.name,
+    key: driverKey(car),
+    car: car.car,
+    wins: 0,
+  };
+}
+
+function startMatch(leadCar, chaseCar) {
+  ensureTrack();
+  pending = null;
+  const escapeGap = ESCAPE_OPTIONS[settings.escape];
+  const targetDist = roundDistanceForTrack();
+  const winsNeeded = WINS_OPTIONS[settings.wins];
+  match = {
+    p1: makeDuelist(leadCar),
+    p2: makeDuelist(chaseCar),
+    leadIdx: 0,
+    round: 1,
+    winsNeeded,
+    escapeGap,
+    targetDist,
+    phase: "staging",
+    phaseMs: 0,
+    gap: 0,
+    covered: 0,
+    holdType: "",
+    holdMs: 0,
+    chaseRams: 0,
+    lastTick: Date.now(),
+    lastBannerSec: -1,
+    matchWinner: -1,
+    summary: "",
+  };
+  const g = measureGap(leadCar, chaseCar);
+  if (g !== null) match.gap = g;
+  sendMessage(
+    255,
+    `${YELLOW}Touge: ${GREEN}${leadCar.name}${WHITE} (Lead) vs ${CYAN}${chaseCar.name}${WHITE} (Chase) — first to ${winsNeeded}`,
+  );
+  setGapBarVisible(true);
+  clearBanner();
+  refreshAll();
+}
+
+function cancelMatch(reason) {
+  if (!match) return;
+  match = null;
+  setGapBarVisible(false);
+  clearBanner();
+  if (reason) sendMessage(255, `${YELLOW}Touge: ${WHITE}${reason}`);
+  refreshAll();
+}
+
+function winRound(winnerIdx, reason) {
+  if (!match || match.phase === "over") return;
+  const winner = winnerIdx === 0 ? match.p1 : match.p2;
+  const loser = winnerIdx === 0 ? match.p2 : match.p1;
+  const leadWon = winnerIdx === match.leadIdx;
+  winner.wins++;
+
+  let banner = "";
+  let desc = "";
+  if (reason === "escaped") {
+    banner = `${GREEN}LEAD ESCAPED! ${WHITE}${shortName(winner.name, 12)}`;
+    desc = `${winner.name}${WHITE} escaped past ${match.escapeGap}m!`;
+  } else if (reason === "overtook") {
+    banner = `${CYAN}CHASE OVERTAKE! ${WHITE}${shortName(winner.name, 12)}`;
+    desc = `${winner.name}${WHITE} overtook the leader!`;
+  } else if (reason === "defended") {
+    banner = `${GREEN}LEAD DEFENDED! ${WHITE}${shortName(winner.name, 12)}`;
+    desc = `${winner.name}${WHITE} held the gap to the finish!`;
+  } else if (reason === "bumper") {
+    banner = `${CYAN}ON THE BUMPER! ${WHITE}${shortName(winner.name, 12)}`;
+    desc = `${winner.name}${WHITE} stayed within ${ATTACK_GAP}m at the finish!`;
+  } else if (reason === "foul") {
+    banner = `${RED}RAM FOUL! ${GREEN}${shortName(winner.name, 12)} WINS`;
+    desc = `${loser.name}${WHITE} rammed the leader — ${winner.name}${WHITE} takes the round`;
+  } else if (reason === "reset") {
+    banner = `${RED}CAR RESET! ${WHITE}${shortName(winner.name, 12)} WINS`;
+    desc = `${loser.name}${WHITE} reset — ${winner.name}${WHITE} takes the round`;
+  } else {
+    banner = `${leadWon ? GREEN : CYAN}${shortName(winner.name, 14)} WINS`;
+    desc = `${winner.name}${WHITE} won round ${match.round}`;
+  }
+
+  sendMessage(
+    255,
+    `${YELLOW}Touge R${match.round}: ${WHITE}${desc} (${match.p1.name}${WHITE} ${match.p1.wins}-${match.p2.wins} ${match.p2.name}${WHITE})`,
+  );
+
+  if (winner.wins >= match.winsNeeded) {
+    finishMatch(winnerIdx, `${winner.name}${WHITE} won ${winner.wins}-${loser.wins}`);
+    setBanner(`${YELLOW}WINNER: ${WHITE}${shortName(winner.name, 14)} ${winner.wins}-${loser.wins}`, OVER_TIME);
+    return;
+  }
+
+  match.phase = "break";
+  match.phaseMs = BREAK_TIME;
+  match.holdType = "";
+  match.holdMs = 0;
+  match.covered = 0;
+  match.round++;
+  match.leadIdx = 1 - match.leadIdx;
+  match.summary = desc;
+  setBanner(banner, BANNER_TIME);
+  refreshAll();
+}
+
+function finishMatch(winnerIdx, summary) {
+  if (!match) return;
+  const winner = winnerIdx === 0 ? match.p1 : match.p2;
+  const loser = winnerIdx === 0 ? match.p2 : match.p1;
+  match.phase = "over";
+  match.phaseMs = OVER_TIME;
+  match.matchWinner = winnerIdx;
+  match.summary = summary;
+  match.holdType = "";
+  match.holdMs = 0;
+  recordMatch(winner, loser, match.escapeGap, match.targetDist);
+  sendMessage(
+    255,
+    `${YELLOW}Touge Match: ${GREEN}${winner.name}${WHITE} defeats ${loser.name}${WHITE} ${winner.wins}-${loser.wins}!`,
+  );
+  refreshAll();
+}
+
+function advanceMatch(now) {
+  if (!match) return;
+  const dt = Math.max(0, Math.min(1000, now - match.lastTick));
+  match.lastTick = now;
+
+  const paused = lastCarTime > 0 && now - lastCarTime >= PAUSE_TIME;
+  if (paused && (match.phase === "countdown" || match.phase === "live")) return;
+
+  const lead = leadOf(match);
+  const chase = chaseOf(match);
+  const leadCar = cars[lead.plid];
+  const chaseCar = cars[chase.plid];
+  const gap = measureGap(leadCar, chaseCar);
+  if (gap !== null) match.gap = gap;
+
+  if (match.phase === "staging") {
+    const freshLead = leadCar && leadCar.seen && now - leadCar.seen <= STALE_TIME;
+    const freshChase = chaseCar && chaseCar.seen && now - chaseCar.seen <= STALE_TIME;
+    if (
+      freshLead &&
+      freshChase &&
+      leadCar.speed >= MOVING_SPEED &&
+      chaseCar.speed >= MOVING_SPEED &&
+      gap !== null &&
+      gap >= 0 &&
+      gap <= STAGING_GAP
+    ) {
+      match.phase = "countdown";
+      match.phaseMs = COUNTDOWN_TIME;
+      match.lastBannerSec = -1;
+      sendMessage(255, `${YELLOW}Touge R${match.round}: ${WHITE}Get ready! ${GREEN}${lead.name}${WHITE} leads`);
+      refreshAll();
+    }
+    return;
+  }
+
+  if (match.phase === "countdown") {
+    match.phaseMs -= dt;
+    if (match.phaseMs <= 0) {
+      match.phase = "live";
+      match.phaseMs = 0;
+      match.covered = 0;
+      match.holdType = "";
+      match.holdMs = 0;
+      match.chaseRams = 0;
+      setBanner(`${GREEN}GO! ${WHITE}Round ${match.round}`, BANNER_TIME);
+      sendMessage(
+        255,
+        `${YELLOW}Touge R${match.round}: ${GREEN}GO! ${WHITE}Target ${match.targetDist}m, escape ${match.escapeGap}m`,
+      );
+      refreshAll();
+    } else {
+      const sec = Math.ceil(match.phaseMs / 1000);
+      if (sec !== match.lastBannerSec) {
+        match.lastBannerSec = sec;
+        setBanner(`${YELLOW}ROUND ${match.round} — ${sec}`, 1200);
+      }
+    }
+    return;
+  }
+
+  if (match.phase === "live") {
+    if (gap !== null) {
+      if (gap >= match.escapeGap) {
+        if (match.holdType !== "escape") {
+          match.holdType = "escape";
+          match.holdMs = 0;
+        }
+        match.holdMs += dt;
+        if (match.holdMs >= HOLD_TIME) {
+          winRound(match.leadIdx, "escaped");
+          return;
+        }
+      } else if (gap <= -OVERTAKE_GAP) {
+        if (match.holdType !== "overtake") {
+          match.holdType = "overtake";
+          match.holdMs = 0;
+        }
+        match.holdMs += dt;
+        if (match.holdMs >= HOLD_TIME) {
+          winRound(1 - match.leadIdx, "overtook");
+          return;
+        }
+      } else {
+        match.holdType = "";
+        match.holdMs = 0;
+      }
+    }
+    if (match.covered >= match.targetDist) {
+      const winnerIdx = match.gap <= ATTACK_GAP ? 1 - match.leadIdx : match.leadIdx;
+      winRound(winnerIdx, match.gap <= ATTACK_GAP ? "bumper" : "defended");
+    }
+    return;
+  }
+
+  if (match.phase === "break") {
+    match.phaseMs -= dt;
+    if (match.phaseMs <= 0) {
+      match.phase = "staging";
+      match.phaseMs = 0;
+      sendMessage(
+        255,
+        `${YELLOW}Touge R${match.round}: ${WHITE}Roles swapped! ${GREEN}${lead.name}${WHITE} leads, ${CYAN}${chase.name}${WHITE} chases`,
+      );
+      refreshAll();
+    }
+    return;
+  }
+
+  if (match.phase === "over") {
+    match.phaseMs -= dt;
+    if (match.phaseMs <= 0) {
+      match = null;
+      setGapBarVisible(false);
+      clearBanner();
+      refreshAll();
+    }
+  }
+}
+
+// ---- Rendering: HUD and Gap Bar
+
+function formatGapBar(m) {
+  const minG = -OVERTAKE_GAP * 2;
+  const maxG = m.escapeGap;
+  const span = maxG - minG;
+  const toIdx = (g) => Math.max(0, Math.min(BAR_WIDTH - 1, Math.round(((g - minG) / span) * (BAR_WIDTH - 1))));
+  const zeroIdx = toIdx(0);
+  const atkIdx = toIdx(ATTACK_GAP);
+  const posIdx = toIdx(m.gap);
+
+  let out = `${DEF}[`;
+  let curCol = DEF;
+  const add = (col, ch) => {
+    if (col !== curCol) {
+      out += col;
+      curCol = col;
+    }
+    out += ch;
+  };
+  for (let i = 0; i < BAR_WIDTH; i++) {
+    if (i === posIdx) {
+      if (m.gap <= -OVERTAKE_GAP) add(CYAN, "<");
+      else if (m.gap <= ATTACK_GAP) add(YELLOW, "#");
+      else if (m.gap >= m.escapeGap) add(GREEN, ">");
+      else add(WHITE, "|");
+    } else if (i === zeroIdx) {
+      add(WHITE, ":");
+    } else if (i === atkIdx) {
+      add(YELLOW, ":");
+    } else if (i < zeroIdx) {
+      add(i >= posIdx ? CYAN : DEF, i >= posIdx ? "=" : "-");
+    } else if (i <= atkIdx) {
+      add(i <= posIdx ? YELLOW : DEF, i <= posIdx ? "=" : "-");
+    } else {
+      add(i <= posIdx ? GREEN : DEF, i <= posIdx ? "=" : "-");
+    }
+  }
+  add(DEF, "]");
+  return out;
+}
+
+function updateGapBar() {
+  if (!match) return;
+  const remHold = (ms) => Math.max(0.1, (HOLD_TIME - ms) / 1000).toFixed(1) + "s";
+  const left = match.holdType === "overtake" ? `${CYAN}${remHold(match.holdMs)}` : `${CYAN}PASS`;
+  const right = match.holdType === "escape" ? `${GREEN}${remHold(match.holdMs)}` : `${GREEN}+${match.escapeGap}m`;
+  setGlobal("barLeft", left);
+  setGlobal("barTrack", formatGapBar(match));
+  setGlobal("barRight", right);
+}
+
+function hudTextFor(ucid) {
+  if (!match) {
+    if (pending) {
+      const ch = cars[pending.challengerPlid];
+      const tg = cars[pending.targetPlid];
+      if (ch && tg) {
+        const top = `${YELLOW}TOUGE ${DEF}| ${WHITE}${shortName(ch.name, 12)} vs ${shortName(tg.name, 12)}`;
+        const sub =
+          ucid === pending.targetUcid
+            ? `${GREEN}Challenge! ${WHITE}Type /i accept or open Touge`
+            : `${YELLOW}Waiting for ${shortName(tg.name, 14)} to accept`;
+        return { top, sub };
+      }
+    }
+    const n = Object.keys(cars).length;
+    const top = `${YELLOW}TOUGE ${DEF}| ${WHITE}Ready — open Touge to start`;
+    const sub =
+      n < 2 ? `${DEF}Needs 2 cars driving on track` : `${DEF}${n} cars on track — pick Lead & Chase`;
+    return { top, sub };
+  }
+
+  const lead = leadOf(match);
+  const chase = chaseOf(match);
+  const leadN = shortName(lead.name, 11);
+  const chaseN = shortName(chase.name, 11);
+  const top = `${YELLOW}TOUGE R${match.round} ${DEF}| ${GREEN}${leadN} ${WHITE}${lead.wins}-${chase.wins} ${CYAN}${chaseN}`;
+
+  let role = "";
+  if (isHumanDuelist(lead, ucid)) role = `${GREEN}LEAD `;
+  else if (isHumanDuelist(chase, ucid)) role = `${CYAN}CHASE `;
+
+  const sign = match.gap >= 0 ? "+" : "";
+  const gapStr = `${sign}${match.gap.toFixed(1)}m`;
+
+  if (match.phase === "staging") {
+    const hint =
+      match.gap < 0
+        ? `${shortName(lead.name, 12)} must move ahead`
+        : match.gap > STAGING_GAP
+          ? `close within ${STAGING_GAP}m`
+          : `drive ${MOVING_SPEED}+ km/h`;
+    return { top, sub: `${role}${YELLOW}STAGE ${WHITE}${gapStr} ${DEF}| ${hint}` };
+  }
+  if (match.phase === "countdown") {
+    const sec = Math.max(1, Math.ceil(match.phaseMs / 1000));
+    return { top, sub: `${role}${YELLOW}READY ${sec}... ${WHITE}${gapStr}` };
+  }
+  if (match.phase === "live") {
+    const dist = `${Math.min(match.targetDist, Math.round(match.covered))}/${match.targetDist}m`;
+    let zone = `${GREEN}DEFEND`;
+    if (match.holdType === "escape") zone = `${GREEN}ESCAPING!`;
+    else if (match.holdType === "overtake") zone = `${CYAN}OVERTAKING!`;
+    else if (match.gap <= ATTACK_GAP) zone = `${YELLOW}ATTACK ZONE`;
+    return { top, sub: `${role}${WHITE}${gapStr} ${DEF}| ${WHITE}${dist} ${DEF}| ${zone}` };
+  }
+  if (match.phase === "break") {
+    const sec = Math.max(1, Math.ceil(match.phaseMs / 1000));
+    return { top, sub: `${YELLOW}SWAP ROLES ${DEF}| ${WHITE}Next round in ${sec}s` };
+  }
+  const win = match.matchWinner === 0 ? match.p1 : match.p2;
+  return { top, sub: `${YELLOW}MATCH OVER ${DEF}| ${GREEN}${shortName(win.name, 16)} ${WHITE}wins!` };
+}
+
+function refreshHud() {
+  if (match) updateGapBar();
+  for (const u in sessions) {
+    const ucid = Number(u);
+    const { top, sub } = hudTextFor(ucid);
+    setValue(ucid, "hudTop", top);
+    setValue(ucid, "hudSub", sub);
+  }
+}
+
+// ---- Rendering: Menus
+
+function autoSelectFor(ucid) {
+  const s = ensureSession(ucid);
+  if (!s) return;
+  const list = sortedCars();
+  if (s.leadPlid && !cars[s.leadPlid]) s.leadPlid = 0;
+  if (s.chasePlid && !cars[s.chasePlid]) s.chasePlid = 0;
+  if (!s.leadPlid && list.length > 0) {
+    const mine = ownCarOf(ucid);
+    s.leadPlid = mine ? mine.plid : list[0].plid;
+  }
+  if (!s.chasePlid && list.length > 1) {
+    const other = list.find((c) => c.plid !== s.leadPlid);
+    if (other) s.chasePlid = other.plid;
+  }
+}
+
+function refreshTougeMenu(ucid) {
+  const s = ensureSession(ucid);
+  if (!s) return;
+  autoSelectFor(ucid);
+  const list = sortedCars();
+  const pages = Math.max(1, Math.ceil(list.length / CAR_ROWS));
+  if (s.page >= pages) s.page = pages - 1;
+  if (s.page < 0) s.page = 0;
+
+  let duelInfo = `${DEF}Pick Lead and Chase from cars on track`;
+  if (match) {
+    const lead = leadOf(match);
+    const chase = chaseOf(match);
+    duelInfo = `${YELLOW}R${match.round} ${GREEN}${shortName(lead.name, 12)} ${WHITE}${lead.wins}-${chase.wins} ${CYAN}${shortName(chase.name, 12)}`;
+  } else if (s.leadPlid && s.chasePlid && cars[s.leadPlid] && cars[s.chasePlid]) {
+    const lc = cars[s.leadPlid];
+    const cc = cars[s.chasePlid];
+    const h2h = getH2H(driverKey(lc), driverKey(cc));
+    const rec = h2h.a + h2h.b > 0 ? ` ${DEF}(H2H ${h2h.a}-${h2h.b})` : "";
+    duelInfo = `${GREEN}${shortName(lc.name, 11)} ${DEF}vs ${CYAN}${shortName(cc.name, 11)}${rec}`;
+  }
+  setValue(ucid, "duelInfo", duelInfo);
+
+  const offset = s.page * CAR_ROWS;
+  for (let i = 0; i < CAR_ROWS; i++) {
+    const c = list[offset + i];
+    if (!c) {
+      setRow(ucid, "c", i + 1, { name: "", car: "", role: "" });
+      continue;
+    }
+    let role = c.ai ? `${DEF}AI` : "";
+    if (match) {
+      const lead = leadOf(match);
+      const chase = chaseOf(match);
+      if (c.plid === lead.plid) role = `${GREEN}LEAD (${lead.wins})`;
+      else if (c.plid === chase.plid) role = `${CYAN}CHASE (${chase.wins})`;
+    } else {
+      if (c.plid === s.leadPlid) role = `${GREEN}Lead`;
+      else if (c.plid === s.chasePlid) role = `${CYAN}Chase`;
+    }
+    setRow(ucid, "c", i + 1, { name: shortName(c.name, 18), car: c.car, role });
+  }
+
+  setValue(ucid, "setWins", WINS_LABELS[settings.wins]);
+  setValue(ucid, "setEscape", `Gap ${ESCAPE_OPTIONS[settings.escape]}m`);
+  setValue(ucid, "setDist", DIST_LABELS[settings.dist]);
+  setValue(ucid, "page", `${s.page + 1}/${pages}`);
+
+  let startLabel = "Start";
+  if (match) startLabel = "Cancel";
+  else if (pending && pending.targetUcid === ucid) startLabel = "Accept";
+  else if (isHost() && !hasRights(ucid)) startLabel = "Duel";
+  setValue(ucid, "setStart", startLabel);
+  setValue(ucid, "status", s.status || "");
+}
+
+function refreshStandingsMenu(ucid) {
+  const s = ensureSession(ucid);
+  if (!s) return;
+  const rows = loadStandings(s.filterTrack);
+  const pages = Math.max(1, Math.ceil(rows.length / BOARD_ROWS));
+  if (s.boardPage >= pages) s.boardPage = pages - 1;
+  if (s.boardPage < 0) s.boardPage = 0;
+
+  const offset = s.boardPage * BOARD_ROWS;
+  for (let i = 0; i < BOARD_ROWS; i++) {
+    const r = rows[offset + i];
+    if (!r) {
+      setRow(ucid, "s", i + 1, { rank: "", name: "", w: "", l: "", pct: "", strk: "" });
+      continue;
+    }
+    const pct = Math.round((r.wins * 100) / (r.wins + r.losses)) + "%";
+    setRow(ucid, "s", i + 1, {
+      rank: String(offset + i + 1),
+      name: shortName(r.name, 18),
+      w: String(r.wins),
+      l: String(r.losses),
+      pct,
+      strk: r.streak > 0 ? `${GREEN}${r.streak}W` : "-",
+    });
+  }
+
+  const myKey = ucidKey(ucid);
+  const me = rows.find((r) => r.key === myKey);
+  const trackLabel = s.filterTrack ? ` on ${trackName() || "?"}` : "";
+  const status = !rows.length
+    ? `${DEF}No finished duels yet${trackLabel}`
+    : me
+      ? `${WHITE}You: ${GREEN}${me.wins}W ${RED}${me.losses}L ${DEF}(streak ${me.streak})`
+      : `${DEF}${rows.length} ranked drivers${trackLabel}`;
+  setValue(ucid, "boardStatus", status);
+  setValue(ucid, "boardFilter", s.filterTrack ? `Track: ${trackName() || "?"}` : "All tracks");
+  setValue(ucid, "boardPage", `${s.boardPage + 1}/${pages}`);
+}
+
+function refreshHistoryMenu(ucid) {
+  const s = ensureSession(ucid);
+  if (!s) return;
+  const rows = loadHistory();
+  const pages = Math.max(1, Math.ceil(rows.length / HIST_ROWS));
+  if (s.histPage >= pages) s.histPage = pages - 1;
+  if (s.histPage < 0) s.histPage = 0;
+
+  const offset = s.histPage * HIST_ROWS;
+  for (let i = 0; i < HIST_ROWS; i++) {
+    const m = rows[offset + i];
+    if (!m) {
+      setRow(ucid, "h", i + 1, { trk: "", win: "", scr: "", los: "" });
+      continue;
+    }
+    setRow(ucid, "h", i + 1, {
+      trk: m.track,
+      win: shortName(m.winner_name, 16),
+      scr: `${m.winner_score}-${m.loser_score}`,
+      los: shortName(m.loser_name, 16),
+    });
+  }
+  setValue(ucid, "histStatus", rows.length ? `${DEF}${rows.length} completed duels` : `${DEF}No duels recorded yet`);
+  setValue(ucid, "histPage", `${s.histPage + 1}/${pages}`);
+}
+
+function refreshMenus() {
+  for (const u in sessions) {
+    const ucid = Number(u);
+    if (showing(ucid, "Touge")) refreshTougeMenu(ucid);
+    if (showing(ucid, "Standings")) refreshStandingsMenu(ucid);
+    if (showing(ucid, "History")) refreshHistoryMenu(ucid);
+  }
+}
+
+function refreshAll() {
+  refreshHud();
+  refreshMenus();
+}
+
+// ---- Actions and challenges
+
+function requestDuel(ucid, leadCar, chaseCar) {
+  const s = ensureSession(ucid);
+  if (match) {
+    if (s) s.status = `${RED}A duel is already running`;
+    refreshMenus();
+    return false;
+  }
+  if (!leadCar || !chaseCar || leadCar.plid === chaseCar.plid) {
+    if (s) s.status = `${RED}Pick two different cars`;
+    refreshMenus();
+    return false;
+  }
+  if (hasRights(ucid)) {
+    if (s) s.status = "";
+    startMatch(leadCar, chaseCar);
+    return true;
+  }
+  // Non-admin player in host mode: must be one of the two cars
+  const mine = ownCarOf(ucid);
+  if (!mine || (leadCar.plid !== mine.plid && chaseCar.plid !== mine.plid)) {
+    if (s) s.status = `${RED}You must be Lead or Chase`;
+    refreshMenus();
+    return false;
+  }
+  const other = leadCar.plid === mine.plid ? chaseCar : leadCar;
+  if (other.ai || other.ucid < 0 || other.ucid === ucid) {
+    if (s) s.status = "";
+    startMatch(leadCar, chaseCar);
+    return true;
+  }
+  pending = {
+    leadPlid: leadCar.plid,
+    chasePlid: chaseCar.plid,
+    challengerPlid: mine.plid,
+    challengerUcid: ucid,
+    targetPlid: other.plid,
+    targetUcid: other.ucid,
+    expires: Date.now() + CHALLENGE_TIME,
+  };
+  if (s) s.status = `${YELLOW}Challenge sent to ${shortName(other.name, 14)}`;
+  sendMessage(ucid, `${YELLOW}Touge: ${WHITE}Challenged ${other.name}${WHITE} — waiting for acceptance`);
+  sendMessage(
+    other.ucid,
+    `${YELLOW}Touge: ${mine.name}${WHITE} challenged you! Type /i accept or open Touge`,
+  );
+  refreshAll();
+  return true;
+}
+
+function acceptChallenge(ucid) {
+  if (!pending) {
+    sendMessage(ucid, `${YELLOW}Touge: ${WHITE}No pending challenge`);
+    return false;
+  }
+  if (pending.targetUcid !== ucid && !hasRights(ucid)) {
+    sendMessage(ucid, `${YELLOW}Touge: ${WHITE}That challenge is for another driver`);
+    return false;
+  }
+  const lc = cars[pending.leadPlid];
+  const cc = cars[pending.chasePlid];
+  pending = null;
+  if (!lc || !cc) {
+    sendMessage(ucid, `${YELLOW}Touge: ${RED}A duelist left the track`);
+    refreshAll();
+    return false;
+  }
+  startMatch(lc, cc);
+  return true;
+}
+
+function openTouge(ucid) {
+  const s = ensureSession(ucid);
+  if (!s) return;
+  s.status = "";
+  refreshTougeMenu(ucid);
+  show(ucid, "Touge");
+}
+
+function openStandings(ucid) {
+  const s = ensureSession(ucid);
+  if (!s) return;
+  s.boardPage = 0;
+  refreshStandingsMenu(ucid);
+  show(ucid, "Standings");
+}
+
+function openHistory(ucid) {
+  const s = ensureSession(ucid);
+  if (!s) return;
+  s.histPage = 0;
+  refreshHistoryMenu(ucid);
+  show(ucid, "History");
+}
+
+function rowCarForClick(ucid, clickId) {
+  const s = ensureSession(ucid);
+  if (!s) return null;
+  const row = Math.floor((clickId - 100) / 10);
+  const list = sortedCars();
+  return list[s.page * CAR_ROWS + row] || null;
+}
+
+function pickLeadClick(ucid, clickId) {
+  const s = ensureSession(ucid);
+  const c = rowCarForClick(ucid, clickId);
+  if (!s || !c) return;
+  if (s.chasePlid === c.plid) s.chasePlid = s.leadPlid;
+  s.leadPlid = c.plid;
+  s.status = "";
+  refreshTougeMenu(ucid);
+}
+
+function pickChaseClick(ucid, clickId) {
+  const s = ensureSession(ucid);
+  const c = rowCarForClick(ucid, clickId);
+  if (!s || !c) return;
+  if (s.leadPlid === c.plid) s.leadPlid = s.chasePlid;
+  s.chasePlid = c.plid;
+  s.status = "";
+  refreshTougeMenu(ucid);
+}
+
+function swapClick(ucid) {
+  const s = ensureSession(ucid);
+  if (!s) return;
+  const tmp = s.leadPlid;
+  s.leadPlid = s.chasePlid;
+  s.chasePlid = tmp;
+  s.status = "";
+  refreshTougeMenu(ucid);
+}
+
+function requireRights(ucid) {
+  if (hasRights(ucid)) return true;
+  const s = ensureSession(ucid);
+  if (s) {
+    s.status = `${RED}Only the host or an admin can change rules`;
+    refreshTougeMenu(ucid);
+  }
+  return false;
+}
+
+function winsClick(ucid) {
+  if (!requireRights(ucid)) return;
+  settings.wins = (settings.wins + 1) % WINS_OPTIONS.length;
+  saveSettings();
+  refreshMenus();
+}
+
+function escapeClick(ucid) {
+  if (!requireRights(ucid)) return;
+  settings.escape = (settings.escape + 1) % ESCAPE_OPTIONS.length;
+  saveSettings();
+  refreshMenus();
+}
+
+function distClick(ucid) {
+  if (!requireRights(ucid)) return;
+  settings.dist = (settings.dist + 1) % DIST_OPTIONS.length;
+  saveSettings();
+  refreshMenus();
+}
+
+function startClick(ucid) {
+  const s = ensureSession(ucid);
+  if (!s) return;
+  if (match) {
+    if (!hasRights(ucid) && !isDuelistUcid(match, ucid)) {
+      s.status = `${RED}Only duelists or admins can cancel`;
+      refreshTougeMenu(ucid);
+      return;
+    }
+    cancelMatch("Duel cancelled");
+    return;
+  }
+  if (pending && pending.targetUcid === ucid) {
+    acceptChallenge(ucid);
+    return;
+  }
+  autoSelectFor(ucid);
+  requestDuel(ucid, cars[s.leadPlid], cars[s.chasePlid]);
+}
+
+function previousClick(ucid) {
+  const s = ensureSession(ucid);
+  if (!s || s.page <= 0) return;
+  s.page--;
+  refreshTougeMenu(ucid);
+}
+
+function nextClick(ucid) {
+  const s = ensureSession(ucid);
+  if (!s) return;
+  const pages = Math.max(1, Math.ceil(Object.keys(cars).length / CAR_ROWS));
+  if (s.page + 1 < pages) s.page++;
+  refreshTougeMenu(ucid);
+}
+
+function filterClick(ucid) {
+  const s = ensureSession(ucid);
+  if (!s) return;
+  s.filterTrack = !s.filterTrack;
+  s.boardPage = 0;
+  refreshStandingsMenu(ucid);
+}
+
+function boardPrevClick(ucid) {
+  const s = ensureSession(ucid);
+  if (!s || s.boardPage <= 0) return;
+  s.boardPage--;
+  refreshStandingsMenu(ucid);
+}
+
+function boardNextClick(ucid) {
+  const s = ensureSession(ucid);
+  if (!s) return;
+  const pages = Math.max(1, Math.ceil(loadStandings(s.filterTrack).length / BOARD_ROWS));
+  if (s.boardPage + 1 < pages) s.boardPage++;
+  refreshStandingsMenu(ucid);
+}
+
+function histPrevClick(ucid) {
+  const s = ensureSession(ucid);
+  if (!s || s.histPage <= 0) return;
+  s.histPage--;
+  refreshHistoryMenu(ucid);
+}
+
+function histNextClick(ucid) {
+  const s = ensureSession(ucid);
+  if (!s) return;
+  const pages = Math.max(1, Math.ceil(loadHistory().length / HIST_ROWS));
+  if (s.histPage + 1 < pages) s.histPage++;
+  refreshHistoryMenu(ucid);
+}
+
+// ---- Events
+
+function onSessionStart(ucid) {
+  ensureSession(ucid);
+  const { top, sub } = hudTextFor(ucid);
+  setValue(ucid, "hudTop", top);
+  setValue(ucid, "hudSub", sub);
+  if (match) show(ucid, "GapBar");
+  if (bannerText) show(ucid, "Banner");
+}
+
+function onSessionEnd(ucid) {
+  delete sessions[ucid];
+  if (pending && (pending.challengerUcid === ucid || pending.targetUcid === ucid)) {
+    pending = null;
+    refreshAll();
+  }
+}
+
+function onCommand(ucid, name, params) {
+  ensureSession(ucid);
+  const cmd = name.toLowerCase();
+  const arg = (params || "").trim();
+  if (cmd === "touge" || cmd === "duel") {
+    if (!arg) {
+      openTouge(ucid);
+      return true;
+    }
+    const q = arg.toLowerCase();
+    const list = sortedCars();
+    const mine = ownCarOf(ucid);
+    const target = list.find(
+      (c) => (!mine || c.plid !== mine.plid) && stripColour(c.name).toLowerCase().includes(q),
+    );
+    if (!target) {
+      sendMessage(ucid, `${YELLOW}Touge: ${RED}No opponent matching "${arg}"`);
+      return true;
+    }
+    const lead = mine || list.find((c) => c.plid !== target.plid);
+    if (!lead) {
+      sendMessage(ucid, `${YELLOW}Touge: ${RED}Need two cars on track`);
+      return true;
+    }
+    requestDuel(ucid, lead, target);
+    return true;
+  }
+  if (cmd === "accept") {
+    acceptChallenge(ucid);
+    return true;
+  }
+  if (cmd === "decline") {
+    if (pending && (pending.targetUcid === ucid || pending.challengerUcid === ucid || hasRights(ucid))) {
+      sendMessage(pending.challengerUcid, `${YELLOW}Touge: ${WHITE}Challenge declined`);
+      pending = null;
+      refreshAll();
+    }
+    return true;
+  }
+  if (cmd === "cancel") {
+    if (match && (hasRights(ucid) || isDuelistUcid(match, ucid))) cancelMatch("Duel cancelled");
+    return true;
+  }
+  if (cmd === "swap") {
+    swapClick(ucid);
+    return true;
+  }
+  if (cmd === "standings" || cmd === "board") {
+    openStandings(ucid);
+    return true;
+  }
+  if (cmd === "history") {
+    openHistory(ucid);
+    return true;
+  }
+  if (cmd === "hud") {
+    if (showing(ucid, "TougeHud")) {
+      hide(ucid, "TougeHud");
+      if (showing(ucid, "GapBar")) hide(ucid, "GapBar");
+    } else {
+      show(ucid, "TougeHud");
+      if (match) show(ucid, "GapBar");
+    }
+    return true;
+  }
+}
+
+function onPlayerJoin(plid, ucid, name, car, inRace, ai) {
+  if (ucid >= 0 && !ai) ensureSession(ucid);
+  const existing = cars[plid];
+  cars[plid] = {
+    plid,
+    ucid,
+    name,
+    car,
+    ai,
+    x: existing ? existing.x : 0,
+    y: existing ? existing.y : 0,
+    heading: existing ? existing.heading : 0,
+    speed: existing ? existing.speed : 0,
+    along: existing ? existing.along : null,
+    prevAlong: null,
+    prevX: null,
+    prevY: null,
+    seen: existing ? existing.seen : 0,
+  };
+  if (match) {
+    const idx = duelistIndex(match, plid);
+    if (idx === 0) {
+      match.p1.name = name;
+      match.p1.car = car;
+    } else if (idx === 1) {
+      match.p2.name = name;
+      match.p2.car = car;
+    }
+  }
+  refreshAll();
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+  if (pending && (pending.leadPlid === plid || pending.chasePlid === plid)) {
+    pending = null;
+  }
+  if (match && match.phase !== "over") {
+    const idx = duelistIndex(match, plid);
+    if (idx >= 0) {
+      const winnerIdx = 1 - idx;
+      const leaver = idx === 0 ? match.p1 : match.p2;
+      if (match.round > 1 || match.phase === "live") {
+        const winner = winnerIdx === 0 ? match.p1 : match.p2;
+        if (winner.wins < match.winsNeeded) winner.wins = match.winsNeeded;
+        finishMatch(winnerIdx, `${leaver.name}${WHITE} left — ${winner.name}${WHITE} wins by forfeit`);
+        setBanner(`${RED}FORFEIT: ${GREEN}${shortName(winner.name, 14)}`, OVER_TIME);
+      } else {
+        cancelMatch(`${leaver.name}${WHITE} left the race`);
+      }
+      return;
+    }
+  }
+  refreshAll();
+}
+
+function onRaceStart() {
+  pending = null;
+  if (match) cancelMatch("Race restarted");
+  for (const plid in cars) {
+    cars[plid].prevAlong = null;
+    cars[plid].prevX = null;
+    cars[plid].prevY = null;
+  }
+}
+
+function onRaceEnd() {
+  pending = null;
+  if (match) cancelMatch("Race ended");
+}
+
+function onCarReset(plid) {
+  if (!match || match.phase !== "live") return;
+  const idx = duelistIndex(match, plid);
+  if (idx >= 0) winRound(1 - idx, "reset");
+}
+
+function onContact(plid1, plid2, closingSpeed, approach1, approach2) {
+  if (!match || match.phase !== "live") return;
+  if (closingSpeed < HARD_CONTACT) return;
+  const lead = leadOf(match);
+  const chase = chaseOf(match);
+  let chaseApproach = 0;
+  let leadApproach = 0;
+  if (plid1 === chase.plid && plid2 === lead.plid) {
+    chaseApproach = approach1;
+    leadApproach = approach2;
+  } else if (plid2 === chase.plid && plid1 === lead.plid) {
+    chaseApproach = approach2;
+    leadApproach = approach1;
+  } else {
+    return;
+  }
+  const total = Math.max(0, chaseApproach) + Math.max(0, leadApproach);
+  if (total <= 0 || Math.max(0, chaseApproach) / total < BLAME) return;
+  if (repeated(`ram:${lead.plid}:${chase.plid}`)) return;
+
+  if (closingSpeed >= FORFEIT_CONTACT || match.chaseRams >= 1) {
+    winRound(match.leadIdx, "foul");
+    return;
+  }
+  match.chaseRams++;
+  sendMessage(
+    255,
+    `${RED}Touge warning: ${WHITE}${chase.name}${WHITE} rammed ${lead.name}${WHITE} — next foul forfeits the round!`,
+  );
+  setBanner(`${RED}RAM WARNING!`, 2000);
+}
+
+function onCarUpdate(plid, position, lap, speed, x, y, heading) {
+  ensureTrack();
+  const now = Date.now();
+  lastCarTime = now;
+
+  let car = cars[plid];
+  if (!car) {
+    car = {
+      plid,
+      ucid: driverUCID(plid),
+      name: driverName(plid),
+      car: carModel(plid),
+      ai: false,
+      x,
+      y,
+      heading,
+      speed,
+      along: null,
+      prevAlong: null,
+      prevX: null,
+      prevY: null,
+      seen: now,
+    };
+    cars[plid] = car;
+  }
+
+  let step = 0;
+  if (track.path && track.path.length > 0) {
+    const pos = trackPosition(x, y);
+    if (pos) {
+      if (car.prevAlong !== null) {
+        const d = wrapDelta(pos.along - car.prevAlong, track.path.length);
+        if (d > 0 && d < 100) step = d;
+      }
+      car.along = pos.along;
+      car.prevAlong = pos.along;
+    }
+  } else if (car.prevX !== null) {
+    const dx = x - car.prevX;
+    const dy = y - car.prevY;
+    const a = (heading * Math.PI) / 180;
+    const fwd = dy * Math.cos(a) - dx * Math.sin(a);
+    if (fwd > 0 && fwd < 100) step = fwd;
+  }
+
+  car.x = x;
+  car.y = y;
+  car.heading = heading;
+  car.speed = speed;
+  car.prevX = x;
+  car.prevY = y;
+  car.seen = now;
+
+  if (match) {
+    const lead = leadOf(match);
+    const chase = chaseOf(match);
+    if (plid === lead.plid && match.phase === "live") match.covered += step;
+    if (plid === lead.plid || plid === chase.plid) {
+      advanceMatch(now);
+      if (match) updateGapBar();
+    }
+  }
+}
+
+function onTimer() {
+  ensureTrack();
+  if (!isHost() && !sessions[0]) ensureSession(0);
+  const now = Date.now();
+  if (pending && now >= pending.expires) {
+    sendMessage(pending.challengerUcid, `${YELLOW}Touge: ${WHITE}Challenge expired`);
+    pending = null;
+  }
+  if (bannerText && bannerUntil > 0 && now >= bannerUntil) {
+    clearBanner();
+  }
+  if (match) advanceMatch(now);
+  refreshHud();
+}
+]]>
+  </script>
+  <test>
+    <![CDATA[
+// The test of touge.lfsproj: staging, countdown, escape and overtake wins, role swap, defend vs bumper at round finish,
+// ramming fouls and resets, pause detection, leaving/forfeit, open track fallback, SQLite persistence, host-mode
+// challenges and permissions, AI racing, and reload.
+
+fastClock();
+
+// Helper: stage and complete the 3 s countdown for leadPlid ahead of chasePlid on the oval
+function stageAndGo(leadPlid, chasePlid, startPos = 50, initialGap = 10) {
+  let leadM = startPos;
+  let chaseM = startPos - initialGap;
+  driveFor(3400, (gone) => {
+    const d = (gone / 1000) * 20; // 72 km/h
+    return [ovalCar(leadPlid, leadM + d, 72), ovalCar(chasePlid, chaseM + d, 72)];
+  });
+  return { leadM: leadM + 3.4 * 20, chaseM: chaseM + 3.4 * 20 };
+}
+
+// ---- 1. Idle HUD, menu navigation, settings, and checkFit
+
+startLfs("BL1");
+joinMe();
+checkShown("idle HUD shows ready", /TOUGE \| Ready/);
+checkShown("idle HUD says needs 2 cars", /Needs 2 cars/);
+check("GapBar is hidden when idle", button(211), null);
+
+playerJoin(2, 0, "^3Takumi", "XRG", false, true);
+checkShown("HUD notices 2 cars", /2 cars on track/);
+
+typeLine("/i touge");
+checkShown("Touge menu opens", /Touge Cat & Mouse/);
+checkButton("auto-selected Lead vs Chase", 2, /Me vs Takumi/);
+checkFit("Touge menu");
+
+click("Standings");
+checkShown("Standings opens empty", /No finished duels yet/);
+checkFit("Standings empty");
+click("Back");
+checkShown("Back returns to Touge", /Touge Cat & Mouse/);
+
+click("History");
+checkShown("History opens empty", /No duels recorded yet/);
+checkFit("History empty");
+click("Back");
+
+// Role swapping and rule cycling
+click("Swap");
+checkButton("Swap flips Lead and Chase", 2, /Takumi vs Me/);
+click(103); // Lead on row 1 (Me)
+checkButton("Lead button selects Me", 2, /Me vs Takumi/);
+
+click("Best of 3");
+checkButton("wins cycles to Best of 5", 10, "Best of 5");
+click("Best of 5");
+checkButton("wins cycles to 1 round", 10, "1 round");
+click("1 round");
+checkButton("wins returns to Best of 3", 10, "Best of 3");
+
+click("Gap 50m");
+checkButton("escape gap cycles to 80m", 11, "Gap 80m");
+click("Gap 80m");
+checkButton("escape gap cycles to 30m", 11, "Gap 30m");
+click("Gap 30m");
+checkButton("escape gap returns to 50m", 11, "Gap 50m");
+
+click("1 lap");
+checkButton("distance cycles to 500m", 12, "500m");
+click("500m");
+checkButton("distance cycles to 1km", 12, "1km");
+click("1km");
+checkButton("distance returns to 1 lap", 12, "1 lap");
+
+// Toggle HUD on and off
+click("Close");
+typeLine("/i hud");
+check("HUD hidden by /i hud", button(200), null);
+typeLine("/i hud");
+check("HUD shown again by /i hud", button(200) !== null);
+
+// ---- 2. Staging rules, Escape win, Role swap, Overtake win, SQLite records
+
+messages({ clear: true });
+typeLine("/i touge");
+click("Start");
+click("Close");
+checkSaid("match announced", /Me \(Lead\) vs Takumi \(Chase\)/);
+check("GapBar appears when duel starts", button(211) !== null);
+checkButton("GapBar right shows +50m", 212, "+50m");
+
+// Staging should NOT start when Lead is behind Chase
+driveFor(1500, (gone) => [ovalCar(1, 10 + gone * 0.02, 72), ovalCar(2, 25 + gone * 0.02, 72)]);
+checkButton("stays in staging when lead behind", 202, /LEAD STAGE -15\.0m/);
+
+// Staging should NOT start when too slow
+driveFor(1500, (gone) => [ovalCar(1, 60 + gone * 0.003, 10), ovalCar(2, 50 + gone * 0.003, 10)]);
+checkButton("stays in staging when too slow", 202, /LEAD STAGE \+10\.0m/);
+
+// Staging should NOT start when gap exceeds STAGING_GAP (50 m)
+driveFor(1500, (gone) => [ovalCar(1, 160 + gone * 0.02, 72), ovalCar(2, 95 + gone * 0.02, 72)]);
+checkButton("stays in staging when gap too large", 202, /close within 50m/);
+
+// Now stage properly and go live!
+let pos = stageAndGo(1, 2, 50, 12);
+checkSaid("Round 1 goes live", /Touge R1: GO!/);
+checkButton("live HUD shows LEAD role", 202, /^LEAD \+/);
+checkFit("live duel HUD and GapBar");
+
+// Round 1: Leader pulls past 50 m and holds for 1.5 s -> Escape win!
+driveFor(2200, (gone) => {
+  const lead = pos.leadM + (gone / 1000) * 35; // 126 km/h
+  const chase = pos.chaseM + (gone / 1000) * 10; // 36 km/h (falls behind > 50m quickly)
+  return [ovalCar(1, lead, 126), ovalCar(2, chase, 36)];
+});
+// Wait slightly while still holding > 50m
+driveFor(1800, (gone) => {
+  const lead = pos.leadM + 77 + (gone / 1000) * 30;
+  const chase = pos.chaseM + 22 + (gone / 1000) * 20;
+  return [ovalCar(1, lead, 108), ovalCar(2, chase, 72)];
+});
+checkSaid("Round 1 won by escape", /Me escaped past 50m/);
+checkButton("HUD shows role swap break", 202, /SWAP ROLES/);
+
+// Wait out break (5 s) -> roles swap: Takumi (AI, ucid 0) leads, Me (human, ucid 0) chases!
+wait(5200);
+checkSaid("roles swapped announced", /Roles swapped! Takumi leads, Me chases/);
+
+// Stage Round 2 with Takumi ahead of Me
+pos = stageAndGo(2, 1, 80, 10);
+checkSaid("Round 2 goes live", /Touge R2: GO!/);
+// Critical check: Me is human Chase while Takumi is AI Lead sharing ucid 0
+checkButton("HUD shows CHASE for human even when AI leads on ucid 0", 202, /^CHASE /);
+
+// Round 2: Me overtakes Takumi by > 3 m and holds 1.5 s -> Overtake win -> Match 2-0!
+driveFor(2400, (gone) => {
+  const lead = pos.leadM + (gone / 1000) * 18; // Takumi 65 km/h
+  const chase = pos.chaseM + (gone / 1000) * 32; // Me 115 km/h (passes by > 3m in ~1s)
+  return [ovalCar(2, lead, 65), ovalCar(1, chase, 115)];
+});
+driveFor(1700, (gone) => {
+  const lead = pos.leadM + 43.2 + (gone / 1000) * 20;
+  const chase = pos.chaseM + 76.8 + (gone / 1000) * 25;
+  return [ovalCar(2, lead, 72), ovalCar(1, chase, 90)];
+});
+checkSaid("Round 2 won by overtake", /Me overtook the leader/);
+checkSaid("Match won 2-0", /Me defeats Takumi 2-0/);
+checkButton("Banner shows match winner", 220, /WINNER: Me 2-0/);
+
+// Wait for over-time to expire -> returns to idle
+wait(8500);
+check("GapBar hides after match over", button(211), null);
+check("Banner hides after match over", button(220), null);
+
+// Check Standings, History, and H2H in menu
+typeLine("/i touge");
+checkButton("Touge menu shows H2H 1-0", 2, /H2H 1-0/);
+click("Standings");
+check("Standings row 1 is Me 1W 0L", tableRows()[0], /1 Me 1 0 100% 1W/);
+check("Standings row 2 is Takumi 0W 1L", tableRows()[1], /2 Takumi 0 1 0% -/);
+checkButton("Standings status shows user record", 9, /You: 1W 0L/);
+checkFit("Standings with rows");
+click("Back");
+
+click("History");
+check("History row 1 records BL1 Me 2-0 Takumi", tableRows()[0], /BL1 Me 2-0 Takumi/);
+checkFit("History with rows");
+click("Close");
+
+// ---- 3. Finish-distance win conditions: Defend (> 15 m) vs On the Bumper (<= 15 m)
+
+typeLine("/i touge");
+click("Best of 3");
+click("Best of 5"); // now "1 round"
+click("1 lap"); // now "500m"
+click("Start");
+click("Close");
+messages({ clear: true });
+
+pos = stageAndGo(1, 2, 20, 25); // gap 25m > ATTACK_GAP (15m)
+// Drive 520 m keeping gap at 25 m (below escape 50m, above attack 15m)
+driveFor(13500, (gone) => {
+  const d = (gone / 1000) * 40; // 144 km/h -> 540 m
+  return [ovalCar(1, pos.leadM + d, 144), ovalCar(2, pos.chaseM + d, 144)];
+});
+checkSaid("Leader defends past 15m at 500m finish", /Me held the gap to the finish/);
+wait(8500);
+
+// Now Chaser stays within 15 m (at 8 m) for 500 m -> Bumper win for Takumi!
+messages({ clear: true });
+typeLine("/i duel takumi");
+pos = stageAndGo(1, 2, 20, 8);
+driveFor(13500, (gone) => {
+  const d = (gone / 1000) * 40;
+  return [ovalCar(1, pos.leadM + d, 144), ovalCar(2, pos.chaseM + d, 144)];
+});
+checkSaid("Chaser wins on bumper within 15m", /Takumi stayed within 15m at the finish/);
+checkSaid("Takumi wins 1-0", /Takumi defeats Me 1-0/);
+wait(8500);
+
+// ---- 4. Ramming fouls, blame check, burst dedup, carReset, and pause detection
+
+typeLine("/i touge");
+click("1 round"); // back to "Best of 3"
+click("Start");
+click("Close");
+messages({ clear: true });
+pos = stageAndGo(1, 2, 30, 10);
+
+// Side-by-side equal approach -> no blame
+contact(2, 1, 8, 4, 4);
+checkNotSaid("shared blame contact does not warn", /warning|rammed/i);
+
+// First rear-end ram by Chaser -> warning (and repeat within 2s ignored)
+contact(2, 1, 8, 8, 0);
+checkSaid("first ram warns chaser", /Touge warning: Takumi rammed Me/);
+messages({ clear: true });
+contact(2, 1, 8, 8, 0); // immediate burst repeat
+checkNotSaid("burst repeat ignored", /rammed|warning/i);
+
+// Pause detection: stop carUpdates for 3 s while holding > 50m should NOT win
+carUpdate(ovalCar(1, pos.leadM + 60, 100), ovalCar(2, pos.chaseM, 100));
+wait(3000);
+checkNotSaid("paused clock does not trigger escape", /escaped/);
+
+// Resume updates and send second ram after REPEAT_TIME -> Leader wins round by foul
+carUpdate(ovalCar(1, pos.leadM + 65, 100), ovalCar(2, pos.chaseM + 55, 100));
+contact(2, 1, 8, 8, 0);
+checkSaid("second ram forfeits round to leader", /Takumi rammed the leader/);
+
+// Wait break -> Round 2 (Takumi leads, Me chases) -> Me resets -> Takumi wins round!
+wait(5200);
+messages({ clear: true });
+pos = stageAndGo(2, 1, 40, 10);
+carReset(1);
+checkSaid("car reset awards round to opponent", /Me reset — Takumi takes the round/);
+
+// Round 3: Huge single ram (>= 12 m/s) forfeits immediately
+wait(5200);
+messages({ clear: true });
+pos = stageAndGo(1, 2, 40, 10);
+contact(2, 1, 14, 14, 0);
+checkSaid("huge ram forfeits round immediately", /Takumi rammed the leader/);
+checkSaid("Me wins match 2-1", /Me defeats Takumi 2-1/);
+wait(8500);
+
+// ---- 5. Leaving mid-match: cancel in R1 staging vs forfeit in live match
+
+messages({ clear: true });
+typeLine("/i duel takumi");
+playerLeave(2);
+checkSaid("leaving in R1 staging cancels cleanly", /Takumi left the race/);
+
+playerJoin(2, 0, "^3Takumi", "XRG", false, true);
+messages({ clear: true });
+typeLine("/i duel takumi");
+stageAndGo(1, 2, 30, 10);
+playerLeave(2);
+checkSaid("leaving during live match forfeits to remaining driver", /Me defeats Takumi 2-0/);
+wait(8500);
+
+// ---- 6. Persistence across restart + track filter + open track (no trackPath)
+
+startLfs("SO4");
+joinMe();
+playerJoin(2, 0, "^3Takumi", "XRG", false, true);
+check("settings persisted: 500m distance", getValue(0, "setDist") !== null);
+typeLine("/i touge");
+checkButton("saved distance setting restored", 12, "500m");
+click("Standings");
+check("SQLite standings survived restart", tableRows()[0], /1 Me 4 1 80% 2W/);
+click("All tracks");
+checkButton("track filter switches to SO4", 10, "Track: SO4");
+checkButton("no duels on SO4 yet", 9, /No finished duels yet on SO4/);
+click("Close");
+
+// Track change during a duel cancels cleanly, and new track works
+messages({ clear: true });
+typeLine("/i duel takumi");
+setTrack("KY1");
+wait(1200);
+checkSaid("track change cancels active duel", /Track changed/);
+check("GapBar hidden after track change", button(211), null);
+
+// Start and finish a 1-round duel on KY1
+messages({ clear: true });
+typeLine("/i touge");
+click("Best of 3");
+click("Best of 5"); // 1 round
+click("Start");
+click("Close");
+pos = stageAndGo(1, 2, 40, 10);
+driveFor(3800, (gone) => {
+  const lead = pos.leadM + (gone / 1000) * 35;
+  const chase = pos.chaseM + (gone / 1000) * 10;
+  return [ovalCar(1, lead, 126), ovalCar(2, chase, 36)];
+});
+checkSaid("duel on new track finishes cleanly", /Me escaped past 50m/);
+
+// ---- 7. Host mode: challenges, permissions, multi-screen HUDs, spectator
+
+startLfs("BL1", { host: true });
+connectionJoin(0, "host", "Host");
+connectionJoin(5, "alice", "Alice", true);
+connectionJoin(8, "bob", "Bob", true);
+connectionJoin(12, "spec", "Spec", true);
+playerJoin(1, 5, "Alice", "XFG");
+playerJoin(2, 8, "Bob", "XFG");
+
+// Non-admin cannot change rules
+typeLine("/i touge", 5);
+click(10, { ucid: 5 }); // Best of 3 button
+checkButton("non-admin refused rule change", 9, /Only the host or an admin/, 5);
+checkButton("non-admin button text says Duel", 20, "Duel", 5);
+click("Close", { ucid: 5 });
+
+// Alice challenges Bob
+messages({ clear: true });
+typeLine("/i duel bob", 5);
+checkSaid("Bob receives challenge message", /8: Touge: Alice challenged you/);
+checkButton("Bob HUD shows Challenge prompt", 202, /Challenge!/, 8);
+checkButton("Alice HUD shows waiting", 202, /Waiting for Bob/, 5);
+
+// Bob declines
+typeLine("/i decline", 8);
+checkSaid("Alice notified of decline", /5: Touge: Challenge declined/);
+
+// Alice challenges again and Bob accepts from Touge menu
+typeLine("/i duel bob", 5);
+typeLine("/i touge", 8);
+checkButton("Bob start button says Accept", 20, "Accept", 8);
+click(20, { ucid: 8 });
+click("Close", { ucid: 8 });
+checkSaid("host mode duel starts on accept", /255: Touge: Alice \(Lead\) vs Bob \(Chase\)/);
+
+// Spectator cannot cancel duel
+typeLine("/i touge", 12);
+click(20, { ucid: 12 });
+checkButton("spectator refused cancel", 9, /Only duelists or admins/, 12);
+click("Close", { ucid: 12 });
+
+// Stage and verify per-player role labels (Alice = LEAD, Bob = CHASE, Spec = neutral)
+stageAndGo(1, 2, 40, 12);
+checkButton("Alice HUD shows LEAD", 202, /^LEAD /, 5);
+checkButton("Bob HUD shows CHASE", 202, /^CHASE /, 8);
+checkButton("Spectator HUD has no LEAD/CHASE prefix", 202, /^\+/, 12);
+
+// Admin promotion grants rule change rights
+adminChange(5, true);
+wait(5500);
+typeLine("/i touge", 5);
+click(11, { ucid: 5 }); // escape gap
+checkButton("promoted admin can change escape gap", 11, "Gap 80m", 5);
+click("Close", { ucid: 5 });
+
+// ---- 8. AI drivers racing + reload resilience
+
+startLfs("BL1");
+joinMe();
+const rivals = aiDrivers(2, 4);
+aiDrive(1, 5);
+raceStart("race", 3);
+wait(1000);
+typeLine("/i duel ai 1");
+checkSaid("duel starts with AI racers", /Me \(Lead\) vs AI 1 \(Chase\)/);
+wait(10000);
+check("GapBar active while AI race", button(211) !== null);
+
+// Reload mid-session: clears stale overlays and restores HUD cleanly
+reload();
+wait(1500);
+check("GapBar cleared after reload", button(211), null);
+checkButton("HUD recovers after reload", 200, /TOUGE \| Ready/);
+]]>
+  </test>
+</project>

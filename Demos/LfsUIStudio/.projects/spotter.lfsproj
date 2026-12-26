@@ -1,0 +1,577 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="slow" value="SLOW CAR"/>
+  <value name="set_gaps" value=""/>
+  <value name="set_sides" value=""/>
+  <value name="set_slow" value=""/>
+  <value name="set_blue" value=""/>
+  <value name="set_messages" value=""/>
+  <value name="status" value=""/>
+  <value name="ahead" value=""/>
+  <value name="behind" value=""/>
+  <screen name="Spotter" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="34" top="34" width="132" height="103" bstyle="32">
+        <element type="text" id="1" left="36" top="36" width="128" height="14" bstyle="17" text="Spotter"/>
+        <element type="text" id="2" left="38" top="52" width="96" height="10" bstyle="64" text="Gaps ahead and behind"/>
+        <element type="button" id="3" left="136" top="52" width="24" height="10" bstyle="43" text="{set_gaps}" onclick="gapsClick"/>
+        <element type="text" id="4" left="38" top="63" width="96" height="10" bstyle="64" text="Cars left and right"/>
+        <element type="button" id="5" left="136" top="63" width="24" height="10" bstyle="43" text="{set_sides}" onclick="sidesClick"/>
+        <element type="text" id="6" left="38" top="74" width="96" height="10" bstyle="64" text="Slow cars ahead"/>
+        <element type="button" id="7" left="136" top="74" width="24" height="10" bstyle="43" text="{set_slow}" onclick="slowClick"/>
+        <element type="text" id="12" left="38" top="85" width="96" height="10" bstyle="64" text="Blue flag for you"/>
+        <element type="button" id="13" left="136" top="85" width="24" height="10" bstyle="43" text="{set_blue}" onclick="blueClick"/>
+        <element type="text" id="8" left="38" top="96" width="96" height="10" bstyle="64" text="Warnings as messages too"/>
+        <element type="button" id="9" left="136" top="96" width="24" height="10" bstyle="43" text="{set_messages}" onclick="messagesClick"/>
+        <element type="text" id="10" left="38" top="113" width="124" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="11" left="140" top="123" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Gaps" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="124" top="0" width="16" height="8" bstyle="32" text="Ahead"/>
+      <element type="text" id="201" left="140" top="0" width="58" height="8" bstyle="32" text="{ahead}"/>
+      <element type="text" id="202" left="198" top="0" width="18" height="8" bstyle="32" text="Behind"/>
+      <element type="text" id="203" left="216" top="0" width="58" height="8" bstyle="32" text="{behind}"/>
+      <element type="button" id="204" left="124" top="8" width="24" height="8" bstyle="43" text="Spotter" onclick="openSpotter"/>
+    </ui>
+  </screen>
+  <screen name="Left" kind="overlay">
+    <ui>
+      <element type="text" id="210" left="66" top="200" width="36" height="12" bstyle="32" text="^3&lt;&lt; CAR"/>
+    </ui>
+  </screen>
+  <screen name="Right" kind="overlay">
+    <ui>
+      <element type="text" id="211" left="298" top="200" width="36" height="12" bstyle="32" text="^3CAR &gt;&gt;"/>
+    </ui>
+  </screen>
+  <screen name="Slow" kind="overlay">
+    <ui>
+      <element type="text" id="212" left="162" top="18" width="76" height="14" bstyle="32" text="^1{slow}"/>
+    </ui>
+  </screen>
+  <screen name="Blue" kind="overlay">
+    <ui>
+      <element type="text" id="213" left="162" top="34" width="76" height="14" bstyle="32" text="^6BLUE FLAG"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// spotter: tells the time gaps to the cars ahead and behind, a car alongside, a slow car ahead, and a blue flag
+
+const UPDATE_INTERVAL = 100; // ms between car updates
+const GAP_INTERVAL = 500; // ms between two changes of the gaps on the HUD
+const GAP_FROM = 10; // km/h from which a car counts as driving: standing still, no time tells a distance
+const TRAIL_TIME = 60000; // ms of driving a car's trail goes back: the largest gap told
+const TRAIL_STEP = 6; // metres between two places of a trail
+const TRAIL_WIDTH = 15; // metres beside a trail that still count as on it
+const STALE_TIME = 2000; // ms without a position after which a car is not on the track
+const TREND_TIME = 3000; // ms over which a gap is seen to grow or shrink
+const TREND = 0.1; // s it changes by at least
+const SIDE_AHEAD = 5; // metres ahead or behind up to which a car is alongside: about a car's length
+const SIDE_NEAR = 1.5; // metres beside from which it is: about a car's width, less is in front or behind
+const SIDE_FAR = 6; // and up to which
+const HOLD_TIME = 500; // ms a warning stays after its reason is gone, so that it does not flicker
+const SLOW_DISTANCE = 250; // metres ahead up to which slow cars are looked for
+const SLOW_PART = 0.5; // of the driver's speed: a car slower than that is slow
+const SLOW_FROM = 60; // km/h the driver must do
+const SLOW_TIME = 6; // s to reach it at most
+const SLOW_SPREAD = 0.2; // metres beside the way ahead, for each metre ahead, as the track may curve
+const SLOW_WIDTH = 8; // metres beside the way ahead anywhere
+const MENUS = ["Spotter"];
+const DEFAULTS = { gaps: true, sides: true, slow: true, blue: true, messages: false };
+
+// ---- Saved settings
+
+// A saved JSON object, empty when there is none or it cannot be read
+function readSaved(name) {
+  try {
+    return JSON.parse(loadData(name) || "{}");
+  } catch (e) {
+    log(`${name}: ${e.message}`);
+    return {};
+  }
+}
+
+const settings = { ...DEFAULTS, ...readSaved("settings") };
+
+function saveSettings() {
+  saveData("settings", JSON.stringify(settings));
+}
+
+// ---- The cars
+
+const cars = {}; // the cars in the race, by plid
+
+// A car joined, or an update of one known (it left its garage, maybe in another model); ai: an AI driver
+function addCar(plid, ucid, name, model, ai) {
+  cars[plid] = {
+    plid,
+    ucid,
+    name,
+    model,
+    ai,
+    flags: cars[plid]?.flags ?? {}, // LFS's that are up (onCarFlag): { yellow: true }
+    x: 0,
+    y: 0,
+    speed: 0,
+    heading: 0,
+    direction: 0,
+    position: 0,
+    lap: 0,
+    seen: 0, // Date.now() of its last position, 0 for none
+    driven: 0, // ms it has driven, at GAP_FROM or faster
+    drivenAt: 0, // `seen` when that was last counted, 0 for never
+    inPits: false,
+  };
+  return cars[plid];
+}
+
+// The car of a plid, made from what LFS tells when its joining was not seen
+function carAt(plid) {
+  return cars[plid] || addCar(plid, driverUCID(plid), driverName(plid), carModel(plid), carDetails(plid)?.ai);
+}
+
+// Keeps a car's place from onCarUpdate's arguments
+function moveCar(plid, position, lap, speed, x, y, heading, direction) {
+  return Object.assign(carAt(plid), { position, lap, speed, x, y, heading, direction, seen: Date.now() });
+}
+
+// Whether a car is driven by this computer's driver, not by one of their AI drivers
+function isMine(car) {
+  return car.ucid === 0 && !car.ai;
+}
+
+function myCar() {
+  return Object.values(cars).find(isMine);
+}
+
+// The difference of two angles in degrees, -180 to 180
+function angleBetween(a, b) {
+  return ((((a - b) % 360) + 540) % 360) - 180;
+}
+
+// ---- Trails and time gaps
+// A car's trail is where it was in the last TRAIL_TIME ms: a gap is how long ago one car was where another is now. Its
+// times are the car's own, car.driven: the ms it has driven, so that a stop or the wait on the grid is no part of a gap
+
+// Adds the car's place to its trail
+function extendTrail(car) {
+  if (car.speed >= GAP_FROM) car.driven += car.seen - (car.drivenAt || car.seen);
+  car.drivenAt = car.seen;
+  const trail = (car.trail ??= []);
+  const last = trail[trail.length - 1];
+  if (last && Math.hypot(car.x - last.x, car.y - last.y) < TRAIL_STEP) return;
+  trail.push({ x: car.x, y: car.y, t: car.driven, heading: car.heading });
+  while (trail.length > 1 && trail[0].t < car.driven - TRAIL_TIME) trail.shift();
+}
+
+// Whether a car is on the track now: LFS sends no positions of one in its garage
+function isDriving(car) {
+  return car.seen > Date.now() - STALE_TIME && !car.inPits;
+}
+
+// How long ago in ms of driving a car passed the place of another, driving the same way; null when it did not in its
+// trail, or is not there yet. The nearest place of its latest pass counts
+function timeSincePass(car, other) {
+  const trail = car.trail || [];
+  if (trail.length < 2) return null; // one place tells no pace
+  let best = null;
+  let least = TRAIL_WIDTH;
+  for (let i = trail.length - 1; i >= 0; i--) {
+    const p = trail[i];
+    const distance = Math.hypot(p.x - other.x, p.y - other.y);
+    if (distance < least && Math.abs(angleBetween(p.heading, other.heading)) < 90) {
+      least = distance;
+      // The part of the way still to go to this place, or gone since, at the speed the car then had
+      const next = trail[i + 1] || trail[i - 1];
+      const pace = Math.abs(next.t - p.t) / Math.max(1, Math.hypot(next.x - p.x, next.y - p.y));
+      const a = (p.heading * Math.PI) / 180;
+      const along = (other.x - p.x) * -Math.sin(a) + (other.y - p.y) * Math.cos(a);
+      best = car.driven - p.t - along * pace;
+    } else if (best !== null && distance > TRAIL_WIDTH * 2) break;
+  }
+  return best !== null && best >= 0 ? best : null;
+}
+
+// The nearest car by time: gapTo gives a car's gap in ms, null for none
+function nearest(me, gapTo) {
+  let found = null;
+  for (const other of Object.values(cars)) {
+    if (other === me || !isDriving(other)) continue;
+    const gap = gapTo(other);
+    if (gap !== null && (!found || gap < found.gap)) found = { car: other, gap };
+  }
+  return found;
+}
+
+// ---- Texts
+
+// A name without its colour codes, cut to `length` characters
+function plainName(name, length = 24) {
+  return name.replace(/\^\d/g, "").slice(0, length);
+}
+
+// Tells the driver in the status line of the menu that is open (MENUS), else by a message
+function tell(text) {
+  setValue(0, "status", text);
+  if (!MENUS.some((menu) => showing(0, menu))) sendMessage(0, text);
+}
+
+// ---- Warnings
+// A warning is an overlay shown while its reason lasts, and HOLD_TIME longer
+
+const warnings = {
+  Left: { setting: "sides", message: "Car left", until: 0 },
+  Right: { setting: "sides", message: "Car right", until: 0 },
+  Slow: { setting: "slow", message: "^1Slow car ahead", until: 0 },
+  Blue: { setting: "blue", message: "^6Blue flag: let the car behind you by", until: 0 },
+};
+
+function warn(name) {
+  const warning = warnings[name];
+  if (!settings[warning.setting]) return;
+  warning.until = Date.now() + HOLD_TIME;
+  if (showing(0, name)) return;
+  show(0, name);
+  if (settings.messages) sendMessage(0, warning.message);
+}
+
+// Takes off the warnings whose time is over; `all`: every one
+function endWarnings(all = false) {
+  for (const name in warnings) {
+    if ((all || warnings[name].until < Date.now()) && showing(0, name)) hide(0, name);
+  }
+}
+
+// ---- Looking around
+
+// How far a place is ahead of another one that has a heading, and to its right, in metres
+function beside(from, place) {
+  const a = (from.heading * Math.PI) / 180;
+  const dx = place.x - from.x;
+  const dy = place.y - from.y;
+  return { right: dx * Math.cos(a) + dy * Math.sin(a), ahead: dy * Math.cos(a) - dx * Math.sin(a) };
+}
+
+// Whether a car is a slow one the driver comes up to, or one LFS says stands in a dangerous place
+function isSlow(me, other, place) {
+  if (me.speed < SLOW_FROM) return false;
+  if (!other.flags.yellow && other.speed > me.speed * SLOW_PART) return false;
+  if (place.ahead <= SIDE_AHEAD || place.ahead > SLOW_DISTANCE) return false;
+  if (Math.abs(place.right) > SLOW_WIDTH + place.ahead * SLOW_SPREAD) return false;
+  return other.flags.yellow || place.ahead / ((me.speed - other.speed) / 3.6) <= SLOW_TIME;
+}
+
+// Looks at the cars around the driver's: the nearest slow one ahead, and those alongside
+function lookAround(me) {
+  let slowest = null;
+  for (const other of Object.values(cars)) {
+    if (other === me || !isDriving(other)) continue;
+    const place = beside(me, other);
+    const side = Math.abs(place.right);
+    if (Math.abs(place.ahead) <= SIDE_AHEAD && side >= SIDE_NEAR && side <= SIDE_FAR) {
+      warn(place.right > 0 ? "Right" : "Left");
+    }
+    if (isSlow(me, other, place) && !(slowest && slowest.ahead < place.ahead)) slowest = place;
+  }
+  if (slowest) {
+    setValue(0, "slow", `SLOW CAR ${Math.round(slowest.ahead / 10) * 10} m`);
+    warn("Slow");
+  }
+}
+
+// ---- Gaps
+
+const lastGaps = { ahead: [], behind: [] }; // the gaps told in the last TREND_TIME: { plid, gap, at }
+
+// The gap of a side as the HUD shows it, green while it changes to the driver's good
+function gapText(side, found) {
+  const now = Date.now();
+  const kept = lastGaps[side].filter((g) => found && g.plid === found.car.plid && now - g.at <= TREND_TIME);
+  lastGaps[side] = kept;
+  if (!found) return "-";
+  kept.push({ plid: found.car.plid, gap: found.gap, at: now });
+  const change = (found.gap - kept[0].gap) / 1000;
+  const good = side === "ahead" ? -change : change;
+  const colour = good >= TREND ? "^2" : good <= -TREND ? "^1" : "^7";
+  const place = found.car.position ? `P${found.car.position} ` : "";
+  return `${place}${plainName(found.car.name, 14)} ${colour}${(found.gap / 1000).toFixed(1)}`;
+}
+
+function refreshGaps(me) {
+  const shown = me && settings.gaps;
+  setValue(
+    0,
+    "ahead",
+    shown
+      ? gapText(
+          "ahead",
+          nearest(me, (other) => timeSincePass(other, me)),
+        )
+      : "",
+  );
+  setValue(
+    0,
+    "behind",
+    shown
+      ? gapText(
+          "behind",
+          nearest(me, (other) => timeSincePass(me, other)),
+        )
+      : "",
+  );
+}
+
+// ---- Screens
+
+function refreshSettings() {
+  for (const name in DEFAULTS) setValue(0, "set_" + name, settings[name] ? "^2on" : "^1off");
+}
+
+function openSpotter() {
+  refreshSettings();
+  setValue(0, "status", "Click one to switch it");
+  show(0, "Spotter");
+}
+
+function toggle(name) {
+  settings[name] = !settings[name];
+  saveSettings();
+  endWarnings(true);
+  refreshSettings();
+  refreshGaps(null);
+}
+
+function gapsClick() {
+  toggle("gaps");
+}
+
+function sidesClick() {
+  toggle("sides");
+}
+
+function slowClick() {
+  toggle("slow");
+}
+
+function blueClick() {
+  toggle("blue");
+}
+
+function messagesClick() {
+  toggle("messages");
+}
+
+// ---- Events
+
+setCarUpdateInterval(UPDATE_INTERVAL);
+
+function onSessionStart() {
+  refreshSettings();
+}
+
+// /i spotter opens the settings; /i spotter gaps, sides, slow, blue, messages switches one
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "spotter") return false;
+  const what = params.trim().toLowerCase();
+  if (what in DEFAULTS) {
+    toggle(what);
+    tell(`Spotter: ${what} ${settings[what] ? "on" : "off"}`);
+  } else openSpotter();
+  return true;
+}
+
+function onTimer() {
+  const me = myCar();
+  if (me && isDriving(me)) return;
+  endWarnings(true);
+  refreshGaps(null);
+}
+
+function onPlayerJoin(plid, ucid, name, model, inRace, ai) {
+  addCar(plid, ucid, name, model, ai);
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+}
+
+function onRaceStart() {
+  // The cars are put on the grid: their trails lead to where they were
+  for (const car of Object.values(cars)) Object.assign(car, { trail: [], inPits: false });
+}
+
+function onPitLane(plid, what) {
+  if (cars[plid]) cars[plid].inPits = what !== "exit";
+}
+
+function onCarFlag(plid, flag, raised) {
+  carAt(plid).flags[flag] = raised;
+}
+
+let gapsAt = 0; // when the gaps were last shown
+
+function onCarUpdate(...place) {
+  const car = moveCar(...place);
+  extendTrail(car);
+  if (!isMine(car)) return;
+  if (car.inPits) return endWarnings(true);
+  lookAround(car);
+  if (car.flags.blue) warn("Blue");
+  endWarnings();
+  if (car.seen - gapsAt < GAP_INTERVAL) return;
+  gapsAt = car.seen;
+  refreshGaps(car.speed >= GAP_FROM ? car : null);
+}
+]]></script>
+  <test><![CDATA[
+// The test of spotter.lfsproj: three cars round a test circuit at known gaps and the times shown, a gap that shrinks
+// and one that grows, the gaps after a standing start, cars left and right in a corner, slow cars in and out of the way,
+// LFS's yellow and blue flags, the settings, and that they are kept for the second run.
+// Run it: LfsUIRunnerCon.exe spotter.lfsproj test=1
+
+fastClock(); // what it waits for passes at once
+
+// The seconds a side of the HUD shows for a driver, NaN when it shows another or none
+function gap(clickId, name) {
+  const [, , time] = new RegExp(`^(P\\d+ )?${name} (\\d+\\.\\d)$`).exec(plain(button(clickId))) ?? [];
+  return Number(time);
+}
+
+// Me, Bob and the AI driver for ms milliseconds at 60 m/s, each from its place; I gain so many metres a second
+function drivePack(ms, me, bob, ai, gain = 0) {
+  driveFor(
+    ms,
+    (gone) => {
+      const driven = 0.06 * gone;
+      return [
+        ovalCar(1, me + driven + (gain * gone) / 1000, 216 + gain * 3.6, { position: 2 }),
+        ovalCar(2, bob + driven, 216, { position: 1 }),
+        ovalCar(3, ai + driven, 216, { position: 3 }),
+      ];
+    },
+    60,
+  );
+}
+
+// Bob beside me in a corner, and Bob ahead of me at a speed, after the last warning has gone
+function beside(me, bob, right) {
+  wait(600);
+  carUpdate(ovalCar(2, bob, 150, { right }), ovalCar(1, me, 150));
+}
+function ahead(distance, speed) {
+  wait(600);
+  carUpdate(ovalCar(2, 10 + distance, speed, { right: 2 }), ovalCar(1, 10, 180));
+}
+
+// ================= Run 1
+startLfs();
+joinMe();
+connectionJoin(4, "bob", "Bob", { remote: true });
+playerJoin(2, 4, "^1Bob");
+playerJoin(3, 0, "AI 1", { ai: true });
+
+// ---- All at 60 m/s: Bob 60 m ahead (1 s), the AI driver 30 m behind (0.5 s)
+drivePack(5000, 100, 160, 70);
+checkNear("the gap ahead in seconds", gap(201, "Bob"), 1.0, 0.15);
+checkNear("the gap behind", gap(203, "AI 1"), 0.5, 0.15);
+check("with the car's place", button(201), /^P1 /);
+check("steady gaps are white", `${button(201)} ${button(203)}`, /\^7.*\^7/);
+checkNotShown("no car alongside", /<< CAR|CAR >>/);
+checkNotShown("no slow car", /SLOW CAR \d/);
+
+// ---- Standing still, as on the grid: no gaps
+wait(500);
+carUpdate(ovalCar(2, 460, 0), ovalCar(1, 400, 0));
+check("standing still there are no gaps", `${button(201)}${button(203)}`, "");
+
+// ---- I catch Bob, and get away from the AI driver
+drivePack(2500, 400, 460, 370, 12);
+check("a gap that shrinks ahead is green", button(201), /\^2/);
+check("one that grows behind too", button(203), /\^2/);
+
+// ---- A standing start: the seconds spent on the grid are no part of a gap, and nobody changes sides
+const GRID_TIME = 4000; // ms on the grid
+raceStart();
+const startGaps = [];
+driveFor(GRID_TIME + 4000, (gone) => {
+  const t = Math.max(0, gone - GRID_TIME) / 1000;
+  const [driven, speed] = [2.5 * t * t, 18 * t]; // 5 m/s2
+  startGaps.push(plain(button(201)) + " | " + plain(button(203)));
+  return [
+    ovalCar(1, 10 + driven, speed, { position: 2 }),
+    ovalCar(2, 20 + driven, speed, { position: 1 }),
+    ovalCar(3, driven, speed, { position: 3 }),
+  ];
+});
+const wrongGaps = startGaps.filter((text) => !/^(P1 Bob [0-2]\.\d|-|) \| (P3 AI 1 [0-2]\.\d|-|)$/.test(text));
+check("no wrong gap after a standing start", [...new Set(wrongGaps)].join(", "), "");
+checkNear("the gap ahead once they drive", gap(201, "Bob"), 0.5, 0.15);
+checkNear("and the one behind", gap(203, "AI 1"), 0.5, 0.15);
+
+// ---- Alongside, in a corner, where left and right are the car's own
+beside(250, 252, 3);
+checkShown("a car on the right", "CAR >>");
+checkNotShown("is not on the left", /<< CAR/);
+checkFit("Right");
+beside(250, 248, -3);
+checkShown("a car on the left", "<< CAR");
+checkNotShown("the warning on the right is over", /CAR >>/);
+beside(250, 262, 3);
+checkNotShown("a car 12 m ahead is not alongside", /<< CAR|CAR >>/);
+beside(250, 254.5, 1.5);
+checkNotShown("nor one close in front, a little to the right", /<< CAR|CAR >>/);
+beside(250, 250, -1.8);
+checkShown("one right beside is", "<< CAR");
+
+// ---- A slow car
+ahead(120, 20);
+checkShown("a slow car ahead, with its distance", "SLOW CAR 120 m");
+checkFit("Slow");
+ahead(120, 150);
+checkNotShown("one nearly as fast is not slow", /SLOW CAR/);
+pitLane(2, "enter");
+ahead(120, 20);
+checkNotShown("one in the pit lane neither", /SLOW CAR/);
+pitLane(2, "exit");
+wait(600);
+carUpdate({ plid: 2, x: 80, y: 60, speed: 0 }, ovalCar(1, 10, 180));
+checkNotShown("one far beside the track neither", /SLOW CAR/);
+
+// ---- LFS's flags: a car nearly as fast as me that LFS calls dangerous, and the blue flag for me
+wait(600);
+carUpdate({ ...ovalCar(2, 130, 150, { right: 2 }), flags: "yellow" }, ovalCar(1, 10, 180));
+checkShown("a car LFS flags is warned of", "SLOW CAR 120 m");
+ahead(120, 150);
+checkNotShown("until the flag is taken back", /SLOW CAR/);
+carUpdate({ ...ovalCar(1, 10, 180), flags: "blue" });
+checkShown("a blue flag for me", "BLUE FLAG");
+checkFit("Blue");
+wait(600);
+carUpdate(ovalCar(1, 20, 180));
+checkNotShown("and its end", "BLUE FLAG");
+
+// ---- The settings
+typeLine("/i spotter");
+checkFit("Spotter");
+const switches = buttons().filter((b) => plain(b.text) === "on");
+click(switches.map((b) => b.clickId).sort((a, b) => a - b)[2]);
+ahead(120, 20);
+checkNotShown("switched off it warns of no slow car", /SLOW CAR \d/);
+typeLine("/i spotter messages");
+click("Close");
+beside(250, 252, 3);
+checkSaid("warnings as messages", "Car right");
+
+// ================= Run 2, on the same data
+startLfs();
+joinMe({ inRace: true });
+playerJoin(2, 4, "Bob", { inRace: true });
+ahead(120, 20);
+checkNotShown("the settings are kept", /SLOW CAR/);
+wait(3200);
+check("off the track there are no gaps", !button(201));
+]]></test>
+</project>

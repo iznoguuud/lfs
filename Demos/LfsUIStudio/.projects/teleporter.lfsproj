@@ -1,0 +1,322 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="place1" value=""/>
+  <value name="place2" value=""/>
+  <value name="place3" value=""/>
+  <value name="place4" value=""/>
+  <value name="place5" value=""/>
+  <value name="place6" value=""/>
+  <value name="place7" value=""/>
+  <value name="place8" value=""/>
+  <value name="up" value="▲"/>
+  <value name="down" value="▼"/>
+  <screen name="Teleport" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="20" top="40" width="100" height="116" bstyle="32">
+        <element type="text" id="1" left="22" top="42" width="96" height="14" bstyle="17" text="Destinations"/>
+        <element type="button" id="10" left="22" top="58" width="82" height="10" bstyle="107" text="{place1}" onclick="placeClick"/>
+        <element type="button" id="11" left="22" top="68" width="82" height="10" bstyle="107" text="{place2}" onclick="placeClick"/>
+        <element type="button" id="12" left="22" top="78" width="82" height="10" bstyle="107" text="{place3}" onclick="placeClick"/>
+        <element type="button" id="13" left="22" top="88" width="82" height="10" bstyle="107" text="{place4}" onclick="placeClick"/>
+        <element type="button" id="14" left="22" top="98" width="82" height="10" bstyle="107" text="{place5}" onclick="placeClick"/>
+        <element type="button" id="15" left="22" top="108" width="82" height="10" bstyle="107" text="{place6}" onclick="placeClick"/>
+        <element type="button" id="16" left="22" top="118" width="82" height="10" bstyle="107" text="{place7}" onclick="placeClick"/>
+        <element type="button" id="17" left="22" top="128" width="82" height="10" bstyle="107" text="{place8}" onclick="placeClick"/>
+        <element type="button" id="3" left="106" top="58" width="12" height="40" bstyle="43" text="{up}" onclick="upClick"/>
+        <element type="button" id="4" left="106" top="98" width="12" height="40" bstyle="43" text="{down}" onclick="downClick"/>
+        <element type="button" id="5" left="22" top="142" width="96" height="12" bstyle="45" text="Cancel" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// A menu of places on the track: a click puts your car there. The host and admins add places while driving.
+// Converted from the Teleporter module of GIS Hub (MIT licence, see teleporter.md).
+
+// ---- Settings
+const CLEAR = 6; // setting: Metres to another car that keep a place taken [0 to 50]
+const REPAIR = false; // setting: Repair the car as it is put there
+const ROWS = 8; // places shown at once
+const FIRST_ROW = 10; // the button of the first
+const NAME_LENGTH = 24; // characters
+const PRESENT = 3000; // ms since the last update of a car that is driving
+
+// The places that come with the project, by the first letters of the track: metres, and degrees as a car's heading
+const PLACES = {
+  BL: [
+    { name: "Service", x: -108.69, y: 208.56, heading: 168.8 },
+    { name: "Chicane", x: 128.81, y: 487.81, heading: 195.5 },
+    { name: "Ambulance", x: 135, y: -742, heading: 305 },
+  ],
+  WE: [
+    { name: "Pits", x: -135.19, y: 269.38, heading: 90 },
+    { name: "Karting", x: -415, y: -34, heading: 188.4 },
+    { name: "Karting Pro", x: -693, y: 170, heading: 345.9 },
+    { name: "Workshops", x: -500, y: 820, heading: 83 },
+    { name: "Helipad South", x: -59, y: -244, heading: 90 },
+  ],
+};
+
+// ---- State
+const cars = {}; // by plid: ucid, ai, the last update and when it came
+const scroll = {}; // by ucid: the places above the first row of the menu
+let own = {}; // the places added, as PLACES
+
+// ---- Places
+const area = () => trackName().slice(0, 2);
+const same = (name) => (place) => place.name.toLowerCase() === name.toLowerCase();
+
+// Those of this track; one added takes the place of one of its name that came with the project
+function places() {
+  const added = own[area()] ?? [];
+  return [...(PLACES[area()] ?? []).filter((place) => !added.some(same(place.name))), ...added];
+}
+
+function loadPlaces() {
+  try {
+    own = JSON.parse(loadData("places") || "{}");
+  } catch (error) {
+    log(`The places cannot be read: ${error.message}`);
+  }
+}
+
+function changePlaces(added) {
+  own[area()] = added;
+  saveData("places", JSON.stringify(own));
+  for (const ucid in scroll) if (showing(Number(ucid), "Teleport")) fillMenu(Number(ucid));
+}
+
+// ---- Cars
+const isPresent = (car) => Date.now() - car.seen < PRESENT;
+const carOf = (ucid) => Object.values(cars).find((car) => car.ucid === ucid && !car.ai && isPresent(car));
+
+function isTaken(place, car) {
+  const isNear = (other) => Math.hypot(other.x - place.x, other.y - place.y) < CLEAR;
+  return Object.values(cars).some((other) => other !== car && isPresent(other) && isNear(other));
+}
+
+function teleport(ucid, place) {
+  const car = carOf(ucid);
+  if (!car) return tell(ucid, "^1you must be driving");
+  if (isTaken(place, car)) return tell(ucid, `^3a car is in the way at ${place.name}`);
+  moveCar(car.plid, place.x, place.y, place.heading, REPAIR);
+  hide(ucid, "Teleport");
+  tell(ucid, `to ${place.name}`);
+}
+
+// ---- The menu
+const tell = (ucid, text) => sendMessage(ucid, `^3Teleport: ^8${text}`);
+
+function fillMenu(ucid) {
+  const list = places();
+  const last = Math.max(0, list.length - ROWS);
+  scroll[ucid] = Math.min(Math.max(scroll[ucid] ?? 0, 0), last);
+  for (let r = 0; r < ROWS; r++) setValue(ucid, `place${r + 1}`, list[scroll[ucid] + r]?.name ?? "");
+  setValue(ucid, "up", scroll[ucid] > 0 ? "▲" : "^0▲");
+  setValue(ucid, "down", scroll[ucid] < last ? "▼" : "^0▼");
+}
+
+function openMenu(ucid) {
+  if (!carOf(ucid)) return tell(ucid, "^1you must be driving");
+  if (!places().length) return tell(ucid, "no places are known here: /i teleport add <name>");
+  scroll[ucid] = 0;
+  fillMenu(ucid);
+  show(ucid, "Teleport");
+}
+
+function placeClick(ucid, clickId) {
+  const place = places()[scroll[ucid] + clickId - FIRST_ROW];
+  if (place) teleport(ucid, place);
+}
+
+function upClick(ucid) {
+  scroll[ucid]--;
+  fillMenu(ucid);
+}
+
+function downClick(ucid) {
+  scroll[ucid]++;
+  fillMenu(ucid);
+}
+
+// ---- Commands
+function addPlace(ucid, name) {
+  const car = carOf(ucid);
+  if (!car) return tell(ucid, "^1drive to the place first");
+  const round = (value) => Math.round(value * 10) / 10;
+  const place = { name, x: round(car.x), y: round(car.y), heading: round(car.heading) };
+  changePlaces([...(own[area()] ?? []).filter((other) => !same(name)(other)), place]);
+  tell(ucid, `${name} is where you are now`);
+}
+
+function removePlace(ucid, name) {
+  const added = own[area()] ?? [];
+  if (!added.some(same(name))) return tell(ucid, `no place that was added is called ${name}`);
+  changePlaces(added.filter((place) => !same(name)(place)));
+  tell(ucid, `${name} is gone`);
+}
+
+function onCommand(ucid, command, params) {
+  if (command.toLowerCase() !== "teleport") return false;
+  const [word, ...rest] = params.trim().split(/\s+/);
+  const change = { add: addPlace, remove: removePlace }[word.toLowerCase()];
+  const placeName = rest.join(" ").replace(/\^/g, "").slice(0, NAME_LENGTH);
+  if (!change) openMenu(ucid);
+  else if (ucid !== 0 && !isAdmin(ucid)) tell(ucid, "only the host and admins change the places");
+  else if (!placeName) tell(ucid, `which one? /i teleport ${word} <name>`);
+  else change(ucid, placeName);
+  return true;
+}
+
+// ---- Events
+function onPlayerJoin(plid, ucid, name, car, inRace, ai) {
+  cars[plid] = { plid, ucid, ai, x: 0, y: 0, heading: 0, seen: 0 };
+}
+
+function onPlayerLeave(plid) {
+  const car = cars[plid];
+  delete cars[plid];
+  if (car && !car.ai) hide(car.ucid, "Teleport");
+}
+
+function onCarUpdate(plid, position, lap, speed, x, y, heading) {
+  if (cars[plid]) Object.assign(cars[plid], { x, y, heading, seen: Date.now() });
+}
+
+function onRaceEnd() {
+  for (const ucid in scroll) hide(Number(ucid), "Teleport");
+}
+
+function onSessionEnd(ucid) {
+  delete scroll[ucid];
+}
+
+loadPlaces();
+]]></script>
+  <test><![CDATA[
+// The test of teleporter.lfsproj: the menu, where the car is put, what keeps it from there, and the places added.
+
+fastClock();
+startLfs("BL1");
+joinMe();
+const at = (x, y, more = {}) => carUpdate({ plid: 1, x, y, speed: 0, ...more });
+const isAt = (name, plid, x, y, heading) => {
+  const moved = movedTo(plid) ?? { x: 0, y: 0, heading: 0 };
+  checkNear(`${name}: the place`, Math.hypot(moved.x - x, moved.y - y), 0, 0.2);
+  checkNear(`${name}: the heading`, moved.heading, heading, 1.5);
+};
+
+// ---- The menu
+at(0, 0);
+typeLine("/i teleport");
+check("the places of Blackwood", tableRows(10, 1).join(), "Service,Chicane,Ambulance");
+check("nothing to scroll to", button(3) + button(4), "^0▲^0▼");
+checkFit("the menu");
+click("Cancel");
+checkNotShown("Cancel closes it", "Service");
+check("and moves nobody", movedTo(1), null);
+
+// ---- A place
+typeLine("!teleport");
+click("Chicane");
+isAt("Chicane", 1, 128.81, 487.81, 195.5);
+check("the damage stays", movedTo(1).repaired, false);
+checkSaid("the driver is told", "Teleport: to Chicane");
+checkNotShown("the menu is gone", "Chicane");
+
+// ---- Not onto another car, and only while driving
+playerJoin(2, 0, "AI 1", { ai: true });
+carUpdate({ plid: 1, x: 0, y: 0 }, { plid: 2, x: 137, y: -744 });
+typeLine("/i teleport");
+click("Ambulance");
+checkSaid("a car in the way", /in the way at Ambulance/);
+isAt("still at the chicane", 1, 128.81, 487.81, 195.5);
+carUpdate({ plid: 1, x: 0, y: 0 }, { plid: 2, x: 500, y: 500 });
+click("Ambulance");
+isAt("when it has gone", 1, 135, -742, 305);
+check("the AI car stays where it is", movedTo(2), null);
+at(0, 0);
+typeLine("/i teleport");
+wait(4000);
+messages({ clear: true });
+click("Service");
+checkSaid("a car in the garage", /you must be driving/);
+playerLeave(1);
+checkNotShown("the menu goes with the car", "Service");
+messages({ clear: true });
+typeLine("/i teleport");
+checkSaid("no menu without a car", /you must be driving/);
+
+// ---- Places added, more than fit
+playerJoin(1, 0, "Me", "XFG");
+for (let k = 1; k <= 7; k++) {
+  at(k * 100, 50, { heading: 90 });
+  typeLine(`/i teleport add Bend ${k}`);
+}
+checkSaid("one is added", /Bend 7 is where you are now/);
+typeLine("/i teleport");
+check("eight of ten", tableRows(10, 1).length, 8);
+check("more below", button(3) + button(4), "^0▲▼");
+click(4);
+click(4);
+check("scrolled to the end", tableRows(10, 1).join().replace(/^.*?,/, "").slice(0, 13), "Bend 1,Bend 2");
+check("more above", button(3) + button(4), "▲^0▼");
+click(4);
+click("Bend 7");
+isAt("a place added", 1, 700, 50, 90);
+at(10, 20, { heading: 180 });
+typeLine("/i teleport add service");
+typeLine("/i teleport");
+click(4);
+click(4);
+click("service");
+isAt("one of a name there was", 1, 10, 20, 180);
+at(0, 0);
+typeLine("/i teleport remove SERVICE");
+typeLine("/i teleport");
+check("the project's own is back", button(10), "Service");
+messages({ clear: true });
+typeLine("/i teleport remove Chicane");
+checkSaid("the project's own are not removed", /no place that was added/);
+typeLine("/i teleport add");
+checkSaid("a place without a name", /which one\? \/i teleport add/);
+raceEnd();
+checkNotShown("closed at the end of the race", "Service");
+
+// ---- Another track, and the next run
+startLfs("SO4");
+joinMe();
+at(0, 0);
+typeLine("/i teleport");
+checkSaid("no places here", /no places are known here/);
+typeLine("/i teleport add Docks");
+typeLine("/i teleport");
+check("the first one", tableRows(10, 1).join(), "Docks");
+startLfs("BL2R");
+joinMe();
+at(0, 0);
+typeLine("/i teleport");
+checkShown("kept, for every configuration of the track", "Bend 1");
+
+// ---- A server in host mode, with a setting changed
+settings({ REPAIR: true });
+startLfs("WE1X", { host: true });
+connectionJoin(0, "host", "Host");
+connectionJoin(5, "guest", "Guest", { remote: true });
+playerJoin(7, 5, "Guest", "XRT");
+carUpdate({ plid: 7, x: 0, y: 0 });
+typeLine("/i teleport", 5);
+check("a guest has a menu", tableRows(10, 1, 8, 5).join(), "Pits,Karting,Karting Pro,Workshops,Helipad South");
+check("of their own", button(10), null);
+click("Karting Pro", { ucid: 5 });
+isAt("the guest's car", 7, -693, 170, 345.9);
+check("repaired, as set", movedTo(7).repaired, true);
+typeLine("/i teleport add Mine", 5);
+checkSaid("places are not theirs to change", "5: Teleport: only the host and admins change the places");
+adminChange(5, true);
+wait(6000);
+carUpdate({ plid: 7, x: 5, y: 5 });
+typeLine("/i teleport add Mine", 5);
+typeLine("/i teleport", 5);
+check("an admin's are", button(15, 5), "Mine");
+]]></test>
+</project>
