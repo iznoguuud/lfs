@@ -1378,7 +1378,7 @@ LfsUI Studio debugs a project's script in LFS, or its test, one at a time. *Run 
 - A disabled list is grey, with no row marked selected.
 - A tool bar's buttons are drawn through Windows' own buffer, its border (`PaintEdges`) by the hook alone, in one piece: drawn over the VCL's it would blink.
 - A tool bar's drop-down arrow is Windows' own, hovered and pressed too; only a disabled button's is drawn here (`DropDownArrow`), as the theme's looks enabled.
-- A tool bar's separator with an even width is made 1 px narrower (the default 8 is 7 at run time): its 1 px line then has a middle.
+- A tool bar's separator with an even width is made 1 px narrower (the default 8 is 7 at run time): its 1 px line then has a middle. One at which the bar wraps is a line between the two rows (`TBSTATE_WRAP`).
 - A menu's `Default` item is bold (`ItemFont`, for its measuring and its drawing).
 - The menu bar is drawn again only when its menu has not the white ground yet (`ShowBar`): `CM_MENUCHANGED` comes twice for each change of any item, one in a closed submenu too.
 

@@ -614,20 +614,36 @@ var
     RestoreDC(DC, Saved);
   end;
 
+  // A row that ends at a separator has it as a line below the row. Windows' rectangle of it is at the left of that row,
+  // with the gap below, as high as the separator is wide; its own lines are at the row's end and in the gap
   procedure Separators;
   var
-    I, X: Integer;
+    I, Middle, RowEnd: Integer;
     B: TTBButton;
     R: TRect;
   begin
+    RowEnd := 0;
     for I := 0 to Bar.Perform(TB_BUTTONCOUNT, 0, 0) - 1 do
-      if (Bar.Perform(TB_GETBUTTON, I, LPARAM(@B)) <> 0) and (B.fsStyle and TBSTYLE_SEP <> 0) and
-        (B.fsState and TBSTATE_HIDDEN = 0) and (Bar.Perform(TB_GETITEMRECT, I, LPARAM(@R)) <> 0) then
-      begin
-        Fill(DC, R, Bar.Color);
-        X := (R.Left + R.Right) div 2;   // the middle of an odd width
-        Fill(DC, Rect(X, R.Top + 2, X + 1, R.Bottom - 2), SeparatorColor(Bar.Color));
-      end;
+      if (Bar.Perform(TB_GETBUTTON, I, LPARAM(@B)) <> 0) and (B.fsState and TBSTATE_HIDDEN = 0) and
+        (Bar.Perform(TB_GETITEMRECT, I, LPARAM(@R)) <> 0) then
+        if B.fsStyle and TBSTYLE_SEP = 0 then
+          RowEnd := R.Right
+        else if B.fsState and TBSTATE_WRAP <> 0 then
+        begin
+          Fill(DC, Rect(RowEnd, R.Top, Bar.ClientWidth, R.Bottom), Bar.Color);
+          R := Rect(0, R.Bottom - (R.Right - R.Left), Bar.ClientWidth, R.Bottom);
+          Fill(DC, R, Bar.Color);
+          Middle := (R.Top + R.Bottom) div 2;
+          Fill(DC, Rect(R.Left + 2, Middle, R.Right - 2, Middle + 1), SeparatorColor(Bar.Color));
+          RowEnd := 0;
+        end
+        else
+        begin
+          Fill(DC, R, Bar.Color);
+          Middle := (R.Left + R.Right) div 2;   // the middle of an odd width
+          Fill(DC, Rect(Middle, R.Top + 2, Middle + 1, R.Bottom - 2), SeparatorColor(Bar.Color));
+          RowEnd := R.Right;
+        end;
   end;
 
 begin

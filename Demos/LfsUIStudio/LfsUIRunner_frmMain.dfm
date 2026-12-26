@@ -20,17 +20,19 @@ object Form1: TForm1
     Left = 0
     Top = 0
     Width = 1044
-    Height = 27
+    Height = 41
     AutoSize = True
     BorderWidth = 1
+    ButtonHeight = 36
+    ButtonWidth = 70
     DisabledImages = ImageListDisabled
     EdgeBorders = [ebBottom]
     EdgeOuter = esNone
     Flat = True
     Images = ImageList1
-    List = True
     ParentColor = False
     ParentShowHint = False
+    ShowCaptions = True
     ShowHint = True
     TabOrder = 0
     Transparent = False
@@ -39,10 +41,9 @@ object Form1: TForm1
       Top = 0
       Action = actServer
       DropdownMenu = pmServers
-      Style = tbsDropDown
     end
     object ToolButton6: TToolButton
-      Left = 38
+      Left = 70
       Top = 0
       Width = 8
       Caption = 'ToolButton6'
@@ -50,27 +51,27 @@ object Form1: TForm1
       Style = tbsSeparator
     end
     object tbAdd: TToolButton
-      Left = 46
+      Left = 78
       Top = 0
       Action = actAdd
     end
     object tbRemove: TToolButton
-      Left = 69
+      Left = 148
       Top = 0
       Action = actRemove
     end
     object tbMove: TToolButton
-      Left = 92
+      Left = 218
       Top = 0
       Action = actMove
     end
     object tbSettings: TToolButton
-      Left = 115
+      Left = 288
       Top = 0
       Action = actSettings
     end
     object ToolButton1: TToolButton
-      Left = 138
+      Left = 358
       Top = 0
       Width = 8
       Caption = 'ToolButton1'
@@ -78,56 +79,56 @@ object Form1: TForm1
       Style = tbsSeparator
     end
     object tbReload: TToolButton
-      Left = 146
+      Left = 366
       Top = 0
       Action = actReload
     end
     object ToolButton4: TToolButton
-      Left = 169
+      Left = 436
       Top = 0
       Width = 8
       Caption = 'ToolButton4'
       ImageIndex = 8
       Style = tbsSeparator
     end
+    object tbRun: TToolButton
+      Left = 444
+      Top = 0
+      Action = actRun
+      Style = tbsCheck
+    end
+    object tbSep1: TToolButton
+      Left = 514
+      Top = 0
+      Width = 8
+      Style = tbsSeparator
+    end
     object tbHost: TToolButton
-      Left = 177
+      Left = 522
       Top = 0
       Action = actHost
       Style = tbsCheck
     end
     object tbAdmin: TToolButton
-      Left = 200
+      Left = 592
       Top = 0
       Action = actAdmin
       Style = tbsCheck
     end
-    object tbSep1: TToolButton
-      Left = 223
-      Top = 0
-      Width = 8
-      Style = tbsSeparator
-    end
-    object tbRun: TToolButton
-      Left = 231
-      Top = 0
-      Action = actRun
-      Style = tbsCheck
-    end
     object tbSep2: TToolButton
-      Left = 254
+      Left = 662
       Top = 0
       Width = 8
       Style = tbsSeparator
     end
     object tbDebugLog: TToolButton
-      Left = 262
+      Left = 670
       Top = 0
       Action = actDebugLog
       Style = tbsCheck
     end
     object ToolButton2: TToolButton
-      Left = 285
+      Left = 740
       Top = 0
       Width = 8
       Caption = 'ToolButton2'
@@ -135,12 +136,12 @@ object Form1: TForm1
       Style = tbsSeparator
     end
     object ToolButton3: TToolButton
-      Left = 293
+      Left = 748
       Top = 0
       Action = actReadme
     end
     object ToolButton5: TToolButton
-      Left = 316
+      Left = 818
       Top = 0
       Width = 8
       Caption = 'ToolButton5'
@@ -148,7 +149,7 @@ object Form1: TForm1
       Style = tbsSeparator
     end
     object tbAbout: TToolButton
-      Left = 324
+      Left = 826
       Top = 0
       Action = actAbout
     end
@@ -168,9 +169,9 @@ object Form1: TForm1
   end
   object Panel1: TPanel
     Left = 0
-    Top = 27
+    Top = 41
     Width = 1044
-    Height = 430
+    Height = 416
     Align = alClient
     BevelOuter = bvNone
     BorderWidth = 4
@@ -181,7 +182,7 @@ object Form1: TForm1
       Left = 614
       Top = 4
       Width = 4
-      Height = 422
+      Height = 408
       Align = alRight
       ResizeStyle = rsUpdate
     end
@@ -189,7 +190,7 @@ object Form1: TForm1
       Left = 618
       Top = 4
       Width = 422
-      Height = 422
+      Height = 408
       Align = alRight
       ShowHint = True
       Caption = 'Not running in LFS'
@@ -218,7 +219,7 @@ object Form1: TForm1
       Left = 4
       Top = 4
       Width = 610
-      Height = 422
+      Height = 408
       Align = alClient
       BevelOuter = bvNone
       FullRepaint = False
@@ -277,7 +278,7 @@ object Form1: TForm1
         Left = 0
         Top = 134
         Width = 610
-        Height = 288
+        Height = 274
         Align = alClient
         Font.Charset = ANSI_CHARSET
         Font.Color = clWindowText
@@ -473,7 +474,7 @@ object Form1: TForm1
     Left = 144
     Top = 72
     Bitmap = {
-      494C01010E000F00100010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C01010E000F00140010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000004000000001002000000000000040
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000024202040786B68CF7F726EDB312C2A54000000000000
@@ -1012,7 +1013,7 @@ object Form1: TForm1
     Left = 176
     Top = 72
     Bitmap = {
-      494C01010E000F00100010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C01010E000F00140010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000004000000001002000000000000040
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000010101020353535683838386E1515152A000000000000
