@@ -322,7 +322,7 @@ Without changes, LfsUI Studio and LfsUI Runner connect to the LFS running on thi
 - **Changed by another program**: when the open project's file was changed elsewhere, by another editor or an AI agent, the studio asks when you come back to it: read it again, or keep the one here. What an assistant changes that you started from the studio is shown without asking, unless you have changes that are not saved. Saving asks too before it writes over such a file.
 - *Open* and *Save* begin in the folder `.projects` beside LfsUI Studio, where the example projects are, or, with a project open that has a file, in its folder. Where you cannot write in `.projects` it is `LfsUI Projects` in your Documents.
 - An upgrade brings the example projects as they are in the new version. One you changed is kept beside it as `<project> (changed).lfsproj`; removing LfsUI Studio keeps it too, and your own projects.
-- *File > Reopen*, the arrow beside *Open* on the tool bar and the start page list your recent projects.
+- *File > Reopen*, the arrow beside *Open* on the tool bar and the start page list your recent projects. The start page, shown while no project is open, tells when each was changed. It has some of the example projects too, and a link to [all of them](.projects/README.md).
 - A project dropped on the window opens; a layout becomes a new project with that screen.
 - Layouts made when LfsUI Studio was still called UI Builder can be imported as they are.
 

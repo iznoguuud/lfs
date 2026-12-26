@@ -216,7 +216,7 @@ var
   Graphics: GpGraphics;
   Brush: GpBrush;
   Path: GpPath;
-  CenterX, CenterY, Inner, Outer, Start, Sweep, X, Y, R, Scale, CarW, CarL: Single;
+  CenterX, CenterY, Inner, Outer, Start, Sweep, X, Y, Scale, CarW, CarL: Single;
   Dir: TLfsRaceDirection;
 
   // Fills the closed figure of the path's arcs, then deletes the path
@@ -265,12 +265,7 @@ begin
   // The car: rounded rectangle
   X := CenterX - CarW / 2;
   Y := CenterY - CarL / 2;
-  R := RadarCarCorner * Scale;
-  GdipCreatePath(FillModeAlternate, Path);
-  GdipAddPathArc(Path, X, Y, R, R, 180, 90);
-  GdipAddPathArc(Path, X + CarW - R, Y, R, R, 270, 90);
-  GdipAddPathArc(Path, X + CarW - R, Y + CarL - R, R, R, 0, 90);
-  GdipAddPathArc(Path, X, Y + CarL - R, R, R, 90, 90);
+  Path := LfsGPRoundRect(X, Y, CarW, CarL, RadarCarCorner * Scale / 2);
   FillPath(FCarColor);
   GdipDeleteBrush(Brush);
   FSurface.CopyTo(Canvas.Handle);

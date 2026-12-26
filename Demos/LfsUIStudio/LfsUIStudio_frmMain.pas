@@ -541,7 +541,9 @@ type
     procedure RemoveFromMRU(const FileName: string);
     procedure UpdateMRUMenu;
     procedure OpenRecent(Index: Integer);
-    procedure StartPageRecentClick(Sender: TObject; Index: Integer);
+    procedure MakeStartPage;
+    procedure StartPageOpen(Sender: TObject; const FileName: string);
+    procedure StartPageExamples(Sender: TObject);
     procedure MRUClick(Sender: TObject);
     procedure WMDropFiles(var Msg: TWMDropFiles); message WM_DROPFILES;
     procedure WMRecover(var Msg: TMessage); message WM_RECOVER;
@@ -914,23 +916,56 @@ begin
   FTestSignatures := edTest.Signatures.Count;
   FTestHelp := edTest.Help.Count;
   edTest.OnSignatures := TestSignatures;
-  // The start page in it: the actions, the recent projects (UpdateMRUMenu)
-  FStartPage := TStartPage.Create(Self);
-  FStartPage.Parent := pnlNoProject;
-  FStartPage.Align := alClient;
-  FStartPage.Images := ImageList1;
-  FStartPage.Title := ProgramName;
-  FStartPage.Subtitle := 'Build in-game apps for Live for Speed';
-  FStartPage.AddAction(actNew, 'New project');
-  FStartPage.AddAction(actNewWithAssistant, StripHotkey(actNewWithAssistant.Caption));
-  FStartPage.AddAction(actOpen, 'Open project...');
-  FStartPage.OnRecentClick := StartPageRecentClick;
+  MakeStartPage;
 	lstStack.DoubleBuffered := true;
   lbMessages.DoubleBuffered := true;
   cbNavigator.Editor := edCode;
 	LoadSettings;
   UpdateMRUMenu;
   CloseProject;
+end;
+
+// The page on pnlNoProject: the actions, the help, the examples that are there; the recent projects come by UpdateMRUMenu
+procedure TfrmMain.MakeStartPage;
+const
+  StartImages = 55; // of ImageList1: the actions' images for the page's dark stripe, in their order
+  ProjectExt = '.lfsproj';
+  StartExamples: array[0..3, 0..1] of string = (
+    ('sample', 'The place to start'),
+    ('laptimes', 'Records and boards'),
+    ('spotter', 'Gaps, cars alongside'),
+    ('dash', 'Drawn over LFS'));
+var
+  Examples: TStringList;
+  Example: string;
+  i: Integer;
+begin
+  FStartPage := TStartPage.Create(Self);
+  FStartPage.Parent := pnlNoProject;
+  FStartPage.Align := alClient;
+  FStartPage.Images := ImageList1;
+  FStartPage.Title := 'Studio';
+  FStartPage.Subtitle := 'Build in-game apps for Live for Speed';
+  FStartPage.AddAction(actNewWithAssistant, 'New project with AI', StartImages);
+  FStartPage.AddAction(actNew, 'New project', StartImages + 1);
+  FStartPage.AddAction(actOpen, 'Open project...', StartImages + 2);
+  FStartPage.AddLink(actHelp, 'Overview');
+  FStartPage.AddLink(actManual, 'Manual');
+  FStartPage.AddLink(actJsApiHelp, 'Script API');
+  Examples := TStringList.Create;
+  try
+    LfsFindFiles(LfsProgramFile(LfsProjectsFolder + '*' + ProjectExt), Examples);
+    FStartPage.ExamplesCaption := Format('All %d examples', [Examples.Count]);
+  finally
+    Examples.Free;
+  end;
+  for i := 0 to High(StartExamples) do
+    begin
+      Example := LfsProgramFile(LfsProjectsFolder + StartExamples[i, 0] + ProjectExt);
+      if FileExists(Example) then FStartPage.AddExample(Example, StartExamples[i, 1]);
+    end;
+  FStartPage.OnExamples := StartPageExamples;
+  FStartPage.OnOpen := StartPageOpen;
 end;
 
 // Files dropped on the window come as WM_DROPFILES (again for each window handle made)
@@ -1281,10 +1316,16 @@ begin
     if Screen.Forms[i] is TfrmPart then TfrmPart(Screen.Forms[i]).ProjectChanged(ProjectOpen);
 end;
 
-// The start page's recent project of Index
-procedure TfrmMain.StartPageRecentClick(Sender: TObject; Index: Integer);
+// A recent project or an example of the start page
+procedure TfrmMain.StartPageOpen(Sender: TObject; const FileName: string);
 begin
-  OpenRecent(Index);
+  OpenByUser(FileName);
+end;
+
+// The list of the examples, with what each does
+procedure TfrmMain.StartPageExamples(Sender: TObject);
+begin
+  OpenHelp('_projects/README');
 end;
 
 { Files }

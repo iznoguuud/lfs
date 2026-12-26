@@ -123,6 +123,7 @@ function GdipDeletePath(Path: GpPath): GpStatus; stdcall;
 function GdipAddPathArc(Path: GpPath; X, Y, Width, Height, StartAngle, SweepAngle: Single): GpStatus; stdcall;
 function GdipClosePathFigure(Path: GpPath): GpStatus; stdcall;
 function GdipFillPath(Graphics: GpGraphics; Brush: GpBrush; Path: GpPath): GpStatus; stdcall;
+function GdipDrawPath(Graphics: GpGraphics; Pen: GpPen; Path: GpPath): GpStatus; stdcall;
 
 function GdipCreateFontFamilyFromName(Name: PWideChar; FontCollection: Pointer; out Family: GpFontFamily): GpStatus; stdcall;
 function GdipGetGenericFontFamilySansSerif(out Family: GpFontFamily): GpStatus; stdcall;
@@ -189,6 +190,9 @@ type
 // TColor (BGR or system colour) to ARGB, opaque or with Opacity (0..1)
 function LfsGPColor(Color: TColor; Opacity: Single = 1): TGPColor;
 
+// The path of a rectangle whose corners are round, Radius in each. Deleted with GdipDeletePath
+function LfsGPRoundRect(X, Y, Width, Height, Radius: Single): GpPath;
+
 // Font of the name, size (points) and FontStyle* flags; where the name is not a GDI+
 // font (no TrueType or OpenType outlines, as MS Sans Serif) or lacks the style, the
 // generic sans serif. nil if neither can be made.
@@ -250,6 +254,7 @@ function GdipDeletePath; external GdiPlusDll name 'GdipDeletePath';
 function GdipAddPathArc; external GdiPlusDll name 'GdipAddPathArc';
 function GdipClosePathFigure; external GdiPlusDll name 'GdipClosePathFigure';
 function GdipFillPath; external GdiPlusDll name 'GdipFillPath';
+function GdipDrawPath; external GdiPlusDll name 'GdipDrawPath';
 
 function GdipCreateFontFamilyFromName; external GdiPlusDll name 'GdipCreateFontFamilyFromName';
 function GdipGetGenericFontFamilySansSerif; external GdiPlusDll name 'GdipGetGenericFontFamilySansSerif';
@@ -273,6 +278,19 @@ begin
 end;
 
 // Font of the family, or nil
+function LfsGPRoundRect(X, Y, Width, Height, Radius: Single): GpPath;
+var
+  D: Single;
+begin
+  D := 2 * Radius;
+  GdipCreatePath(FillModeAlternate, Result);
+  GdipAddPathArc(Result, X, Y, D, D, 180, 90);
+  GdipAddPathArc(Result, X + Width - D, Y, D, D, 270, 90);
+  GdipAddPathArc(Result, X + Width - D, Y + Height - D, D, D, 0, 90);
+  GdipAddPathArc(Result, X, Y + Height - D, D, D, 90, 90);
+  GdipClosePathFigure(Result);
+end;
+
 function CreateFontOf(Family: GpFontFamily; Size: Single; Style: Integer): GpFont;
 begin
   if GdipCreateFont(Family, Size, Style, UnitPoint, Result) <> Ok then

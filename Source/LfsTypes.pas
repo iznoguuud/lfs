@@ -225,6 +225,8 @@ function LfsUniqueName(const Base: string; Names: TStrings; const Space: string 
 function LfsIsParam(const Param, Name: string): boolean;
 // The value of the parameter Name=value on the command line, '' without it
 function LfsParamValue(const Name: string): string;
+// When a file was written last, in this computer's time; 0 when there is none
+function LfsFileTime(const FileName: string): TDateTime;
 // The bytes of a file, '' when there is none
 function LfsFileBytes(const FileName: string): AnsiString;
 // Bytes made the file FileName at once: written to a file beside it, which then takes its place, so the file is
@@ -973,6 +975,19 @@ begin
       Inc(n);
       Result := Base + Space + IntToStr(n);
     end;
+end;
+
+function LfsFileTime(const FileName: string): TDateTime;
+var
+  Data: TWin32FileAttributeData;
+  Local: TFileTime;
+  Time: TSystemTime;
+begin
+  if GetFileAttributesEx(PChar(FileName), GetFileExInfoStandard, @Data) and
+    FileTimeToLocalFileTime(Data.ftLastWriteTime, Local) and FileTimeToSystemTime(Local, Time) then
+    Result := SystemTimeToDateTime(Time)
+  else
+    Result := 0;
 end;
 
 function LfsIsParam(const Param, Name: string): boolean;

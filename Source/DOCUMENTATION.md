@@ -1269,7 +1269,7 @@ In `Demos\LfsUIStudio`. Its form files link the components above; the studio add
 | `LfsUIStudio_frmDesigner` | The screen designer, a form inside the main window |
 | `LfsUIStudio_frmRaceMap` | The race map, on the race the script asks |
 | `LfsUIStudio_frmValues`, `LfsUIStudio_frmOptions`, `LfsUIStudio_frmAlign`, `LfsUIStudio_frmAbout` | The Values, Options, Align and About dialogs. About is LfsUI Runner's too: each `.dpr` creates it. `FormCreate` fills the places `{program}`, `{version}` and `{copyright}` in its captions (the last two from the version resource). Its logo is a JPEG in the form file (`imgLogo`, read by `jpeg`) |
-| `LfsUIStudio_StartPage` | The page shown without a project |
+| `LfsUIStudio_StartPage` | The page shown without a project; its logo is `LfsUIStudioStart.bmp`, a resource (`LfsUIStudioStart.rc`, by `build.ps1`) |
 | `LfsUIStudio_Events` | `ChooseEvent`: the dialog of *Insert event* |
 | `LfsUIStudio_Assistant` | *AI assistant*: the assistants known, those installed, the one chosen started on the project |
 | `LfsUIStudio_Tools` | The studio's functions as tools of an AI assistant: an MCP server on a named pipe, and the bridge to it |
@@ -1280,7 +1280,8 @@ In `Demos\LfsUIStudio`. Its form files link the components above; the studio add
 
 ### Main window
 - Every command is an action; `ActionList1Update` decides them all.
-- Without a project the start page replaces the editor: *New project*, *New project with AI*, *Open project...* and the recent files.
+- Without a project the start page replaces the editor: a dark stripe with the logo, the actions and links to the help, beside it the recent projects with the date of their files, and examples (`MakeStartPage` names them; only those that are there).
+- The page calculates the stripe's shades for its size and blends the logo over them. A low window leaves out the title, a lower one the examples. A file on another computer has no date: one that is off would hold the page up.
 - The project's test has an editor of its own, `edTest`, in the script editor's place. `actViewTest` switches by `ShowTest`, `FTestShown` holds which it is. `Editor` is the one shown: Find, Format, the breakpoints and the watches go to it. `ToolBar2` over them has the commands on their text, which are not in the main menu: their keys are the actions'. `pmEditor`, the editors' popup menu, has those for the caret's line or word; Scintilla moves the caret to a right click outside the selection.
 - `cbNavigator` lists the `// ---- Name` comments and `GetDeclarations`' functions of its `Editor` (`ListNow`, `ListSoon` after a change), follows `OnCaretChange` and goes by `GotoLine(Line, true)`. `ToolBar2` has `Wrapable` off: as it wraps, the VCL puts a control before the buttons.
 - A `TCode` holds what belongs to the script or to the test: its editor, text, breakpoints and watches, debugger. `FCodes` has the two, `Shown` is the one shown, `CodeOf` an editor's. While one is debugged the other cannot be shown (`MayShow`), so the editor shown is always the one that can be paused. *Run test* leaves what is shown, also when something does not compile (`Show` of `Compiles`).
