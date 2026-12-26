@@ -56,6 +56,7 @@ type
     CName: array[0..4] of AnsiChar; // Car name (IS_NPL): an LFS car (e.g. 'XFG') or, for a mod, its SkinID
     SName: array[0..16] of AnsiChar; // Skin name (IS_NPL): <LFS>\data\skins_dds\<car>_<skin>.dds
     Connection: PLfsConnection; // Pointer to the Player's connection
+    AI: boolean; // an AI driver of the connection's
     Info: CompCar; // Car information
     InfoTime: Double; // when it came (LfsSeconds)
     Seen: boolean; // Flag to indicate if the Player has been seen
@@ -117,6 +118,7 @@ type
     FUpdated: Cardinal; // GetTickCount of the last Update
     FUpdateTimer: TLfsTimer; // the update left out by UpdateInterval
     FTrack: string;
+    FTrackTold: boolean; // LFS told it since the connection began
     FTrackPath: TLfsTrackPath;
     FBuiltIn: boolean; // FTrackPath is the built-in circuit, that of the InSim's Peer
     FTrackRoads: TLfsTrackRoads;
@@ -184,6 +186,8 @@ type
     property Views: TList read FViews;
     // Short name of the track configuration (e.g. 'BL1', 'SO7'), from the state packet
     property Track: string read FTrack;
+    // Track, but '' from the beginning of a connection until LFS has told it: Track is the last connection's meanwhile
+    function TrackNow: string;
     // Path of the track from LFS's folder (InSim.FindLfsFolder), <folder>\data\smx\<Track>.pth, read when the track
     // comes up (no nodes for open configurations)
     property TrackPath: TLfsTrackPath read FTrackPath;
@@ -332,6 +336,11 @@ begin
   SaveRoads;
   Field := Value;
   LoadTrack;
+end;
+
+function TLfsRace.TrackNow: string;
+begin
+  if FTrackTold then Result := FTrack else Result := '';
 end;
 
 function TLfsRace.BuiltInCircuit: boolean;
@@ -506,10 +515,12 @@ begin
       begin
         // To another LFS than before: the track of the name can be another one
         if FBuiltIn <> BuiltInCircuit then LoadTrack;
+        FTrackTold := false;
         Refresh;
       end;
     ISP_NONE: // disconnected
       begin
+        FTrackTold := false;
         SaveRoads;
         Reset;
       end;
@@ -521,6 +532,7 @@ begin
     ISP_STA:
       begin
         SetTrack(LfsStr(IS_STA(packet).Track));
+        FTrackTold := true;
         ViewPLID := IS_STA(packet).ViewPLID;
       end;
     ISP_NCN:
@@ -543,6 +555,7 @@ begin
         SetNames(Player, Npl.PName, Npl.Plate);
         LfsCopyStr(Player.CName, Npl.CName);
         LfsCopyStr(Player.SName, Npl.SName);
+        Player.AI := Npl.PType and PTYPE_AI <> 0;
         Player.Connection := Connection(Npl.UCID);
         if Assigned(Player.Connection) then
           Player.Connection.PLID := Player.PLID;
@@ -560,12 +573,13 @@ begin
     ISP_CPR:
       begin
         Cpr := @packet;
-        Player := self.Player(Cpr.UCID, true);
-        if Player = nil then exit; // has not joined
-        SetNames(Player, Cpr.PName, Cpr.Plate);
+        // Not its AI drivers, which have names of their own
+        for i := 1 to PlayerSlots do
+          if (psfJoined in FPlayers[i].State) and (FPlayers[i].UCID = Cpr.UCID) and not FPlayers[i].AI then
+            SetNames(@FPlayers[i], Cpr.PName, Cpr.Plate);
       end;
     ISP_TINY:
-      if IS_TINY(packet).SubT = TINY_REN then
+      if IS_TINY(packet).SubT in [TINY_REN, TINY_CLR] then
         Reset
       else
         exit;

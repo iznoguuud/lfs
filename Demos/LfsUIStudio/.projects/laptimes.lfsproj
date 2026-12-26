@@ -5,6 +5,7 @@
   <value name="last" value="-"/>
   <value name="pb" value="-"/>
   <value name="record" value="-"/>
+  <value name="split" value=""/>
   <value name="title" value=""/>
   <value name="note" value=""/>
   <value name="mystats" value=""/>
@@ -258,11 +259,19 @@
       <element type="button" id="202" left="178" top="0" width="22" height="8" bstyle="43" text="My laps" onclick="myLapsClick"/>
     </ui>
   </screen>
+  <screen name="SplitHud" kind="overlay">
+    <ui>
+      <element type="text" id="203" left="14" top="8" width="142" height="8" bstyle="32" text="{split}"/>
+    </ui>
+  </screen>
   <script>
-    <![CDATA[// Lap times league: every lap driven is kept in the project's database (data.db in the folder
+    <![CDATA[
+// Lap times league: every lap driven is kept in the project's database (data.db in the folder
 // laptimes.data\<server> beside the project) with its driver, track, car, splits and whether it was clean.
 //
 // - The HUD shows each driver their last lap, their best and the record for their car here.
+// - At each split and at the line a second line shows, for some seconds, how far the driver is ahead of
+//   or behind their own best lap and the record there.
 // - Board (/i laps): the best clean lap of each driver, in your car or in all cars, and where
 //   you stand.
 // - My laps (/i mylaps): your latest laps here with their sectors.
@@ -281,6 +290,8 @@
 // it is open.
 
 // ---- Settings
+
+const SPLIT_TIME = 6; // setting: Seconds the gap to the best lap is shown at a split, 0: not at all [0 to 30]
 
 const BOARD_ROWS = 10;
 const MY_LAPS_ROWS = 10;
@@ -344,7 +355,7 @@ const SQL = {
     WHERE clean = 1 AND (user = ? COLLATE NOCASE OR (user = '' AND driver = ?))
     GROUP BY car, track`,
   rankingInCar: `
-    SELECT driver, car, min(ms) AS ms, count(*) AS laps, strftime('%d/%m %H:%M', at) AS whenText
+    SELECT driver, car, min(ms) AS ms, split1, split2, split3, count(*) AS laps, strftime('%d/%m %H:%M', at) AS whenText
     FROM laps WHERE track = ? AND car = ? AND clean = 1
     GROUP BY driver ORDER BY ms, driver`,
   rankingInAllCars: `
@@ -403,7 +414,7 @@ takeLapperLaps();
 // ---- State
 
 const cars = {}; // plid -> { name, car, ucid, splits, note, last, lastNote }
-const sessions = {}; // ucid -> { all, name, car, driving }
+const sessions = {}; // ucid -> { all, name, car, driving, splitTimer }
 let track = "";
 let rankings = {}; // car ('' for all cars) -> its ranking, until the laps or the track change
 
@@ -517,6 +528,13 @@ function onPlayerLeave(plid) {
   refreshAll(NOBODY);
 }
 
+// Their laps from now on count for the new name; the session's AI drivers keep theirs
+function onPlayerRename(ucid, name, oldName) {
+  for (const c of Object.values(cars)) if (c.ucid === ucid && c.name === oldName) c.name = name;
+  if (sessions[ucid]) sessions[ucid].name = name;
+  refreshAll(ucid);
+}
+
 // The lap begun before a start or restart is gone, with what spoiled it
 function onRaceStart() {
   for (const c of Object.values(cars)) {
@@ -532,7 +550,9 @@ function onCarUpdate(plid, position, lap, speed, x, y) {
 
 function onSplit(plid, split, splitTime, totalTime) {
   const c = carOf(plid);
-  if (c && split >= 1 && split <= 3) c.splits[split - 1] = splitTime;
+  if (!c || split < 1 || split > 3) return;
+  c.splits[split - 1] = splitTime;
+  showSplit(c, "split " + split, splitTime, "split" + split);
 }
 
 function onHotlapViolation(plid, kind, speed, x, y) {
@@ -550,9 +570,9 @@ function onPit(plid, lapsDone, stops) {
 function onLap(plid, lapTime, totalTime, lapsDone) {
   const c = carOf(plid);
   if (!c) return;
-  followTrack();
   const note = c.note || (lapsDone <= 1 ? "out lap" : "");
   if (track && lapTime > 0) {
+    showSplit(c, "lap", lapTime, "ms"); // as announce
     announce(c, lapTime, note); // first: it compares with the laps before this one
     saveLap(c, lapTime, note);
     if (!note && isOwn(c)) tellBestLaps(c.ucid);
@@ -585,13 +605,11 @@ function saveLap(c, lapTime, note) {
   log(c.name + ": " + time(lapTime) + " in " + c.car + " on " + track + (note ? " (" + note + ")" : ""));
 }
 
-// The track LFS is on; true when it changed
-function followTrack() {
-  const t = trackName();
-  if (t === track) return false;
-  track = t;
+// The track LFS is on, and each new one: everything shown again
+function onTrack(name) {
+  track = name;
   rankings = {};
-  return true;
+  refreshAll(EVERYBODY);
 }
 
 // ---- Rankings
@@ -605,9 +623,14 @@ function ranking(car) {
   return rankings[key];
 }
 
-// A driver's best in a ranking (their first row), null for none
+// A driver's best lap in a ranking (their first row), undefined for none
+function rowOf(list, name) {
+  return list.find((row) => row.driver === name);
+}
+
+// ... its time, null for none
 function bestOf(list, name) {
-  const row = list.find((r) => r.driver === name);
+  const row = rowOf(list, name);
   return row ? row.ms : null;
 }
 
@@ -652,6 +675,27 @@ function showHud(ucid) {
   setValue(ucid, "last", c && c.last ? time(c.last) + (c.lastNote ? " " + RED + "(" + c.lastNote + ")" : "") : "-");
   setValue(ucid, "pb", time(bestOf(list, s.name)));
   setValue(ucid, "record", record ? time(record.ms) + " " + DIM + record.driver : "-");
+}
+
+// Where a driver is against their best lap in this car and its record, by the column of a ranking that has the time
+// there: 'split 1 27.900 | your best +0.114 | record +0.350'. Not shown without either, nor when they have no splits
+function showSplit(c, what, ms, column) {
+  if (!SPLIT_TIME || !isOwn(c)) return;
+  const list = ranking(c.car),
+    best = rowOf(list, c.name),
+    record = list[0] === best ? undefined : list[0];
+  const gapTo = (name, row) => {
+    const gapNow = ms - row[column];
+    return ` ${DIM}| ${name} ${gapNow > 0 ? RED : GREEN}${gap(gapNow)}`;
+  };
+  const gaps =
+    (best && best[column] ? gapTo("your best", best) : "") + (record && record[column] ? gapTo("record", record) : "");
+  if (!gaps) return;
+  setValue(c.ucid, "split", `${DIM}${what} ${WHITE}${time(ms)}${gaps}`);
+  show(c.ucid, "SplitHud");
+  const s = sessionOf(c.ucid);
+  clearTimeout(s.splitTimer);
+  s.splitTimer = setTimeout(hide, SPLIT_TIME * 1000, c.ucid, "SplitHud");
 }
 
 // Board: b<row> n (driver), c (car), t (time), g (gap to the first), w (when)
@@ -751,6 +795,7 @@ function onSessionStart(ucid) {
 }
 
 function onSessionEnd(ucid) {
+  if (sessions[ucid]) clearTimeout(sessions[ucid].splitTimer);
   delete sessions[ucid];
 }
 
@@ -782,11 +827,6 @@ function thisCarClick(ucid) {
 function allCarsClick(ucid) {
   sessionOf(ucid).all = true;
   fillBoard(ucid);
-}
-
-// A new track: everything shown again
-function onTimer() {
-  if (followTrack()) refreshAll(EVERYBODY);
 }
 ]]>
   </script>
@@ -864,6 +904,74 @@ for (const run of [1, 2]) {
     check("after a restart: an out lap", button(200), /1:36\.000.*out lap/);
   }
 }
+
+// ---- The gap at the splits and at the line, to one's own best and to the record
+const SPLIT = 203;
+startLfs({ track: "SO1", host: true });
+connectionJoin(1, "ann", "Ann", { remote: true });
+connectionJoin(2, "ben", "Ben", { remote: true });
+playerJoin(1, 1, "Ann", "XFG");
+playerJoin(2, 2, "Ben", "XFG");
+playerJoin(3, 0, "AI 1", "XFG", { ai: true });
+const splitOf = (ucid) => plain(button(SPLIT, ucid));
+split(1, 1, 30000);
+split(1, 2, 60000);
+lap(1, 90000, { lapsDone: 2 });
+check("no lap to compare with: nothing shown", button(SPLIT, 1), null);
+split(1, 1, 29760);
+check("a split, against one's best, the record too", button(SPLIT, 1), "^8split 1 ^729.760 ^8| your best ^2-0.240");
+checkFit("it fits", 1);
+wait(5900);
+check("still there", button(SPLIT, 1) !== null);
+wait(200);
+check("gone after its time", button(SPLIT, 1), null);
+split(2, 1, 29000);
+check("without a best of one's own: against the record", splitOf(2), "split 1 29.000 | record -1.000");
+check("nobody else sees it", button(SPLIT, 1), null);
+split(2, 2, 58000);
+lap(2, 88000, { lapsDone: 2 });
+check("the line, before this lap counts", splitOf(2), "lap 1:28.000 | record -2.000");
+split(1, 1, 30100);
+check("against both", button(SPLIT, 1), "^8split 1 ^730.100 ^8| your best ^1+0.100 ^8| record ^1+1.100");
+checkFit("both fit", 1);
+wait(4000);
+split(1, 2, 60000);
+check("the next split", splitOf(1), "split 2 1:00.000 | your best +0.000 | record +2.000");
+wait(4000);
+check("has a time of its own", button(SPLIT, 1) !== null);
+hotlapViolation(1, "ground");
+lap(1, 89000, { lapsDone: 3 });
+check("a lap that does not count too", splitOf(1), "lap 1:29.000 | your best -1.000 | record +1.000");
+split(3, 1, 20000);
+check("an AI driver has none", button(SPLIT, 0), null);
+playerJoin(2, 2, "Ben", "XRG");
+lap(2, 95000, { lapsDone: 2 });
+wait(10000);
+split(2, 1, 31000);
+check("a best lap without its splits: nothing at a split", button(SPLIT, 2), null);
+lap(2, 94000, { lapsDone: 3 });
+check("... but at the line", splitOf(2), "lap 1:34.000 | your best -1.000");
+connectionLeave(2);
+wait(10000);
+
+// ---- Another name while driving, another track
+playerRename(1, "Anna");
+lap(1, 87000, { lapsDone: 4 });
+check(
+  "the HUD goes on with the new name",
+  plain(button(200, 1)),
+  "XFG SO1 | last 1:27.000 | PB 1:27.000 | rec. 1:27.000 Anna",
+);
+checkSaid("... and the messages", /New XFG record on SO1: Anna 1:27\.000 \(-1\.000\)/);
+setTrack("SO2");
+check("another track at once", plain(button(200, 1)), "XFG SO2 | last 1:27.000 | PB - | rec. -");
+settings({ SPLIT_TIME: 0 });
+startLfs("SO1");
+joinMe();
+split(1, 1, 30000);
+lap(1, 86000, { lapsDone: 2 });
+check("switched off", button(SPLIT), null);
+settings({});
 
 // ---- Another project asks for a player's best laps: by the user name, not the player name, which anybody can take
 startLfs({ track: "BL1", host: true });

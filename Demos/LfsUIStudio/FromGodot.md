@@ -19,7 +19,7 @@ Read [AGENT.md](AGENT.md) and [LfsJsApi.md](LfsJsApi.md) first: this guide only 
 | `set_module_dependencies`, `is_module_enabled(name)` | `getShared(...)`: a value the other project shares tells that it runs. Do without it when it does not |
 | `set_insim_requirements(..., flags, interval)` | Nothing for the flags; `setCarUpdateInterval(interval)` when it needs a rate of its own |
 | `LocalRemote.LOCAL` / `REMOTE` / `BOTH` | Say in the readme whether it is for host mode; `isHost()` in the script. Try both in the test, `startLfs({ host: true })` for host mode |
-| `_ready_module`, `_on_insim_connected` | The script's top-level code; `onSessionStart(ucid)` for what belongs to a player. The track is not known in the first yet, nor the player's name in the second: take them in the first `onTimer` that has them |
+| `_ready_module`, `_on_insim_connected` | The script's top-level code; `onSessionStart(ucid)` for what belongs to a player. The track is not known in the first yet: it comes with `onTrack`. Nor is the player's name in the second: take it in the first `onTimer` that has it |
 | `_on_insim_disconnected`, `_on_module_disabled` | Nothing: buttons, drawings and objects go by themselves |
 | `GISModuleConfig` with `@export`, `_initialize_config`, `_load_config`, `_save_config` | Constants with `// setting:` |
 | The module's page (`.tscn`, `@onready`, `%SpinBox`) | The settings; what a player needs while driving becomes a menu |
@@ -41,7 +41,7 @@ A project whose module shows a player nothing, as it only serves others, needs n
 | In GIS Hub | In LfsUI |
 |---|---|
 | `_on_isp_ncn_received`, `_on_isp_cnl_received`, `_on_insim_player_lists_updated` | `onSessionStart`, `onSessionEnd` |
-| `_on_isp_cpr_received` (a new name) | None: `playerName(ucid)` and `{player}` have it. To act on it compare the name in `onTimer` |
+| `_on_isp_cpr_received` (a new name) | `onPlayerRename(ucid, name, oldName)` |
 | `_on_isp_nci_received` | `playerLanguage(ucid)`, asked for when a text is written |
 | `_on_isp_npl_received` | `onPlayerJoin`; `onJoinRequest` when it asks whether one may join (`num_players` 0) |
 | `_on_isp_pll_received` | `onPlayerLeave` |
@@ -57,10 +57,11 @@ A project whose module shows a player nothing, as it only serves others, needs n
 | `_on_isp_mso_received`, `_on_isp_iii_received` | `onChat`; `onCommand` for commands |
 | `_on_isp_btc_received`, `_on_isp_btt_received` | The function named in the button's `onclick`, `ontype` |
 | `_on_isp_bfn_received` | Nothing: Shift+B and Shift+I are the program's |
-| `_on_isp_sta_received` | `trackName()`, `viewedCar()`, looked at in `onTimer`; the rest by `onPacket("STA")` |
+| `_on_isp_sta_received` | `onTrack` for the track; `viewedCar()`, looked at in `onTimer`; the rest by `onPacket("STA")` |
 | `_on_isp_aii_received` | `onAiInfo` |
 | `_on_outgauge_packet_received`, `_on_outsim_packet_received` | `onGauges`, `onPhysics` |
-| `_on_small_vta_received`, `_on_tiny_clr_received` ... | `onPacket("SMALL")`, `onPacket("TINY")`: byte 3 tells which |
+| `_on_tiny_clr_received` (a host's `/clear`) | `onPlayerLeave` for every car |
+| `_on_small_vta_received` ... | `onPacket("SMALL")`, `onPacket("TINY")`: byte 3 tells which |
 | Any other, such as `csc`, `vtn`, `toc`, `cim`, `axm` | `onPacket(type, data)`, by its bytes |
 | `_on_packet_sent` | None |
 
@@ -144,7 +145,8 @@ A module makes its buttons in code and finds them again by name (`get_button_by_
 | `"%s: %d" % [name, n]` | `` `${name}: ${n}` `` | |
 | `match value:` | `switch`, or an object by the value | |
 | `Time.get_ticks_msec()` | `Date.now()` | |
-| `await get_tree().create_timer(5).timeout` | The time kept as `Date.now() + 5000`, looked at in `onTimer` | A function cannot wait here |
+| `await get_tree().create_timer(5).timeout` | `await new Promise((resolve) => setTimeout(resolve, 5000))`, in an `async` function | `onCommand`, `onJoinRequest` and `onPlaceholder` have to answer at once: no `async` there |
+| A `Timer` node, its `timeout` | `setInterval(f, ms)`, once with `setTimeout(f, ms)`; `stop()` is `clearInterval`, `clearTimeout` | In ms, not seconds |
 | `_process(delta)` | `onCarUpdate`, `onGauges` or `onTimer` | There are no frames |
 
 ## What has no counterpart

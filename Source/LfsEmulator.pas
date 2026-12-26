@@ -240,6 +240,8 @@ type
     // A connection becomes an admin of the server, or no longer is one: like LFS it tells it only when asked for the
     // connections
     procedure SetAdmin(UCID: Byte; Admin: boolean);
+    // A connection has another player name now, and its car
+    procedure Rename(UCID: Byte; const PlayerName: string);
     // InRace: a car in the race already (as LFS answers a request for the players), not one joining now. One that
     // joins is in the race only when the program lets it in, if it asked to be asked
     procedure AddPlayer(PLID, UCID: Byte; const PlayerName: string; const Car: string = 'XFG'; InRace: boolean = false;
@@ -814,6 +816,21 @@ end;
 procedure TLfsEmulator.SetAdmin(UCID: Byte; Admin: boolean);
 begin
   FConnections[UCID].Admin := Ord(Admin);
+end;
+
+procedure TLfsEmulator.Rename(UCID: Byte; const PlayerName: string);
+var
+  P: IS_CPR;
+  i: Integer;
+begin
+  for i := 0 to High(FPlayers) do
+    if InRace(i) and (FPlayers[i].UCID = UCID) and (FPlayers[i].PType and PTYPE_AI = 0) then
+      LfsSetStr(FPlayers[i].PName, PlayerName);
+  LfsSetStr(FConnections[UCID].PName, PlayerName);
+  FillChar(P, SizeOf(P), 0);
+  P.UCID := UCID;
+  LfsSetStr(P.PName, PlayerName);
+  Send(ISP_CPR, P, SizeOf(P));
 end;
 
 procedure TLfsEmulator.RemoveConnection(UCID: Byte);

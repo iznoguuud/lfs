@@ -79,7 +79,8 @@ object frmOptions: TfrmOptions
         TabOrder = 3
         Items.Strings = (
           'A stripe at the left'
-          'A band across the top')
+          'A band across the top'
+          'A light page')
       end
       object chkUpdates: TCheckBox
         Left = 12

@@ -48,6 +48,7 @@ unit LfsUIProjectRunner;
 //     driverUCID(plid), carModel(plid), racePosition(plid), lapNumber(plid), speedKmh(plid),
 //     trackName() ('' or 0 for a player not in the race), trackPath(), trackPosition(x, y); formatDateTime(format):
 //     the time now as Delphi formats it ('hh:nn:ss'); and JavaScript's own objects (Date, Math, JSON, strings).
+//   setTimeout(run, ms, ...args), setInterval, clearTimeout, clearInterval: as in a browser, by LfsClock.
 //   setCarUpdateInterval(ms): the car updates every ms ms (10 to 8000, in tens; 0: the program's
 //   own again, as when the script unloads). An array or a plain object given to any of them comes as its JSON text
 //   (log({a: 1}) writes {"a":1}).
@@ -55,8 +56,9 @@ unit LfsUIProjectRunner;
 // stopped (an endless loop) with an error in the log.
 //
 // Debugger (TLfsJsDebugger) debugs the script. The events for the script that come while it is paused wait and run
-// when it goes on; onTimer's ticks, onGauges, onPhysics and onPacket are dropped, onPlaceholder and onCommand not
-// called (their answer is needed at once). Unloading or loading the script again while paused stops it first.
+// when it goes on, and so do setTimeout's functions; onTimer's ticks, onGauges, onPhysics and onPacket are dropped,
+// onPlaceholder and onCommand not called (their answer is needed at once). Unloading or loading the script again while
+// paused stops it first.
 
 interface
 
@@ -76,6 +78,13 @@ type
   TLfsUIProjectRunner = class;
 
   TLfsUIToldEvent = procedure(const Name: string; const Json: TLfsUtf8) of object;
+
+  // A setTimeout or setInterval of the script that waits, by its number there
+  TLfsUIScriptTimer = class
+    Id: Integer;
+    Due: Double; // LfsClockTicks
+    Every: Double; // ms, 0: once
+  end;
 
   // How projects that run at once work together: the messages they tell each other (tellProjects) and the values they
   // share (setShared, getShared). A runner has one of its own, so a project alone runs the same; runners given the same
@@ -159,6 +168,9 @@ type
     FAdminsAsked: boolean; // the script asked who is an admin: LFS is asked again every AdminSeconds
     FAdminTicks: Integer; // seconds since it was
     FTimer: TLfsTimer; // the script's Timer, every second while it is loaded
+    FScriptTimers: TObjectList; // of TLfsUIScriptTimer, the next one first
+    FDueTimer: TLfsTimer; // until the first of them is due
+    FTrackTold: string; // the track the script was told of (onTrack)
     FLink: TLfsUILink; // follows the InSim of the project's TLfsUI: connection and race packets
     FRace: TLfsRace; // linked: the form's
     FOutGauge: TLfsOutGauge; // linked: the form's, on while a script with onGauges runs
@@ -202,6 +214,13 @@ type
     procedure UnloadScript;
     procedure ScriptFailed(const Where: string);
     procedure TimerTick(Sender: TObject);
+    procedure StartScriptTimer(Id: Integer; const Ms: Double; Again: boolean);
+    procedure AddScriptTimer(Timer: TLfsUIScriptTimer; const Due: Double);
+    procedure StopScriptTimer(Id: Integer);
+    procedure WaitForScriptTimers;
+    procedure ScriptTimersDue(Sender: TObject);
+    procedure TellTrack(const Track: string);
+    procedure PlayerLeft(PLID: Byte);
     function Call(const Name: string; const Params: array of Variant; out Value: Variant): boolean;
     // What the longer ones of HostFunctions do (HostCall)
     procedure ScriptSendMessage(UCID: Byte; const Text: string);
@@ -253,6 +272,7 @@ type
     procedure ProjectDisconnected; override;
     procedure SessionStart(Session: TLfsUISession); override;
     procedure SessionEnd(Session: TLfsUISession); override;
+    procedure Renamed(UCID: Integer; const Name, OldName: string); override;
     procedure ScreenShown(Session: TLfsUISession; Screen: TLfsUIScreen; Shown: boolean); override;
     procedure Pressed(Session: TLfsUISession; Button: TLfsButton; IsType: boolean; CFlags: Byte;
       const Text: string); override;
@@ -429,17 +449,17 @@ type
   THostId = (hLog, hGetValue, hSetValue, hGetGlobal, hSetGlobal, hShow, hHide, hBack, hCloseMenus,
     hShowing, hUserName, hPlayerName, hIsAdmin, hSendMessage, hSendCommand, hDriverName, hDriverUCID,
     hCarModel, hCarDetails, hRacePosition, hLapNumber, hSpeedKmh, hTrackName, hTrackPath, hTrackPosition,
-    hFormatDateTime, hSaveData, hLoadData,
+    hFormatDateTime, hSetTimeout, hSetInterval, hClearTimeout, hClearInterval, hSaveData, hLoadData,
     hDbQuery, hDbExec, hDbQueryFile, hSetCarUpdateInterval, hAiControl, hAiHelp, hSetAiInfoInterval, hIsHost,
     hViewCar, hViewedCar, hSetCamera, hMoveCar, hSetLights, hTellProjects, hSetShared, hGetShared,
     hSendPacket, hPlaceObject, hRemoveObject, hLoadLayout, hDraw, hRemoveDrawing, hPlayerLanguage,
     hWebRequest);
 
   // The events the script can have
-  TScriptEvent = (seSessionStart, seSessionEnd, seCommand, seChat, sePlaceholder, seTimer, seJoinRequest,
-    sePlayerJoin, sePlayerLeave, seRaceStart, seLap, seSplit, sePit, sePitEnd, sePitLane, sePenalty, seContact,
-    seObjectHit, seHotlapViolation, seCarReset, seFinish, seResult, seRaceEnd, seCarFlag, seCarUpdate, seGauges,
-    sePhysics, seAiInfo, seSetup, seProjectMessage, seShared, seWebAnswer, sePacket);
+  TScriptEvent = (seSessionStart, seSessionEnd, sePlayerRename, seCommand, seChat, sePlaceholder, seTimer, seTrack,
+    seJoinRequest, sePlayerJoin, sePlayerLeave, seRaceStart, seLap, seSplit, sePit, sePitEnd, sePitLane, sePenalty,
+    seContact, seObjectHit, seHotlapViolation, seCarReset, seFinish, seResult, seRaceEnd, seCarFlag, seCarUpdate,
+    seGauges, sePhysics, seAiInfo, seSetup, seProjectMessage, seShared, seWebAnswer, sePacket);
 
   TVariants = array of Variant;
   TLfsAiInputs = array of AIInputVal;
@@ -465,6 +485,8 @@ const
     (Name: 'lapNumber'; Params: 'plid'), (Name: 'speedKmh'; Params: 'plid'),
     (Name: 'trackName'; Params: ''), (Name: 'trackPath'; Params: ''), (Name: 'trackPosition'; Params: 'x, y'),
     (Name: 'formatDateTime'; Params: 'format'),
+    (Name: 'setTimeout'; Params: 'run, ms, ...args'), (Name: 'setInterval'; Params: 'run, ms, ...args'),
+    (Name: 'clearTimeout'; Params: 'id'), (Name: 'clearInterval'; Params: 'id'),
     (Name: 'saveData'; Params: 'name, text'), (Name: 'loadData'; Params: 'name'),
     (Name: 'dbQuery'; Params: 'sql, ...values'), (Name: 'dbExec'; Params: 'sql, ...values'),
     (Name: 'dbQueryFile'; Params: 'file, sql, ...values'),
@@ -509,6 +531,12 @@ const
     'The middle of the road, node by node: { nodes, lap, length }, null for none',
     'Where a place is on the lap: { along, right, direction, node }, in metres',
     'The time now: "yyyy-mm-dd hh:nn:ss" (nn: the minutes)',
+    'Runs a function once in ms (10 at least), with the args: setTimeout(hide, 5000, 0, "Hud").'#10 +
+      'Gives a number for clearTimeout. Those that wait go as the script ends',
+    'Runs a function every ms (10 at least), with the args, until clearInterval has the number'#10 +
+      'it gives',
+    'The function of setTimeout is not run any more; a number that is none is no error',
+    'The function of setInterval is not run any more',
     'Keeps a text between runs, as a file of the project''s data',
     'The text saveData kept, "" for none',
     'The rows of an SQL query, an array of objects; ? takes the values',
@@ -549,15 +577,44 @@ const
       'onWebAnswer. Only one the script names (const WEB_X = false; // web: discord.com) and'#10 +
       'whoever runs the project allowed in its settings');
 
+  // setTimeout and the like for a script, over the host functions of the same names, which only know the numbers of
+  // the timers and when they are due: a function cannot leave the engine. ScriptTimerFunction runs the one of a number
+  ScriptTimerFunction = '__timerDue';
+  ScriptTimersCode =
+    '(() => {'#10 +
+    '  const { setTimeout: start, clearTimeout: stop } = globalThis;'#10 +
+    '  const timers = new Map();'#10 +
+    '  let last = 0;'#10 +
+    '  const starter = (name, again) => (run, ms, ...args) => {'#10 +
+    '    if (typeof run !== "function") throw new TypeError(`${name} takes a function and the ms`);'#10 +
+    '    start(last + 1, Math.min(Math.max(Number(ms) || 0, 0), 2 ** 31), again);'#10 +
+    '    timers.set(++last, { run, args, again });'#10 +
+    '    return last;'#10 +
+    '  };'#10 +
+    '  const clear = (id) => {'#10 +
+    '    if (timers.delete(id)) stop(id);'#10 +
+    '  };'#10 +
+    '  globalThis.setTimeout = starter("setTimeout", false);'#10 +
+    '  globalThis.setInterval = starter("setInterval", true);'#10 +
+    '  globalThis.clearTimeout = globalThis.clearInterval = clear;'#10 +
+    '  globalThis.' + ScriptTimerFunction + ' = (id) => {'#10 +
+    '    const { run, args, again } = timers.get(id);'#10 +
+    '    if (!again) timers.delete(id);'#10 +
+    '    run(...args);'#10 +
+    '  };'#10 +
+    '})();';
+
   AdminSeconds = 5;
   // Drawings are seen in the game, while LFS shows its own display (Shift+F) and buttons
   DrawnWhile = ISS_GAME or ISS_SHOW_2D or ISS_VISIBLE;
 
   ScriptEvents: array[TScriptEvent] of TScriptFunction = (
     (Name: 'onSessionStart'; Params: 'ucid'), (Name: 'onSessionEnd'; Params: 'ucid'),
+    (Name: 'onPlayerRename'; Params: 'ucid, name, oldName'),
     (Name: 'onCommand'; Params: 'ucid, name, params'), (Name: 'onChat'; Params: 'ucid, plid, name, text'),
     (Name: 'onPlaceholder'; Params: 'ucid, name'),
-    (Name: 'onTimer'; Params: ''), (Name: 'onJoinRequest'; Params: 'ucid, name, car, data'),
+    (Name: 'onTimer'; Params: ''), (Name: 'onTrack'; Params: 'track'),
+    (Name: 'onJoinRequest'; Params: 'ucid, name, car, data'),
     (Name: 'onPlayerJoin'; Params: 'plid, ucid, name, car, inRace, ai'),
     (Name: 'onPlayerLeave'; Params: 'plid'), (Name: 'onRaceStart'; Params: 'kind, laps, minutes, cars'),
     (Name: 'onLap'; Params: 'plid, lapTime, totalTime, lapsDone, fuel'),
@@ -583,12 +640,15 @@ const
   ScriptEventHelp: array[TScriptEvent] of string = (
     'A connection''s session started (ucid: its session; this computer''s is 0)',
     'A connection''s session ended: it left, or the program disconnected',
+    'A player has another name now (ucid: their session, -1 for another computer''s)',
     'A command typed in LFS (!name or /i name, then its params): true when'#10 +
       'handled (a screen with that command is not shown then)',
     'A chat line that is no command (name: who said it; ucid: their connection''s'#10 +
       'session, -1 for another computer''s; plid: their car, 0 for none)',
     'A {name} in a screen''s text that no value gives: its text ("" for none)',
-    'Every second while the script runs',
+    'Every second while the script runs (setTimeout and setInterval: any other time)',
+    'The track, as "BL1": once it is known after the script has loaded, and each time'#10 +
+      'it is another one',
     'A driver asks to join the race, in single player or on a server this LFS hosts:'#10 +
       'false keeps them out (data: what carDetails tells of a car)',
     'A car joined the race (inRace: it was in the race already when the script'#10 +
@@ -646,12 +706,12 @@ const
       'numbers, with LFS''s own connection numbers). Not the car positions');
 
   // What an event gives back in the template ('' for nothing), with its comment
-  ScriptEventResults: array[TScriptEvent] of string = ('', '',
-    'false; // true: handled', '', '""; // the value, "" for none', '', 'true; // false: kept out',
+  ScriptEventResults: array[TScriptEvent] of string = ('', '', '',
+    'false; // true: handled', '', '""; // the value, "" for none', '', '', 'true; // false: kept out',
     '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '');
 
   // An example of what an event does, after its log line in the template ('' for none), lines split by #10
-  ScriptEventExamples: array[TScriptEvent] of string = ('', '',
+  ScriptEventExamples: array[TScriptEvent] of string = ('', '', '',
     '// Examples: !hello (or /i hello) does what the Main screen''s button does, and'#10 +
       '// !about shows the About screen from the script (the Main screen shows by'#10 +
       '// itself with !menu, the Command set in its properties)'#10 +
@@ -668,7 +728,7 @@ const
       'if (name === "player") return playerName(ucid);',
     '// An example: {clock} on the Hud screen, the same for every connection'#10 +
       'setGlobal("clock", formatDateTime("hh:nn:ss"));',
-    '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '');
+    '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '', '');
 
   // Events that come so often that a log line each time would fill the log: their demo line commented out
   NoisyEvents = [seTimer, seCarUpdate, seGauges, sePhysics, seAiInfo, sePacket];
@@ -812,8 +872,8 @@ begin
     '// runner calls, each writing a line to the log when it comes: keep the events' + NL +
     '// you need, fill them in, and delete the others. What a script can call' + NL +
     '// (getValue, show, sendMessage, dbQuery...) and when its events come are in' + NL +
-    '// LfsJsApi.md, the script''s API. The project''s test (Test, at the editor''s' + NL +
-    '// corner) checks what the project does, without LFS.' + NL + NL +
+    '// LfsJsApi.md, the script''s API. The project''s test (Test, on the tool bar' + NL +
+    '// over the script) checks what the project does, without LFS.' + NL + NL +
     '// Code here runs once, when the script loads' + NL +
     'log("Script loaded");' + NL + NL +
     '// A button''s onclick (or ontype) can name a function of the script: it gets' + NL +
@@ -1191,6 +1251,9 @@ begin
   FTimer.Enabled := false;
   FTimer.Interval := 1000;
   FTimer.OnTimer := TimerTick;
+  FScriptTimers := TObjectList.Create;
+  FDueTimer := TLfsTimer.Create(Self);
+  FDueTimer.OnTimer := ScriptTimersDue;
   FQueue := TList.Create;
   FWebHosts := TStringList.Create;
   FDebugger := TLfsJsDebugger.Create(DebuggerLog, Changed);
@@ -1200,6 +1263,7 @@ destructor TLfsUIProjectRunner.Destroy;
 begin
   ClearQueue;
   FQueue.Free;
+  FScriptTimers.Free;
   FWeb.Free;
   FWebHosts.Free;
   FreeAndNil(FExec);
@@ -1638,15 +1702,7 @@ begin
             end;
         end;
     ISP_PLL:
-      begin
-        Exclude(FPlayers, IS_PLL(Packet).PLID);
-        Exclude(FWaiting, IS_PLL(Packet).PLID);
-        Exclude(FAiTaken, IS_PLL(Packet).PLID);
-        Exclude(FAiRefused, IS_PLL(Packet).PLID);
-        FShared.LetGo(Self, IS_PLL(Packet).PLID);
-        FCarFlags[IS_PLL(Packet).PLID] := 0;
-        Call(ScriptEvents[sePlayerLeave].Name, [IS_PLL(Packet).PLID], Value);
-      end;
+      PlayerLeft(IS_PLL(Packet).PLID);
     ISP_RST:
       with IS_RST(Packet) do
         // ReqI: an answer to a request, not a start
@@ -1724,6 +1780,7 @@ begin
         SetRacing(IS_STA(Packet).RaceInProg <> 0);
         if FShared.TellsOverlay(Self) then
           FShared.FOverlay.Allowed := IS_STA(Packet).Flags and (DrawnWhile or ISS_FRONT_END) = DrawnWhile;
+        TellTrack(LfsStr(IS_STA(Packet).Track));
       end;
     ISP_BFN:
       // Shift+B: off and on again with the buttons. Without any LFS asks for them each time (BFN_REQUEST)
@@ -1734,6 +1791,12 @@ begin
         begin
           SetRacing(false);
           Call(ScriptEvents[seRaceEnd].Name, [], Value);
+        end
+      // All cars at once, without a packet for each: a host's /clear
+      else if IS_TINY(Packet).SubT = TINY_CLR then
+        begin
+          for i := 1 to High(Byte) do
+            if i in FPlayers then PlayerLeft(i);
         end
       // The layout is empty: another track, or cleared by somebody
       else if IS_TINY(Packet).SubT = TINY_AXC then
@@ -1938,6 +2001,7 @@ begin
     Engine.OnHost := HostCall;
     AddFunctions(Engine);
     if LfsClockSimulated then Engine.UseClock;
+    if not Engine.Run(ScriptTimersCode, true) then raise ELfsUI.Create(Engine.Error);
     if not Engine.Compile(Source) then
       begin
         Log('The script does not compile: ' + Engine.Error, true, lkError);
@@ -1954,13 +2018,14 @@ begin
   FillChar(FCarFlags, SizeOf(FCarFlags), 0);
   FAdminsAsked := false;
   FAdminTicks := 0;
+  FTrackTold := '';
   FDebugger.Engine := FExec;
   if HasDataFolder then FDrawings.Start(DataFolder, GivenFolder);
   Log('Script loaded', true);
   // The main code: its errors are logged as those of any function, the script stays loaded
   Inc(FCallDepth);
   try
-    if not FExec.Run(Source) then ScriptFailed('at start');
+    if not FExec.Run(Source) or (FExec.Error <> '') then ScriptFailed('at start');
   finally
     Dec(FCallDepth);
   end;
@@ -1968,6 +2033,8 @@ begin
   if HasEvent(ScriptEvents[seJoinRequest].Name) and not (AF_ISF_REQ_JOIN in InSim.AskedFlags) then
     Log(ScriptEvents[seJoinRequest].Name + ' comes from the next connection on: end the run and start it again', true);
   OpenOuts;
+  // Known already when the script is loaded again, or the project joins others that run
+  if Assigned(FRace) then TellTrack(FRace.TrackNow);
   AfterCalls;
 end;
 
@@ -1984,6 +2051,8 @@ procedure TLfsUIProjectRunner.UnloadScript;
 begin
   if Deferred(FPendingUnload) then exit;
   FTimer.Enabled := false;
+  FScriptTimers.Clear;
+  WaitForScriptTimers;
   if Assigned(FWeb) then FWeb.Forget;
   CloseOuts;
   FDebugger.Engine := nil;
@@ -2058,7 +2127,9 @@ begin
     end;
   Inc(FCallDepth);
   try
-    if not FExec.Call(Name, Params, Value) then ScriptFailed('in ' + Name);
+    // An Error of its own: in an async function, whose call has ended well
+    if not FExec.Call(Name, Params, Value) or (FExec.Error <> '') then
+      ScriptFailed('in ' + iif(Name = ScriptTimerFunction, 'a timer', Name));
   finally
     Dec(FCallDepth);
   end;
@@ -2100,6 +2171,7 @@ begin
         Queued.Free;
       end;
     end;
+  if not FDueTimer.Enabled then WaitForScriptTimers;
 end;
 
 procedure TLfsUIProjectRunner.ClearQueue;
@@ -2188,6 +2260,10 @@ var
   Player: PLfsPlayer;
   InRace: boolean;
 begin
+  // Their functions are in the script's engine (ScriptTimersCode)
+  if (THostId(Id) in [hSetTimeout..hClearInterval]) and (Sender <> FExec) then
+    raise ELfsUI.CreateFmt('%s is for a project''s script: a test lets time pass with wait',
+      [HostFunctions[THostId(Id)].Name]);
   with HostFunctions[THostId(Id)] do
     if Length(Args) < ParamCount(Params) then
       raise ELfsUI.CreateFmt('%s takes %d arguments, not %d', [Name, ParamCount(Params), Length(Args)]);
@@ -2253,10 +2329,12 @@ begin
     hRacePosition: if InRace then Value := Integer(Player.Info.Position) else Value := 0;
     hLapNumber: if InRace then Value := Integer(Player.Info.Lap) else Value := 0;
     hSpeedKmh: if InRace then Value := LfsSpeedKmh(Player.Info.Speed) else Value := 0;
-    hTrackName: Value := ScriptRace.Track;
+    hTrackName: Value := ScriptRace.TrackNow;
     hTrackPath: Value := TrackPathJson(ScriptRace.TrackPath);
     hTrackPosition: Value := TrackPositionJson(ScriptRace.TrackPath, Args[0], Args[1]);
     hFormatDateTime: Value := FormatDateTime(TextArg(0), LfsClockNow);
+    hSetTimeout: StartScriptTimer(Args[0], Args[1], Args[2]);
+    hClearTimeout: StopScriptTimer(Args[0]);
     hSaveData: ScriptSaveData(TextArg(0), LfsWideToUtf8(Exact(1)));
     hLoadData: Value := LfsFileText(DataFile(TextArg(0)));
     hDbQuery: Value := LfsJsJson(ScriptDatabase.QueryJson(Exact(0), RestArgs(1), [doRestricted]));
@@ -2287,6 +2365,113 @@ begin
       if Connected then InSim.SendTiny(TINY_NCN, 1);
     end;
   Call(ScriptEvents[seTimer].Name, [], Value);
+end;
+
+{ setTimeout and setInterval }
+
+// The timers' functions stay in the script, by their number (ScriptTimersCode); here is when the next one is due
+procedure TLfsUIProjectRunner.StartScriptTimer(Id: Integer; const Ms: Double; Again: boolean);
+const
+  Least = 10; // ms: a script that starts itself again and again leaves time for the rest
+  Most = 10000; // timers that wait
+var
+  Timer: TLfsUIScriptTimer;
+begin
+  if FScriptTimers.Count >= Most then raise ELfsUI.CreateFmt('%d timers wait already', [Most]);
+  Timer := TLfsUIScriptTimer.Create;
+  Timer.Id := Id;
+  if Again then Timer.Every := Max(Ms, Least);
+  AddScriptTimer(Timer, LfsClockTicks + Max(Ms, Least));
+end;
+
+// Behind those due at the same time
+procedure TLfsUIProjectRunner.AddScriptTimer(Timer: TLfsUIScriptTimer; const Due: Double);
+var
+  i: Integer;
+begin
+  Timer.Due := Due;
+  i := FScriptTimers.Count;
+  while (i > 0) and (TLfsUIScriptTimer(FScriptTimers[i - 1]).Due > Due) do
+    Dec(i);
+  FScriptTimers.Insert(i, Timer);
+  if i = 0 then WaitForScriptTimers;
+end;
+
+procedure TLfsUIProjectRunner.StopScriptTimer(Id: Integer);
+var
+  i: Integer;
+begin
+  for i := 0 to FScriptTimers.Count - 1 do
+    if TLfsUIScriptTimer(FScriptTimers[i]).Id = Id then
+      begin
+        FScriptTimers.Delete(i);
+        if i = 0 then WaitForScriptTimers;
+        exit;
+      end;
+end;
+
+procedure TLfsUIProjectRunner.WaitForScriptTimers;
+const
+  Longest = 86400000; // ms Windows is asked to wait; what is due later is looked at again then
+begin
+  FDueTimer.Enabled := false;
+  if FScriptTimers.Count = 0 then exit;
+  FDueTimer.Interval := Ceil(EnsureRange(TLfsUIScriptTimer(FScriptTimers[0]).Due - LfsClockTicks, 1, Longest));
+  FDueTimer.Enabled := true;
+end;
+
+// While a call of the script runs, paused in the debugger, they wait for its end (AfterCalls). An interval missed
+// meanwhile, or by a busy computer, is left out
+procedure TLfsUIProjectRunner.ScriptTimersDue(Sender: TObject);
+var
+  Timer: TLfsUIScriptTimer;
+  Value: Variant;
+  Ticks: Double;
+  Id: Integer;
+begin
+  FDueTimer.Enabled := false;
+  if FCallDepth > 0 then exit;
+  Ticks := LfsClockTicks;
+  while (FScriptTimers.Count > 0) and (TLfsUIScriptTimer(FScriptTimers[0]).Due <= Ticks) do
+    begin
+      Timer := FScriptTimers[0] as TLfsUIScriptTimer;
+      Id := Timer.Id;
+      // Before its call, in which clearInterval and an error find it as it goes on
+      if Timer.Every = 0 then
+        FScriptTimers.Delete(0)
+      else
+        begin
+          FScriptTimers.Extract(Timer);
+          if Timer.Due + Timer.Every > Ticks then
+            AddScriptTimer(Timer, Timer.Due + Timer.Every)
+          else
+            AddScriptTimer(Timer, Ticks + Timer.Every);
+        end;
+      Call(ScriptTimerFunction, [Id], Value);
+    end;
+  WaitForScriptTimers;
+end;
+
+procedure TLfsUIProjectRunner.TellTrack(const Track: string);
+var
+  Value: Variant;
+begin
+  if (Track = '') or (Track = FTrackTold) or not Assigned(FExec) then exit;
+  FTrackTold := Track;
+  Call(ScriptEvents[seTrack].Name, [Track], Value);
+end;
+
+procedure TLfsUIProjectRunner.PlayerLeft(PLID: Byte);
+var
+  Value: Variant;
+begin
+  Exclude(FPlayers, PLID);
+  Exclude(FWaiting, PLID);
+  Exclude(FAiTaken, PLID);
+  Exclude(FAiRefused, PLID);
+  FShared.LetGo(Self, PLID);
+  FCarFlags[PLID] := 0;
+  Call(ScriptEvents[sePlayerLeave].Name, [PLID], Value);
 end;
 
 { The project's hook }
@@ -2321,6 +2506,13 @@ var
 begin
   Log(Format('Connection %d: session ended', [Session.UCID]));
   Call(ScriptEvents[seSessionEnd].Name, [Session.UCID], Value);
+end;
+
+procedure TLfsUIProjectRunner.Renamed(UCID: Integer; const Name, OldName: string);
+var
+  Value: Variant;
+begin
+  Call(ScriptEvents[sePlayerRename].Name, [UCID, Name, OldName], Value);
 end;
 
 procedure TLfsUIProjectRunner.ScreenShown(Session: TLfsUISession; Screen: TLfsUIScreen; Shown: boolean);

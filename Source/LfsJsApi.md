@@ -4,7 +4,7 @@ An LfsUI project (`.lfsproj`) holds one JavaScript script, its `<script>` sectio
 
 ## Environment
 - **Language**: JavaScript (ES2023), run by [quickjs-ng](https://github.com/quickjs-ng/quickjs) through `LfsJs.dll`. `Math`, `Date`, `JSON`, `parseInt`, `String`, the methods of strings and arrays, `Object.values`, `Set`, `Map`, template strings, arrow functions and spread all work.
-- **Not available**: `require`, modules, `setTimeout`, files, the network but for [web requests](#web-requests). Use `onTimer` for time, and `saveData` or the database to keep data.
+- **Not available**: `require`, modules, files, the network but for [web requests](#web-requests). Use `saveData` or the database to keep data.
 - **Top-level code** (outside the functions) runs once, when the script loads. Every part of a script is optional.
 - **Limits**: each call may run at most one second (an endless loop is stopped with an error in the log). Memory is 64 MB.
 - **Names**: case sensitive. The functions a script calls are camelCase (`setValue`, `sendMessage`); the events are `on` + PascalCase (`onSessionStart`, `onLap`); a button's function is the script's own, camelCase too and by convention ending in `Click` (`pingClick`). A button's `pingClick` calls `function pingClick`, not `PingClick`. A function may declare fewer parameters than it is given (JavaScript ignores the rest). A script's own function with the name of one it could call here (`isAdmin`) takes that name's place in the script.
@@ -46,10 +46,10 @@ A script that works by ucid throughout (`cars[plid].ucid`, `setValue(ucid, ...)`
 ## When the events come
 - **At connect**:
   1. LFS answers the program (`IS_VER`) and the script loads: its top-level code runs once.
-  2. The connection's session starts: `onSessionStart(0)`, then the screens with `autoshow` show. Its names may not be known yet (`userName(0)` and `playerName(0)` give `''`): LFS sends them just after, with no event; `{user}` and `{player}` follow by themselves. To decide per connection whether a screen shows at start, give it no `autoshow` and `show()` it in `onSessionStart`.
+  2. The connection's session starts: `onSessionStart(0)`, then the screens with `autoshow` show. Its names may not be known yet (`userName(0)` and `playerName(0)` give `''`): LFS sends them just after, with no event; `{user}` and `{player}` follow by themselves. `onTrack` comes as soon as the track is known. To decide per connection whether a screen shows at start, give it no `autoshow` and `show()` it in `onSessionStart`.
   3. The cars already in the race come as `onPlayerJoin(..., inRace = true)`.
   4. Then the events as they happen.
-- **Lifetime**: global variables live until the script stops: a disconnect, *Reload*, or the program closing. A disconnect (*Stop* in LfsUI Studio, *Run in LFS* pressed again in LfsUI Runner, LFS gone, the program closing) ends every session first, this computer's (0) too: `onSessionEnd` comes for each, then the script stops; connecting again starts as the first time (`onSessionStart`, the `autoshow` screens). *Reload* (the studio's *Apply*) stops it with no event and loads it again: the cars in the race come as `onPlayerJoin(..., inRace = true)`, as at connect; the sessions go on with their values, without an `onSessionStart`. Nothing runs when the script stops: write what must last as it changes, or every few `onTimer` ticks.
+- **Lifetime**: global variables live until the script stops: a disconnect, *Reload*, or the program closing. A disconnect (*Stop* in LfsUI Studio, *Run in LFS* pressed again in LfsUI Runner, LFS gone, the program closing) ends every session first, this computer's (0) too: `onSessionEnd` comes for each, then the script stops; connecting again starts as the first time (`onSessionStart`, the `autoshow` screens). *Reload* (the studio's *Apply*) stops it with no event and loads it again: the cars in the race come as `onPlayerJoin(..., inRace = true)`, as at connect; the sessions go on with their values, without an `onSessionStart`. Nothing runs when the script stops, and what `setTimeout` had waiting is gone: write what must last as it changes, or every few `onTimer` ticks.
 - **Race start**: `onRaceStart` comes for a start and a restart alike; LFS does not tell them apart. The cars stay in the race with their `plid`, without another `onPlayerJoin`: clear what the script keeps of their unfinished laps. The first lap comes with `lapsDone` 1. `onRaceEnd` comes when LFS goes back to the race setup screen. The start of a lap has no event.
 - **Events asked for**: the programs' InSim asks LFS for contacts, object hits, hotlap violations, car positions and players' setups (`AF_ISF_CON`, `AF_ISF_OBH`, `AF_ISF_HLV`, `AF_ISF_MCI`, `AF_ISF_SET`), so every race event below arrives. A flag taken out of `insim.ini`'s `Flags` turns the events that need it off. Join requests (`AF_ISF_REQ_JOIN`) are asked for by themselves, as the program connects, for a script that has `onJoinRequest`.
 
@@ -58,10 +58,12 @@ Each is optional: a script handles the events it has.
 ```js
 function onSessionStart(ucid) { }                       // a connection's first screen
 function onSessionEnd(ucid) { }                         // it left
+function onPlayerRename(ucid, name, oldName) { }        // a player has another name now
 function onCommand(ucid, name, params) { }              // !name or /i name, name as typed; return true: handled
 function onChat(ucid, plid, name, text) { }             // a chat line that is no command
 function onPlaceholder(ucid, name) { }                  // a {name} no value gives: return its text, '' for none
-function onTimer() { }                                  // every second
+function onTimer() { }                                  // every second; for other times see "Later, and again and again"
+function onTrack(track) { }                             // the track, once it is known, and each time it is another one
 function onJoinRequest(ucid, name, car, data) { }       // a driver asks to join the race; return false: kept out
 function onPlayerJoin(plid, ucid, name, car, inRace, ai) { } // a car joined the race; inRace: it was
                                                         // driving already when the script loaded; ai: an AI driver
@@ -100,6 +102,8 @@ function onPacket(type, data) { }                       // what LFS sends, as it
 - **A button's function**: a name in a button's actions that is no action (`pingClick` in its `onclick`, the studio's *OnClick*) calls the script's function of that name: `function pingClick(ucid, clickId, cflags, text) { }`. `clickId` is the button. A click gives `cflags` (1 left button, 2 right button, 4 Ctrl, 8 Shift) and `text` `''`; a type-in (`ontype`) gives `text` and `cflags` 0. It must be a function declaration, as must the events: one in a constant (`const pingClick = () => ...`, `const onLap = ...`) is not found. For a button the log says *Button 5 calls pingClick, which the script does not have*; an event is not called, without a word.
 - **Commands**: `onCommand` runs first; when it does not return `true`, a screen whose `command` is that name shows.
 - **Chat**: `onChat` comes for every line a player writes, on any computer. `name` is who wrote it, `plid` their car, 0 when they have none; `ucid` is -1 for another computer's player without host mode. `text` comes without colour codes (with them when `Flags` in `insim.ini` has `AF_ISF_MSO_COLS`), `name` with those of the name. A line starting with the command character (`!name`) is a command and does not come here, nor do LFS's own messages. What the script says itself with `sendCommand` comes back too: a script that answers chat must not answer itself.
+- **The track**: `onTrack(track)` comes with the short name `trackName()` gives: once after the script has loaded, and then as LFS goes to another track. It does not come for a race start. Work out there what belongs to the track, such as `trackPath()`, and fill the screens again.
+- **Names**: `onPlayerRename` comes when a player changes their name in LFS, not when LFS tells it the first time. `playerName(ucid)`, `driverName(plid)` and the screens' `{player}` have the new one already. `ucid` is -1 for another computer's player without host mode: tell them by `oldName`. The user name never changes.
 - **Placeholders**: `onPlaceholder(ucid, name)` is asked for a `{name}` that no value gives (the guide's section 5 tells the order), `name` as written in the text, whenever the connection's buttons are worked out again: it suits texts computed when shown; for data that changes, set values.
 - **Penalties**: `onPenalty` comes at every change of a car's penalty. `oldPenalty` / `newPenalty` are 0 none, 1 drive-through, 2 drive-through that can now be served, 3 stop-go, 4 stop-go that can now be served, 5 30 s added, 6 45 s added. A penalty given goes to 1, 3, 5 or 6; 1 to 2 or 3 to 4 is the same penalty becoming servable; 0 is a penalty served or cleared. `reason` is 0 unknown or cleared, 1 admin, 2 wrong way, 3 false start, 4 speeding in the pit lane, 5 stop-go too short, 6 compulsory stop too late.
 - **Fuel**: LFS tells it at each lap and split, and what a stop adds, only with `/showfuel yes` (a host's setting); otherwise `fuel` and `fuelAdded` are `null`. Check for `null`: 0 is an empty tank.
@@ -263,7 +267,7 @@ function onContact(plid1, plid2, closingSpeed) {
 | `driverName(plid)`, `driverUCID(plid)`, `carModel(plid)` | a car's driver, connection (-1: not reachable), car code (`XFG`; a mod's SkinID, six hexadecimal digits) |
 | `carDetails(plid)` | what LFS tells of the car: AI or not, added mass, tyres... ("Car details" above) |
 | `racePosition(plid)`, `lapNumber(plid)`, `speedKmh(plid)` | where a car is now |
-| `trackName()` | the track's short name with its configuration (`BL1`, `BL1R`, `SO4X`), from LFS's state, which arrives just after the script loads: `''` in its top-level code, known by the first `onTimer` and in every event after (no car update needed) |
+| `trackName()` | the track's short name with its configuration (`BL1`, `BL1R`, `SO4X`), from LFS's state, which arrives just after the script loads: `''` in its top-level code, known from `onTrack` on (no car update needed) |
 | `trackPath()`, `trackPosition(x, y)` | the track's middle line with the road's edges; where a place is along it ("The track's path" above) |
 | `setCarUpdateInterval(ms)` | `onCarUpdate` every `ms` ms for every car (10 to 8000, in tens; 0: the program's own rate again, as when the script unloads). The whole program follows it. Ask for what the script needs: a HUD shown each second needs no faster updates, a speed trap may want 50 ms |
 | `aiControl(plid, control, value, ms)`, `aiControl(plid, controls, ms)` | one control of an AI car of this computer ("AI cars" above); `value` and `ms` where it takes them; or several together, an object with their values |
@@ -280,6 +284,8 @@ function onContact(plid1, plid2, closingSpeed) {
 | `setShared(name, value)`, `getShared(name)` | a value every project running at once can read, the setting one too: an object, a list or a number as it was given; `null` for none |
 | `webRequest(name, url, body, method, headers)` | calls an address on the web that whoever runs the project allowed; the answer comes as `onWebAnswer` ([below](#web-requests)) |
 | `setAiInfoInterval(plid, ms)` | `onAiInfo` for this AI car every `ms` ms (10 to 2550), 0: no more; the car's own driver stops driving it |
+| `setTimeout(run, ms, ...args)`, `setInterval(run, ms, ...args)` | runs a function once in `ms` ms, or every `ms` ms, with these arguments; gives a number ([Later, and again and again](#later-and-again-and-again)) |
+| `clearTimeout(id)`, `clearInterval(id)` | the function of that number is not run any more; one that has run, or is none, is no error |
 | `formatDateTime(format)` | the time now, by Delphi's `FormatDateTime`: `yyyy` year, `mm` month (minutes after `hh`: use `nn`), `dd` day, `hh` hour, `nn` minutes, `ss` seconds, `zzz` ms, `ddd` day name; other text as it is (`'yyyy-mm-dd hh:nn:ss'`) |
 | `saveData(name, text)`, `loadData(name)` | text kept between runs: the file `<name>.json` in the folder `<project>.data\<server>` beside the project. `name` is 1 to 64 letters, digits, `_`, `-`; `loadData` gives `''` for none; no size limit but memory. Keep JSON in it: `saveData('users', JSON.stringify(users))`, `JSON.parse(loadData('users') || '{}')` |
 | `dbQuery(sql, ...values)`, `dbExec(sql, ...values)` | the project's SQLite database (below): the rows as an array of objects; the number of rows changed |
@@ -295,6 +301,40 @@ function onContact(plid1, plid2, closingSpeed) {
 - `saveData` writes UTF-8 and `loadData` gives the text back exactly; it reads a UTF-8 file made by another program too.
 - `saveData`, `loadData` and the database need the project saved to a file: without one they throw ("The project has no file to keep data beside: save it first").
 - The race functions (`driverName` ... `speedKmh`) know a car once LFS has sent its position on a lap; before that they give `''`, 0 or -1. In LFS that is at once; a test sends a `carUpdate` first (the guide's section 8).
+
+## Later, and again and again
+`onTimer` comes every second. For any other time there are `setTimeout` and `setInterval`, as in a browser:
+
+```js
+// A screen for five seconds, longer when there is something new meanwhile
+const hiding = {}; // by ucid
+function tell(ucid, text) {
+  setValue(ucid, "news", text);
+  show(ucid, "News");
+  clearTimeout(hiding[ucid]);
+  hiding[ucid] = setTimeout(hide, 5000, ucid, "News");
+}
+
+// One thing after the other
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+async function countDown() {
+  for (const text of ["3", "2", "1", "Go!"]) {
+    sendMessage(255, text);
+    await sleep(1000);
+  }
+}
+```
+
+- **Give a function**, not a text: `setTimeout(hide, 5000, ucid, "News")` or `setTimeout(() => hide(ucid, "News"), 5000)`, never `setTimeout(hide(ucid, "News"), 5000)`.
+- **The least is 10 ms**, also for `setInterval`. Windows' own clock goes in steps of some 16 ms, so a function can run that much late, never early. Times missed while something else ran are left out, not made up for.
+- **Each run is a call of its own**, which may take a second at most. What it changes on the screens goes out as it ends.
+- **They end with the script**: a disconnect, *Reload* or a project switched off leaves none, and nothing after an `await` runs any more.
+- **Whom it is for may be gone by then**: `clearTimeout` in `onSessionEnd`, as another player can have the same `ucid` later. In `countDown` look after each `await` whether it is still wanted.
+- **An event that has to answer** cannot wait: `onCommand`, `onJoinRequest` and `onPlaceholder` must not be `async`. They can call a function that is.
+- **An error** is in the log with its line, *in a timer*; the other functions run on, and so does the interval it was in. One in an `async` function is told too.
+- **While the script is paused** in the debugger they wait, and run as it goes on.
+- **10000 can wait** at a time; one more is an error.
+- **In a test** they go by its clock: after `fastClock()` a `wait(5000)` runs all that is due in these 5 seconds, each at its time. The test itself has `wait`, not `setTimeout`.
 
 ## Projects that work together
 Projects run at once in one program (LfsUI Runner Console with several projects) can work together. A project that runs alone calls the same functions, and nobody hears it.

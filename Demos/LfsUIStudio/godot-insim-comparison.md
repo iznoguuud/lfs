@@ -73,6 +73,7 @@ Compared on 26 December 2026, with the latest release of each. Their side comes 
 | Without a window | Yes | Yes (the console) | Even |
 | A host elsewhere, a rented one | By its address | By its address (`insim.ini`) | Even |
 | Several servers | One address in the settings; no list of them found | A list, one chosen in the window or on the command line, each with its own projects, settings and data; a program for each | LfsUI |
+| A newer release | GIS Hub tells of one as it starts, of itself and of its modules, and opens the page to get it | LfsUI Studio tells of one, looking once a day, downloads its setup and starts it. LfsUI Runner does not, and nothing tells of single projects | GIS Hub for modules, LfsUI for getting it |
 | Systems | Windows, Linux | Windows, as LFS itself; the console under Wine too, without a display as well. Linux counts only for LFS under Wine, or for a program on another computer than LFS | Little difference |
 | What a project may reach | Everything Godot can, files too | Its own data, and the addresses on the web that its user allows, none at first | LfsUI for safety |
 

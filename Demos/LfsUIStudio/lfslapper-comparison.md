@@ -3,7 +3,7 @@
 Two ways to look after a server of Live for Speed (LFS) and to give its players something to see. This page compares what each can do now.
 
 - **LfsUI**: LfsUI Studio, LfsUI Runner and LfsUI Runner Console, of this repository.
-- **LFSLapper** 8.0.0.2, by Robert Braccagni (Gai-Luron), kept up by the LFS community: a console program that runs a server by a script of its own language. GNU GPL, version 3. It is in LFS's [forum](https://www.lfs.net/forum/262-LFSLapper-Development).
+- **LFSLapper** 8.0.0.2, its latest release (8.0.0.3 is being tested), by Robert Braccagni (Gai-Luron), kept up by the LFS community: a console program that runs a server by a script of its own language. GNU GPL, version 3. It is in LFS's [forum](https://www.lfs.net/forum/262-LFSLapper-Development).
 
 Compared on 26 December 2026. LFSLapper's side comes from its source, its documents and the scripts it comes with; it was run for [Speed and memory](#speed-and-memory), beside a stand-in for LFS. *Not found* means just that.
 
@@ -25,19 +25,19 @@ LFSLapper has these in `LFSLapper.lpr`, a text file. In LfsUI they are settings 
 | | LFSLapper | LfsUI | Ahead |
 |---|---|---|---|
 | Changed in | A text file, then `!reload` | A dialog, each value with what it is and its limits; also while it runs | LfsUI |
-| Idle drivers | Two steps, a list of those spared | One warning, then to spectate; the host and admins are spared | LFSLapper for the list |
+| Idle drivers | Two steps, a list of those spared | One warning, then to spectate; the host, admins and a list are spared | Even |
 | Floods and bad words | Yes | Yes | Even |
-| Votes | A share for each of restart, qualify and end; allowed laps from and to | One share for all three; allowed up to a lap | LFSLapper |
+| Votes | A share for each of restart, qualify and end; allowed laps from and to | A share for each of them; allowed up to a lap | LFSLapper for the first lap |
 | The next race, tracks and cars in turn | Yes | Yes, mods too | Even |
 | Handicaps | By car, car and track, user: who has too little is sent away | The same, given to the driver by the server | LfsUI |
 | A lap time asked for to join | Ten levels, with *and* and *or* | One level, any one of a list of times; from a number of drivers on | LFSLapper |
 | Allowed mods | By a function of the script | A setting, for each track if wanted | LfsUI |
-| Records and top lists | Up to ten best laps of a driver, car and track; splits against one's best, the server's or the world record | Every lap, with why it did not count; boards, one's own laps | LFSLapper for splits, LfsUI for laps |
+| Records and top lists | Up to ten best laps of a driver, car and track; splits against one's best, the server's or the world record | Every lap, with why it did not count; boards, one's own laps; splits against one's best and the record | LFSLapper for the world record, LfsUI for laps |
 | Drift | Scores, with several events for scripts | Combos, single drifts and laps, a board | Even |
 | Pit windows, car resets, controls allowed, qualifying groups, the order of the grid | Yes | Nothing ready | LFSLapper |
 | Menus in LFS for admins | Members, handicaps, the track, the cars and the race (`!gui`), help | Players (spectate, kick, ban), the race, the next track | Even |
 | Discord | Writes, also with pictures and colours, and reads | Results, records and kicks written | LFSLapper |
-| The players' languages | English, French, Dutch, Norwegian | English, Greek; by the language of their LFS | LFSLapper |
+| The players' languages | English, French, Dutch, Norwegian | English, German, Greek, Spanish, Turkish; by the language of their LFS | Even |
 | LFS World, LFS's list of mods | World records, racers' statistics, the mods, with a key of one's own | Nothing ready; a script can ask for them (`webRequest`) | LFSLapper |
 
 ## Making something of your own
@@ -50,7 +50,7 @@ LFSLapper has these in `LFSLapper.lpr`, a text file. In LfsUI they are settings 
 | Testing without LFS | Not found | A test in each project: players, laps, clicks and whole races in the LFS Emulator | LfsUI |
 | AI assistants | Nothing from the project | Built into the studio; a guide for others ([AGENT.md](AGENT.md)) | LfsUI |
 | Events ready made | Many: a new best split, gaps, a place on the track, acceleration, spinning, idle | Fewer: what LFS tells, the rest made from it | LFSLapper for ease |
-| Things by the clock | `DelayedCommand`, `RegisterScheduleAction` | `onTimer` each second, and the time | LFSLapper for ease |
+| Things by the clock | In some seconds (`DelayedCommand`), at a time of the day (`RegisterScheduleAction`) | In some ms, once or again and again (`setTimeout`, `setInterval`), steps after one another (`await`); the time of the day compared each second | LfsUI for short times, LFSLapper for those of the day |
 | Data | Values by a name, for the server or a user | The same, and SQL | LfsUI |
 | Pictures, dials and lines over LFS | None | `draw`, for the player at the computer | LfsUI |
 | AI cars, the camera, the forces and the dashboard | Not found | Yes | LfsUI |
@@ -64,6 +64,7 @@ LFSLapper has these in `LFSLapper.lpr`, a text file. In LfsUI they are settings 
 | Several things at once | Parts of one script: an error that ends one starts all of it again, and after five in a short time it waits; a change reloads all | Projects of their own: one that fails, is changed or switched off leaves the others | LfsUI |
 | Several servers | One program for all of them (`LFSServers.cfg`) | A program for each, so that a fault stops one only (`insim.ini`) | A matter of taste |
 | Without LFS, or when it is gone | Tries again every minute | Tries again every 5 seconds | Even |
+| A newer release | Told of in the forum; no check by the program found | LfsUI Studio looks once a day, downloads its setup and starts it. LfsUI Runner does not look | LfsUI |
 | Needs | .NET Framework 4.8.1 | Nothing else | LfsUI |
 | Systems | Windows; Linux with Mono | Windows; Linux with Wine | LFSLapper |
 | On one's own LFS, as a guest or alone | Made for a host | Yes | LfsUI |

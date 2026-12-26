@@ -2,3 +2,4 @@
 // LfsUIStudioStart.res by build.ps1. As data: brcc32 takes no BITMAP of 32 bits
 LFSUISTUDIOBAND RCDATA "LfsUIStudioBand.bmp"
 LFSUISTUDIOSTRIPE RCDATA "LfsUIStudioStripe.bmp"
+LFSUISTUDIOLIGHT RCDATA "LfsUIStudioLight.bmp"

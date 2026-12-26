@@ -10,7 +10,8 @@ unit LfsJs;
 //   name. They return false with Error as 'message (line N)'. Run with HostCode runs code of the program's own,
 //   functions it gives the script written in JavaScript: the debugger goes past it, and an error in it has the line
 //   of the script that called it. RunFile runs a file's code so, errors in it naming the file and its line too:
-//   'message (file line M) (line N)'.
+//   'message (file line M) (line N)'. An error in an async function, or any promise rejected that nothing handles, is
+//   in Error though they return true: the call itself has ended well.
 // - AddFunction makes a global function of the script that raises OnHost with its Id and
 //   arguments; an exception in OnHost is thrown in the script as an Error with its message.
 // - Values: Null (undefined, null), Boolean, numbers (an Integer when whole, else a Double) and
@@ -574,7 +575,7 @@ end;
 function TLfsJs.Done(Ok: Integer): boolean;
 begin
   Result := Ok <> 0;
-  if Result then FError := '' else FError := LfsDllText(ljs_error(FEngine));
+  FError := LfsDllText(ljs_error(FEngine));
 end;
 
 procedure TLfsJs.AddFunction(const Name: string; Id, ArgCount: Integer);

@@ -17,7 +17,7 @@ Each project is one file, `<name>.lfsproj`: its screens, its script and its test
 | [admin](admin.md) | Looks after a server: votes, idle drivers, the chat, the next race, tracks and cars in turn, a menu for admins. *Server admin* in LfsUI Runner | LFS's host commands, votes from `onPacket`, buttons that share a function |
 | [discord](discord.md) | Tells a Discord channel the results of races, lap records and kicks | Web requests, one at a time and again when there is no answer; news taken from other projects |
 | [steward](steward.md) | Judges how drivers race: points, licences, warnings, drive-throughs | Judging incidents, commands to LFS |
-| [laptimes](laptimes.md) | A lap times league with records, personal bests and boards | The database, rankings shared by connections |
+| [laptimes](laptimes.md) | A lap times league with records, personal bests, boards, and the gap to them at each split | The database, rankings shared by connections |
 | [career](career.md) | Driver careers: XP for laps, clean streaks and personal bests; levels, titles and ranks | Levels kept in the database |
 | [cruise](cruise.md) | A cruise server: money, a car shop, speed cameras, fuel and repairs, police, delivery jobs | Saved accounts, places on the tracks |
 | [cruise-xt](cruise-xt.md) | A larger cruise server: accounts with their history, owned cars, wanted levels and pursuits, statistics | Everything in the database |
@@ -95,6 +95,7 @@ In LfsUI Runner's host mode every player of the server you host gets the screens
 | An address on the web, and its secret, given by whoever runs the project | discord |
 | A menu for the host and admins only | admin |
 | Each player told in their own language | admin |
+| A screen shown for some seconds | laptimes |
 | Whose fault a contact was | steward |
 | A test as a guest on a server | steward |
 | A test of a server in host mode, with AI drivers racing | knockout |

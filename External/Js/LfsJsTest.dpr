@@ -889,6 +889,30 @@ begin
       Check('promise jobs of a run', Ok, E2.Error + ' / ' + VarToStr(V));
       Ok := E2.Call('later', [], V) and E2.Call('value', [], V) and (V = 42);
       Check('promise jobs of a call', Ok, E2.Error + ' / ' + VarToStr(V));
+      // A rejected promise that nothing handles: its error, the call's result all the same
+      Ok := E2.Run('async function wrong() { await null;'#10'  nothing.here; }'#10 +
+        'function starts() { wrong(); return 7; }'#10 +
+        'function handles() { wrong().catch(() => { got = 1; }); return 8; }'#10 +
+        'function late() { const p = Promise.reject(1); Promise.resolve().then(() => p.catch(() => 0)); }'#10 +
+        'async function throwsAtOnce() { throw new Error("at once"); }');
+      Check('async functions run', Ok and (E2.Error = ''), E2.Error);
+      Ok := E2.Call('starts', [], V);
+      Check('an error in an async function', Ok and (V = 7) and (Pos('nothing is not defined (line 2)', E2.Error) > 0),
+        E2.Error + ' / ' + VarToStr(V));
+      Ok := E2.Call('value', [], V);
+      Check('told once', Ok and (E2.Error = ''), E2.Error);
+      Ok := E2.Call('handles', [], V);
+      Check('one that is handled is none', Ok and (V = 8) and (E2.Error = ''), E2.Error);
+      Ok := E2.Call('late', [], V);
+      Check('nor one handled by a promise job', Ok and (E2.Error = ''), E2.Error);
+      Ok := E2.Call('throwsAtOnce', [], V);
+      Check('an async function that throws at once', Ok and (Pos('at once (line 6)', E2.Error) > 0), E2.Error);
+      Ok := E2.Run('Promise.reject(3); Promise.reject(4);');
+      Check('in the main code, what is no error too', Ok and (E2.Error = '3'), E2.Error);
+      Ok := E2.Run('Promise.reject(5); throw new Error("own");');
+      Check('the call''s own error goes before it', not Ok and (Pos('own (line 1)', E2.Error) > 0), E2.Error);
+      Ok := E2.Call('value', [], V);
+      Check('... and it is forgotten', Ok and (E2.Error = ''), E2.Error);
     finally
       E2.Free;
     end;

@@ -94,7 +94,7 @@ Rest the mouse on a name in the script to see its value.
 - A `debugger;` line in the script pauses it too, and *Run > Pause* at its next line.
 - The line of an error is marked in red. *Pause on errors* (*Tools > Options*, Debugger) stops there too, so you can look at the values.
 - A script that does not compile is not run: *Run in LFS*, *Debug test* and *Apply* show the line instead. *Run test* stays where you are: the messages tell the error, and a double click on it goes to the line.
-- While the script is paused LFS goes on. Clicks and events wait and run afterwards; timer ticks are skipped.
+- While the script is paused LFS goes on. Clicks, events and what `setTimeout` started wait and run afterwards; the ticks of `onTimer` are skipped.
 - While the test is paused the project's code runs on, and so does the clock: a check that depends on time can fail afterwards.
 - In a debugged test the code's own breakpoints are ignored. A step goes past the test's built-in functions and the files it includes.
 - Breakpoints and watches are part of the project: setting one changes it, and Ctrl+S saves them.
@@ -297,7 +297,7 @@ The example project [teleporter](.projects/teleporter.md) was made from a module
 
 | Page | Sets |
 |---|---|
-| General | Whether the last project opens at start, how many recent projects are kept, how the start page looks: a dark stripe at the left, or a band across the top, and whether the studio looks for updates |
+| General | Whether the last project opens at start, how many recent projects are kept, how the start page looks: a dark stripe at the left, a band across the top, or a light page, and whether the studio looks for updates |
 | LFS connection | Which server to connect to, and for each where it is, its admin password, how often car positions come, and *Host mode*: when that LFS hosts a server, every player on it sees the project's screens and can use them, not only you. Written to `insim.ini`, below |
 | Editor | The font, when the completion list opens, the right margin (also the width *Format* wraps at), whether the project is checked while you edit, and whether the list of functions over the editor is sorted by name |
 | Formatter | How *Format* lays out the script: indent, quotes, semicolons and more |

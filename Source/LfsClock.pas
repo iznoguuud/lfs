@@ -66,6 +66,8 @@ function LfsNewTimer(Owner: TComponent; OnTimer: TNotifyEvent; Interval: Cardina
 // The time in ms since 1970 (UTC), as JavaScript's Date.now(), and as this computer's date and time
 function LfsClockTime: Double;
 function LfsClockNow: TDateTime;
+// ms of the same clock for the time between two calls: Windows' time set to another does not change them
+function LfsClockTicks: Double;
 
 // On: from now on the time only moves by LfsClockMove; off: it is Windows' again
 procedure LfsClockSimulate(Value: boolean);
@@ -129,6 +131,11 @@ end;
 function LfsClockNow: TDateTime;
 begin
   if Simulated then Result := UnixDays + (Time + Zone) / MSecsPerDay else Result := Now;
+end;
+
+function LfsClockTicks: Double;
+begin
+  if Simulated then Result := Time else Result := LfsSeconds * 1000;
 end;
 
 function LfsClockSimulated: boolean;

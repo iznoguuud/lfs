@@ -50,9 +50,9 @@ EndEvent
 ## Events
 | In LFSLapper | In LfsUI |
 |---|---|
-| `OnLapperStart` | Top-level code. The track is not known there yet: `trackName()` in the first `onTimer` |
+| `OnLapperStart` | Top-level code. The track is not known there yet: `onTrack` tells it |
 | `OnConnect`, `OnDisConnect` | `onSessionStart(ucid)`, `onSessionEnd(ucid)`; the reason by `onPacket("CNL")`, byte 4. The names are not known yet as it starts: greet a player in the first `onTimer` in which `playerName(ucid)` is not `""` |
-| `OnNameChange` | `playerName(ucid)` in `onTimer`, compared with the last one |
+| `OnNameChange` | `onPlayerRename(ucid, name, oldName)` |
 | `OnMSO` with `CASE "!cmd"` | `onCommand(ucid, name, params)`: `name` without the `!`, `params` the rest. Typed as `!cmd` too |
 | `OnMSO` for what is said | `onChat(ucid, plid, name, text)` |
 | `OnNewPlayerJoin`, also out of the garage | `onPlayerJoin`: a `plid` it knows already comes out of the garage |
@@ -97,7 +97,7 @@ The bytes of packets are in LFS's own `docs\InSim.txt`. When you cannot read it,
 | `GetListOfPlayerButtons` | `showing(ucid, screen)` |
 | `GetListOfPlayers()`, `GetPlayerInfo(name)` | The objects you fill in `onSessionStart` and `onPlayerJoin`. With `"N"` they are sorted by player name: `sort((a, b) => a.name.localeCompare(b.name))` |
 | `UserIsAdmin(name)` | `ucid === 0 \|\| isAdmin(ucid)` |
-| `DelayedCommand(5, Sub)`, `PrivDelayedCommand` | The time kept as `Date.now() + 5000`, looked at in `onTimer`, which comes every second. `RemoveDelayedCommand` forgets it |
+| `DelayedCommand(5, Sub)`, `PrivDelayedCommand` | `setTimeout(sub, 5000, ucid)`, in ms. `RemoveDelayedCommand` is `clearTimeout` with the number it gave; do that in `onSessionEnd` for what is a player's |
 | `RegisterScheduleAction("0 0 0 * * * *", Sub)` | `formatDateTime("hh:nn")` in `onTimer`, compared with the last one so that it runs once |
 | `RegisterNodeAction("BL1", 140, Enter, Leave)` | `node` of `onCarUpdate`: the numbers are the same ([below](#places-on-the-track)) |
 | `RegisterZoneAction("id", "BL1", x, y, metres, Enter, Leave)` | The distance to `x`, `y` in `onCarUpdate` ([below](#places-on-the-track)) |
@@ -133,7 +133,7 @@ The bytes of packets are in LFS's own `docs\InSim.txt`. When you cannot read it,
 | `PlayerFlags`, `NumberPlate`, `SkinName` | `onPacket("NPL")`: bytes 6 and 7, 32 to 39, 44 to 59; the plid is byte 3 |
 | `LFS_Language`, `IdLang` | `playerLanguage(ucid)` |
 | `UCID`, `PLID` | `ucid`, `plid` |
-| `ShortTrackName` | `trackName()`. No event tells of a new track: compare it in `onTimer` |
+| `ShortTrackName` | `trackName()`; `onTrack` tells of each new one |
 | `HostName` | None: a setting, or left out |
 | `RaceLaps`, `RaceMins`, `RaceInProg` | Kept from `onRaceStart` and `onRaceEnd` |
 | `NbPlayersOnTrack`, `NumConns` | Your objects, counted |
@@ -158,8 +158,8 @@ A script opens buttons one by one, by a name of its own, and closes them by a li
 - **`openPrivButton(name, left, top, width, height, spacing, seconds, format, text, Sub)`** becomes an `<element>` with an ID you choose, `left`, `top`, `width` and `height` **doubled**, and `bstyle` the format.
 - **Its text**, when it changes, is `{name}` in the layout and `setValue(ucid, name, text)` in the script; `textPrivButton` is `setValue` too. Set the values before `show(ucid, screen)`.
 - **`%nl%` in a text** begins a new line. LFS's buttons have one line, so that is an element for each: the lines are as high as `height` and lie `spacing` below each other, which can be less, on a panel of `spacing * (lines - 1) + height`. Without `%nl%` the spacing has no use.
-- **`%at%` between texts** shows them in turn: set the value anew in `onTimer`.
-- **`seconds`**, when it is not -1: keep `Date.now() + 1000 * seconds` for the `ucid` and `hide` in `onTimer`. When only some buttons of a screen go, set their values to `""` instead; one with a background needs a screen of its own.
+- **`%at%` between texts** shows them in turn: set the value anew in a `setInterval`.
+- **`seconds`**, when it is not -1: `setTimeout(hide, 1000 * seconds, ucid, screen)`, its number kept for the `ucid`, so that `clearTimeout` takes it back when the screen is shown anew or the player leaves. When only some buttons of a screen go, set their values to `""` instead; one with a background needs a screen of its own.
 - **The Sub it calls** (`$KeyFlags, $id`) is the function named in `onclick`: `function closeClick(ucid, clickId, cflags)`. The flags are the same: 1 left, 2 right, 4 Ctrl, 8 Shift. A button that only closes needs no code: `onclick="close"`.
 - **`openPrivTextButton`** is an element with `ontype`: its function gets the text typed.
 - **`openGlobalButton`** is a screen with `autoshow="1"`, or `show(255, name)`; the same text for all is `setGlobal(name, text)`. Who joins later sees an `autoshow` screen by itself, and any other with `show` in `onSessionStart`.
@@ -172,12 +172,9 @@ A car is not seen everywhere: at 200 km/h it drives 5 metres between two updates
 
 ```js
 let nodes = 0; // of the track's path; 0 for a track without one
-let nodesOf = "";
 
-// The path is long to read: once for each track. Call it in onTimer
-function countNodes() {
-  if (nodesOf === trackName()) return;
-  nodesOf = trackName();
+// The path is long to read: once for each track
+function onTrack() {
   nodes = trackPath()?.nodes.length ?? 0;
 }
 
@@ -225,9 +222,9 @@ Much of `LFSLapper.lpr` is settings. Most of them are settings of an example pro
 
 | In `LFSLapper.lpr` | In LfsUI |
 |---|---|
-| `$OnIdleTimeout1`, `2`, `$IdleExclude` | [admin](.projects/admin.md): `IDLE_TIME`. The host and admins are spared, there is no list |
+| `$OnIdleTimeout1`, `2`, `$IdleExclude` | [admin](.projects/admin.md): `IDLE_TIME`, `IDLE_SPARED`. The host and admins are spared too |
 | `$MaxFloodLines`, `$SwearWordsList`, `$SwearWordsMax` | `FLOOD_LINES`, `BAD_WORDS`, `WARNINGS`, `SENT_AWAY` |
-| `$VoteRestart`, `$VoteQualify`, `$VoteEnd`, `$InRaceLapsVoteMinMax` | `VOTE_SHARE`, one share for all three; `VOTE_LAPS` |
+| `$VoteRestart`, `$VoteQualify`, `$VoteEnd`, `$InRaceLapsVoteMinMax` | `VOTE_RESTART`, `VOTE_QUALIFY`, `VOTE_END`; `VOTE_LAPS` for the last lap votes are taken in, there is none for the first |
 | `$AutoRestartRaceSec` | `NEXT_RACE` |
 | `$EnableRotation`, `$RotateTracks`, `$RotateCars`, `$RotateEveryNbRaces` | `TRACKS`, `CARS`, `MODS`, `TRACK_RACES` |
 | `$HandicapCars`, `$HandicapCarsTracks`, `$HandicapUsers` | `HANDICAPS`: `XRT:50:5, XRT/AS1:20:0, @bob:30:10`. The added mass and restriction are given to the driver, not asked for |

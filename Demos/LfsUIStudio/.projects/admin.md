@@ -14,9 +14,10 @@ It is for host mode only, on the LFS that hosts the server or for [a rented host
 
 | Setting | At first | Does |
 |---|---|---|
-| `VOTE_SHARE` | 0 | The votes that decide, in % of the drivers. 0 leaves it to LFS, which decides at its own number in any case, so a lower one is of use |
+| `VOTE_RESTART`, `VOTE_QUALIFY`, `VOTE_END` | 0 | The votes that restart a race, begin a qualifying or end the race, each in % of the drivers. 0 leaves it to LFS, which decides at its own number in any case, so a lower one is of use |
 | `VOTE_LAPS` | 0 | Once the leader has done so many laps of a race votes are cancelled, until the winner is in |
 | `IDLE_TIME` | 120 | Seconds a car may stand on the track. The driver is told 30 seconds before |
+| `IDLE_SPARED` | | LFS user names of those who may stand as long as they like: `bob, anna` |
 | `FLOOD_LINES` | 5 | Chat lines a player may write in 5 seconds |
 | `BAD_WORDS` | | Words nobody may say: `darn, heck*`. Whole words, in capitals or not; `heck*` is every word that begins so |
 | `WARNINGS` | 2 | Warnings for the chat, floods and words together, before a player is sent away |
@@ -31,7 +32,7 @@ It is for host mode only, on the LFS that hosts the server or for [a rented host
 | `ENTRY_FROM` | 10 | The drivers on the track from which `ENTRY` holds |
 
 ## The rules
-- **Who is spared**: the host and admins may stand, and write what they like.
+- **Who is spared**: the host and admins may stand, and write what they like. Those of `IDLE_SPARED` may stand.
 - **Votes**: all players see what is voted for and how many have voted, a second later at most; one LFS decides at once is not shown. A vote counts for 30 seconds.
 - **Idle**: a car that has finished the race may stand. One in the garage is not counted.
 - **Warnings** stay with the user name, so leaving and coming back does not clear them. They are in the log, and gone when the project ends.
@@ -41,7 +42,7 @@ It is for host mode only, on the LFS that hosts the server or for [a rented host
 - **Entry by lap time**: who has none of the laps is told which one is nearest and by how much it is missed. With fewer drivers than `ENTRY_FROM` everybody may drive, so that somebody new can set a time here at all. Admins may always drive, and who drives already may leave the garage. Without `laptimes` everybody may drive, and the log says so.
 - **Told by the log**: an entry of a list that is written wrong is left out.
 - **The place in the list** is kept for the next run. On a track that is not in the list the first one comes next.
-- **Languages**: each player reads everything in the language of their LFS, in English and Greek so far, and in English for any other. The log is in English.
+- **Languages**: each player reads everything in the language of their LFS, in English, German, Greek, Spanish and Turkish so far, and in English for any other. The log is in English.
 - **Told to all**: who was sent away and why, the next race, the next track.
 
 | Command | For | Does |
@@ -69,11 +70,11 @@ Who was kicked or banned, and why, is told to them as the message `news`, `{ kin
 `turn.json` in `admin.data\<server>` beside the project: the place in the lists, and the races driven there. The settings are in `settings.ini` there.
 
 ## The script
-- **Texts**: `TEXTS`, each with its languages: `kick: { en: "{name} was kicked: {why}", el: "..." }`. For another one add its code (`de`, `fr`...) to each text; one left out is taken in English. `{name}` stands for what is put in, wherever the language wants it. The few with a singular and a plural or an optional part are functions. The buttons' texts have to be short.
+- **Texts**: `TEXTS`, each with its languages: `kick: { en: "{name} was kicked: {why}", el: "..." }`. For another one add its code (`fr`, `it`...) to each text; one left out is taken in English. `{name}` stands for what is put in, wherever the language wants it. The few with a singular and a plural or an optional part are functions. The buttons' texts have to be short.
 - **Lists of the settings**: `listOf`, which leaves out what LFS does not know and tells it in the log.
 - **Tracks and cars in turn**: `nextTurn`, `leaveTrack`, `changeTrack`.
 - **The race and the one after it**: `stepRace`, `onFinish`.
-- **Votes**: `takeVote`, `stepVotes`, from LFS's packets in `onPacket`.
+- **Votes**: `takeVote`, `votesNeeded`, `stepVotes`, from LFS's packets in `onPacket`.
 - **Handicaps**: `handicapOf`, `giveHandicaps` (LFS's packet `PLH`).
 - **Who may drive**: `lacks`, `onJoinRequest`, and the messages with `laptimes`.
 - **Sent away**: `WAYS`, `sendAway`.
@@ -81,4 +82,4 @@ Who was kicked or banned, and why, is told to them as the message `news`, `{ kin
 - **The menus' buttons**: `BUTTONS` tells what each stands for; `act` checks who clicks.
 
 ## Test
-The test (185 checks) runs a server with a host and guests: the project as it comes, votes that pass, are cancelled or decided by LFS, idle drivers, floods and words, the next race, tracks, cars and mods in turn over two runs, handicaps by car, track and user, entry by lap time with `laptimes` coming and going, the menu for the host, an admin and a guest, players with a Greek, a German and an English LFS, eleven players on two pages, and the project without host mode.
+The test (272 checks) runs a server with a host and guests: the project as it comes, votes that pass, are cancelled or decided by LFS, a share for one kind of vote alone, idle drivers and those spared, floods and words, the next race, tracks, cars and mods in turn over two runs, handicaps by car, track and user, entry by lap time with `laptimes` coming and going, the menu for the host, an admin and a guest, players with a Greek, a French and an English LFS, the menus in every language and whether their texts fit, eleven players on two pages, and the project without host mode.

@@ -136,7 +136,7 @@ Copy the three DLLs of `External\bin\Win32` beside the programs. The version res
 | `Demos/LfsUIStudio` | LfsUI Studio and LfsUI Runner, with [their readme](Demos/LfsUIStudio/README.md) and the [example projects](Demos/LfsUIStudio/.projects/README.md) |
 | `External/Js`, `External/Sqlite`, `External/ScriptEdit` | The C sources of the three DLLs and their build scripts; `External/build.ps1` builds all three |
 | `External/bin` | The built DLLs, in `Win32` and `Win64` |
-| `Tests` | Tests of the components: the connection, several projects at once, the script's race events, host mode, the LFS Emulator's drivers, AI cars a script drives, requests to the web, the static checks, a test's own functions |
+| `Tests` | Tests of the components: the connection, several projects at once, the script's race events, host mode, a script's timers, the LFS Emulator's drivers, AI cars a script drives, requests to the web, the static checks, a test's own functions |
 
 ## Contributing
 

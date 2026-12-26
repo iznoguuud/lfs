@@ -152,9 +152,9 @@ const
   TimeLimit = 10000; // ms the test's own code may run, what it calls and waits for not counted
 
 type
-  TTestId = (tStartLfs, tStopLfs, tReload, tSetTrack, tConnectionJoin, tConnectionLeave, tAdminChange, tPlayerJoin,
-    tPlayerLeave, tRaceStart, tRaceEnd, tLap, tSplit, tPit, tPitEnd, tPitLane, tPenalty, tContact, tObjectHit,
-    tHotlapViolation, tCarReset, tFinish, tResult, tCar, tCarsDone, tGauges, tPhysics, tAiInfo, tSetup, tPacket,
+  TTestId = (tStartLfs, tStopLfs, tReload, tSetTrack, tConnectionJoin, tConnectionLeave, tAdminChange, tPlayerRename,
+    tPlayerJoin, tPlayerLeave, tRaceStart, tRaceEnd, tLap, tSplit, tPit, tPitEnd, tPitLane, tPenalty, tContact,
+    tObjectHit, tHotlapViolation, tCarReset, tFinish, tResult, tCar, tCarsDone, tGauges, tPhysics, tAiInfo, tSetup, tPacket,
     tProjectMessage, tShared, tAiInput, tCamera, tMovedTo, tLights, tObjects, tSaveLayout, tSaveDatabase,
     tDrawings, tAiDrivers,
     tAiDrive, tAiSpeed, tTypeLine, tClick, tTypeIn, tButton, tButtons, tMessages, tToldProjects, tSentPackets,
@@ -174,6 +174,7 @@ const
     (Name: 'setTrack'; Params: 'track'; Needed: 1),
     (Name: 'connectionJoin'; Params: 'ucid, userName, playerName, remote, admin, language'; Needed: 3),
     (Name: 'connectionLeave'; Params: 'ucid'; Needed: 1), (Name: 'adminChange'; Params: 'ucid, admin'; Needed: 2),
+    (Name: 'playerRename'; Params: 'ucid, name'; Needed: 2),
     (Name: 'playerJoin'; Params: 'plid, ucid, name, car, inRace, ai, addedMass, restriction, tractionControl, abs, ' +
       'symmetricWheels, fuel, tyres'; Needed: 3),
     (Name: 'playerLeave'; Params: 'plid'; Needed: 1), (Name: 'raceStart'; Params: 'kind, laps, minutes'; Needed: 0),
@@ -228,6 +229,7 @@ const
     'A connection comes; remote: another computer''s; language: of their LFS ("el"), told in host mode',
     'A connection leaves',
     'A connection becomes an admin, or no longer is one',
+    'A player takes another name',
     'A car joins the race (car: "XFG" when left out)',
     'A car leaves the race',
     'A race starts: "race" (5 laps), "qualifying" or "practice"',
@@ -783,7 +785,8 @@ begin
     try
       FRunning := true;
       Changed;
-      if not FEngine.Run(Source) then
+      // An Error of its own: in an async function nothing waits for
+      if not FEngine.Run(Source) or (FEngine.Error <> '') then
         begin
           if not FStopping then FTestError := FEngine.Error;
           Checked(LfsUITestEndsCheck, false, FEngine.Error);
@@ -1485,6 +1488,7 @@ begin
       tConnectionJoin: AddConnection(Int(0), Text(1), Text(2), Flag(3), Flag(4), Text(5));
       tConnectionLeave: RemoveConnection(Int(0));
       tAdminChange: SetAdmin(Int(0), Flag(1));
+      tPlayerRename: Rename(Int(0), Text(1));
       tPlayerJoin: Join;
       tPlayerLeave: RemovePlayer(Int(0));
       tRaceStart: BeginRace;

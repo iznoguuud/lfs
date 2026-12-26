@@ -168,6 +168,7 @@ The menus form one history: `goto:` and the script's `show()` add to it the same
   ```js
   function repeated(key) { const now = Date.now(), again = lastTime[key] !== undefined && now - lastTime[key] < REPEAT_TIME; lastTime[key] = now; return again; }
   ```
+- **For some seconds, or a little later**: `setTimeout(hide, 5000, ucid, "News")`, and `clearTimeout` when it is shown anew or its player leaves ([LfsJsApi.md](LfsJsApi.md), "Later, and again and again"). Do not count seconds in `onTimer` for it: that is for what goes on all the time, such as a HUD. Steps after one another are clearest as an `async` function with `await`.
 - **Tables**: build each row as an object of its columns, then one helper sets them:
   ```js
   function setRow(ucid, prefix, r, columns) { for (const c in columns) setValue(ucid, prefix + r + c, columns[c]); }
@@ -178,7 +179,7 @@ The menus form one history: `goto:` and the script's `show()` add to it the same
 - **Languages**: a project for a server can write to each player in the language of their LFS ([LfsJsApi.md](LfsJsApi.md), "Languages"). Keep all texts in one table, each with its languages beside each other and `{name}` for what is put in: `kick: { en: "{name} was kicked: {why}", el: "..." }`, English always there; a function only where the words depend on a number. A screen's fixed texts become values, set as it opens. In the test let a player with that language see each screen, with `checkFit`: another language's words are often longer.
 - **Working with other projects**: when another project may run at once, use what it offers and do without it otherwise: `getShared("bank")` tells whether there is one ([LfsJsApi.md](LfsJsApi.md), "Projects that work together"). Say in the readme which messages and shared values a project knows.
 - **Saving**: keep a flag such as `unsaved`. Save when it is set every N `onTimer` ticks, when a connection leaves, and right after money changes hands; nothing runs when the script stops ([LfsJsApi.md](LfsJsApi.md), "When the events come"), so the last few seconds are lost at most. With the database, write each change at once. Use `saveData(name, JSON.stringify(...))` inside `try`, and load with `JSON.parse(loadData(name) || '{}')` inside `try`.
-- **Per-track data**: key it by the first two letters of `trackName()` so that every configuration of a track shares it: `BL` Blackwood, `SO` South City, `FE` Fern Bay, `AU` Autocross, `KY` Kyoto Ring, `WE` Westhill, `AS` Aston, `RO` Rockingham, `LA` Layout Square. This guide lists no coordinates of places; an example has some, measured on South City, Westhill, Kyoto and Aston (cameras, stations, stops: `TRACKS` in the [index](.projects/README.md#where-to-find-a-pattern)). For others give a `/i where` command that tells a car's `x`, `y`, so places can be measured in LFS and added; a project whose places are not measured says so in its readme. Lap times and records, unlike places, belong to the full name (`BL1` and `BL1R` differ).
+- **Per-track data**: take it in `onTrack`, and key it by the first two letters of the track's name so that every configuration of a track shares it: `BL` Blackwood, `SO` South City, `FE` Fern Bay, `AU` Autocross, `KY` Kyoto Ring, `WE` Westhill, `AS` Aston, `RO` Rockingham, `LA` Layout Square. This guide lists no coordinates of places; an example has some, measured on South City, Westhill, Kyoto and Aston (cameras, stations, stops: `TRACKS` in the [index](.projects/README.md#where-to-find-a-pattern)). For others give a `/i where` command that tells a car's `x`, `y`, so places can be measured in LFS and added; a project whose places are not measured says so in its readme. Lap times and records, unlike places, belong to the full name (`BL1` and `BL1R` differ).
 
 ## 8. Testing
 
@@ -255,13 +256,13 @@ startLfs("BL1");
 - **When a function returns, the project has taken what it sent**: look at the buttons and messages at once, no waiting. Wait only for time itself: `onTimer` comes every second, and a project may ignore a repeat for some seconds.
 - **`startLfs` is a new start of LFS and of the program**: nobody connected, the values as the project file has them. Call it again for a second run.
 - **The project's data is the test's own**: `saveData` files and `data.db` are in a new temporary folder that every `startLfs` of the test shares, deleted at its end. The project's real `.data` folder is neither read nor changed.
-- **Begin with `fastClock();`**: from there on `wait`, `onTimer` and `Date` go by a time of their own, which runs from one event to the next. A test that waits minutes ends in a second, and to the millisecond the same each time.
+- **Begin with `fastClock();`**: from there on `wait`, `onTimer`, `setTimeout` and `Date` go by a time of their own, which runs from one event to the next. A test that waits minutes ends in a second, and to the millisecond the same each time.
 - **A race drives itself**: `aiDrivers(4)` and `raceStart("race", 3)` are enough for its laps, positions and results ([AI drivers](#ai-drivers)).
 - **The test's own code may run 10 s in all**, else it is stopped (*the script ran longer than 10000 ms*). What it calls and waits for does not count. The 10 s go by the clock, so a busy computer uses them up faster: keep heavy sums, such as a search round the whole track at every update, well below.
 - **Each run ends with a check of its own**, `no errors in the run`: a script that does not compile or throws fails the test.
 - **What many tests need is built in**: checks of what is shown and said (`checkShown`, `checkSaid`, `checkFit`: do the texts fit their buttons), a table's rows, this computer's driver (`joinMe`), and a [test circuit](#the-test-circuit) with cars driving on it. Do not write them again.
 - **What several tests share goes in a file of its own**: `include("shared.js")` runs it first. A file that is not beside the project is taken from `.projects`, so a project in another folder finds it too.
-- **A test can call the script's functions too** (all of [LfsJsApi.md](LfsJsApi.md)): `getValue(0, "nickname")`, `showing(0, "Main")`, `trackName()`, `dbQuery("SELECT ...")`, `loadData("users")`.
+- **A test can call the script's functions too** (all of [LfsJsApi.md](LfsJsApi.md) but `setTimeout` and `setInterval`): `getValue(0, "nickname")`, `showing(0, "Main")`, `trackName()`, `dbQuery("SELECT ...")`, `loadData("users")`.
 
 ### What happens in LFS
 
@@ -271,9 +272,10 @@ startLfs("BL1");
 | `settings({ NAME: value })` | From the next `startLfs` on the constants of the project's script have these values: `const NAME = ...;` at the start of a line, up to its first `;`. Another call replaces them all, `settings({})` takes them back |
 | `stopLfs()` | LFS closes. Only needed to look at the saved data after the end; the next `startLfs` and the test's end do it |
 | `reload()` | The script is loaded again while LFS runs on, as *Reload* and *Apply* do: its variables are new, the sessions, their values and the cars stay |
-| `setTrack(track)` | LFS changes to another track |
+| `setTrack(track)` | LFS changes to another track (`onTrack`) |
 | `connectionJoin(ucid, userName, playerName, remote, admin, language)`, `connectionLeave(ucid)` | A connection comes or goes. `remote`: another computer's. `language`: of their LFS, `"el"`, which a project in host mode is told (`playerLanguage`); left out, LFS does not tell it |
 | `adminChange(ucid, admin)` | A connection becomes an admin or no longer is one; `isAdmin` knows it 5 seconds later at most |
+| `playerRename(ucid, name)` | A player takes another name, as does the car they drive (`onPlayerRename`) |
 | `joinMe(options)` | This computer's driver: connection 0 (`"me"`, `Me`) comes with its car 1. `options` by name as `playerJoin`'s: `joinMe({ car: "XRG" })` |
 | `playerJoin(plid, ucid, name, car, inRace, ai, addedMass, restriction, tractionControl, abs, symmetricWheels, fuel, tyres)`, `playerLeave(plid)` | A car joins or leaves (`car` `"XFG"`; a mod by its SkinID, `"1A2B3C"`). `inRace`: it was driving already when the script loaded. From `addedMass` on what `carDetails` tells. A script with `onJoinRequest` is asked first (not with `inRace`): one kept out does not join, `carDetails(plid)` stays `null` |
 | `raceStart(kind, laps, minutes)`, `raceEnd()` | `kind` `"race"` (5 laps, or whole hours by `minutes`), `"qualifying"` (10 minutes) or `"practice"`. The cars stay in it |
@@ -372,7 +374,7 @@ They come from ucid 0 when none is given. In host mode any player can: `typeLine
 | `checkNear(name, actual, expected, within)` | A number no further than `within` from `expected` |
 | `checkFit(name, ucid)` | Every text shown is readable in its button, by the widths of section 4 |
 | `tableRows(firstId, columns, rows, ucid)` | The rows of a table of buttons, each the texts of its cells with spaces between, empty rows left out. Its IDs go from `firstId` (100), `columns` (10) of them to a row, `rows` (8) |
-| `fastClock()` | Before `startLfs`: until the test ends time passes at once wherever the test waits, for the test and the project (`onTimer`, `Date`, `formatDateTime`). Code itself takes none of it: a loop that only looks at `Date.now()` never ends, let it `wait` |
+| `fastClock()` | Before `startLfs`: until the test ends time passes at once wherever the test waits, for the test and the project (`onTimer`, `setTimeout`, `Date`, `formatDateTime`). Code itself takes none of it: a loop that only looks at `Date.now()` never ends, let it `wait` |
 | `wait(ms)`, `waitFor(condition, ms)` | Lets time pass; until the condition, a function, is true (at most `ms`, 3000), and gives whether it was |
 | `print(text)` | Prints a line of its own |
 

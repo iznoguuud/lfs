@@ -3,6 +3,14 @@
   <script><![CDATA[
 // Each race event logged with its parameters, for events.test.js
 
+function onTrack(track) {
+  log(`TRACK ${track} ${trackName() === track}`);
+}
+
+function onPlayerRename(ucid, name, oldName) {
+  log(`RENAME ${ucid} ${oldName} ${name} ${playerName(ucid)} ${driverName(1)} ${driverName(2)}`);
+}
+
 function onRaceStart(kind, laps, minutes, cars) {
   log(`RACE ${kind} laps=${laps} minutes=${minutes} cars=${cars}`);
 }
@@ -10,6 +18,10 @@ function onRaceStart(kind, laps, minutes, cars) {
 function onPlayerJoin(plid, ucid, name, car, inRace, ai) {
   log(`JOIN ${plid} ${inRace} ${name}`);
   log(`DETAILS ${plid} ai=${ai} ${JSON.stringify(carDetails(plid))}`);
+}
+
+function onPlayerLeave(plid) {
+  log(`LEFT ${plid} ${carDetails(plid)}`);
 }
 
 function onCarFlag(plid, flag, raised) {

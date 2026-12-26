@@ -103,9 +103,12 @@
 // player is told in the language of their LFS, where TEXTS has it.
 
 // ---- Settings
-const VOTE_SHARE = 0; // setting: Votes that decide, % of the drivers; 0: as LFS counts them [0 to 50]
+const VOTE_RESTART = 0; // setting: Votes that restart a race, % of the drivers; 0: as LFS counts them [0 to 50]
+const VOTE_QUALIFY = 0; // setting: Votes that begin a qualifying, %; 0: as LFS counts them [0 to 50]
+const VOTE_END = 0; // setting: Votes that end a race, %; 0: as LFS counts them [0 to 50]
 const VOTE_LAPS = 0; // setting: Laps of the leader after which votes are cancelled; 0: never [0 to 1000]
 const IDLE_TIME = 120; // setting: Seconds a car may stand on the track; 0: any time [0 to 3600]
+const IDLE_SPARED = ""; // setting: Users who may stand as long as they like, with commas between them
 const FLOOD_LINES = 5; // setting: Chat lines allowed in 5 seconds; 0: any number [0 to 50]
 const BAD_WORDS = ""; // setting: Words nobody may say, with commas between them; bad* is all that begin so
 const WARNINGS = 2; // setting: Warnings for the chat before a driver is sent away [0 to 20]
@@ -157,125 +160,362 @@ const entryLaps = listOf(ENTRY, LAP, "Entry").map((entry) => {
   const [, model, track, minutes, seconds] = LAP.exec(entry);
   return { model, track, ms: Math.round((Number(minutes) * 60 + Number(seconds)) * 1000) };
 });
-const badWords = BAD_WORDS.split(",")
-  .map((word) => word.trim().toLowerCase())
-  .filter((word) => /[^*]/.test(word));
+const wordsOf = (text) =>
+  text
+    .split(",")
+    .map((word) => word.trim().toLowerCase())
+    .filter(Boolean);
+const badWords = wordsOf(BAD_WORDS).filter((word) => /[^*]/.test(word));
+const spared = wordsOf(IDLE_SPARED);
 
 // ---- Texts, each by the language of a player's LFS (playerLanguage); English is taken where a language is missing.
-// {name} stands for what is put in. A text whose words depend on that is a function
+// {name} stands for what is put in, a list with commas. A text whose words depend on that is a function
 const many = (count, one, several) => `${count} ${count === 1 ? one : several}`;
 const listed = (parts, between) => parts.filter(Boolean).join(between);
 
 const TEXTS = {
-  adminTitle: { en: "Server admin", el: "Διαχείριση του server" },
-  rulesTitle: { en: "The rules of this server", el: "Οι κανόνες του server" },
-  spectateButton: { en: "Spectate", el: "Στους θεατές" },
-  kickButton: { en: "Kick", el: "Αποβολή" },
-  banButton: { en: "Ban for 12 hours", el: "Αποκλεισμός 12 ώρ." },
-  restart: { en: "Restart", el: "Επανέναρξη" },
-  qualify: { en: "Qualify", el: "Κατάταξη" },
-  end: { en: "End race", el: "Τέλος" },
-  trackButton: { en: "Next track", el: "Νέα πίστα" },
-  closeButton: { en: "Close", el: "Κλείσιμο" },
-  clickPlayer: { en: "Click a player above", el: "Κάνε κλικ σε έναν παίκτη" },
-  chosen: { en: "Chosen: {name}", el: "Επιλογή: {name}" },
-  pickFirst: { en: "Click a player first", el: "Διάλεξε πρώτα έναν παίκτη" },
-  hostStays: { en: "The host stays", el: "Ο host μένει" },
-  noOther: { en: "No other track or cars in the settings", el: "Δεν υπάρχει άλλη πίστα ή αυτοκίνητα στις ρυθμίσεις" },
-  changes: { en: "The track changes", el: "Η πίστα αλλάζει" },
-  adminsOnly: { en: "only the host and admins may do this", el: "μόνο για τον host και τους admins" },
+  adminTitle: {
+    en: "Server admin",
+    el: "Διαχείριση του server",
+    de: "Serververwaltung",
+    es: "Administración del servidor",
+    tr: "Sunucu yönetimi",
+  },
+  rulesTitle: {
+    en: "The rules of this server",
+    el: "Οι κανόνες του server",
+    de: "Die Regeln dieses Servers",
+    es: "Las reglas de este servidor",
+    tr: "Bu sunucunun kuralları",
+  },
+  spectateButton: { en: "Spectate", el: "Στους θεατές", de: "Zuschauen", es: "Espectador", tr: "İzleyici" },
+  kickButton: { en: "Kick", el: "Αποβολή", de: "Kicken", es: "Expulsar", tr: "At" },
+  banButton: {
+    en: "Ban for 12 hours",
+    el: "Αποκλεισμός 12 ώρ.",
+    de: "12 Std. sperren",
+    es: "Vetar 12 horas",
+    tr: "12 saat yasakla",
+  },
+  restart: { en: "Restart", el: "Επανέναρξη", de: "Neustart", es: "Reiniciar", tr: "Yeniden" },
+  qualify: { en: "Qualify", el: "Κατάταξη", de: "Quali", es: "Clasificar", tr: "Sıralama" },
+  end: { en: "End race", el: "Τέλος", de: "Rennende", es: "Terminar", tr: "Bitir" },
+  trackButton: { en: "Next track", el: "Νέα πίστα", de: "Neue Strecke", es: "Otra pista", tr: "Yeni pist" },
+  closeButton: { en: "Close", el: "Κλείσιμο", de: "Schließen", es: "Cerrar", tr: "Kapat" },
+  clickPlayer: {
+    en: "Click a player above",
+    el: "Κάνε κλικ σε έναν παίκτη",
+    de: "Klicke auf einen Spieler",
+    es: "Haz clic en un jugador",
+    tr: "Bir oyuncuya tıkla",
+  },
+  chosen: {
+    en: "Chosen: {name}",
+    el: "Επιλογή: {name}",
+    de: "Gewählt: {name}",
+    es: "Selección: {name}",
+    tr: "Seçilen: {name}",
+  },
+  pickFirst: {
+    en: "Click a player first",
+    el: "Διάλεξε πρώτα έναν παίκτη",
+    de: "Wähle zuerst einen Spieler",
+    es: "Elige antes a un jugador",
+    tr: "Önce bir oyuncu seç",
+  },
+  hostStays: {
+    en: "The host stays",
+    el: "Ο host μένει",
+    de: "Der Host bleibt",
+    es: "El host se queda",
+    tr: "Host kalır",
+  },
+  noOther: {
+    en: "No other track or cars in the settings",
+    el: "Δεν υπάρχει άλλη πίστα ή αυτοκίνητα στις ρυθμίσεις",
+    de: "Keine andere Strecke oder Autos in den Einstellungen",
+    es: "No hay otra pista ni otros coches en los ajustes",
+    tr: "Ayarlarda başka pist veya araç yok",
+  },
+  changes: {
+    en: "The track changes",
+    el: "Η πίστα αλλάζει",
+    de: "Die Strecke wechselt",
+    es: "La pista cambia",
+    tr: "Pist değişiyor",
+  },
+  adminsOnly: {
+    en: "only the host and admins may do this",
+    el: "μόνο για τον host και τους admins",
+    de: "das dürfen nur der Host und Admins",
+    es: "solo pueden hacerlo el host y los admins",
+    tr: "bunu yalnızca host ve adminler yapabilir",
+  },
   needsHost: {
     en: "this needs host mode, and the LFS that hosts the server",
     el: "θέλει host mode, στο LFS που φιλοξενεί τον server",
+    de: "das geht nur im Host-Modus, in dem LFS, das den Server hostet",
+    es: "requiere el modo host, en el LFS que aloja el servidor",
+    tr: "bunun için host modu ve sunucuyu barındıran LFS gerekir",
   },
 
   // What a player does
-  spectating: { en: "spectating", el: "θεατής" },
-  standing: { en: "standing {seconds} s", el: "ακίνητος {seconds} δ." },
-  driving: { en: "driving {model}", el: "οδηγεί {model}" },
-  host: { en: "host", el: "host" },
-  admin: { en: "admin", el: "admin" },
-  warned: { en: ({ count }) => many(count, "warning", "warnings"), el: "{count} προειδ." },
+  spectating: { en: "spectating", el: "θεατής", de: "schaut zu", es: "mirando", tr: "izliyor" },
+  standing: {
+    en: "standing {seconds} s",
+    el: "ακίνητος {seconds} δ.",
+    de: "steht seit {seconds} s",
+    es: "sin moverse {seconds} s",
+    tr: "{seconds} sn duruyor",
+  },
+  driving: {
+    en: "driving {model}",
+    el: "οδηγεί {model}",
+    de: "fährt {model}",
+    es: "conduce {model}",
+    tr: "{model} sürüyor",
+  },
+  host: { en: "host", el: "host", de: "Host", es: "host", tr: "host" },
+  admin: { en: "admin", el: "admin", de: "Admin", es: "admin", tr: "admin" },
+  warned: {
+    en: ({ count }) => many(count, "warning", "warnings"),
+    el: "{count} προειδ.",
+    de: ({ count }) => many(count, "Verwarnung", "Verwarnungen"),
+    es: ({ count }) => many(count, "aviso", "avisos"),
+    tr: "{count} uyarı",
+  },
 
   // Votes
   counted: {
     en: ({ what, count }) => `${what}: ${many(count, "vote", "votes")}`,
     el: ({ what, count }) => `${what}: ${many(count, "ψήφος", "ψήφοι")}`,
+    de: ({ what, count }) => `${what}: ${many(count, "Stimme", "Stimmen")}`,
+    es: ({ what, count }) => `${what}: ${many(count, "voto", "votos")}`,
+    tr: "{what}: {count} oy",
   },
-  countedOf: { en: "{what}: {count} of {needed} votes", el: "{what}: {count} από {needed} ψήφους" },
-  passed: { en: "{what}: the vote has passed", el: "{what}: η ψηφοφορία πέρασε" },
+  countedOf: {
+    en: "{what}: {count} of {needed} votes",
+    el: "{what}: {count} από {needed} ψήφους",
+    de: "{what}: {count} von {needed} Stimmen",
+    es: "{what}: {count} de {needed} votos",
+    tr: "{what}: {count}/{needed} oy",
+  },
+  passed: {
+    en: "{what}: the vote has passed",
+    el: "{what}: η ψηφοφορία πέρασε",
+    de: "{what}: die Abstimmung ist angenommen",
+    es: "{what}: la votación se ha aprobado",
+    tr: "{what}: oylama kabul edildi",
+  },
   tooLate: {
     en: ({ laps }) => `no votes once the leader has done ${many(laps, "lap", "laps")}`,
     el: ({ laps }) => `όχι ψηφοφορίες αφού ο πρώτος κάνει ${many(laps, "γύρο", "γύρους")}`,
+    de: ({ laps }) => `keine Abstimmungen, wenn der Führende ${many(laps, "Runde", "Runden")} gefahren hat`,
+    es: ({ laps }) => `no hay votaciones cuando el líder ya lleva ${many(laps, "vuelta", "vueltas")}`,
+    tr: "lider {laps} tur attıktan sonra oylama yapılmaz",
   },
 
   // Tracks and races
   place: {
     en: ({ track, model, mods }) => listed([track, listed([model, mods && "other mods"], " and ")], " with "),
     el: ({ track, model, mods }) => listed([track, listed([model, mods && "άλλα mods"], " και ")], " με "),
+    de: ({ track, model, mods }) =>
+      listed([track, listed([model, mods && (track ? "anderen Mods" : "andere Mods")], " und ")], " mit "),
+    es: ({ track, model, mods }) => listed([track, listed([model, mods && "otros mods"], " y ")], " con "),
+    tr: ({ track, model, mods }) => listed([track, listed([model, mods && "başka modlar"], " ve ")], " - "),
   },
-  changed: { en: "now {place}, join and get ready", el: "τώρα {place}, μπείτε και ετοιμαστείτε" },
-  trackIn: { en: "{track} in {seconds} s", el: "{track} σε {seconds} δευτ." },
-  otherCars: { en: "other cars", el: "άλλα αυτοκίνητα" },
-  raceIn: { en: "the next race in {seconds} s", el: "ο επόμενος αγώνας σε {seconds} δευτ." },
-  next: { en: "Next: {place} after {races}", el: "Επόμενο: {place} μετά από {races}" },
-  thisRace: { en: "this race", el: "αυτόν τον αγώνα" },
+  changed: {
+    en: "now {place}, join and get ready",
+    el: "τώρα {place}, μπείτε και ετοιμαστείτε",
+    de: "jetzt {place}, steigt ein und macht euch bereit",
+    es: "ahora {place}, entrad y preparaos",
+    tr: "şimdi {place}, katılın ve hazırlanın",
+  },
+  trackIn: {
+    en: "{track} in {seconds} s",
+    el: "{track} σε {seconds} δευτ.",
+    de: "{track} in {seconds} s",
+    es: "{track} en {seconds} s",
+    tr: "{seconds} sn sonra {track}",
+  },
+  otherCars: { en: "other cars", el: "άλλα αυτοκίνητα", de: "andere Autos", es: "otros coches", tr: "başka araçlar" },
+  raceIn: {
+    en: "the next race in {seconds} s",
+    el: "ο επόμενος αγώνας σε {seconds} δευτ.",
+    de: "das nächste Rennen in {seconds} s",
+    es: "la próxima carrera en {seconds} s",
+    tr: "sonraki yarış {seconds} sn sonra",
+  },
+  next: {
+    en: "Next: {place} after {races}",
+    el: "Επόμενο: {place} μετά από {races}",
+    de: "Danach: {place} nach {races}",
+    es: "Siguiente: {place} tras {races}",
+    tr: "Sonraki: {place}, {races} sonra",
+  },
+  thisRace: { en: "this race", el: "αυτόν τον αγώνα", de: "diesem Rennen", es: "esta carrera", tr: "bu yarıştan" },
   moreRaces: {
     en: ({ count }) => many(count, "more race", "more races"),
     el: ({ count }) => many(count, "αγώνα ακόμα", "αγώνες ακόμα"),
+    de: "{count} Rennen",
+    es: ({ count }) => many(count, "carrera", "carreras"),
+    tr: "{count} yarış",
   },
-  stays: { en: "The track and the cars stay", el: "Η πίστα και τα αυτοκίνητα μένουν ίδια" },
+  stays: {
+    en: "The track and the cars stay",
+    el: "Η πίστα και τα αυτοκίνητα μένουν ίδια",
+    de: "Strecke und Autos bleiben",
+    es: "La pista y los coches no cambian",
+    tr: "Pist ve araçlar aynı kalıyor",
+  },
 
   // Sent away, and why
-  spectate: { en: "{name} was sent to spectate: {why}", el: "{name} στάλθηκε στους θεατές: {why}" },
-  kick: { en: "{name} was kicked: {why}", el: "{name} αποβλήθηκε: {why}" },
-  ban: { en: "{name} was banned for 12 hours: {why}", el: "{name} αποκλείστηκε για 12 ώρες: {why}" },
-  stood: { en: "stood for {seconds} s", el: "ακίνητος για {seconds} δευτ." },
-  badLanguage: { en: "bad language", el: "ανάρμοστη γλώσσα" },
-  tooMany: { en: "too many lines in the chat", el: "πάρα πολλά μηνύματα στο chat" },
-  by: { en: "by {name}", el: "από {name}" },
+  spectate: {
+    en: "{name} was sent to spectate: {why}",
+    el: "{name} στάλθηκε στους θεατές: {why}",
+    de: "{name} muss zuschauen: {why}",
+    es: "Se ha enviado a {name} a mirar: {why}",
+    tr: "{name} izleyiciye alındı: {why}",
+  },
+  kick: {
+    en: "{name} was kicked: {why}",
+    el: "{name} αποβλήθηκε: {why}",
+    de: "{name} wurde gekickt: {why}",
+    es: "Se ha expulsado a {name}: {why}",
+    tr: "{name} atıldı: {why}",
+  },
+  ban: {
+    en: "{name} was banned for 12 hours: {why}",
+    el: "{name} αποκλείστηκε για 12 ώρες: {why}",
+    de: "{name} wurde für 12 Stunden gesperrt: {why}",
+    es: "Se ha vetado a {name} por 12 horas: {why}",
+    tr: "{name} 12 saat yasaklandı: {why}",
+  },
+  stood: {
+    en: "stood for {seconds} s",
+    el: "ακίνητος για {seconds} δευτ.",
+    de: "stand {seconds} s lang",
+    es: "{seconds} s sin moverse",
+    tr: "{seconds} sn durdu",
+  },
+  badLanguage: {
+    en: "bad language",
+    el: "ανάρμοστη γλώσσα",
+    de: "unangemessene Sprache",
+    es: "lenguaje inapropiado",
+    tr: "uygunsuz dil",
+  },
+  tooMany: {
+    en: "too many lines in the chat",
+    el: "πάρα πολλά μηνύματα στο chat",
+    de: "zu viele Zeilen im Chat",
+    es: "demasiadas líneas en el chat",
+    tr: "sohbette çok fazla satır",
+  },
+  by: { en: "by {name}", el: "από {name}", de: "von {name}", es: "por {name}", tr: "{name} tarafından" },
   driveOn: {
     en: "drive on, or you are sent to spectate in {seconds} s",
     el: "ξεκίνα, αλλιώς σε {seconds} δευτ. πας στους θεατές",
+    de: "fahr weiter, sonst musst du in {seconds} s zuschauen",
+    es: "sigue, o en {seconds} s pasas a mirar",
+    tr: "devam et, yoksa {seconds} sn sonra izleyiciye alınırsın",
   },
-  warning: { en: "^1warning {count} of {limit}: ^8{why}", el: "^1προειδοποίηση {count} από {limit}: ^8{why}" },
+  warning: {
+    en: "^1warning {count} of {limit}: ^8{why}",
+    el: "^1προειδοποίηση {count} από {limit}: ^8{why}",
+    de: "^1Verwarnung {count} von {limit}: ^8{why}",
+    es: "^1aviso {count} de {limit}: ^8{why}",
+    tr: "^1uyarı {count}/{limit}: ^8{why}",
+  },
 
   // Who may drive
   needLap: {
     en: "you need a lap of {time} in {model} on {track}{best}",
     el: "χρειάζεσαι γύρο {time} με {model} στην {track}{best}",
+    de: "du brauchst eine Runde in {time} mit {model} auf {track}{best}",
+    es: "necesitas una vuelta de {time} con {model} en {track}{best}",
+    tr: "{track} pistinde {model} ile {time} tur gerekiyor{best}",
   },
-  yourBest: { en: ", your best is {time}", el: ", ο καλύτερός σου είναι {time}" },
+  yourBest: {
+    en: ", your best is {time}",
+    el: ", ο καλύτερός σου είναι {time}",
+    de: ", deine beste ist {time}",
+    es: ", tu mejor es {time}",
+    tr: ", en iyin {time}",
+  },
   fewer: {
     en: ({ drivers }) => `with fewer than ${many(drivers, "driver", "drivers")} everybody may drive`,
     el: "με λιγότερους από {drivers} οδηγούς οδηγούν όλοι",
+    de: "mit weniger als {drivers} Fahrern dürfen alle fahren",
+    es: ({ drivers }) => `con menos de ${many(drivers, "piloto", "pilotos")} puede conducir cualquiera`,
+    tr: "{drivers} sürücüden azken herkes sürebilir",
   },
 
   // The rules
   votesBy: {
-    en: "Votes: {share} % of the drivers restart or end a race",
-    el: "Ψηφοφορίες: αποφασίζει το {share} % των οδηγών",
+    en: "Votes: {shares}",
+    el: "Ψήφοι: {shares}",
+    de: "Stimmen: {shares}",
+    es: "Votos: {shares}",
+    tr: "Oylar: {shares}",
   },
-  votesByLfs: { en: "Votes: as LFS counts them", el: "Ψηφοφορίες: όπως τις μετράει το LFS" },
+  voteShare: {
+    en: "{what} {share} %",
+    el: "{what} {share} %",
+    de: "{what} {share} %",
+    es: "{what} {share} %",
+    tr: "{what} %{share}",
+  },
+  votesByLfs: {
+    en: "Votes: as LFS counts them",
+    el: "Ψηφοφορίες: όπως τις μετράει το LFS",
+    de: "Abstimmungen: wie LFS sie zählt",
+    es: "Votaciones: como las cuenta LFS",
+    tr: "Oylamalar: LFS nasıl sayarsa",
+  },
   votesUntil: {
     en: ({ laps }) => `No votes once the leader has done ${many(laps, "lap", "laps")}`,
     el: ({ laps }) => `Όχι ψηφοφορίες αφού ο πρώτος κάνει ${many(laps, "γύρο", "γύρους")}`,
+    de: ({ laps }) => `Keine Abstimmungen, wenn der Führende ${many(laps, "Runde", "Runden")} hat`,
+    es: ({ laps }) => `Sin votaciones cuando el líder lleva ${many(laps, "vuelta", "vueltas")}`,
+    tr: "Lider {laps} tur attıktan sonra oylama yok",
   },
   idle: {
     en: "Who stands on the track for {seconds} s has to spectate",
     el: "Όποιος μένει ακίνητος {seconds} δευτ. πάει στους θεατές",
+    de: "Wer {seconds} s auf der Strecke steht, muss zuschauen",
+    es: "Quien no se mueva en {seconds} s pasa a mirar",
+    tr: "Pistte {seconds} sn duran izleyiciye alınır",
   },
   chat: {
     en: ({ warnings, way }) => `Chat: ${many(warnings, "warning", "warnings")}, then ${way}`,
     el: ({ warnings, way }) => `Chat: ${many(warnings, "προειδοποίηση", "προειδοποιήσεις")}, μετά ${way}`,
+    de: ({ warnings, way }) => `Chat: ${many(warnings, "Verwarnung", "Verwarnungen")}, dann ${way}`,
+    es: ({ warnings, way }) => `Chat: ${many(warnings, "aviso", "avisos")}, luego ${way}`,
+    tr: "Sohbet: {warnings} uyarı, sonra {way}",
   },
-  kickWay: { en: "kick", el: "αποβολή" },
-  spectateWay: { en: "spectate", el: "στους θεατές" },
-  cars: { en: "Cars: {cars}", el: "Αυτοκίνητα: {cars}" },
-  handicaps: { en: "Handicaps: {given}", el: "Χάντικαπ: {given}" },
+  kickWay: { en: "kick", el: "αποβολή", de: "Kick", es: "expulsión", tr: "atılma" },
+  spectateWay: { en: "spectate", el: "στους θεατές", de: "Zuschauen", es: "a mirar", tr: "izleyici" },
+  cars: {
+    en: "Cars: {cars}",
+    el: "Αυτοκίνητα: {cars}",
+    de: "Autos: {cars}",
+    es: "Coches: {cars}",
+    tr: "Araçlar: {cars}",
+  },
+  handicaps: {
+    en: "Handicaps: {given}",
+    el: "Χάντικαπ: {given}",
+    de: "Handicaps: {given}",
+    es: "Hándicaps: {given}",
+    tr: "Handikaplar: {given}",
+  },
   entry: {
     en: ({ drivers, laps }) => `From ${many(drivers, "driver", "drivers")} on: ${laps.join(" or ")}`,
     el: ({ drivers, laps }) => `Από ${drivers} οδηγούς και πάνω: ${laps.join(" ή ")}`,
+    de: ({ drivers, laps }) => `Ab ${many(drivers, "Fahrer", "Fahrern")}: ${laps.join(" oder ")}`,
+    es: ({ drivers, laps }) => `Desde ${many(drivers, "piloto", "pilotos")}: ${laps.join(" o ")}`,
+    tr: ({ drivers, laps }) => `${drivers} sürücüden itibaren: ${laps.join(" veya ")}`,
   },
 };
 
@@ -291,14 +531,18 @@ const LABELS = [
   "end",
 ].concat(["trackButton", "closeButton"]);
 
-// A text is its name and what is put in, which may be texts too: ["kick", { name: "Bob", why: ["by", { name: "Me" }] }]
+// A text is its name and what is put in, which may be texts too, or a list of them:
+// ["kick", { name: "Bob", why: ["by", { name: "Me" }] }]
 const isText = (value) => Array.isArray(value) && value[0] in TEXTS;
 
 function textIn(language, [name, given = {}]) {
   const text = TEXTS[name][language] ?? TEXTS[name].en;
   const put = {};
-  for (const key in given) put[key] = isText(given[key]) ? textIn(language, given[key]) : given[key];
-  return typeof text === "function" ? text(put) : text.replace(/\{(\w+)\}/g, (all, key) => put[key] ?? all);
+  const own = (value) => (isText(value) ? textIn(language, value) : value);
+  for (const key in given)
+    put[key] = Array.isArray(given[key]) && !isText(given[key]) ? given[key].map(own) : own(given[key]);
+  if (typeof text === "function") return text(put);
+  return text.replace(/\{(\w+)\}/g, (all, key) => (Array.isArray(put[key]) ? put[key].join(", ") : (put[key] ?? all)));
 }
 
 const textFor = (ucid, ...text) => textIn(playerLanguage(ucid), text);
@@ -446,21 +690,23 @@ function stepRace() {
 
 // ---- Votes, by the numbers LFS gives its connections
 const VOTES = { 1: "end", 2: "restart", 3: "qualify" }; // by LFS's VOTE_x: its command, and the name of its text
+const VOTE_SHARES = { end: VOTE_END, restart: VOTE_RESTART, qualify: VOTE_QUALIFY }; // %
 const VOTE_CANCELLED = 5; // LFS's TINY_VTC
 const VOTE_DONE = 3; // LFS's SMALL_VTA
 
 const votesFor = (action) => Object.values(votes).filter((vote) => vote.action === action).length;
 
-// The votes that decide, 0 when LFS alone does
-function votesNeeded() {
+// The votes that decide on it, 0 when LFS alone does
+function votesNeeded(action) {
+  const share = VOTE_SHARES[VOTES[action]];
   const drivers = Object.values(cars).filter(isRacer).length;
-  return VOTE_SHARE && Math.max(1, Math.ceil((drivers * VOTE_SHARE) / 100));
+  return share && Math.max(1, Math.ceil((drivers * share) / 100));
 }
 
 function tellVotes() {
   const count = votesFor(voteShown);
   if (!count) return hide(255, "Vote");
-  const needed = votesNeeded();
+  const needed = votesNeeded(voteShown);
   const text = [needed ? "countedOf" : "counted", { what: [VOTES[voteShown]], count, needed }];
   for (const ucid of everybody()) setValue(ucid, "vote", `^7${textFor(ucid, ...text)}`);
   show(255, "Vote");
@@ -487,8 +733,10 @@ function takeVote(ucid, action) {
 // Votes are shown and decided a second later at most: what LFS decides at once, a host's own command too, is over by then
 function stepVotes() {
   if (!voteShown) return;
-  const needed = votesNeeded();
-  const decided = needed && Object.keys(VOTES).find((action) => votesFor(Number(action)) >= needed);
+  const decided = Object.keys(VOTES).find((key) => {
+    const action = Number(key);
+    return votesNeeded(action) && votesFor(action) >= votesNeeded(action);
+  });
   if (decided) {
     tellAll("passed", { what: [VOTES[decided]] });
     sendCommand("/cv");
@@ -584,7 +832,7 @@ function stepIdle(car) {
   if (!car.fresh) return; // no news of it: paused, or in the garage
   car.fresh = false;
   car.still = car.speed > STANDING || car.finished ? 0 : car.still + 1;
-  if (!IDLE_TIME || !car.still || mayAdmin(car.ucid)) return;
+  if (!IDLE_TIME || !car.still || mayAdmin(car.ucid) || spared.includes(userName(car.ucid).toLowerCase())) return;
   const notice = Math.min(IDLE_NOTICE, Math.floor(IDLE_TIME / 2));
   if (car.still >= IDLE_TIME) {
     car.still = 0;
@@ -636,8 +884,11 @@ function fillRules(ucid) {
   const [model, mods] = [carList, modList].map((list) => inTurn(list, turn.step));
   const weights = Object.entries(handicaps).map(([whose, given]) => `${whose} ${given.mass} kg ${given.restriction} %`);
   const laps = entryLaps.map((lap) => `${lap.model} ${lap.track} ${clock(lap.ms)}`);
+  const shares = ["restart", "qualify", "end"].filter((what) => VOTE_SHARES[what]);
   const rules = [
-    VOTE_SHARE ? ["votesBy", { share: VOTE_SHARE }] : ["votesByLfs"],
+    shares.length
+      ? ["votesBy", { shares: shares.map((what) => ["voteShare", { what: [what], share: VOTE_SHARES[what] }]) }]
+      : ["votesByLfs"],
     VOTE_LAPS && ["votesUntil", { laps: VOTE_LAPS }],
     IDLE_TIME && ["idle", { seconds: IDLE_TIME }],
     (FLOOD_LINES || badWords.length) && ["chat", { warnings: WARNINGS, way: [`${SENT_AWAY}Way`] }],
@@ -872,7 +1123,7 @@ wait(20000);
 check("no race is started", said(), "");
 
 // ================= Votes: half of the four drivers
-server({ VOTE_SHARE: 50, VOTE_LAPS: 1 });
+server({ VOTE_RESTART: 50, VOTE_QUALIFY: 10, VOTE_END: 50, VOTE_LAPS: 1 });
 raceStart("race", 5);
 vote(2, "restart");
 checkShown("how many are needed", "Restart: 1 of 2 votes");
@@ -886,6 +1137,13 @@ wait(1100);
 check("two of four decide", said(), "/cv, /restart");
 checkSaid("all are told", /2: .*Restart: the vote has passed/);
 checkNotShown("the vote is gone", /Restart:/);
+forget();
+vote(4, "qualify");
+wait(1100);
+check("another share for each: one is enough", said(), "/cv, /qualify");
+typeLine("/i rules", 2);
+checkShown("the rules tell them", "Votes: Restart 50 %, Qualify 10 %, End race 50 %", 2);
+checkFit("in one line", 2);
 forget();
 vote(2, "end");
 vote(3, "end");
@@ -902,6 +1160,20 @@ finish(1, 170000);
 vote(4, "restart");
 check("allowed again after the winner", said(), "");
 checkShown("and counted", "Restart: 1 of 2 votes");
+
+// ================= Votes: a share for one of them alone
+server({ VOTE_END: 25 });
+raceStart("race", 5);
+forget();
+[2, 3, 4].forEach((ucid) => vote(ucid, "restart"));
+checkShown("LFS decides on the others", "Restart: 3 votes");
+wait(3000);
+check("alone", said(), "");
+typeLine("/i rules", 2);
+checkShown("nothing is said of those", "Votes: End race 25 %", 2);
+vote(2, "end");
+wait(1100);
+check("the end by a quarter of them", said(), "/cv, /end");
 
 // ================= Cars that stand
 server({ IDLE_TIME: 40 });
@@ -927,6 +1199,12 @@ adminChange(4, true);
 wait(6000);
 drive(50, 60, 60, 60, 0);
 check("nor does an admin's", said(), "");
+server({ IDLE_TIME: 40, IDLE_SPARED: "Dan, BOB,," });
+raceStart("race", 5);
+forget();
+drive(60, 0, 0, 0, 80);
+check("who is spared may stand, the others not", said(), "/spec cem");
+checkNotSaid("nor is told to drive on", /^2: .*drive on/);
 server({ IDLE_TIME: 0 });
 drive(200, 0, 0, 0, 0);
 check("switched off", said(), "");
@@ -1287,7 +1565,7 @@ for (const language of new Set(Object.values(texts).flatMap((text) => Object.key
 }
 
 settings({
-  VOTE_SHARE: 50,
+  VOTE_RESTART: 50,
   VOTE_LAPS: 3,
   IDLE_TIME: 40,
   BAD_WORDS: "darn",
@@ -1297,14 +1575,14 @@ settings({
 });
 startLfs({ track: "BL1", host: true });
 joinMe();
-connectionJoin(2, "bob", "Bob", { remote: true, language: "de" });
+connectionJoin(2, "bob", "Bob", { remote: true, language: "fr" });
 connectionJoin(3, "nikos", "Νίκος", { remote: true, language: "el" });
 connectionJoin(4, "maria", "Μαρία", { remote: true, language: "el", admin: true });
 [2, 3, 4].forEach((ucid) => playerJoin(ucid, ucid, ["Bob", "Νίκος", "Μαρία"][ucid - 2]));
 wait(1100);
 typeLine("/i rules", 3);
 check("the rules in Greek", button(1, 3), "Οι κανόνες του server");
-checkShown("what holds", "Ψηφοφορίες: αποφασίζει το 50 % των οδηγών", 3);
+checkShown("what holds", "Ψήφοι: Επανέναρξη 50 %", 3);
 checkShown("with the numbers in their place", "Όχι ψηφοφορίες αφού ο πρώτος κάνει 3 γύρους", 3);
 checkShown("the next track", "Επόμενο: SO4R με TBO μετά από 3 αγώνες ακόμα", 3);
 checkShown("the button", "Κλείσιμο", 3);
@@ -1353,8 +1631,68 @@ race(1, 2, 3, 4);
 wait(3000);
 checkSaid("the next race", /3: .*ο επόμενος αγώνας σε 5 δευτ\./);
 
+// A text of the script as a pattern, whatever is put in
+const textOf = (language, name) => new RegExp(texts[name][language].replace(/\{\w+\}/g, ".*"));
+
+// ---- In every language: do the texts fit, with all rules on, and is nothing of another language among them
+const ALL_RULES = {
+  VOTE_RESTART: 50,
+  VOTE_QUALIFY: 50,
+  VOTE_END: 50,
+  VOTE_LAPS: 30,
+  IDLE_TIME: 120,
+  FLOOD_LINES: 3,
+  TRACKS: "BL1,SO4R",
+  CARS: "XFG+XRG,TBO",
+  MODS: "NONE",
+  HANDICAPS: "XRT:50:5",
+  ENTRY: "XFG:BL1:1:45.00",
+};
+for (const [language, own, title] of [
+  ["en", "Kick", "Server admin"],
+  ["el", "Αποβολή", "Διαχείριση του server"],
+  ["de", "Kicken", "Serververwaltung"],
+  ["es", "Expulsar", "Administración del servidor"],
+  ["tr", "At", "Sunucu yönetimi"],
+]) {
+  settings(ALL_RULES);
+  startLfs({ track: "BL1", host: true });
+  joinMe();
+  connectionJoin(2, "bob", "Bob", { remote: true, admin: true, language });
+  playerJoin(2, 2, "Bob");
+  connectionJoin(3, "cem", "Cem", { remote: true, language });
+  playerJoin(3, 3, "Cem");
+  wait(1100);
+  typeLine("/i rules", 3);
+  checkFit(`the rules in ${language}`, 3);
+  const rules = [2, 3, 4, 5, 6, 7, 8, 9].map((id) => button(id, 3));
+  check(
+    "all eight of them, whole",
+    rules.every((rule) => rule && !rule.endsWith("..")),
+    true,
+  );
+  check("no name of a text, nor a place left", rules.filter((rule) => /[{}]|undefined|object/.test(rule)).join(), "");
+  for (const action of ["restart", "qualify", "end"]) {
+    vote(3, action);
+    checkFit(`the vote for ${action}`, 3);
+    checkShown("in their language", textOf(language, action), 3);
+  }
+  wait(31000);
+  typeLine("oh dear", 3);
+  drive(20, 80, 80, 0);
+  typeLine("/i admin", 2);
+  checkButton("the menu", 1, title, 2);
+  checkFit("what is in it", 2);
+  click("Cem", { ucid: 2 });
+  checkFit("a player chosen", 2);
+  click(11, { ucid: 2 });
+  forget();
+  click(own, { ucid: 2 });
+  checkSaid("kicked, as each of them is told", textOf(language, "kick"));
+}
+
 // ================= Without host mode it leaves everything alone
-settings({ NEXT_RACE: 5, CARS: "XFG", VOTE_SHARE: 10 });
+settings({ NEXT_RACE: 5, CARS: "XFG", VOTE_RESTART: 10 });
 startLfs("BL1");
 joinMe();
 race(1);

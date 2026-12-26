@@ -956,7 +956,7 @@ A chat line starting with the InSim's `Prefix`, or `/i` in LFS, then a screen's 
 - At design time a double click on the component opens its list of screens.
 
 ### Taking part (`TLfsUIProjectHook`)
-A component that is called ahead of the project's events: `ProjectConnected`, `ProjectDisconnected`, `SessionStart`, `SessionEnd`, `ScreenShown`, `Pressed`, `Command`, `Placeholder`, and `Method` for names that are no action (`TakesMethods`). A project has one at most.
+A component that is called ahead of the project's events: `ProjectConnected`, `ProjectDisconnected`, `SessionStart`, `SessionEnd`, `Renamed`, `ScreenShown`, `Pressed`, `Command`, `Placeholder`, and `Method` for names that are no action (`TakesMethods`). A project has one at most.
 
 ## 14. Project runner (TLfsUIProjectRunner)
 
@@ -984,12 +984,23 @@ A component that is called ahead of the project's events: `ProjectConnected`, `P
 - It loads when the project connects, whoever activated the InSim, and unloads after a disconnect ended the sessions, so `onSessionEnd` comes for each.
 - Names in the actions call the script's functions. Events call their `on` functions, when the script has them.
 - A call running longer than a second is stopped, as it runs on the main thread.
+- An error in an `async` function, or a rejected promise nobody handles, is logged as that of the event it ran in: the call gives its result, and `FExec.Error` is set all the same.
+
+### `setTimeout` and `setInterval`
+- The functions stay in the script, by their number: `ScriptTimersCode`, JavaScript of the program's own, makes the four functions and `__timerDue`, which runs one.
+- The runner keeps when each is due (`FScriptTimers`, the next one first; at the same time as they were started) by `LfsClockTicks`, so a test's `fastClock` holds for them.
+- One `TLfsTimer` (`FDueTimer`) waits for the first of them. `ScriptTimersDue` runs all that are due, each a call of its own.
+- During a call of the script, one paused in the debugger too, none runs: `AfterCalls` waits for them anew.
+- An interval keeps its times. One it has missed is left out: the next is a whole one from now.
+- `UnloadScript` forgets them all. In a test's own engine the functions are errors.
 
 ### Race events
 | Event | From |
 |---|---|
 | `onPlayerJoin` | `IS_NPL`, not a join request. `inRace` when it answers the race's `TINY_NPL` at connect or that of `Reload`; the answers after a race start are told only for a car the script does not know. The same packet again while no race runs is not told: LFS sends the AI cars twice as single player opens |
-| `onPlayerLeave`, `onLap`, `onSplit`, `onPenalty`, `onCarReset` | `IS_PLL`, `IS_LAP`, `IS_SPX`, `IS_PEN`, `IS_CRS` |
+| `onPlayerLeave`, `onLap`, `onSplit`, `onPenalty`, `onCarReset` | `IS_PLL`, `IS_LAP`, `IS_SPX`, `IS_PEN`, `IS_CRS`; `onPlayerLeave` for every car at `TINY_CLR` (`/clear`), for which LFS sends no `IS_PLL` |
+| `onTrack` | `IS_STA`, when its track is another than the script was told; as the script loads `TLfsRace.TrackNow`, `''` until LFS has told it in this connection |
+| `onPlayerRename` | `IS_CPR` with another name than before (`TLfsUIProjectHook.Renamed`); LFS sends it for a number plate too |
 | `onPitLane`, `onPit`, `onPitEnd` | `IS_PLA`, `IS_PIT`, `IS_PSF` |
 | `onFinish`, `onResult`, `onRaceEnd` | `IS_FIN`, `IS_RES` (not an answer to a request), `TINY_REN` |
 | `onPhysics` | OutSim with every block (`OSO_ALL`), in degrees and km/h (`PhysicsJson`), and the race's `ViewPLID`, as OutSim does not tell the car; a block LFS does not send is left out |
@@ -1015,7 +1026,7 @@ A component that is called ahead of the project's events: `ProjectConnected`, `P
 | `onObjectHit`, `onHotlapViolation` | `IS_OBH` (`AF_ISF_OBH`), `IS_HLV` (`AF_ISF_HLV`); the hit object's number is the one of `FObjects` with its place and kind |
 | `onRaceStart` | `IS_RST`, not an answer to a request; its length through `LfsRaceLength` |
 | `carDetails`, `ai` | The last `IS_NPL` of the car (`FCars`) |
-| `playerName`, `userName` | `IS_NCN`; a new player name `IS_CPR`, which the session and its buttons take at once (`TLfsUIProject.NewNames`) |
+| `playerName`, `userName` | `IS_NCN`; a new player name `IS_CPR`, which the session and its buttons take at once (`TLfsUIProject.NewNames`), `TLfsRace` for the connection's own car, not its AI drivers (`TLfsPlayer.AI`) |
 | `isAdmin` | `IS_NCN`'s `Admin`. LFS sends no word of a change: once a script asks, `TINY_NCN` goes out every `AdminSeconds` |
 | `playerLanguage` | `IS_NCI`, asked for as LFS tells that it hosts a server (`TINY_NCI`; an error on its screen else) and sent by LFS after each new `IS_NCN`; its number by `LfsLanguages` (`LfsInSim`), kept in the project (`TLfsUISession.Language`) |
 | `isHost` | `TLfsInSim.Host`, and no `IS_ISM` that told of a guest (`TLfsUIServer`) |
@@ -1104,7 +1115,7 @@ It is a `TLfsPeer`: every project has a `TLfsInSim` that connects to it instead 
 
 ### Debugging
 - `Debugger` is the script's [`TLfsJsDebugger`](#the-debugger-tlfsjsdebugger-lfsjsdebuggerpas), not `Enabled` at first. Its pauses go to the log.
-- Events that come during a pause wait and run in order afterwards; `onTimer` ticks, `onGauges`, `onPhysics` and `onPacket` are dropped; `onPlaceholder` and `onCommand`, whose answer is wanted at once, are not called.
+- Events that come during a pause, and `setTimeout`'s functions, wait and run in order afterwards; `onTimer` ticks, `onGauges`, `onPhysics` and `onPacket` are dropped; `onPlaceholder` and `onCommand`, whose answer is wanted at once, are not called.
 - `Reload` and the end of the run, asked for while paused, stop the script first.
 
 ## 15. JavaScript scripts (LfsJs)
@@ -1112,7 +1123,7 @@ It is a `TLfsPeer`: every project has a `TLfsInSim` that connects to it instead 
 Scripts run in [quickjs-ng](https://github.com/quickjs-ng/quickjs) (ES2023) through `LfsJs.dll`. They have no files and no network: quickjs-ng's libc module is not built in.
 
 ### `TLfsJs` (`LfsJs.pas`)
-- `Run`, `Compile`, `Has`, `Call(Name, Args, Value)`, `AddFunction(Name, Id, ArgCount)` with `OnHost`; `Error` after a false result, as `message (line N)`.
+- `Run`, `Compile`, `Has`, `Call(Name, Args, Value)`, `AddFunction(Name, Id, ArgCount)` with `OnHost`; `Error` after a false result, as `message (line N)`; after a true one too when a promise was rejected and nothing handles it.
 - The DLL is loaded when the first engine is made, so the package works in the IDE without it.
 - Values are Variants: Null, Boolean, Integer or Double, string. An array or a plain object comes as its JSON text, and `LfsJsJson(Utf8)` gives the script a value from JSON (`LfsJsQuoted`, `LfsJsQuotedList` write texts as JSON).
 - Strings are LFS text, decoded for the script and encoded back. In LFS text `^S` and the like switch the code page, so a text that is not for LFS goes exactly in UTF-16: to a script as a `WideString`, from it as `HostText` (an argument) or `CallText` (a result).
@@ -1142,7 +1153,7 @@ QuickJS passes its values by value and keeps much of its API inline in its heade
 | `ljs_debug_...` | The debugger |
 
 - The time limit stops an endless loop. It does not count host functions and pauses.
-- Promise jobs run before a run or a call returns to the host.
+- Promise jobs run before a run or a call returns to the host. The first promise rejected by then without a handler gives `ljs_error`, though the call returns 1 (`ljs_take_rejection`); not one of an expression the debugger evaluates.
 - Values are `LfsCValue` (`External\LfsCInterop.h`), shared with the database DLL.
 
 ### The debugger's patch
@@ -1270,7 +1281,7 @@ In `Demos\LfsUIStudio`. Its form files link the components above; the studio add
 | `LfsUIStudio_frmDesigner` | The screen designer, a form inside the main window |
 | `LfsUIStudio_frmRaceMap` | The race map, on the race the script asks |
 | `LfsUIStudio_frmValues`, `LfsUIStudio_frmOptions`, `LfsUIStudio_frmAlign`, `LfsUIStudio_frmAbout` | The Values, Options, Align and About dialogs. About is LfsUI Runner's too: each `.dpr` creates it. `FormCreate` fills the places `{program}`, `{version}` and `{copyright}` in its captions (the last two from the version resource). Its logo is a JPEG in the form file (`imgLogo`, read by `jpeg`) |
-| `LfsUIStudio_StartPage` | The page shown without a project, in two looks; their logos are `LfsUIStudioStripe.bmp` and `LfsUIStudioBand.bmp`, resources (`LfsUIStudioStart.rc`, by `build.ps1`) |
+| `LfsUIStudio_StartPage` | The page shown without a project, in three looks; their logos are `LfsUIStudioStripe.bmp`, `LfsUIStudioBand.bmp` and `LfsUIStudioLight.bmp`, resources (`LfsUIStudioStart.rc`, by `build.ps1`) |
 | `LfsUIStudio_Events` | `ChooseEvent`: the dialog of *Insert event* |
 | `LfsUIStudio_Assistant` | *AI assistant*: the assistants known, those installed, the one chosen started on the project |
 | `LfsUIStudio_Tools` | The studio's functions as tools of an AI assistant: an MCP server on a named pipe, and the bridge to it |
@@ -1283,7 +1294,8 @@ In `Demos\LfsUIStudio`. Its form files link the components above; the studio add
 ### Main window
 - Every command is an action; `ActionList1Update` decides them all.
 - Without a project the start page replaces the editor: the logo, the actions, the recent projects with the date of their files, examples (`MakeStartPage` names them; only those that are there) and links to the help.
-- It has two looks (`TStartPage.Look`, chosen in Options): `slStripe`, a dark stripe at the left with the actions as buttons, the rest centred beside it, and `slBand`, a dark band across the top with the actions as cards over its edge. `ArrangeStripe` and `ArrangeBand` place the items, the rest is shared.
+- It has three looks (`TStartPage.Look`, chosen in Options): `slStripe`, a dark stripe at the left with the actions as buttons, the rest centred beside it; `slBand`, a dark band across the top with the actions as cards over its edge; `slLight`, the same without a dark part.
+- `ArrangeStripe` and `ArrangeCards` place the items, the latter by the measures of the look (`CardLooks`); the rest is shared.
 - `PaintGround` calculates the dark part's shades for its size (`Grounds`); the logo is blended over them. A low window has fewer examples or none, the stripe then no title; a narrow one has no images on the cards. A file on another computer has no date: one that is off would hold the page up.
 - The project's test has an editor of its own, `edTest`, in the script editor's place. `actViewTest` switches by `ShowTest`, `FTestShown` holds which it is. `Editor` is the one shown: Find, Format, the zoom, the breakpoints and the watches go to it (`ShowTest` takes the zoom along). `ToolBar2` over them has the commands on their text, which are not in the main menu: their keys are the actions'. `pmEditor`, the editors' popup menu, has those for the caret's line or word; Scintilla moves the caret to a right click outside the selection.
 - `cbNavigator` lists the `// ---- Name` comments and `GetDeclarations`' functions of its `Editor` (`ListNow`, `ListSoon` after a change), follows `OnCaretChange` and goes by `GotoLine(Line, true)`. `ToolBar2` has `Wrapable` off: as it wraps, the VCL puts a control before the buttons.
@@ -1368,7 +1380,7 @@ LfsUI Studio debugs a project's script in LFS, or its test, one at a time. *Run 
 ### Settings
 | File and section | Holds |
 |---|---|
-| `LfsUIStudio.ini` `[frmMain]` | The window, the panes, the editor's font, `CompletionChars`, `RightMargin`, `NavigatorByName`, `PauseOnErrors`, `OpenLastProject`, `StartPage` (0 the stripe, 1 the band), `RecentProjects`, `Assistant`, `AssistantCommand` |
+| `LfsUIStudio.ini` `[frmMain]` | The window, the panes, the editor's font, `CompletionChars`, `RightMargin`, `NavigatorByName`, `PauseOnErrors`, `OpenLastProject`, `StartPage` (0 the stripe, 1 the band, 2 the light page), `RecentProjects`, `Assistant`, `AssistantCommand` |
 | `LfsUIStudio.ini` `[Assistants]` | Where an assistant has a session: its name and the folder, the latest first (`FSessions`) |
 | `LfsUIStudio.ini` `[Format]` | The formatter's options, by Prettier's names |
 | `LfsUIStudio.ini` `[frmDesigner]` | The designer's panes, view options and screen shape |
@@ -1435,16 +1447,18 @@ Build LfsUI Runner Console first, with the DLLs beside it. No LFS is needed, and
 | Test | Run it | Tests |
 |---|---|---|
 | `.projects\<name>.lfsproj` | `LfsUIRunnerCon.exe .projects\<name>.lfsproj test=1` | The project. [AGENT.md](../Demos/LfsUIStudio/AGENT.md), section 8, has a test's functions |
-| `Tests\events.test.js` | `LfsUIRunnerCon.exe events.test.js` | Every race event a script gets, the script loaded again, names in other alphabets, this computer's names on a server and in single player, the camera, a car put elsewhere, messages and shared values of other projects, packets the script sends, a test's own errors |
+| `Tests\events.test.js` | `LfsUIRunnerCon.exe events.test.js` | Every race event a script gets, the track and a new player name, the script loaded again, names in other alphabets, this computer's names on a server and in single player, the camera, a car put elsewhere, messages and shared values of other projects, packets the script sends, a test's own errors |
 | `Tests\functions.test.js` | `LfsUIRunnerCon.exe functions.test.js` | A test's own functions: buttons by their text, `settings`, the checks, the test circuit, `include`, files and parameters |
 | `Tests\host.test.js` | `LfsUIRunnerCon.exe host.test.js` | Host mode: each player's own screen, values, commands and user name, who may join; the same project without it; button IDs of a range (`ButtonIDs`); overlays elsewhere (`OverlayMove`) |
 | `Tests\drivers.test.js` | `LfsUIRunnerCon.exe drivers.test.js` | The LFS Emulator's drivers: laps, splits, order and results of a race, the same race twice, a lapped car's blue flag |
 | `Tests\driving.test.js` | `LfsUIRunnerCon.exe driving.test.js` | `trackPath` and `trackPosition`, `fastClock`, an AI car the script drives: by single controls, and round the circuit after the path, twice the same |
+| `Tests\timers.test.js` | `LfsUIRunnerCon.exe timers.test.js` | `setTimeout`, `setInterval`, clearing them and `await`, to the ms by the fast clock (`timers.lfsproj`) |
+| `Tests\timers.real.js` | `LfsUIRunnerCon.exe timers.real.js` | The same by Windows' clock: how late they are, times missed |
 | `Tests\web.test.js` | `LfsUIRunnerCon.exe web.test.js` | `webRequest` and `onWebAnswer`, nothing sent: who allows an address, those that only look like it, bodies, methods and headers |
 | `Tests\linter.test.js` | `LfsUIRunnerCon.exe linter.test.js` | The static checks, from `LfsUILint.js` itself: every example project and their index, a project with 27 known faults, others with faults in the XML, the script and the file |
 | `Tests\lfscheck.lfsproj` | LfsUI Studio, *Run in LFS* | What only the real LFS can tell: `/i gears` (an AI car's gears by number), `/i admin` |
 | `Tests\LfsSocketTest.dpr` | `dcc32 -U..\Source LfsSocketTest.dpr` | A real connection, which the LFS Emulator goes past: TCP, packets cut in pieces, UDP, both ends of a connection, one made in a thread |
-| `Tests\LfsMultiTest.dpr` | `dcc32 -U..\Source -E<folder of the DLLs> LfsMultiTest.dpr` | Projects with the same button IDs at once: clicks, car updates, join requests, answers, gauges and data to the right one; messages and shared values; one added, removed, all read again; a list; `/i run`; LFS gone and back; menus, camera, lights and AI cars; HUDs over each other; settings; `TLfsButtonIDs` |
+| `Tests\LfsMultiTest.dpr` | `dcc32 -U..\Source -E<folder of the DLLs> LfsMultiTest.dpr` | Projects with the same button IDs at once: clicks, car updates, join requests, gauges and data to the right one; messages, shared values, `setTimeout`; one added, removed, all read again; a list; `/i run`; LFS gone and back; menus, camera, lights and AI cars; HUDs over each other; settings; `TLfsButtonIDs` |
 | `External\Js\LfsJsTest.dpr` | `dcc32 -U..\..\Source -E<folder of the DLLs> LfsJsTest.dpr` | The engine, the debugger and the database |
 
 ### The LFS Emulator (`TLfsEmulator`)
@@ -1491,7 +1505,8 @@ A `TLfsEmulatorDrivers` that each `TLfsEmulator` makes for itself, no component.
 - `LfsClockTime`, `LfsClockNow` and `TLfsTimer` are Windows' time and timer, until `LfsClockSimulate(true)`. Then the time stands still but for `LfsClockMove`, which goes to the next timer due and runs it.
 - `TLfsFrameTimer` is for what moves on the screen: `OnFrame` with each refresh of it (`DwmFlush`, waited for by one thread for all of them, which only posts a message), on a faster screen every second, third ... one. `Time` is the frame's (`LfsSeconds`).
 - `LfsNewTimer` makes a `TLfsTimer` that goes by Windows' time in any case (`RealTime`), switched off. The VCL's `TTimer` is not used by the components: its window is one of the screen.
-- By it go the script's `onTimer` and `formatDateTime`, the emulator's drivers, a test's `wait`, and, after `TLfsJs.UseClock`, a script's `Date` and `performance.now()`.
+- `LfsClockTicks` are ms of a clock that does not jump when Windows' time is set, for what is due in some ms; the simulated time while there is one.
+- By it go the script's `onTimer`, `setTimeout` and `formatDateTime`, the emulator's drivers, a test's `wait`, and, after `TLfsJs.UseClock`, a script's `Date` and `performance.now()`.
 - What is drawn or logged goes by Windows' time. So does the limit of a script's call.
 
 ### Testing a project (`TLfsUIProjectTest`)
@@ -1508,7 +1523,7 @@ Link its `Runner` (the project's `TLfsUIProjectRunner`) and its `Emulator` (a `T
 - The project's data goes into a temporary folder (`DataPath`), deleted at the end. Its `Values` are set back at each `startLfs` and at the end.
 - `OnLog` of the runner is taken during a test and still reaches the program.
 - The program's messages go on during a test (`Application.ProcessMessages`), so the test can be debugged in it (`Debugger`); the runner's debugger is off meanwhile. `OnChange` tells of the test's begin, end and pauses: actions are not updated by themselves, as the program is not idle.
-- While the test is paused the cars of `Drivers` wait, but the project's script runs on (its `onTimer`).
+- While the test is paused the cars of `Drivers` wait, but the project's script runs on (its `onTimer` and `setTimeout`).
 - `Prelude` and what a test includes (`RunFile`) are the program's own code to the debugger: no breakpoint or step stops in them. `LfsUITestInclude` gives the file an `include` means.
 
 ## 21. Demos

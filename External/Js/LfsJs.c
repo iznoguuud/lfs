@@ -19,7 +19,8 @@
  *   or only compiles it; ljs_has tells whether a global function exists; ljs_call calls
  *   one by name. They return 1, or 0 with ljs_error giving "message (line N)". The promise jobs a
  *   run or a call queues (a then's callbacks, the rest of an async function) run before it returns
- *   (ljs_run_jobs): no event loop would run them later.
+ *   (ljs_run_jobs): no event loop would run them later. A promise rejected by then that nothing handles (an error in
+ *   an async function) leaves its error in ljs_error too, though they return 1 with the result (ljs_take_rejection).
  * - The debugger (ljs_debug_*): quickjs-ng has none, so External/Js/quickjs-debug.patch gives the
  *   interpreter a hook (before each opcode, at a 'debugger' statement, where an error is thrown)
  *   and this file includes the patched quickjs.c, to read its frames. While a debugger is
@@ -81,6 +82,11 @@ typedef struct LjsLines {
     int *line;
 } LjsLines;
 
+/* A promise rejected with Reason, not handled yet */
+typedef struct LjsRejection {
+    JSValue promise, reason;
+} LjsRejection;
+
 typedef struct LjsEngine {
     JSRuntime *rt;
     JSContext *ctx;
@@ -92,6 +98,8 @@ typedef struct LjsEngine {
     int timed_out;
     char *error;         /* the last error */
     char *result_text;   /* the text of ljs_call's last result */
+    LjsRejection *rejections;
+    int rejection_count;
     JSAtom script_name;  /* SCRIPT_NAME: the file of the script's functions */
     /* the debugger */
     LjsPauseFunc pause;  /* attached: not NULL */
@@ -234,6 +242,49 @@ static void ljs_take_exception(LjsEngine *e, const char *name)
     JS_FreeValue(e->ctx, exc);
 }
 
+/* The rejections from First on forgotten */
+static void ljs_drop_rejections(LjsEngine *e, int first)
+{
+    while (e->rejection_count > first) {
+        LjsRejection *r = &e->rejections[--e->rejection_count];
+        JS_FreeValue(e->ctx, r->promise);
+        JS_FreeValue(e->ctx, r->reason);
+    }
+}
+
+/* The engine tells of a promise rejected without a handler, and of one that gets its handler later */
+static void ljs_rejection(JSContext *ctx, JSValueConst promise, JSValueConst reason, bool is_handled, void *opaque)
+{
+    LjsEngine *e = opaque;
+    LjsRejection *list;
+    int i;
+    if (!is_handled) {
+        list = realloc(e->rejections, (e->rejection_count + 1) * sizeof *list);
+        if (!list) return;
+        e->rejections = list;
+        list[e->rejection_count].promise = JS_DupValue(ctx, promise);
+        list[e->rejection_count++].reason = JS_DupValue(ctx, reason);
+        return;
+    }
+    for (i = 0; i < e->rejection_count; i++)
+        if (JS_VALUE_GET_PTR(e->rejections[i].promise) == JS_VALUE_GET_PTR(promise)) {
+            JS_FreeValue(ctx, e->rejections[i].promise);
+            JS_FreeValue(ctx, e->rejections[i].reason);
+            e->rejections[i] = e->rejections[--e->rejection_count];
+            return;
+        }
+}
+
+/* At the end of the outermost call from the host, its promise jobs done: the reason of the first promise that nothing
+ * handles is the error; the others are forgotten */
+static void ljs_take_rejection(LjsEngine *e)
+{
+    if (e->depth != 1 || !e->rejection_count) return;
+    JS_Throw(e->ctx, JS_DupValue(e->ctx, e->rejections[0].reason));
+    ljs_take_exception(e, SCRIPT_NAME);
+    ljs_drop_rejections(e, 0);
+}
+
 /* Entering from the host: the stack top is where the host calls from (the outermost call); a
  * time limit starts unless one runs (a call from a host function has its own: the host
  * function paused the caller's). Returns the deadline to restore on leaving. */
@@ -256,6 +307,8 @@ static ULONGLONG ljs_enter(LjsEngine *e)
 
 static void ljs_leave(LjsEngine *e, ULONGLONG previous)
 {
+    /* Left by a call that failed */
+    if (e->depth == 1) ljs_drop_rejections(e, 0);
     e->depth--;
     e->deadline = previous;
 }
@@ -372,6 +425,7 @@ LFS_API LjsEngine *ljs_create(uint32_t memory_limit, uint32_t time_limit, LjsHos
     /* Well within the host thread's stack (Delphi's main thread: 1 MB) */
     JS_SetMaxStackSize(e->rt, 256 * 1024);
     JS_SetInterruptHandler(e->rt, ljs_interrupt, e);
+    JS_SetHostPromiseRejectionTracker(e->rt, ljs_rejection, e);
     e->ctx = JS_NewContext(e->rt);
     if (!e->ctx) { JS_FreeRuntime(e->rt); free(e); return NULL; }
     JS_SetContextOpaque(e->ctx, e);
@@ -420,6 +474,8 @@ LFS_API void ljs_destroy(LjsEngine *e)
     ljs_free_debug(e);
     for (i = 0; i < e->baseline_count; i++) JS_FreeAtom(e->ctx, e->baseline[i]);
     free(e->baseline);
+    ljs_drop_rejections(e, 0);
+    free(e->rejections);
     JS_FreeAtom(e->ctx, e->script_name);
     JS_FreeContext(e->ctx);
     JS_FreeRuntime(e->rt);
@@ -452,7 +508,7 @@ LFS_API int ljs_add_function(LjsEngine *e, const char *name, int32_t id, int32_t
 
 /* The promise jobs queued, run by the outermost call from the host (a call from a host function
  * leaves them to it), within its time limit. Returns 0 when one failed (the time or memory limit
- * stopped it; an error thrown in a callback only rejects its promise): its error taken, the jobs
+ * stopped it; an error thrown in a callback rejects its promise): its error taken, the jobs
  * after it left queued for the next call. */
 static int ljs_run_jobs(LjsEngine *e)
 {
@@ -478,6 +534,7 @@ static int ljs_run_as(LjsEngine *e, const char *source, int32_t length, const ch
     ok = !JS_IsException(r);
     if (ok) ljs_set_error(e, ""); else ljs_take_exception(e, name);
     if (ok) ok = ljs_run_jobs(e);
+    if (ok) ljs_take_rejection(e);
     JS_FreeValue(e->ctx, r);
     ljs_leave(e, previous);
     return ok;
@@ -556,11 +613,14 @@ LFS_API int ljs_call(LjsEngine *e, const char *name, int32_t argc, const LfsCVal
         JS_FreeValue(e->ctx, r);
         r = JS_UNDEFINED;
     }
+    if (ok) {
+        ljs_set_error(e, "");
+        ljs_take_rejection(e);
+    }
     ljs_leave(e, previous);
     for (i = 0; i < n; i++) JS_FreeValue(e->ctx, args[i]);
     JS_FreeValue(e->ctx, f);
     if (ok) {
-        ljs_set_error(e, "");
         ljs_from_js(e->ctx, r, &v);
         *result = v;
         if (v.kind == LFSC_STRING || v.kind == LFSC_JSON) {
@@ -1084,7 +1144,7 @@ static JSValue ljs_eval_in_frame(LjsEngine *e, int32_t frame, const char *expres
     char *source;
     size_t n;
     JSValue fn, r;
-    int i;
+    int i, rejected = e->rejection_count;
     memset(&scope, 0, sizeof scope);
     scope.params = _strdup("");
     if (frame >= 0) ljs_each_variable(e, frame, ljs_scope_variable, &scope);
@@ -1100,6 +1160,8 @@ static JSValue ljs_eval_in_frame(LjsEngine *e, int32_t frame, const char *expres
     JS_FreeValue(ctx, fn);
     for (i = 0; i < scope.count; i++) JS_FreeValue(ctx, scope.values[i]);
     free(scope.params);
+    /* What the expression rejects is no error of the script's */
+    ljs_drop_rejections(e, rejected);
     return r;
 }
 

@@ -714,3 +714,45 @@ startLfs("BL1");
 check("the names end with the connection", names(), "|");
 connectionJoin(0, "", "Me");
 check("single player has no user name", names(), "|Me");
+
+// ---- A host's /clear: LFS tells of all cars in one packet, TINY_CLR
+startLfs("BL1");
+joinMe();
+playerJoin(2, 0, "AI 1", "XFG", { ai: true });
+playerLeave(2);
+playerJoin(3, 0, "AI 2", "XFG", { ai: true });
+packet("TINY", [0, 0, 0, 12]);
+check("every car leaves, once", logged("LEFT").join(), "LEFT 2 null,LEFT 1 null,LEFT 3 null");
+
+// ---- The track: told once the script has loaded, and each time it is another one
+startLfs("SO1");
+joinMe();
+check("the track as LFS tells it", logged("TRACK").join(), "TRACK SO1 true");
+raceStart("race", 5);
+raceEnd();
+setTrack("SO1");
+check("not again for the same one", logged("TRACK").length, 1);
+setTrack("SO1R");
+check("another one", logged("TRACK")[1], "TRACK SO1R true");
+reload();
+check("a script loaded again is told", logged("TRACK").slice(2).join(), "TRACK SO1R true");
+startLfs("KY2");
+check("LFS started again: its track alone", logged("TRACK").join(), "TRACK KY2 true");
+
+// ---- Another name: of this computer's driver, not its AI drivers; of another computer's; in host mode
+joinMe();
+playerJoin(2, 0, "AI 1", "XFG", { ai: true });
+carUpdate({ plid: 1 }, { plid: 2 });
+playerRename(0, "Myself");
+check("another name, known already", logged("RENAME").join(), "RENAME 0 Me Myself Myself Myself AI 1");
+playerRename(0, "Myself");
+check("the same one, for a number plate, is none", logged("RENAME").length, 1);
+connectionJoin(3, "bob", "Bob", true);
+playerRename(3, "Bobby");
+check("another computer's player", logged("RENAME")[1], "RENAME -1 Bob Bobby  Myself AI 1");
+startLfs({ host: true });
+connectionJoin(3, "bob", "Bob", true);
+playerJoin(1, 3, "Bob", "XFG");
+carUpdate({ plid: 1 });
+playerRename(3, "Bobby");
+check("a guest's in host mode", logged("RENAME").join(), "RENAME 3 Bob Bobby Bobby Bobby");

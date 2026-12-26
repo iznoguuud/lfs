@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <screen name="Note" kind="overlay">
+    <ui>
+      <element type="text" id="200" left="140" top="0" width="120" height="8" bstyle="32" text="a note"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// setTimeout, setInterval and what stops them, for timers.test.js: /i <name> starts one of STARTS. Each line of the log has
+// the ms since then
+
+let began = 0;
+const said = (text) => log(`${text} @${Date.now() - began}`);
+const sleep = (ms) => new Promise((resolve) => setTimeout(resolve, ms));
+
+setTimeout(log, 50, "from the main code");
+
+const STARTS = {
+  once: () => setTimeout((a, b) => said(`once ${a} ${b.c}`), 500, "a", { c: 7 }),
+  order: () => {
+    setTimeout(said, 300, "a");
+    setTimeout(said, 100, "b");
+    setTimeout(said, 100, "c");
+    setTimeout(said, 200, "d");
+  },
+  every: () => {
+    let left = 4;
+    const id = setInterval(() => {
+      said(`every ${left}`);
+      if (--left === 0) clearInterval(id);
+    }, 250);
+  },
+  cleared: () => {
+    clearTimeout(setTimeout(said, 100, "never"));
+    clearInterval(setInterval(said, 100, "never"));
+    clearTimeout(undefined);
+    clearTimeout(12345);
+    clearTimeout("x");
+    clearInterval(null);
+    let other;
+    setTimeout(() => clearTimeout(other), 200);
+    other = setTimeout(said, 200, "never, cleared at its time");
+    // Either clears both kinds, as in a browser
+    clearTimeout(setInterval(said, 100, "never"));
+    setTimeout(said, 300, "the rest");
+  },
+  strange: () => {
+    setTimeout(said, undefined, "none");
+    setTimeout(said, -5, "below 0");
+    setTimeout(said, "120", "a text");
+    setTimeout(said, NaN, "no number");
+    setTimeout(said, 120.4, "a part");
+    setTimeout(said, Infinity, "never");
+    setTimeout(said, 1e12, "never");
+  },
+  wrong: () => {
+    for (const run of ["said(1)", undefined, 5, {}])
+      try {
+        setTimeout(run, 10);
+      } catch (error) {
+        log(`${error.name}: ${error.message}`);
+      }
+  },
+  waits: async () => {
+    said("before");
+    await sleep(700);
+    said("after");
+    for (let i = 1; i <= 3; i++) {
+      await sleep(100);
+      said(`step ${i}`);
+    }
+  },
+  together: async () => {
+    await Promise.all([sleep(300), sleep(100), sleep(200)]);
+    said("all");
+    said(await Promise.race([sleep(50).then(() => "the first"), sleep(80).then(() => "the second")]));
+  },
+  again: () => {
+    let left = 5;
+    const next = () => {
+      said(`again ${left}`);
+      if (--left) setTimeout(next, 0);
+    };
+    next();
+  },
+  many: () => {
+    const ids = [];
+    try {
+      while (ids.length < 20000) ids.push(setTimeout(said, 60000, "never"));
+    } catch (error) {
+      log(`${error.name}: ${error.message}`);
+    }
+    // One less: there is room for one
+    clearTimeout(ids.pop());
+    ids.push(setTimeout(said, 100, "room again"));
+    for (const id of ids.slice(0, -1)) clearTimeout(id);
+  },
+  long: () => {
+    setTimeout(said, 90 * 60 * 1000, "an hour and a half");
+    setTimeout(said, 30 * 60 * 60 * 1000, "thirty hours");
+  },
+  note: (ucid) => {
+    show(ucid, "Note");
+    setTimeout(hide, 3000, ucid, "Note");
+  },
+  forever: () => setInterval(said, 1000, "forever"),
+  // Runs 330 ms: three of its own times and two of the other's pass meanwhile
+  busy: () => {
+    let left = 3;
+    const id = setInterval(() => {
+      const end = Date.now() + (left === 3 ? 330 : 0);
+      while (Date.now() < end);
+      said(`busy ${left}`);
+      if (--left === 0) clearInterval(id);
+    }, 100);
+  },
+};
+
+function onCommand(ucid, name) {
+  if (!STARTS[name]) return false;
+  began = Date.now();
+  STARTS[name](ucid);
+  return true;
+}
+]]></script>
+</project>

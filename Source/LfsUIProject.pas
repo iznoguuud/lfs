@@ -409,6 +409,8 @@ type
     procedure ProjectDisconnected; virtual;
     procedure SessionStart(Session: TLfsUISession); virtual;
     procedure SessionEnd(Session: TLfsUISession); virtual;
+    // A connection has another player name now, one the program does not reach too (its session -1)
+    procedure Renamed(UCID: Integer; const Name, OldName: string); virtual;
     procedure ScreenShown(Session: TLfsUISession; Screen: TLfsUIScreen; Shown: boolean); virtual;
     // A button clicked (CFlags) or its text typed (IsType, Text), after its actions
     procedure Pressed(Session: TLfsUISession; Button: TLfsButton; IsType: boolean; CFlags: Byte;
@@ -2051,6 +2053,7 @@ end;
 procedure TLfsUIProject.HandlePacket(const Packet);
 var
   Session: TLfsUISession;
+  OldName: string;
 begin
   case TByteArray(Packet)[1] of
     ISP_VER: Connected;
@@ -2060,8 +2063,12 @@ begin
     ISP_CPR:
       with IS_CPR(Packet) do
         begin
+          OldName := FPlayerNames[UCID];
           FPlayerNames[UCID] := LfsStr(PName);
           if not Local then NewNames(UCID) else if UCID = FLocalUCID then NewNames(0);
+          // LFS sends it for another number plate too
+          if Assigned(FHook) and (OldName <> '') and (OldName <> FPlayerNames[UCID]) then
+            FHook.Renamed(SessionUCID(UCID), FPlayerNames[UCID], OldName);
         end;
     // With AF_ISF_LOCAL only this computer's session, which ends with the connection
     ISP_CNL:
@@ -2293,6 +2300,10 @@ begin
 end;
 
 procedure TLfsUIProjectHook.SessionEnd(Session: TLfsUISession);
+begin
+end;
+
+procedure TLfsUIProjectHook.Renamed(UCID: Integer; const Name, OldName: string);
 begin
 end;
 

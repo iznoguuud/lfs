@@ -9,6 +9,7 @@ program LfsMultiTest;
 uses
   Windows, SysUtils, Classes, Contnrs, ActiveX, InSim, LfsTypes, LfsInSim, LfsRace, LfsOutGauge, LfsOutSim, LfsUI,
   LfsUIProject, LfsUISettings, LfsUIObjects, LfsUIProjectRunner, LfsUIMultiProjectRunner, LfsEmulator, LfsUIProjectTest,
+  LfsJs, LfsJsDebugger,
   LfsTestChecks in 'LfsTestChecks.pas';
 
 const
@@ -65,6 +66,10 @@ const
     'ontype="hit"/></ui></screen>' +
     '<script><![CDATA[%S]]></script></project>';
 
+  // Where CheckTimers' script stops
+  PauseLine = 16;
+  TimerLine = 20;
+
 type
   TLog = class(TStringList)
     procedure Line(Sender: TObject; const Text: string; Kind: TLfsLogKind);
@@ -72,6 +77,8 @@ type
     procedure Change(Sender: TObject);
     // Another component on InSim1, which lets nobody join
     procedure Refuse(const Packet);
+    // CheckTimers' script stopped at a breakpoint
+    procedure Paused(Sender: TObject; Reason: TLfsJsPauseReason; Line: Integer; const Text: string);
   end;
 
 var
@@ -106,20 +113,23 @@ begin
     InSim1.SendJoinAnswer(IS_NPL(Packet).UCID, false);
 end;
 
-// A project's file. Out: whom it keeps out, '-' for one that is not asked
+// A project's file with the screens of Project and this script
+function WriteProject(const Name, Script: string): string;
+begin
+  Result := Folder + Name + '.lfsproj';
+  LfsWriteFile(Result, AnsiString(StringReplace(StringReplace(Project, '%S', Script, []), '%N', Name, [rfReplaceAll])));
+end;
+
+// ... with the script of them all. Out: whom it keeps out, '-' for one that is not asked
 function MakeProject(const Name: string; Rate: Integer; const Out: string): string;
 var
   Text: string;
 begin
-  Result := Folder + Name + '.lfsproj';
-  Text := StringReplace(Project, '%S', Script, []);
   if Out = '-' then
-    Text := StringReplace(Text, '%J', '', [])
+    Text := StringReplace(Script, '%J', '', [])
   else
-    Text := StringReplace(Text, '%J', StringReplace(JoinScript, '%K', Out, []), []);
-  Text := StringReplace(Text, '%N', Name, [rfReplaceAll]);
-  Text := StringReplace(Text, '%R', IntToStr(Rate), [rfReplaceAll]);
-  LfsWriteFile(Result, AnsiString(Text));
+    Text := StringReplace(Script, '%J', StringReplace(JoinScript, '%K', Out, []), []);
+  Result := WriteProject(Name, StringReplace(Text, '%R', IntToStr(Rate), [rfReplaceAll]));
 end;
 
 // The line is in the log (of all since the last ClearLog), so many times
@@ -370,6 +380,164 @@ begin
   CheckLog('it runs again', 'three: Script loaded');
   Multi.Disconnect;
   CheckLog('ended', 'three: Disconnected from LFS');
+end;
+
+// setTimeout and setInterval where they fail, wait for the debugger and are of several projects; the rest of them is in
+// timers.test.js
+procedure CheckTimers;
+const
+  Ticks =
+    'function onCommand(ucid, name) {'#10 +
+    '  if (name === "text") setTimeout("log(1)", 10);'#10 +
+    '  if (name === "fails") {'#10 +
+    '    setTimeout(() => missing(), 20);'#10 +
+    '    setTimeout(log, 20, "the next one");'#10 +
+    '    let n = 0;'#10 +
+    '    const id = setInterval(() => {'#10 +
+    '      log("turn " + ++n);'#10 +
+    '      if (n === 3) clearInterval(id);'#10 +
+    '      if (n === 2) throw new Error("turned");'#10 +
+    '    }, 20);'#10 +
+    '  }'#10 +
+    '  if (name === "waits") waits();'#10 +
+    '  if (name === "pause") {'#10 +
+    '    setTimeout(log, 30, "waited for it");'#10 +
+    '    log("goes on");'#10 +
+    '  }'#10 +
+    '  if (name === "inside") {'#10 +
+    '    setTimeout(() => {'#10 +
+    '      log("in a timer");'#10 +
+    '    }, 10);'#10 +
+    '    setTimeout(log, 60, "of the script before");'#10 +
+    '  }'#10 +
+    '  if (name === "clear") clearTimeout(1);'#10 +
+    '}'#10 +
+    'async function waits() {'#10 +
+    '  await new Promise((resolve) => setTimeout(resolve, 20));'#10 +
+    '  log("waited");'#10 +
+    '  missing();'#10 +
+    '}'#10 +
+    'function onTrack(track) { log("track " + track + trackName()); }'#10 +
+    'function onPlayerRename(ucid, name, oldName) {'#10 +
+    '  log(ucid + ": " + oldName + ", " + name + ", " + driverName(1));'#10 +
+    '}'#10;
+  Other =
+    'let last = 0;'#10 +
+    'setInterval(() => log("tick " + ++last), 20);'#10 +
+    'function onTrack(track) { log("track " + track); }'#10;
+var
+  Runner: TLfsUIProjectRunner;
+begin
+  Multi.Projects.Clear;
+  Multi.Add(WriteProject('ticks', Ticks));
+  Multi.Add(WriteProject('other', Other));
+  Multi.Projects[1].Enabled := false;
+  Runner := Multi.Projects[0].Runner;
+  Emulator.AddPlayer(1, 0, 'Me', 'XFG', true);
+  Log.Clear;
+  Multi.Connect;
+  Emulator.Process;
+  CheckLog('the track is told as LFS is there', 'ticks: track BL1BL1');
+
+  Command('/i text');
+  CheckLog('a text to run is refused where it is given', 'ticks: Script error in onCommand: TypeError: ' +
+    'setTimeout takes a function and the ms (line 2)');
+  Command('/i fails');
+  PassUntil('ticks: turn 3');
+  Pass(100);
+  CheckLog('an error in a timer', 'ticks: Script error in a timer: ReferenceError: missing is not defined (line 4)');
+  CheckLog('... the next one runs', 'ticks: the next one');
+  CheckLog('an error in an interval', 'ticks: Script error in a timer: Error: turned (line 10)');
+  CheckLog('... it goes on', 'ticks: turn 3');
+  CheckLog('... until it is cleared', 'ticks: turn 4', 0);
+  Command('/i waits');
+  PassUntil('ticks: waited');
+  CheckLog('after an await', 'ticks: waited');
+  CheckLog('... an error too', 'ticks: Script error in a timer: ReferenceError: missing is not defined (line 29)');
+
+  // Stopped in the debugger: what is due and what happens meanwhile waits
+  Emulator.CarUpdate([LfsEmulatorCar(1, 0, 0, 0)]);
+  Runner.Debugger.OnPause := Log.Paused;
+  Runner.Debugger.SetBreakpoints([PauseLine, TimerLine], ['', '']);
+  Runner.Debugger.Enabled := true;
+  Log.Clear;
+  Command('/i pause');
+  PassUntil('ticks: waited for it');
+  CheckLog('a timer due in a pause runs after it', 'ticks: waited for it');
+  Check('... and after what was stopped', (Log.IndexOf('paused') >= 0) and
+    (Log.IndexOf('ticks: goes on') > Log.IndexOf('resumed')) and
+    (Log.IndexOf('ticks: waited for it') > Log.IndexOf('ticks: goes on')), Log.CommaText);
+  CheckLog('a name changed meanwhile', 'ticks: 0: Me, Myself, Myself');
+  CheckLog('... and the track', 'ticks: track SO1SO1');
+  Emulator.Rename(0, 'Me');
+  Emulator.Track := 'BL1';
+  Emulator.Process;
+  Log.Clear;
+  Command('/i inside');
+  PassUntil('resumed');
+  Pass(150);
+  CheckLog('loaded again while a timer is stopped', 'ticks: Script loaded');
+  CheckLog('... its rest does not run', 'ticks: in a timer', 0);
+  CheckLog('... nor what waited', 'ticks: of the script before', 0);
+  Runner.Debugger.Enabled := false;
+  Command('/i pause');
+  PassUntil('ticks: waited for it');
+  CheckLog('... and new ones do', 'ticks: waited for it');
+
+  // Of two projects, each with its own
+  Log.Clear;
+  Multi.Projects[1].Enabled := true;
+  LfsDispatchMessages;
+  Emulator.Process;
+  CheckLog('one that joins later is told the track', 'other: track BL1');
+  Command('/i clear');
+  PassUntil('other: tick 3');
+  CheckLog('another project''s timer of the same number runs on', 'other: tick 3');
+  Multi.Projects[1].Enabled := false;
+  Log.Clear;
+  Pass(100);
+  Check('switched off: no more', Log.Count = 0, Log.CommaText);
+  Multi.Projects[1].Enabled := true;
+  LfsDispatchMessages;
+  Emulator.Process;
+  PassUntil('other: tick 1');
+  Emulator.Close;
+  Emulator.Process;
+  Multi.Disconnect;
+  Log.Clear;
+  Pass(100);
+  Check('nor without LFS', Log.Count = 0, Log.CommaText);
+  Emulator.Track := 'KY1';
+  Multi.Connect;
+  Emulator.Process;
+  CheckLog('the track of the next connection, once', 'other: track KY1');
+  CheckLog('... not that of the last', 'other: track BL1', 0);
+  Multi.Disconnect;
+  Emulator.Track := 'BL1';
+  Emulator.RemovePlayer(1);
+end;
+
+procedure TLog.Paused(Sender: TObject; Reason: TLfsJsPauseReason; Line: Integer; const Text: string);
+var
+  Debugger: TLfsJsDebugger;
+begin
+  Debugger := Sender as TLfsJsDebugger;
+  Add('paused');
+  if Line = PauseLine then
+    begin
+      Emulator.Rename(0, 'Myself');
+      Emulator.Track := 'SO1';
+      Emulator.Process;
+      Pass(100);
+      Add('resumed');
+      Debugger.Resume(jcContinue);
+    end
+  else
+    begin
+      Pass(20);
+      Add('resumed');
+      Multi.Projects[0].Runner.Reload;
+    end;
 end;
 
 // /i run, typed by the driver here, then on a server by a player and an admin
@@ -1151,6 +1319,7 @@ begin
     Multi.OnLog := Log.Line;
     CheckIDs;
     CheckRun;
+    CheckTimers;
     CheckList;
     CheckSettings;
     CheckServers;

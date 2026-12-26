@@ -3,12 +3,14 @@ unit LfsUIStudio_StartPage;
 // The studio's start page, shown while no project is open: the logo, what the program is for (Subtitle), the actions
 // (AddAction, the first one the main one), the recent projects (SetRecent: the name, its folder, when its file was
 // changed), some examples (AddExample) with a link to all of them (ExamplesCaption, OnExamples), and links (AddLink).
-// A click on a project or an example raises OnOpen with its file. It has two looks (Look), with the same on them:
+// A click on a project or an example raises OnOpen with its file. It has three looks (Look), with the same on them:
 // - The stripe: dark at the page's left, as the setup's, with the actions as buttons and the links at its bottom, the
 //   examples under the list. A low window leaves out its title (Title, the subtitle), then the examples.
 // - The band: dark across the page's top, with a race track and the logo's shift lights along its lower edge, the
 //   actions as cards over that edge, the examples at the right of the list.
-// What differs is where things are (ArrangeStripe, ArrangeBand) and what is on the dark part (PaintStripe, PaintBand).
+// - The light one: the same without a dark part, narrower, the lights a line over the cards, the examples plain rows.
+// What differs is where things are (ArrangeStripe; ArrangeCards by CardLooks) and what is round them (PaintStripe,
+// PaintCards).
 // - When the list holds more projects than fit, it scrolls alone (a scroll bar at its right, the wheel over the page).
 // - The dark part's shades are calculated for its size, once for each; the logos are bitmaps with their opacity
 //   (LfsUIStudioStart.res, made by build.ps1).
@@ -19,7 +21,7 @@ uses
   Windows, Messages, Types, SysUtils, Classes, Graphics, Controls, Forms, StdCtrls, ImgList, ActnList, Menus, Math;
 
 type
-  TStartPageLook = (slStripe, slBand);
+  TStartPageLook = (slStripe, slBand, slLight);
   TStartPageOpenEvent = procedure(Sender: TObject; const FileName: string) of object;
 
   // What can be clicked
@@ -52,7 +54,7 @@ type
     FLogos: array[TStartPageLook] of TBitmap;
     FGround: TBitmap; // the dark part's shades
     FGroundLook: TStartPageLook; // whose they are
-    // Where things are now (ArrangeBand, ArrangeStripe)
+    // Where things are now (Arrange)
     FItems: array of TStartItem;
     FList: TRect; // the list's texts, its rows from its top on
     FExamplesAt: TPoint; // the examples' heading, 0, 0 without one
@@ -67,7 +69,7 @@ type
     procedure AddItem(Kind: TStartItemKind; Index: Integer; const R: TRect);
     procedure AddRow(Kind: TStartItemKind; Count: Integer; const R: TRect; Gap: Integer);
     procedure Arrange;
-    procedure ArrangeBand;
+    procedure ArrangeCards;
     procedure ArrangeStripe;
     procedure ArrangeList(const Texts: TRect);
     procedure ReadTimes;
@@ -85,10 +87,12 @@ type
     procedure PaintGround(Width, Height: Integer);
     procedure PaintLogo(X, Y: Integer);
     procedure PaintTrack;
-    procedure PaintBand;
+    procedure PaintLights(Left, Top, Right: Integer);
+    procedure PaintCards;
     procedure PaintStripe;
     procedure PaintCard(const Item: TStartItem; Hot: boolean);
     procedure PaintButton(const Item: TStartItem; Hot: boolean);
+    procedure PaintRow(const Place: TRect; const Name, Text, Note: string; Hot: boolean; Ellipsis: UINT);
     procedure PaintRecent(const Item: TStartItem; Hot: boolean);
     procedure PaintExample(const Item: TStartItem; Hot: boolean);
     procedure PaintLink(const Text: string; const Item: TStartItem; Hot: boolean);
@@ -109,7 +113,7 @@ type
     destructor Destroy; override;
     // The wheel over the page is its own (the form gives it to the focused control otherwise)
     procedure MouseWheelHandler(var Message: TMessage); override;
-    // Caption, what it does (Text, two lines at most: the band's cards have it) and its image of Images, on a dark
+    // Caption, what it does (Text, two lines at most: the cards have it) and its image of Images, on a dark
     // ground DarkImage; a click executes Action
     procedure AddAction(Action: TCustomAction; const Caption, Text: string; Image, DarkImage: Integer);
     procedure AddLink(Action: TCustomAction; const Caption: string);
@@ -133,7 +137,7 @@ uses
   Themes, LfsTypes, LfsGdiP;
 
 const
-  // Both looks
+  // Every look
   RowHeight = 46;
   RowEdge = 12; // of the box under the mouse, beyond the texts
   BarGap = 8; // between the list and its scroll bar
@@ -141,25 +145,18 @@ const
   Corner = 5;
   ExampleGap = 12;
 
-  // The band, from the page's top, and what is under it
+  // The looks with cards
   BandHeight = 146;
-  BandLogoTop = 28;
-  BandSubtitleTop = 80;
-  LightsHeight = 3; // at its lower edge
+  LightsHeight = 3; // the shift lights', at the band's lower edge or over the cards
   Lights = 12;
   LightsGap = 3;
-  BandMargin = 48; // the least at both sides
-  BandMaxWidth = 1160; // of all under the band; the rest is left at both sides
-  CardsTop = 118;
-  CardHeight = 70;
+  LightsTop = 138; // of the light look
+  CardsMargin = 48; // the least at both sides
+  CardHeight = 78;
   CardGap = 16;
   FullCard = 240; // a narrower card has no image and no key
-  BandHeadingTop = 210;
-  BandListTop = 242;
-  BandBottom = 6; // the least below the list
+  ListBottom = 6; // the least below the list
   ColumnGap = 56; // from the list's texts to the examples
-  WideExample = 52; // an example's height
-  ExampleStep = 60;
   LinksHeight = 70; // the two lines of links under the examples
   LinkGap = 20;
 
@@ -198,6 +195,14 @@ const
   Red = $005844FF;
 
 type
+  // A look with cards, its places from the page's top
+  TCardLook = record
+    MaxWidth: Integer; // of all on it; the rest is left at both sides
+    LogoTop, SubtitleTop, SubtitleIndent: Integer;
+    SubtitleColor: TColor;
+    CardsTop, HeadingTop, ListTop, ExamplesTop: Integer;
+    ExampleHeight, ExampleStep, ExampleEdge: Integer; // ExampleEdge: of its box beyond the column
+  end;
   // A light on the dark part: around CX, CY, gone RX, RY from there (parts of its size), Most there
   TGlow = record
     CX, CY, RX, RY, Most: Single;
@@ -210,14 +215,22 @@ type
   end;
 
 const
-  Grounds: array[TStartPageLook] of TGround = (
+  CardLooks: array[slBand..slLight] of TCardLook = (
+    (MaxWidth: 1160; LogoTop: 28; SubtitleTop: 80; SubtitleIndent: 4; SubtitleColor: OnDarkMuted;
+     CardsTop: 118; HeadingTop: 218; ListTop: 250; ExamplesTop: 254;
+     ExampleHeight: 52; ExampleStep: 60; ExampleEdge: 0),
+    (MaxWidth: 806; LogoTop: 38; SubtitleTop: 100; SubtitleIndent: 0; SubtitleColor: clGrayText;
+     CardsTop: 164; HeadingTop: 264; ListTop: 296; ExamplesTop: 296;
+     ExampleHeight: RowHeight - 2; ExampleStep: RowHeight; ExampleEdge: RowEdge));
+  Grounds: array[slStripe..slBand] of TGround = (
     (DirX: 0.375; DirY: 0.927; Glows: (
       (CX: 0.24; CY: 0; RX: 0.95; RY: 0.42; Most: 0.4; Color: $00CCA693),
       (CX: 0.5; CY: 1.04; RX: 0.9; RY: 0.34; Most: 0.3; Color: $00C2957F))),
     (DirX: 0.5; DirY: 0.866; Glows: (
       (CX: 0.12; CY: -0.1; RX: 0.6; RY: 1.2; Most: 0.33; Color: $00CCA693),
       (CX: 0; CY: 0; RX: 1; RY: 1; Most: 0; Color: 0))));
-  LogoNames: array[TStartPageLook] of string = ('LFSUISTUDIOSTRIPE', 'LFSUISTUDIOBAND');
+  LogoNames: array[TStartPageLook] of string = ('LFSUISTUDIOSTRIPE', 'LFSUISTUDIOBAND',
+    'LFSUISTUDIOLIGHT');
 
 constructor TStartPage.Create(AOwner: TComponent);
 var
@@ -357,28 +370,31 @@ procedure TStartPage.Arrange;
 begin
   SetLength(FItems, 0);
   SetFont(-13, clWindowText); // the links', measured
-  if FLook = slBand then ArrangeBand else ArrangeStripe;
+  if FLook = slStripe then ArrangeStripe else ArrangeCards;
 end;
 
 // The cards side by side, the list from the left one on, the examples under the last card, as many as fit, the links
 // under them
-procedure TStartPage.ArrangeBand;
+procedure TStartPage.ArrangeCards;
 var
   i, X, Y, W, Left: Integer;
 begin
-  W := Max(3 * CardGap, Min(BandMaxWidth, ClientWidth - 2 * BandMargin));
-  Left := Max(BandMargin, (ClientWidth - W) div 2);
-  FRight := Left + W;
-  AddRow(skAction, Length(FActions), Bounds(Left, CardsTop, W, CardHeight), CardGap);
-  X := FItems[High(FItems)].R.Left;
-  FExamplesAt := Point(X, BandHeadingTop);
-  FRows := Max(1, (ClientHeight - BandBottom - BandListTop) div RowHeight);
-  ArrangeList(Rect(Left, BandListTop, X - ColumnGap, 0));
-  Y := BandListTop + 4;
-  for i := 0 to EnsureRange((ClientHeight - Y - LinksHeight) div ExampleStep, 0, FExamples.Count) - 1 do
+  with CardLooks[FLook] do
     begin
-      AddItem(skExample, i, Rect(X, Y, FRight, Y + WideExample));
-      Inc(Y, ExampleStep);
+      W := Max(3 * CardGap, Min(MaxWidth, ClientWidth - 2 * CardsMargin));
+      Left := Max(CardsMargin, (ClientWidth - W) div 2);
+      FRight := Left + W;
+      AddRow(skAction, Length(FActions), Bounds(Left, CardsTop, W, CardHeight), CardGap);
+      X := FItems[High(FItems)].R.Left;
+      FExamplesAt := Point(X, HeadingTop);
+      FRows := Max(1, (ClientHeight - ListBottom - ListTop) div RowHeight);
+      ArrangeList(Rect(Left, ListTop, X - ColumnGap, 0));
+      Y := ExamplesTop;
+      for i := 0 to EnsureRange((ClientHeight - Y - LinksHeight) div ExampleStep, 0, FExamples.Count) - 1 do
+        begin
+          AddItem(skExample, i, Rect(X - ExampleEdge, Y, FRight + ExampleEdge, Y + ExampleHeight));
+          Inc(Y, ExampleStep);
+        end;
     end;
   if FExamples.Count > 0 then
     begin
@@ -548,7 +564,7 @@ begin
   end;
 end;
 
-{ Painting: what both looks use }
+{ Painting: what every look uses }
 
 procedure TStartPage.WMEraseBkgnd(var Message: TWMEraseBkgnd);
 begin
@@ -690,45 +706,63 @@ begin
     LfsAlphaBlend(Self.Canvas.Handle, Bounds(X, Y, Width, Height), Canvas.Handle, Width, Height, 255, true);
 end;
 
-// The name, when the file was changed at the right, the folder under them
-procedure TStartPage.PaintRecent(const Item: TStartItem; Hot: boolean);
+// Name, Note at the right, Text under them, shortened by Ellipsis (DrawText's)
+procedure TStartPage.PaintRow(const Place: TRect; const Name, Text, Note: string; Hot: boolean; Ellipsis: UINT);
 var
   R: TRect;
+begin
+  R := Place;
+  if Hot then Box(R, Teal, Teal, 0.1, 0);
+  InflateRect(R, -RowEdge, 0);
+  SetFont(-12, clGrayText);
+  Line(Note, R, DT_RIGHT);
+  if Note <> '' then Dec(R.Right, Canvas.TextWidth(Note) + 16);
+  Line(Text, Rect(R.Left, R.Top + 22, R.Right, R.Top + 41), Ellipsis);
+  SetTitleFont(-15, Hot);
+  Line(Name, Rect(R.Left, R.Top + 2, R.Right, R.Top + 24));
+end;
+
+// The project's name, when its file was changed, its folder
+procedure TStartPage.PaintRecent(const Item: TStartItem; Hot: boolean);
+var
   Time: TDateTime;
   Changed: string;
 begin
-  R := Item.R;
-  if Hot then Box(R, Teal, Teal, 0.1, 0);
-  InflateRect(R, -RowEdge, 0);
   Time := FTimes[Item.Index];
   if Time = 0 then Changed := ''
   else if Trunc(Time) = Date then Changed := 'Today, ' + FormatDateTime('hh:nn', Time)
   else if Trunc(Time) = Date - 1 then Changed := 'Yesterday'
   else Changed := DateToStr(Time);
-  SetFont(-12, clGrayText);
-  Line(Changed, R, DT_RIGHT);
-  if Changed <> '' then Dec(R.Right, Canvas.TextWidth(Changed) + 16);
-  Line(ExtractFileDir(FRecent[Item.Index]), Rect(R.Left, R.Top + 22, R.Right, R.Top + 41), DT_PATH_ELLIPSIS);
-  SetTitleFont(-15, Hot);
-  Line(LfsFileTitle(FRecent[Item.Index]), Rect(R.Left, R.Top + 2, R.Right, R.Top + 24));
+  PaintRow(Item.R, LfsFileTitle(FRecent[Item.Index]), ExtractFileDir(FRecent[Item.Index]), Changed, Hot,
+    DT_PATH_ELLIPSIS);
 end;
 
+// In a box, in the light look a row as the recent projects'
 procedure TStartPage.PaintExample(const Item: TStartItem; Hot: boolean);
 const
   TextHeight = 40; // of both lines
 var
   R: TRect;
+  Name, Text: string;
 begin
   R := Item.R;
+  Name := FExamples.Names[Item.Index];
+  Text := FExamples.Values[Name];
+  Name := LfsFileTitle(Name);
+  if FLook = slLight then
+    begin
+      PaintRow(R, Name, Text, '', Hot, DT_END_ELLIPSIS);
+      exit;
+    end;
   if Hot then
     Box(R, Teal, Teal, 0.05, 0.9)
   else
     Box(R, clWindow, LfsBlendColor(clWindow, clBtnShadow, 0.35), 1, 1);
   InflateRect(R, -12, -(R.Bottom - R.Top - TextHeight) div 2);
   SetTitleFont(-14, Hot);
-  Line(LfsFileTitle(FExamples.Names[Item.Index]), Rect(R.Left, R.Top - 1, R.Right, R.Top + 21));
+  Line(Name, Rect(R.Left, R.Top - 1, R.Right, R.Top + 21));
   SetFont(-12, clGrayText);
-  Line(FExamples.Values[FExamples.Names[Item.Index]], Rect(R.Left, R.Top + 19, R.Right, R.Bottom));
+  Line(Text, Rect(R.Left, R.Top + 19, R.Right, R.Bottom));
 end;
 
 // On the stripe its links are light
@@ -752,7 +786,7 @@ begin
   RestoreDC(Canvas.Handle, Saved);
 end;
 
-{ Painting: the band }
+{ Painting: the looks with cards }
 
 // A piece of a race track at the band's right, just lighter than the band: arcs, which a path joins by straights
 procedure TStartPage.PaintTrack;
@@ -779,27 +813,43 @@ begin
   Shape(Path, clWhite, clWhite, 0, Opacity, TrackWidth);
 end;
 
-// The shift lights share the band's width, four of each colour
-procedure TStartPage.PaintBand;
+// The logo's row of shift lights from Left to Right, four of each colour
+procedure TStartPage.PaintLights(Left, Top, Right: Integer);
 const
   Colors: array[0..2] of TColor = (Green, Amber, Red);
 var
-  i, Saved: Integer;
+  i, Width: Integer;
 begin
-  PaintGround(ClientWidth, BandHeight);
-  Saved := SaveDC(Canvas.Handle);
-  IntersectClipRect(Canvas.Handle, 0, 0, ClientWidth, BandHeight);
-  PaintTrack;
-  RestoreDC(Canvas.Handle, Saved);
-  PaintLogo(FList.Left, BandLogoTop);
-  SetFont(-15, OnDarkMuted);
-  Line(FSubtitle, Rect(FList.Left + 4, BandSubtitleTop, FRight, BandSubtitleTop + 24));
-  Fill(Rect(0, BandHeight - LightsHeight, ClientWidth, BandHeight), clWindow);
+  Fill(Rect(Left, Top, Right, Top + LightsHeight), clWindow);
+  Width := Right - Left + LightsGap;
   for i := 0 to Lights - 1 do
-    Fill(Rect(MulDiv(i, ClientWidth + LightsGap, Lights), BandHeight - LightsHeight,
-      MulDiv(i + 1, ClientWidth + LightsGap, Lights) - LightsGap, BandHeight), Colors[i * Length(Colors) div Lights]);
-  SetTitleFont(-15, false);
-  Line('Recent', Rect(FList.Left, BandHeadingTop, FList.Right, BandHeadingTop + 26));
+    Fill(Rect(Left + MulDiv(i, Width, Lights), Top, Left + MulDiv(i + 1, Width, Lights) - LightsGap,
+      Top + LightsHeight), Colors[i * Length(Colors) div Lights]);
+end;
+
+procedure TStartPage.PaintCards;
+var
+  Saved: Integer;
+begin
+  if FLook = slBand then
+    begin
+      PaintGround(ClientWidth, BandHeight);
+      Saved := SaveDC(Canvas.Handle);
+      IntersectClipRect(Canvas.Handle, 0, 0, ClientWidth, BandHeight);
+      PaintTrack;
+      RestoreDC(Canvas.Handle, Saved);
+      PaintLights(0, BandHeight - LightsHeight, ClientWidth);
+    end
+  else
+    PaintLights(FList.Left, LightsTop, FRight);
+  with CardLooks[FLook] do
+    begin
+      PaintLogo(FList.Left, LogoTop);
+      SetFont(-15, SubtitleColor);
+      Line(FSubtitle, Rect(FList.Left + SubtitleIndent, SubtitleTop, FRight, SubtitleTop + 24));
+      SetTitleFont(-15, false);
+      Line('Recent', Rect(FList.Left, HeadingTop, FList.Right, HeadingTop + 26));
+    end;
 end;
 
 // The first one, the main one, has its image on LfsUI's colour, and its edge in it
@@ -831,13 +881,13 @@ begin
             FImages.Draw(Canvas, Place.Left + (Tile - FImages.Width) div 2, Place.Top + (Tile - FImages.Height) div 2,
               IfThen(Main, DarkImage, Image), Usable);
           SetFont(-12, clGrayText);
-          Line(ShortCutToText(Action.ShortCut), Rect(R.Left, R.Top + 9, R.Right, R.Top + 31), DT_RIGHT);
+          Line(ShortCutToText(Action.ShortCut), Rect(R.Left, R.Top + 10, R.Right, R.Top + 32), DT_RIGHT);
           Inc(R.Left, Tile + 14);
         end;
       if Usable then SetTitleFont(-15, Hot) else SetFont(-15, clGrayText, 'Semibold');
-      Line(Caption, Rect(R.Left, R.Top + 9, R.Right, R.Top + 31));
-      SetFont(-12, clGrayText);
-      Words(Text, Rect(R.Left, R.Top + 32, R.Right, R.Bottom - 4));
+      Line(Caption, Rect(R.Left, R.Top + 10, R.Right, R.Top + 32));
+      SetFont(-13, clGrayText);
+      Words(Text, Rect(R.Left, R.Top + 33, R.Right, R.Bottom - 7));
     end;
 end;
 
@@ -895,7 +945,7 @@ var
   Hot: boolean;
 begin
   Fill(ClientRect, Color);
-  if FLook = slBand then PaintBand else PaintStripe;
+  if FLook = slStripe then PaintStripe else PaintCards;
   if FExamplesAt.Y > 0 then
     begin
       SetTitleFont(-15, false);
@@ -911,7 +961,7 @@ begin
     begin
       Hot := i = FHot;
       case FItems[i].Kind of
-        skAction: if FLook = slBand then PaintCard(FItems[i], Hot) else PaintButton(FItems[i], Hot);
+        skAction: if FLook = slStripe then PaintButton(FItems[i], Hot) else PaintCard(FItems[i], Hot);
         skRecent: PaintRecent(FItems[i], Hot);
         skExample: PaintExample(FItems[i], Hot);
         skLink: PaintLink(FLinks[FItems[i].Index], FItems[i], Hot);

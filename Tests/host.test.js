@@ -72,13 +72,11 @@ try {
 check("a wrong one in a test is told", refused, /LFS has no language "xx"/);
 
 // ---- A player changes their name
-const rename = (ucid, name) =>
-  packet("CPR", [0, 0, 0, ucid, ...Array.from(name.padEnd(32, "\0"), (letter) => letter.charCodeAt(0))]);
-rename(5, "^1Bobby");
+playerRename(5, "^1Bobby");
 check("the script has the new name", playerName(5), "^1Bobby");
 check("and the screens", button(200, 5), /^\^1Bobby \(bob\): racing/);
 check("nobody else has it", playerName(0), "Me");
-rename(5, "Bob");
+playerRename(5, "Bob");
 check("back again", button(200, 5), /^Bob \(bob\)/);
 
 // ---- A driver of another computer sent to spectate
