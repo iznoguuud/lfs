@@ -9,7 +9,7 @@
 
 #define LFSUI_MAJOR   1
 #define LFSUI_MINOR   1
-#define LFSUI_RELEASE 6
+#define LFSUI_RELEASE 7
 #define LFSUI_BUILD   0
 
 #ifdef RUNNERCON
