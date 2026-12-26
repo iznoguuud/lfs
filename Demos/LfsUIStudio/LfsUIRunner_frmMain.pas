@@ -79,6 +79,7 @@ type
     actAbout: TAction;
     ToolButton5: TToolButton;
     ToolButton6: TToolButton;
+    ToolButton7: TToolButton;
     procedure FormDestroy(Sender: TObject);
     procedure FormShow(Sender: TObject);
     procedure actAddExecute(Sender: TObject);
@@ -273,15 +274,15 @@ begin
       TLfsUIProjectRun(Projects.Add).FileName := FileName;
 end;
 
+// The dialog opens in the projects' folder beside the program, in the program's own when there is none
 procedure TForm1.actAddExecute(Sender: TObject);
 var
-  LastFile: string;
+  Folder: string;
   i: Integer;
 begin
-  LastFile := '';
-  with dmMain.LfsUIMultiProjectRunner1 do
-    if Projects.Count > 0 then LastFile := Projects[Projects.Count - 1].FullName;
-  LfsDialogFolder(OpenDialog1, LastFile);
+  Folder := LfsProgramFile(LfsProjectsFolder);
+  if not DirectoryExists(Folder) then Folder := '';
+  LfsDialogFolder(OpenDialog1, Folder);
   if not OpenDialog1.Execute then exit;
   for i := 0 to OpenDialog1.Files.Count - 1 do
     AddProject(OpenDialog1.Files[i]);

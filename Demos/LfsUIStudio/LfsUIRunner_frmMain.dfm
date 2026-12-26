@@ -109,26 +109,34 @@ object Form1: TForm1
       Action = actHost
       Style = tbsCheck
     end
-    object tbAdmin: TToolButton
+    object ToolButton7: TToolButton
       Left = 592
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton7'
+      ImageIndex = 12
+      Style = tbsSeparator
+    end
+    object tbAdmin: TToolButton
+      Left = 600
       Top = 0
       Action = actAdmin
       Style = tbsCheck
     end
     object tbSep2: TToolButton
-      Left = 662
+      Left = 670
       Top = 0
       Width = 8
       Style = tbsSeparator
     end
     object tbDebugLog: TToolButton
-      Left = 670
+      Left = 678
       Top = 0
       Action = actDebugLog
       Style = tbsCheck
     end
     object ToolButton2: TToolButton
-      Left = 740
+      Left = 748
       Top = 0
       Width = 8
       Caption = 'ToolButton2'
@@ -136,12 +144,12 @@ object Form1: TForm1
       Style = tbsSeparator
     end
     object ToolButton3: TToolButton
-      Left = 748
+      Left = 756
       Top = 0
       Action = actReadme
     end
     object ToolButton5: TToolButton
-      Left = 818
+      Left = 826
       Top = 0
       Width = 8
       Caption = 'ToolButton5'
@@ -149,7 +157,7 @@ object Form1: TForm1
       Style = tbsSeparator
     end
     object tbAbout: TToolButton
-      Left = 826
+      Left = 834
       Top = 0
       Action = actAbout
     end
@@ -211,9 +219,9 @@ object Form1: TForm1
       PointFont.Name = 'Tahoma'
       PointFont.Style = []
       ZoomUnit = 1.100000023841858000
-      Race = dmMain.LfsRace1
       MouseActions = [rmaViewOnClick, rmaFitOnDblClick, rmaCarHint]
       ShowTraces = False
+      Race = dmMain.LfsRace1
     end
     object pnlLeft: TPanel
       Left = 4
@@ -474,7 +482,7 @@ object Form1: TForm1
     Left = 144
     Top = 72
     Bitmap = {
-      494C01010E000F00140010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C01010E000F00180010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000004000000001002000000000000040
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000024202040786B68CF7F726EDB312C2A54000000000000
@@ -1013,7 +1021,7 @@ object Form1: TForm1
     Left = 176
     Top = 72
     Bitmap = {
-      494C01010E000F00140010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C01010E000F00180010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       0000000000003600000028000000400000004000000001002000000000000040
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000010101020353535683838386E1515152A000000000000

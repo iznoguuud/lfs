@@ -175,7 +175,7 @@ An LFS that does not run can be started:
 | `LfsFolder`, `FindLfsFolder` | LFS's installation folder as set, and the one to use: `LfsFolder`, else that of the LFS running on this computer, else of the one installed (none at design time), with a trailing backslash. So it is there for a server elsewhere too. `TLfsRace` and the LFS Emulator's drivers read track paths from it |
 | `LfsToStart` | The `LFS.exe` to start first when none runs (section 2) |
 | `ConfigFile` | An ini file that replaces these settings (below) |
-| `Server`, `RestoreServer` | The server of `ConfigFile` to connect to (at run time only); one kept from an earlier run, the first one when it is gone |
+| `Server`, `RestoreServer`, `KeptServerKey` | The server of `ConfigFile` to connect to (at run time only); one kept from an earlier run, the first one when it is gone; the key a program keeps it under, with the file's path for one of `UseConfigFile` |
 | `DataName` | The name programs keep a server's data under: that of `Server`, `''` without a `ConfigFile` |
 | `SendTiny`, `SendSmall`, `SendMTC`, `Send` | Send packets |
 | `SendSCC(PLID, InGameCam)` | Views a car, with a camera (`VIEW_FOLLOW` to `VIEW_CUSTOM`) or as it is (`VIEW_ANOTHER`) |
@@ -1367,7 +1367,7 @@ LfsUI Studio debugs a project's script in LFS, or its test, one at a time. *Run 
 | `LfsUIStudio.ini` `[Assistants]` | Where an assistant has a session: its name and the folder, the latest first (`FSessions`) |
 | `LfsUIStudio.ini` `[Format]` | The formatter's options, by Prettier's names |
 | `LfsUIStudio.ini` `[frmDesigner]` | The designer's panes, view options and screen shape |
-| `insim.ini` | The servers and their connection. Options writes only the keys that changed; the server chosen is in `LfsUIStudio.ini`, but for one of an `insim=<file>` |
+| `insim.ini` | The servers and their connection. Options writes only the keys that changed; the server chosen is in `LfsUIStudio.ini`, for each file of `insim=` its own (`KeptServerKey`) |
 
 ### The flat look (`FlatLook_Ui`)
 - It uses no unit of this project, so it can be used alone.
@@ -1404,7 +1404,7 @@ A project on the command line can be a list (`.lfsrun`); without one both take w
 
 `TdmMain.ChooseServer` (*Server* of the window) ends the run, keeps the list and reads the other server's. One program runs one server: a fault stops that one alone, and every ucid and plid is of one LFS. A `server=` or an `insim=` that is not there runs nothing, rather than another server.
 
-With `insim=` the server chosen is not kept: the one in `LfsUIRunner.ini` is one of `insim.ini`.
+The window keeps the server chosen in `LfsUIRunner.ini` (`Name`), for each file of servers its own (`TLfsInSim.KeptServerKey`).
 
 ### The window
 - `lvProjects` is `LfsUIMultiProjectRunner1.Projects`, brought up to date by its `OnChange` (`ShowProjects`). A box sets `Enabled`. A double click beside the box is *Settings* (`lvProjectsMouseDown`); a row dragged sets its project's `Index` at each row it passes, with the cursor `crDrag` (`lvProjectsMouseMove`). The column *Settings* has how many a project has and how many were changed (`SettingsCell`); without any `actSettings` is off.

@@ -45,12 +45,12 @@ type
     FKeepSettings: boolean; // at the end, for the next start: not after the help or a test
     FKeepProjects: boolean; // ... the projects too
     FKeepServer: boolean; // ... and the server: the window's, chosen in it
-    FConfigNamed: boolean; // the servers are those of insim=<file>: the choice kept is one of insim.ini's
     FOnLine: TLfsLogEvent;
     procedure NamedProjects(Lines: TStrings);
     function ProjectsFile: string;
     procedure ReadProjectsKept;
     function SettingsFile: TIniFile;
+    procedure KeepServer;
     procedure SetDebugLog(Value: boolean);
     function GetServerAdmin: boolean;
     procedure SetServerAdmin(Value: boolean);
@@ -111,7 +111,7 @@ implementation
 
 const
   AdminProject = '.projects\admin.lfsproj'; // from the program's folder
-  // In <program>.ini: the server chosen in the window
+  // In <program>.ini: the server chosen in the window (TLfsInSim.KeptServerKey)
   ServerSection = 'Server';
   ServerKey = 'Name';
 
@@ -149,6 +149,20 @@ end;
 function TdmMain.SettingsFile: TIniFile;
 begin
   Result := TIniFile.Create(ChangeFileExt(ParamStr(0), '.ini'));
+end;
+
+// At the choice already: a program that is ended from outside keeps it too
+procedure TdmMain.KeepServer;
+var
+  Ini: TIniFile;
+begin
+  if not FKeepServer then exit;
+  Ini := SettingsFile;
+  try
+    Ini.WriteString(ServerSection, LfsInSim1.KeptServerKey(ServerKey), LfsInSim1.Server);
+  finally
+    Ini.Free;
+  end;
 end;
 
 procedure TdmMain.AddLog(const Text: string; Kind: TLfsLogKind);
@@ -266,9 +280,10 @@ begin
   LfsUIMultiProjectRunner1.Projects.Clear;
   FKeepSettings := true;
   FKeepProjects := true;
-  FKeepServer := not FConfigNamed;
+  FKeepServer := true;
   ReadProjectsKept;
   LfsInSim1.ReadConfigFile;
+  KeepServer;
 end;
 
 function TdmMain.ReadSettings: boolean;
@@ -284,28 +299,28 @@ begin
   Lines := TStringList.Create;
   try
     NamedProjects(Lines);
-    FKeepServer := not IsConsole and (Server = '') and (Lines.Count = 0) and (LfsParamValue('insim') = '');
+    FKeepServer := not IsConsole and (Server = '') and (Lines.Count = 0);
     Ini := SettingsFile;
     try
-      if FKeepServer then Server := Ini.ReadString(ServerSection, ServerKey, '');
       if DebugValue = '' then
         FDebugLog := Ini.ReadBool('Log', 'Debug', true)
       else
         FDebugLog := DebugValue = '1';
+      try
+        LfsInSim1.UseConfigFile(LfsParamValue('insim'));
+        if FKeepServer then Server := Ini.ReadString(ServerSection, LfsInSim1.KeptServerKey(ServerKey), '');
+        if LfsParamValue('server') = '' then LfsInSim1.RestoreServer(Server) else LfsInSim1.Server := Server;
+      except
+        on E: Exception do
+          begin
+            // Never another server than the one named
+            AddLog(E.Message, lkError);
+            Result := false;
+            exit;
+          end;
+      end;
     finally
       Ini.Free;
-    end;
-    try
-      FConfigNamed := LfsInSim1.UseConfigFile(LfsParamValue('insim'));
-      if LfsParamValue('server') = '' then LfsInSim1.RestoreServer(Server) else LfsInSim1.Server := Server;
-    except
-      on E: Exception do
-        begin
-          // Never another server than the one named
-          AddLog(E.Message, lkError);
-          Result := false;
-          exit;
-        end;
     end;
     FKeepSettings := true;
     FKeepProjects := IsConsole or (Lines.Count = 0);
@@ -542,10 +557,10 @@ begin
   Ini := SettingsFile;
   try
     Ini.WriteBool('Log', 'Debug', FDebugLog);
-    if FKeepServer then Ini.WriteString(ServerSection, ServerKey, LfsInSim1.Server);
   finally
     Ini.Free;
   end;
+  KeepServer;
 end;
 
 // Every event of the run, with the debug log (the script's lines among them)

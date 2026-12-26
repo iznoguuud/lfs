@@ -7,7 +7,7 @@ It comes twice: `LfsUIRunner.exe`, a window (a list of your projects, the log, a
 
 ## Running
 1. Start LFS with InSim on a port: `/insim=29999` on its command line, or the line `/insim 29999` in its `data\script\autoexec.lfs`. A port typed in LFS is not found by itself: give it to the server in [insim.ini](#connection-settings-insimini) (`Address=127.0.0.1`, `Port=29999`).
-2. Start LfsUI Runner (its shortcut). *Add* (Ctrl+O) puts projects into its list, several at once if you select them; *Remove* (Del) takes the selected one out. Drag a project up or down with the mouse to put it elsewhere in the list, also while it runs. The list is there again at the next start.
+2. Start LfsUI Runner (its shortcut). *Add* (Ctrl+O) puts projects into its list, several at once if you select them (it opens in `.projects`, the folder of the examples and of new projects); *Remove* (Del) takes the selected one out. Drag a project up or down with the mouse to put it elsewhere in the list, also while it runs. The list is there again at the next start.
 3. The box before a project switches it on or off. *Run in LFS* connects to the server chosen with *Server*, at first the LFS running on this computer (on the port it opened), and runs those that are on (with none on it only connects, and one switched on later runs at once); the button stays down meanwhile, and pressed again it ends the run. Another LFS, or other settings: [Connection settings](#connection-settings-insimini).
 4. While LFS runs you can switch a single project on or off, add one or remove one: the others go on.
 5. *Move HUDs* shows the selected project's HUDs elsewhere, when they lie where another project's do: `0,8` is 8 down, a line of a HUD is 4 high ([Several projects at once](#several-projects-at-once)).
@@ -156,7 +156,7 @@ It has a section `[Server <name>]` for each server, with all its settings. The f
 `insim=<file>` on the command line of LfsUI Studio, LfsUI Runner or LfsUI Runner Console names a file to use in the place of the `insim.ini` beside the program: `LfsUIRunner.exe "insim=C:\My servers\league.ini"`. The quotes are for a path with a space; one that is not whole starts from the current folder.
 
 - The file is made as `insim.ini` is, and what you change in the program (*Host mode*, the servers in *Tools > Options*) is written to it.
-- It begins with the file's first server, or in the two runners with that of `server=<name>`. A server chosen while the program runs is not kept for the next start.
+- It begins with the file's first server, or in the two runners with that of `server=<name>`. LfsUI Runner and LfsUI Studio each keep the server you choose for their next start, for each file its own.
 - When the file is not there, LfsUI Runner says so and runs nothing, LfsUI Runner Console ends, and LfsUI Studio says so and uses `insim.ini`.
 - Lists and data go by the server's name alone: a server of the same name in two files has the same ones. Give them different names to keep them apart.
 

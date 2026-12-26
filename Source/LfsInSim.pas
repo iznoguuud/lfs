@@ -196,6 +196,9 @@ type
     property Server: string read FServer write SetServer;
     // Server set to one chosen earlier, to the first one when it is gone
     procedure RestoreServer(const Name: string);
+    // The key of a settings file under which a program keeps its choice of Server: Key, with the path of a ConfigFile
+    // that names its folder (UseConfigFile) behind it, so that each file has its own
+    function KeptServerKey(const Key: string): string;
     // The name under which programs keep apart what belongs to the Server (LfsUIDataFolder): Server's, '' before there is
     // one (no ConfigFile)
     property DataName: string read FDataName write FDataName;
@@ -990,6 +993,12 @@ begin
   except
     on Exception do Server := '';
   end;
+end;
+
+function TLfsInSim.KeptServerKey(const Key: string): string;
+begin
+  Result := Key;
+  if ExtractFilePath(ConfigFile) <> '' then Result := Result + ' ' + ConfigFile;
 end;
 
 // The property set to Value, written as in a form file; one that does not fit is reported (OnError), and the property

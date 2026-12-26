@@ -432,8 +432,7 @@ type
       Name, Folder: string;
       Tools: TStudioTools;
     end;
-    FConfigNamed: boolean; // the servers are those of insim=<file>: the choice kept is one of insim.ini's
-    FConfigError: string; // why that file is not used, told once the window is there
+    FConfigError: string; // why the file of insim=<file> is not used, told once the window is there
     FReopen: string; // the project open when the studio was last closed, opened at start
     FOpenLast: boolean; // FReopen opened at start (Options)
     FRecentCount: Integer; // the recent projects kept (Options)
@@ -3743,11 +3742,11 @@ begin
     FAssistantCommand := Ini.ReadString(Name, 'AssistantCommand', '');
     // Which server; how it is reached is in insim.ini, or in the file of insim=<file>
     try
-      FConfigNamed := LfsInSim1.UseConfigFile(LfsParamValue('insim'));
+      LfsInSim1.UseConfigFile(LfsParamValue('insim'));
     except
       on E: Exception do FConfigError := E.Message;
     end;
-    if not FConfigNamed then LfsInSim1.RestoreServer(Ini.ReadString(Name, 'Server', ''));
+    LfsInSim1.RestoreServer(Ini.ReadString(Name, LfsInSim1.KeptServerKey('Server'), ''));
     ReadList(Ini, 'MRU', 'File', FMRU);
     ReadList(Ini, 'Assistants', 'Session', FSessions);
     RecentCount := Ini.ReadInteger(Name, 'RecentProjects', DefaultRecentCount);
@@ -3790,7 +3789,7 @@ begin
         Ini.WriteString(FormatSection, 'QuoteProps', QuoteProps);
       end;
     Ini.WriteBool(Name, 'OpenLastProject', FOpenLast);
-    if not FConfigNamed then Ini.WriteString(Name, 'Server', LfsInSim1.Server);
+    Ini.WriteString(Name, LfsInSim1.KeptServerKey('Server'), LfsInSim1.Server);
     Ini.WriteString(Name, 'Assistant', FAssistant);
     // In quotes: reading a value takes a pair around it away, which may be the command's own
     Ini.WriteString(Name, 'AssistantCommand', '"' + FAssistantCommand + '"');
