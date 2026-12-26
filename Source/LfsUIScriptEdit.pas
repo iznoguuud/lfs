@@ -19,6 +19,7 @@ unit LfsUIScriptEdit;
 //   not fold), or all at once (FoldAll); a line marked or gone to is unfolded.
 // - RightMargin: a light vertical line after that many columns (Scintilla's edge line). TabWidth and UseTabs: an
 //   indent level's columns, typed as spaces or tabs.
+// - Zoom: the text larger or smaller than the Font; Ctrl+wheel changes it too (Scintilla's own).
 // - Completion: Ctrl+Space, or by itself after CompletionChars letters of a word or after a dot,
 //   lists JavaScript's keywords, global functions and objects, Names, the names of Signatures and
 //   the script's own words; after a dot the members of what is before it (OnMembers, else
@@ -228,6 +229,10 @@ type
     procedure SetErrorLine(const Value: Integer);
     procedure HighlightChange(Sender: TObject);
     procedure ApplyStyles;
+    procedure ApplyNumbersWidth;
+    function GetZoom: Integer;
+    procedure SetZoom(const Value: Integer);
+    procedure ZoomChanged;
     procedure ApplyKeywords;
     procedure MarkLine(Line, Symbol, Background: Integer);
     procedure DefineFolds;
@@ -277,6 +282,7 @@ type
     procedure WMLButtonDown(var Message: TWMLButtonDown); message WM_LBUTTONDOWN;
     procedure WMSetCursor(var Message: TWMSetCursor); message WM_SETCURSOR;
     procedure CMMouseLeave(var Message: TMessage); message CM_MOUSELEAVE;
+    procedure WMMouseWheel(var Message: TWMMouseWheel); message WM_MOUSEWHEEL;
     procedure CNNotify(var Message: TWMNotify); message CN_NOTIFY;
     procedure CNCommand(var Message: TWMCommand); message CN_COMMAND;
     procedure CNKeyDown(var Message: TWMKeyDown); message CN_KEYDOWN;
@@ -346,6 +352,9 @@ type
     function CaretLine: Integer;
     // Every top-level fold (the script's functions) folded, or (Expand) every fold unfolded
     procedure FoldAll(Expand: boolean);
+    // There is room to zoom in, to zoom out
+    function CanZoomIn: boolean;
+    function CanZoomOut: boolean;
     // The completion list at the caret (Forced false: only as typing opens it by itself)
     procedure ShowCompletion(Forced: boolean = true);
     // A call's signature is shown under it
@@ -366,6 +375,8 @@ type
     property BreakpointCondition[Line: Integer]: string read GetBreakpointCondition write SetBreakpointCondition;
     property Text: string read GetText write SetText;
     property Modified: boolean read GetModified write SetModified;
+    // Points added to the Font's size where the text is drawn, 0 for the Font as it is; kept within Scintilla's limits
+    property Zoom: Integer read GetZoom write SetZoom;
     property LineCount: Integer read GetLineCount;
     // The selection, in characters from the start (a line break counts as its characters, CR LF two);
     // SelStart set: the caret there, nothing selected
@@ -474,6 +485,7 @@ const
   STYLE_BRACEBAD = 35;
   SCI_SETMARGINTYPEN = 2240;
   SCI_SETMARGINWIDTHN = 2242;
+  SCI_GETMARGINWIDTHN = 2243;
   SCI_SETMARGINMASKN = 2244;
   SCI_SETMARGINSENSITIVEN = 2246;
   SCI_SETMARGINS = 2252;
@@ -583,6 +595,7 @@ const
   SCI_GOTOPOS = 2025;
   SCI_SETSCROLLWIDTHTRACKING = 2516;
   SCI_SETSCROLLWIDTH = 2274;
+  SCI_GETSCROLLWIDTH = 2275;
   SCI_SETMODEVENTMASK = 2359;
   SC_MOD_INSERTTEXT = $1;
   SC_MOD_DELETETEXT = $2;
@@ -621,11 +634,17 @@ const
   SCN_MARGINCLICK = 2010;
   SCN_DWELLSTART = 2016;
   SCN_DWELLEND = 2017;
+  SCN_ZOOM = 2018;
   SCN_AUTOCSELECTION = 2022;
   SCN_AUTOCCANCELLED = 2025;
   SCN_AUTOCCOMPLETED = 2030;
   SCN_AUTOCSELECTIONCHANGE = 2032;
   SCI_SETMOUSEDWELLTIME = 2264;
+  SCI_SETZOOM = 2373;
+  SCI_GETZOOM = 2374;
+  // Where Scintilla's own zooming (Ctrl+wheel) ends; SCI_SETZOOM takes any number
+  MinZoom = -10;
+  MaxZoom = 60;
   DwellTime = 500; // ms the mouse rests before a value's tip
   SCEN_CHANGE = 768;
   // Lexilla's cpp lexer: its styles
@@ -649,6 +668,7 @@ const
   MarginNumbers = 0;
   MarginSymbols = 1;
   MarginFolds = 2;
+  NumbersGap = 8; // pixels of the numbers' margin beside its text
   MarkBreak = 0; // a round dot in the symbol margin (an image: Scintilla's own circle is large and jagged)
   MarkExec = 1; // an arrow in the symbol margin
   MarkBreakLine = 2; // line backgrounds (the highest number present is drawn: an error's over a
@@ -1932,8 +1952,54 @@ begin
   Kind([SCE_C_NUMBER], FSyntaxHighlight.Number);
   Kind([SCE_C_WORD2], FSyntaxHighlight.Name);
   ShowCaretLine;
-  // The numbers' margin as wide as "99999" and a little
-  Sci(SCI_SETMARGINWIDTHN, MarginNumbers, SciText(SCI_TEXTWIDTH, STYLE_LINENUMBER, '99999') + 8);
+  ApplyNumbersWidth;
+end;
+
+// The numbers' margin as wide as "99999" and NumbersGap
+procedure TLfsUIScriptEdit.ApplyNumbersWidth;
+begin
+  Sci(SCI_SETMARGINWIDTHN, MarginNumbers, SciText(SCI_TEXTWIDTH, STYLE_LINENUMBER, '99999') + NumbersGap);
+end;
+
+function TLfsUIScriptEdit.GetZoom: Integer;
+begin
+  if HasScintilla then Result := Sci(SCI_GETZOOM) else Result := 0;
+end;
+
+procedure TLfsUIScriptEdit.SetZoom(const Value: Integer);
+begin
+  if HasScintilla then Sci(SCI_SETZOOM, EnsureRange(Value, MinZoom, MaxZoom));
+end;
+
+function TLfsUIScriptEdit.CanZoomIn: boolean;
+begin
+  Result := HasScintilla and (Zoom < MaxZoom);
+end;
+
+function TLfsUIScriptEdit.CanZoomOut: boolean;
+begin
+  Result := HasScintilla and (Zoom > MinZoom);
+end;
+
+// By Zoom or by Scintilla itself (Ctrl+wheel): what goes by the text's size but does not follow it. The tips would not
+// be under their code any more
+procedure TLfsUIScriptEdit.ZoomChanged;
+
+  function NumbersText: TSciInt;
+  begin
+    Result := Max(1, Sci(SCI_GETMARGINWIDTHN, MarginNumbers) - NumbersGap);
+  end;
+
+var
+  Before: TSciInt;
+begin
+  HideCallTip;
+  HideValueTip;
+  Before := NumbersText;
+  ApplyNumbersWidth;
+  // The width followed only grows: made smaller or larger as the text was. Not from the start again (1), which hides the
+  // scroll bar until the next painting. Rounded down, as Scintilla makes up what is missing
+  Sci(SCI_SETSCROLLWIDTH, Max(1, Sci(SCI_GETSCROLLWIDTH) * NumbersText div Before));
 end;
 
 procedure TLfsUIScriptEdit.SetNames(const Value: TStrings);
@@ -3475,6 +3541,13 @@ begin
   HideValueTip;
 end;
 
+// Straight to Scintilla: the VCL writes its TShiftState over the message's keys before it passes it on, where ssCtrl is
+// MK_SHIFT's bit (Ctrl would scroll across, not zoom)
+procedure TLfsUIScriptEdit.WMMouseWheel(var Message: TWMMouseWheel);
+begin
+  if HasScintilla then DefaultHandler(Message) else inherited;
+end;
+
 // Ctrl+click on a name the script declares: its declaration selected (Scintilla gets no click)
 procedure TLfsUIScriptEdit.WMLButtonDown(var Message: TWMLButtonDown);
 var
@@ -3808,6 +3881,7 @@ begin
     // The mouse rests on the text (a value's tip), and moves again or a key is pressed (the tip goes)
     SCN_DWELLSTART: ShowValueTip(N.position);
     SCN_DWELLEND: HideValueTip;
+    SCN_ZOOM: ZoomChanged;
     SCN_AUTOCSELECTIONCHANGE:
       begin
         FListWord := LfsFromUtf8(N.text, StrLen(N.text));

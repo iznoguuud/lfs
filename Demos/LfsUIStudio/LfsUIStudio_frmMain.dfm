@@ -415,23 +415,46 @@ object frmMain: TfrmMain
             ImageIndex = 46
             Style = tbsSeparator
           end
-          object tbFormat: TToolButton
+          object tbZoomIn: TToolButton
             Left = 31
+            Top = 0
+            Action = actZoomIn
+          end
+          object tbZoomOut: TToolButton
+            Left = 54
+            Top = 0
+            Action = actZoomOut
+          end
+          object tbZoomReset: TToolButton
+            Left = 77
+            Top = 0
+            Action = actZoomReset
+          end
+          object ToolButton5: TToolButton
+            Left = 100
+            Top = 0
+            Width = 8
+            Caption = 'ToolButton5'
+            ImageIndex = 36
+            Style = tbsSeparator
+          end
+          object tbFormat: TToolButton
+            Left = 108
             Top = 0
             Action = actFormat
           end
           object tbComment: TToolButton
-            Left = 54
+            Left = 131
             Top = 0
             Action = actComment
           end
           object tbRename: TToolButton
-            Left = 77
+            Left = 154
             Top = 0
             Action = actRename
           end
           object ToolButton11: TToolButton
-            Left = 100
+            Left = 177
             Top = 0
             Width = 8
             Caption = 'ToolButton11'
@@ -439,27 +462,27 @@ object frmMain: TfrmMain
             Style = tbsSeparator
           end
           object tbFind: TToolButton
-            Left = 108
+            Left = 185
             Top = 0
             Action = actFind
           end
           object tbFindNext: TToolButton
-            Left = 131
+            Left = 208
             Top = 0
             Action = actFindNext
           end
           object tbReplace: TToolButton
-            Left = 154
+            Left = 231
             Top = 0
             Action = actReplace
           end
           object tbGotoLine: TToolButton
-            Left = 177
+            Left = 254
             Top = 0
             Action = actGotoLine
           end
           object ToolButton9: TToolButton
-            Left = 200
+            Left = 277
             Top = 0
             Width = 8
             Caption = 'ToolButton9'
@@ -467,30 +490,30 @@ object frmMain: TfrmMain
             Style = tbsSeparator
           end
           object tbExpandAll: TToolButton
-            Left = 208
+            Left = 285
             Top = 0
             Action = actExpandAll
           end
           object tbCollapseAll: TToolButton
-            Left = 231
+            Left = 308
             Top = 0
             Action = actCollapseAll
           end
-          object ToolButton5: TToolButton
-            Left = 254
+          object tbSep6: TToolButton
+            Left = 331
             Top = 0
             Width = 8
-            Caption = 'ToolButton5'
-            ImageIndex = 36
+            Caption = 'tbSep6'
+            ImageIndex = 46
             Style = tbsSeparator
           end
           object tbInsertEvent: TToolButton
-            Left = 262
+            Left = 339
             Top = 0
             Action = actInsertEvent
           end
           object ToolButton12: TToolButton
-            Left = 285
+            Left = 362
             Top = 0
             Width = 8
             Caption = 'ToolButton12'
@@ -498,7 +521,7 @@ object frmMain: TfrmMain
             Style = tbsSeparator
           end
           object cbNavigator: TComboBox
-            Left = 293
+            Left = 370
             Top = 0
             Width = 99
             Height = 22
@@ -651,7 +674,7 @@ object frmMain: TfrmMain
     Left = 396
     Top = 96
     Bitmap = {
-      494C01013A003B000C0010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C01013A003B00100010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       000000000000360000002800000040000000F0000000010020000000000000F0
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
@@ -2642,7 +2665,7 @@ object frmMain: TfrmMain
     Left = 428
     Top = 96
     Bitmap = {
-      494C01013A003B000C0010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C01013A003B00100010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       000000000000360000002800000040000000F0000000010020000000000000F0
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
@@ -4823,6 +4846,32 @@ object frmMain: TfrmMain
       ImageIndex = 35
       ShortCut = 24763
       OnExecute = actFoldAllExecute
+    end
+    object actZoomIn: TAction
+      Tag = 1
+      Category = 'View'
+      Caption = 'Zoom in'
+      Hint = 'Zoom in (Ctrl+wheel)'
+      ImageIndex = 19
+      ShortCut = 16571
+      OnExecute = actZoomExecute
+    end
+    object actZoomOut: TAction
+      Tag = -1
+      Category = 'View'
+      Caption = 'Zoom out'
+      Hint = 'Zoom out (Ctrl+wheel)'
+      ImageIndex = 20
+      ShortCut = 16573
+      OnExecute = actZoomExecute
+    end
+    object actZoomReset: TAction
+      Category = 'View'
+      Caption = 'Zoom 1:1'
+      Hint = 'Zoom 1:1, the text at its font'#39's own size'
+      ImageIndex = 18
+      ShortCut = 16432
+      OnExecute = actZoomExecute
     end
     object actCopyMessage: TAction
       Category = 'Messages'

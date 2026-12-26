@@ -38,13 +38,14 @@ The main window edits the project's script. A new project's script has every eve
 What you type belongs to the project at once; Ctrl+S saves both.
 
 ### Writing
-- The tool bar over the editor has what works on its text: *Test* (the test shown in place of the script), *Format*, *Comment lines*, *Rename*, *Insert event*, *Find*, *Find next*, *Replace*, *Go to line*, *Expand all*, *Collapse all*. Most have a [key](#keys) too.
+- The tool bar over the editor has what works on its text: *Test* (the test shown in place of the script), *Zoom in*, *Zoom out*, *Zoom 1:1*, *Format*, *Comment lines*, *Rename*, *Insert event*, *Find*, *Find next*, *Replace*, *Go to line*, *Expand all*, *Collapse all*. Most have a [key](#keys) too.
 - The list at the end of that tool bar shows the function the caret is in. Open it for all functions, under the script's sections (comments such as `// ---- The race`), and choose one to go to it; Esc closes it and leaves you where you were. They are in the script's order, or, with *Tools > Options*, Editor, by name in each section. While the test is shown it has the test's.
 - A right click in the editor has the editing commands and, for the line or the word clicked, *Rename*, *Comment lines*, *Go to line* and *Toggle breakpoint*.
 - **Completion**: after three letters, or with Ctrl+Space, a list offers matching words. After a dot it offers the members. Beside the list you read what the chosen event or function is for, except while you type a call's parameters.
 - **Parameters**: typing `(` after a function's name shows them, the current one in blue. Your own functions have them too, also one kept in a `const` inside another function.
 - **Go to a definition**: Ctrl+click a name.
 - **Folding**: click the box beside a function. *Collapse all* and *Expand all* do every one.
+- **Zoom**: Ctrl+wheel, Ctrl+Plus and Ctrl+Minus make the text larger or smaller, Ctrl+0 shows it at its own size again. The script and the test share the zoom; the studio starts without one. The font itself is in *Tools > Options*, Editor.
 - **Find...** (Ctrl+F), **Find next** (F3), **Replace...** (Ctrl+H) and **Go to line...** (Ctrl+G).
 - **Comment lines** (Ctrl+/) makes the selected lines comments, or code again.
 - **Rename...** (Shift+F6) renames what the caret is on wherever it is used: a variable or a function of the script, with the buttons that call it, or, in a call such as `show(ucid, "Shop")` or `setValue(ucid, "cash", ...)`, the screen or the value, in the screens, the script and the test. A name you put together in code (`"row" + r`) is not found.
@@ -355,6 +356,7 @@ To have an AI agent write a project, see [AI assistant](#ai-assistant); to write
 | Shift+F6 | Rename |
 | Ctrl+Alt+L | Format |
 | Ctrl+Shift+Minus, Ctrl+Shift+Plus | Collapse all, expand all |
+| Ctrl+Plus, Ctrl+Minus, Ctrl+0 | Zoom the text in, out, 1:1 |
 | F5 | Set or remove a breakpoint |
 | F1 | Overview: the help file, at the introduction |
 

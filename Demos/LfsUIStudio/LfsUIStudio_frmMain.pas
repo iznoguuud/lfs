@@ -223,6 +223,9 @@ type
     actCollapseAll: TAction;
     actExpandAll: TAction;
     actFormat: TAction;
+    actZoomIn: TAction;
+    actZoomOut: TAction;
+    actZoomReset: TAction;
     ImageList1: TImageList;
     ImageListDisabled: TImageList;
     ToolBar1: TToolBar;
@@ -351,6 +354,10 @@ type
     tbGotoLine: TToolButton;
     ToolButton13: TToolButton;
     ToolButton5: TToolButton;
+    tbZoomIn: TToolButton;
+    tbZoomOut: TToolButton;
+    tbZoomReset: TToolButton;
+    tbSep6: TToolButton;
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -407,6 +414,7 @@ type
     procedure actInsertEventExecute(Sender: TObject);
     procedure actFoldAllExecute(Sender: TObject);
     procedure actFormatExecute(Sender: TObject);
+    procedure actZoomExecute(Sender: TObject);
     procedure FindDialog1Find(Sender: TObject);
     procedure lbMessagesDblClick(Sender: TObject);
     procedure StatusBar1Resize(Sender: TObject);
@@ -1780,7 +1788,7 @@ begin
   Result := (Action = actFind) or (Action = actFindNext) or (Action = actFormat) or (Action = actCollapseAll) or
     (Action = actExpandAll) or (Action = actApply) or (Action = actToggleBreakpoint) or
     (Action = actReplace) or (Action = actGotoLine) or (Action = actComment) or (Action = actRename) or
-    (Action = actInsertEvent) or
+    (Action = actInsertEvent) or (Action = actZoomIn) or (Action = actZoomOut) or (Action = actZoomReset) or
     (Action = actPause) or (Action = actStepOver) or (Action = actStepInto) or (Action = actStepOut) or
     (Action = actRun) and (Paused or FTestShown);
 end;
@@ -1902,6 +1910,12 @@ begin
     Value := CodeShown and Editor.CanEditCommand(TLfsUIEditCommand(Action.Tag))
   else if (Action = actFormat) or (Action = actReplace) or (Action = actComment) or (Action = actRename) then
     Value := Open and not Editor.ReadOnly and (Shown.Text.Count > 0)
+  else if Action = actZoomIn then
+    Value := Open and Editor.CanZoomIn
+  else if Action = actZoomOut then
+    Value := Open and Editor.CanZoomOut
+  else if Action = actZoomReset then
+    Value := Open and (Editor.Zoom <> 0)
   // Into the script, which cannot be shown while the test is debugged
   else if Action = actInsertEvent then
     Value := Open and MayShow(false)
@@ -2673,7 +2687,7 @@ begin
 end;
 
 // The test's editor in the script's place, or the script's again (when it may be: MayShow), with its breakpoints and
-// watches in the panes; the focus goes along when the other had it
+// watches in the panes; the zoom goes along, and the focus when the other had it
 procedure TfrmMain.ShowTest(Value: boolean);
 var
   Other: TLfsUIScriptEdit;
@@ -2682,6 +2696,7 @@ begin
   Other := Editor;
   FTestShown := Value;
   Editor.Visible := true;
+  Editor.Zoom := Other.Zoom;
   if Other.Focused then FocusOn(Editor);
   Other.Visible := false;
   cbNavigator.Editor := Editor;
@@ -2886,6 +2901,16 @@ end;
 procedure TfrmMain.actFoldAllExecute(Sender: TObject);
 begin
   Editor.FoldAll(Sender = actExpandAll);
+  FocusOn(Editor);
+end;
+
+// The editor's text a point larger or smaller (the action's Tag 1, -1), or at its font's own size (0)
+procedure TfrmMain.actZoomExecute(Sender: TObject);
+var
+  Step: Integer;
+begin
+  Step := (Sender as TAction).Tag;
+  if Step = 0 then Editor.Zoom := 0 else Editor.Zoom := Editor.Zoom + Step;
   FocusOn(Editor);
 end;
 
