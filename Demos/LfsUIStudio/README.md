@@ -63,6 +63,10 @@ function onLap(plid, lapTime) {
 
 It changes, checks and tests the project in the studio while you watch.
 
+An agent you start yourself can do it too: start it in LfsUI Studio's folder and have it read the guide for agents, for example:
+
+> Read `AGENT.md` and `LfsJsApi.md`. Then write a project called `pitboard`: a HUD with my last lap, my best lap and the laps since my last pit stop, and a menu to reset them. Write its test and run it.
+
 ## Run your projects
 
 ![LfsUI Runner with three projects running, their log and the race map tilted](.screenshots/runner.png)

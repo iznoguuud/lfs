@@ -114,7 +114,7 @@ function onPacket(type, data) { }                       // what LFS sends, as it
   | `time` | ms, to tell the order |
   | `x`, `y`, `z`, `speed`, `heading`, `pitch`, `roll` | metres, km/h, degrees (`heading` as in `onCarUpdate`) |
   | `velocity`, `acceleration`, `rotation` | `[x, y, z]` in m/s, m/s² and radians/s, as LFS gives them |
-  | `throttle`, `brake`, `clutch`, `handbrake`, `steer` | 0 to 1; `steer` in degrees |
+  | `throttle`, `brake`, `clutch`, `handbrake`, `steer` | 0 to 1; `steer` in degrees, of the front wheels, above 0 to the left |
   | `gear`, `rpm`, `maxTorque` | -1 reverse, 0 neutral; the torque in Nm at full throttle at this rpm |
   | `lapDistance`, `trackDistance` | metres driven in this lap, and along the track's ruler |
   | `steerTorque` | Nm on the front wheels, what force feedback gives |

@@ -9,8 +9,8 @@
 
 #define LFSUI_MAJOR   1
 #define LFSUI_MINOR   1
-#define LFSUI_RELEASE 5
-#define LFSUI_BUILD   1
+#define LFSUI_RELEASE 6
+#define LFSUI_BUILD   0
 
 #ifdef RUNNERCON
 #define LFSUI_DESCRIPTION "LfsUI Runner Console\0"

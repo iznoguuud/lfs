@@ -57,7 +57,7 @@ Each project is one file, `<name>.lfsproj`: its screens, its script and its test
 ## The car
 | Project | What it does | What its script shows |
 |---|---|---|
-| [dash](dash.md) | A rev counter that learns its red part, and lines of the throttle and the brake, drawn over LFS. It needs OutGauge | Drawings with `draw`: a dial in two parts that are moved as one, lines from `onGauges` |
+| [dash](dash.md) | A dashboard drawn over LFS: rev counter, pedals, fuel, warning lights, a map of the track, lap times and speed against the best lap, a radar, flags, forces, tyres and the steering wheel. It needs OutGauge, and OutSim for the last three | A guide to `draw`: every shape but images, parts that stay and parts that move, what is drawn only as it changes |
 | [shifter](shifter.md) | A shift light that learns the car, and judges your shifts and pedals. It needs OutSim | The engine and the gears learned from `onPhysics` |
 | [testbench](testbench.md) | Measures laps, starts and stops of your setups, and tells which is better | Runs measured and compared, setups known from `onSetup` |
 | [grip](grip.md) | Shows understeer, oversteer, locked wheels and wheelspin, and where they keep happening. It needs OutSim | Slides judged from the wheels in `onPhysics` |
@@ -85,7 +85,8 @@ In LfsUI Runner's host mode every player of the server you host gets the screens
 | Knowing a driver in single player as online (`userOf`) | career, cruise, cruise-xt |
 | Places measured on the tracks (`TRACKS`) | cruise |
 | A car's damage, which LFS does not send | cruise |
-| A dial and lines over time, drawn over LFS | dash |
+| A dial, lines over time, bars, lights, a map of the track, a radar or a frame around the screen, drawn over LFS | dash |
+| The time and the speed against the best lap at every place of the track | dash |
 | Objects on the track, taken away again | slalom |
 | A layout made in LFS's editor, put on the track | checkpoints |
 | Settings its user changes in LfsUI Runner | tow, cruise, career; lists in a text: admin |
