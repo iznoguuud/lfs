@@ -307,6 +307,14 @@ object frmOptions: TfrmOptions
         Caption = '&Check while editing: lines with a problem are underlined'
         TabOrder = 5
       end
+      object chkNavigatorByName: TCheckBox
+        Left = 12
+        Top = 150
+        Width = 376
+        Height = 17
+        Caption = '&Sort the list of functions over the editor by name, in each section'
+        TabOrder = 6
+      end
     end
     object tsFormatter: TTabSheet
       Caption = 'Formatter'

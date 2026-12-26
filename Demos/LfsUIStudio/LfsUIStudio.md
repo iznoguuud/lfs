@@ -37,6 +37,9 @@ The main window edits the project's script. A new project's script has every eve
 What you type belongs to the project at once; Ctrl+S saves both.
 
 ### Writing
+- The tool bar over the editor has what works on its text: *Test* (the test shown in place of the script), *Format*, *Comment lines*, *Rename*, *Insert event*, *Find*, *Find next*, *Replace*, *Go to line*, *Expand all*, *Collapse all*. Most have a [key](#keys) too.
+- The list at the end of that tool bar shows the function the caret is in. Open it for all functions, under the script's sections (comments such as `// ---- The race`), and choose one to go to it; Esc closes it and leaves you where you were. They are in the script's order, or, with *Tools > Options*, Editor, by name in each section. While the test is shown it has the test's.
+- A right click in the editor has the editing commands and, for the line or the word clicked, *Rename*, *Comment lines*, *Go to line* and *Toggle breakpoint*.
 - **Completion**: after three letters, or with Ctrl+Space, a list offers matching words. After a dot it offers the members. Beside the list you read what the chosen event or function is for, except while you type a call's parameters.
 - **Parameters**: typing `(` after a function's name shows them, the current one in blue. Your own functions have them too, also one kept in a `const` inside another function.
 - **Go to a definition**: Ctrl+click a name.
@@ -44,7 +47,7 @@ What you type belongs to the project at once; Ctrl+S saves both.
 - **Find...** (Ctrl+F), **Find next** (F3), **Replace...** (Ctrl+H) and **Go to line...** (Ctrl+G).
 - **Comment lines** (Ctrl+/) makes the selected lines comments, or code again.
 - **Rename...** (Shift+F6) renames what the caret is on wherever it is used: a variable or a function of the script, with the buttons that call it, or, in a call such as `show(ucid, "Shop")` or `setValue(ucid, "cash", ...)`, the screen or the value, in the screens, the script and the test. A name you put together in code (`"row" + r`) is not found.
-- **Insert event...** (*Edit* menu) lists the events the script does not have yet, each with what it is for, and adds the one you choose with its comment.
+- **Insert event...** lists the events the script does not have yet, each with what it is for, and adds the one you choose with its comment.
 - **Format** (Ctrl+Alt+L) lays the script out neatly, with Prettier, the usual JavaScript formatter. Breakpoints stay with their code. Ctrl+Z takes it back, but the breakpoints are lost then.
 
 ### Checking and applying
@@ -59,9 +62,9 @@ The list under the script shows what happens while the project runs: clicks, com
 ## Debugging
 Stop the script, or the project's [test](#testing-a-project), where you want and look at its values.
 
-1. *Code* and *Test* at the top right corner of the editor choose what you debug.
-2. Click in the margin left of a line (or press F5) to set a breakpoint, a red dot.
-3. Press F9. *Code* runs in LFS: do there what calls that line. *Test* runs by itself, without LFS.
+1. *Test* on the tool bar over the editor chooses what you debug: the test while it is down, else the script.
+2. Click in the margin left of a line to set a breakpoint, a red dot (or press F5, or right click the line).
+3. Press F9. The script runs in LFS: do there what calls that line. The test runs by itself, without LFS.
 4. It pauses, and the studio comes to the front with the line marked.
 5. Go on with the keys below.
 
@@ -73,7 +76,7 @@ Stop the script, or the project's [test](#testing-a-project), where you want and
 | Shift+F8 | Step out of the function |
 | Ctrl+F2 | Stop: end the run and disconnect from LFS, or end the test |
 
-Only one runs at a time, and the editor stays on the one you debug: while the code runs you cannot choose *Test*, while the test is debugged you cannot choose *Code*. *Run test* debugs nothing: the editor stays on what it shows, and you can choose either.
+Only one runs at a time, and the editor stays on the one you debug: *Test* is off meanwhile. *Run test* debugs nothing: you start it wherever you are, in the script, the test or the designer, stay there, and can choose either.
 
 ### The panes at the right
 They belong to what the editor shows: the code and the test have breakpoints and watches of their own.
@@ -88,7 +91,7 @@ Rest the mouse on a name in the script to see its value.
 ### Good to know
 - A `debugger;` line in the script pauses it too, and *Run > Pause* at its next line.
 - The line of an error is marked in red. *Pause on errors* (*Tools > Options*, Debugger) stops there too, so you can look at the values.
-- A script that does not compile is not run: *Run in LFS*, *Debug test*, *Run test* and *Apply* show the line instead.
+- A script that does not compile is not run: *Run in LFS*, *Debug test* and *Apply* show the line instead. *Run test* stays where you are: the messages tell the error, and a double click on it goes to the line.
 - While the script is paused LFS goes on. Clicks and events wait and run afterwards; timer ticks are skipped.
 - While the test is paused the project's code runs on, and so does the clock: a check that depends on time can fail afterwards.
 - In a debugged test the code's own breakpoints are ignored. A step goes past the test's built-in functions and the files it includes.
@@ -118,9 +121,9 @@ Every button has an ID from 0 to 239. An overlay and the menus shown with it mus
 ## Designing a screen
 F12 (*View > Screen designer*, or its button on the tool bar) shows the designer in the place of the script and the debug panes: the LFS screen on the left, the tree and the inspector on the right. F12 again brings the script back.
 
-- The designer has a tool bar of its own; *Undo* and *Redo* are the main tool bar's, for the script and for the designer. A right click on the LFS screen or on the tree has the other commands.
+- The designer has a tool bar of its own. *Undo*, *Redo*, *Cut*, *Copy*, *Paste*, *Delete* and *Select all* of the *Edit* menu are for what you see: the elements here, the text in the editor. A right click on the LFS screen or on the tree has the other commands.
 - The status bar shows what is selected and the unit under the mouse.
-- The messages stay below. What is about the script brings it back by itself: *Find*, *Format*, *Apply*, a syntax error *Check* finds, a breakpoint, a step, *Run test*, a pause, an error's line you go to. *Run in LFS* leaves the designer shown.
+- The messages stay below. What is about the script brings it back by itself: *Find*, *Format*, *Apply*, a syntax error *Check* finds, a breakpoint, a step, a pause, an error's line you go to. *Run in LFS* and *Run test* leave the designer shown.
 
 ### Adding and changing elements
 - **Add**: pick Panel, Button or Text on the tool bar, then drag a rectangle or click. Hold Shift to add several.
@@ -184,7 +187,7 @@ A text may hold `{clock}`: it shows the value named `clock`, and changes as the 
 - The script changes them while the project runs.
 
 ## Running in LFS
-1. With *Code* shown, press F9 (*Run > Run in LFS*). The studio connects to the LFS on this computer. When LFS is not running the studio asks, starts it with InSim open and connects as soon as it is ready.
+1. With the script shown, press F9 (*Run > Run in LFS*). The studio connects to the LFS on this computer. When LFS is not running the studio asks, starts it with InSim open and connects as soon as it is ready.
 2. An LFS you start yourself must have InSim open: the line `/insim 29999` in its `data\script\autoexec.lfs`, or `/insim=29999` on its command line. The studio finds the port there; one typed in LFS it does not find, unless you set address and port in *Tools > Options...*.
 3. The screens shown at start appear. While the designer is shown, the screen you edit is shown in LFS too, with every change you make.
 4. *Run in LFS* is off while the project runs. *Run > Stop* (Ctrl+F2) ends the run and disconnects from LFS; the next run starts the script fresh.
@@ -197,12 +200,12 @@ SHIFT+B hides and shows the buttons in LFS.
 ## Testing a project
 A test is a script that plays what happens in LFS and checks what the project does. It needs no LFS. It is saved in the project, and the example projects have one each.
 
-Press *Test* at the top right corner of the editor to write it, *Code* to go back to the script. Completion, *Find*, *Format* and the editing keys work on the one you see; *Check* checks both.
+*Test* on the tool bar over the editor shows it to write it; pressed again it goes back to the script. Completion, *Find*, *Format* and the editing keys work on the one you see; *Check* checks both.
 
-Press Ctrl+F9 (*Run > Run test*) to run it on the project as it is now, saved or not, without stopping at breakpoints. With *Test* shown, F9 (*Run > Debug test*) runs it too and does stop at them ([Debugging](#debugging)). The messages show each check, PASS or FAIL (in red), and the total, green when all passed. *Run > Stop* (Ctrl+F2) ends it before its end, and closing the window does too.
+Press Ctrl+F9 (*Run > Run test*) to run it on the project as it is now, saved or not, without stopping at breakpoints. With the test shown, F9 (*Run > Debug test*) runs it too and does stop at them ([Debugging](#debugging)). The messages show each check, PASS or FAIL (in red), and the total, green when all passed. *Run > Stop* (Ctrl+F2) ends it before its end, and closing the window does too.
 
 - *Run test* is on when the project has a test, and off while it or the project runs. Saving waits until the test has ended.
-- An error in the test's own code is shown at its line.
+- An error in the test's own code is marked at its line; a double click on it in the messages goes there.
 - A test can use the functions of another file, with `include("file.js")` on a line of its own. Completion and the parameter tips know them, as the file was saved last. An error in one names the file and its line; the test's line that called it is marked. The file itself is edited in another program.
 - [LfsUI Runner Console](LfsUIRunnerCon.md#tests-and-tools) runs tests as well, for use in scripts.
 - [AGENT.md](AGENT.md), section 8, explains how to write one.
@@ -294,7 +297,7 @@ The example project [teleporter](.projects/teleporter.md) was made from a module
 |---|---|
 | General | Whether the last project opens at start, and how many recent projects are kept |
 | LFS connection | Which server to connect to, and for each where it is, its admin password, how often car positions come, and *Host mode*: when that LFS hosts a server, every player on it sees the project's screens and can use them, not only you. Written to `insim.ini`, below |
-| Editor | The font, when the completion list opens, the right margin (also the width *Format* wraps at), and whether the project is checked while you edit |
+| Editor | The font, when the completion list opens, the right margin (also the width *Format* wraps at), whether the project is checked while you edit, and whether the list of functions over the editor is sorted by name |
 | Formatter | How *Format* lays out the script: indent, quotes, semicolons and more |
 | Debugger | *Pause on errors* |
 | AI assistant | Which assistant the *Tools* menu starts, and its command line ([AI assistant](#ai-assistant)) |
@@ -332,7 +335,7 @@ To have an AI agent write a project, see [AI assistant](#ai-assistant); to write
 | Key | Does |
 |---|---|
 | Ctrl+N, Ctrl+O, Ctrl+S, Ctrl+F4 | New, open, save, close a project |
-| F9 | Run and debug what is shown: *Code* in LFS, or *Test*; continue while paused |
+| F9 | Run and debug what is shown: the script in LFS, or the test; continue while paused |
 | Ctrl+F2 | Stop the run or the test |
 | Ctrl+F9 | Run test, without the debugger |
 | F12 | Screen designer, or back to the script |

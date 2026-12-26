@@ -24,14 +24,14 @@ unit LfsUIStudio_frmMain;
 // - The file: a save keeps the one there was as .bak; changes not saved are kept for a studio that ends without a word
 //   (FRecovery) and offered at the next start (RecoverLost); a file another program changed is asked about when the
 //   studio is activated again (WMCheckDisk) and before it is written over (Save).
-// - The project's test, saved with it, has an editor of its own (edTest) in the script editor's place: Code and Test
-//   over the editor's corner (FToggle) switch between them (ShowTest), and the editing commands, Find, Format, Check,
-//   the breakpoints and the watches are for the one shown (Editor). It knows the functions of the files the test
-//   includes (TestSignatures).
+// - The project's test, saved with it, has an editor of its own (edTest) in the script editor's place. The tool bar over
+//   them has the button that switches (actViewTest, ShowTest) and the commands on their text, which are not in the main menu, and the list of its functions (cbNavigator). The
+//   editing commands, Find, Format, Check, the breakpoints and the watches are for the one shown (Editor). It knows the
+//   functions of the files the test includes (TestSignatures).
 // - Run (F9) runs and debugs the one shown: the script in LFS, the test without LFS, in LfsEmulator1
-//   (LfsUIProjectTest1). Its editor is the one shown until it ends: the toggle's other name is disabled (UpdateStatus).
-//   Run test runs the test without its debugger, whichever is shown. Only one of them runs at a time; Stop (Ctrl+F2)
-//   ends any.
+//   (LfsUIProjectTest1). Its editor is the one shown until it ends (MayShow).
+//   Run test runs the test without its debugger and leaves what is shown, the designer too. Only one of them runs at a
+//   time; Stop (Ctrl+F2) ends any.
 // - The debuggers (the runner's for the script, the test component's for the test) stop at the breakpoints
 //   (a click in the editor's margin, F5) that are on, their conditions true, at a 'debugger' statement, an error with
 //   Options' Pause on errors, or on Pause. A pause (DebuggerPause) brings the window up, marks the
@@ -58,7 +58,7 @@ uses
   LfsInSim, LfsUI, LfsUILayout, LfsUILetters, LfsUIProject, LfsSocket, LfsRace, LfsUIProjectRunner, LfsSqlite, LfsOutGauge,
   LfsOutSim, LfsJs, LfsJsDebugger,
   LfsEmulator, LfsUIProjectTest, LfsUIScriptEdit, LfsJsFormat, LfsDialogs, LfsUIStudio_Common,
-  LfsUIStudio_StartPage, LfsUIStudio_Toggle, LfsUILint, LfsUIStudio_Recovery, LfsUIStudio_Tools,
+  LfsUIStudio_StartPage, LfsUIStudio_Navigator, LfsUILint, LfsUIStudio_Recovery, LfsUIStudio_Tools,
   FlatLook_Ui;
 
 const
@@ -133,19 +133,7 @@ type
     mnuEdit: TMenuItem;
     mnuUndo: TMenuItem;
     mnuRedo: TMenuItem;
-    mnuFind: TMenuItem;
-    mnuFindNext: TMenuItem;
-    mnuReplace: TMenuItem;
-    mnuGotoLine: TMenuItem;
-    mnuComment: TMenuItem;
-    mnuRename: TMenuItem;
-    mnuInsertEvent: TMenuItem;
-    N17: TMenuItem;
     N3: TMenuItem;
-    mnuFormat: TMenuItem;
-    mnuCollapseAll: TMenuItem;
-    mnuExpandAll: TMenuItem;
-    N4: TMenuItem;
     mnuProject: TMenuItem;
     mnuRun: TMenuItem;
     mnuTest: TMenuItem;
@@ -160,8 +148,6 @@ type
     mnuStepOut: TMenuItem;
     mnuPause: TMenuItem;
     mnuStop: TMenuItem;
-    N7: TMenuItem;
-    mnuToggleBreakpoint: TMenuItem;
     mnuView: TMenuItem;
     mnuRaceMap: TMenuItem;
     mnuTools: TMenuItem;
@@ -186,6 +172,7 @@ type
     actRun: TAction;
     actTest: TAction;
     actDesigner: TAction;
+    actViewTest: TAction;
     actValues: TAction;
     actSettings: TAction;
     actRaceMap: TAction;
@@ -248,13 +235,6 @@ type
     tbUndo: TToolButton;
     tbRedo: TToolButton;
     tbSep4: TToolButton;
-    tbFind: TToolButton;
-    tbFindNext: TToolButton;
-    tbSep5: TToolButton;
-    tbCollapseAll: TToolButton;
-    tbExpandAll: TToolButton;
-    tbSep6: TToolButton;
-    tbFormat: TToolButton;
     tbStepOver: TToolButton;
     tbStepInto: TToolButton;
     tbStepOut: TToolButton;
@@ -293,6 +273,12 @@ type
     miDelete: TMenuItem;
     N13: TMenuItem;
     miSelectAll: TMenuItem;
+    N22: TMenuItem;
+    miRename: TMenuItem;
+    miComment: TMenuItem;
+    miGotoLine: TMenuItem;
+    N23: TMenuItem;
+    miToggleBreakpoint: TMenuItem;
     pmWatches: TPopupMenu;
     miAddWatch: TMenuItem;
     miEditWatch: TMenuItem;
@@ -328,8 +314,6 @@ type
     ToolButton2: TToolButton;
     N15: TMenuItem;
     N16: TMenuItem;
-    Search1: TMenuItem;
-    N2: TMenuItem;
     CutCtrlX1: TMenuItem;
     CopyCtrlC1: TMenuItem;
     PasteCtrlV1: TMenuItem;
@@ -340,14 +324,30 @@ type
     ToolButton4: TToolButton;
     pnlTakeOver: TPanel;
     Bevel1: TBevel;
-    ToolButton5: TToolButton;
-    ToolButton7: TToolButton;
     N19: TMenuItem;
     ToolButton8: TToolButton;
-    ToolButton9: TToolButton;
     ToolButton6: TToolButton;
     ToolButton10: TToolButton;
     N21: TMenuItem;
+    ToolBar2: TToolBar;
+    tbFormat: TToolButton;
+    tbExpandAll: TToolButton;
+    tbCollapseAll: TToolButton;
+    tbFindNext: TToolButton;
+    tbFind: TToolButton;
+    ToolButton9: TToolButton;
+    ToolButton11: TToolButton;
+    cbNavigator: TComboBox;
+    ToolButton12: TToolButton;
+    tbViewTest: TToolButton;
+    tbSep5: TToolButton;
+    tbComment: TToolButton;
+    tbRename: TToolButton;
+    tbInsertEvent: TToolButton;
+    tbReplace: TToolButton;
+    tbGotoLine: TToolButton;
+    ToolButton13: TToolButton;
+    ToolButton5: TToolButton;
     procedure FormCreate(Sender: TObject);
     procedure FormDestroy(Sender: TObject);
     procedure FormShow(Sender: TObject);
@@ -365,6 +365,8 @@ type
     procedure actTestExecute(Sender: TObject);
     procedure actStopExecute(Sender: TObject);
     procedure actDesignerExecute(Sender: TObject);
+    procedure actViewTestExecute(Sender: TObject);
+    procedure ToolBar2Resize(Sender: TObject);
     procedure actValuesExecute(Sender: TObject);
     procedure actSettingsExecute(Sender: TObject);
     procedure actRaceMapExecute(Sender: TObject);
@@ -447,7 +449,7 @@ type
     FCloseAsked: boolean; // the window closed during a test: it closes when that has ended
     FPausedAt: string; // while the script is paused: where and why, for the caption
     FStartPage: TStartPage; // on pnlNoProject: what to open while no project is
-    FToggle: TOverlayToggle; // Code (0) or Test (1), over the editors' top right corner
+    FTestShown: boolean; // the test's editor is in its place, not the script's (ShowTest)
     // The script editor
     FCodes: array[boolean] of TCode; // the script (false) and the test (true)
     FLoading: boolean; // an editor filled from the project, not typed in
@@ -540,7 +542,6 @@ type
     procedure UpdateMRUMenu;
     procedure OpenRecent(Index: Integer);
     procedure StartPageRecentClick(Sender: TObject; Index: Integer);
-    procedure ToggleChange(Sender: TObject);
     procedure MRUClick(Sender: TObject);
     procedure WMDropFiles(var Msg: TWMDropFiles); message WM_DROPFILES;
     procedure WMRecover(var Msg: TMessage); message WM_RECOVER;
@@ -556,20 +557,21 @@ type
     function DesignerShown: boolean;
     procedure ShowDesigner(Value: boolean);
     function OfScript(Action: TBasicAction): boolean;
+    function IsEditCommand(Action: TBasicAction): boolean;
     function DesignersOwn(Action: TBasicAction): TAction;
     function Paused: boolean;
     function GetPauseOnErrors: boolean;
     procedure SetPauseOnErrors(Value: boolean);
-    function TestShown: boolean;
+    function MayShow(Test: boolean): boolean;
     function Shown: PCode;
     function Editor: TLfsUIScriptEdit;
     function CodeOf(Edit: TObject): PCode;
     procedure ShowTest(Value: boolean);
     procedure RunTest(Debug: boolean);
-    function CheckText(Code: PCode): string;
+    function CheckText(Code: PCode; Show: boolean = true): string;
     function CheckedContent: string;
-    function Compiles(Code: PCode): boolean;
-    procedure ShowTextError(const Text: string; Code: PCode);
+    function Compiles(Code: PCode; Show: boolean = true): boolean;
+    procedure ShowTextError(const Text: string; Code: PCode; Show: boolean = true);
     procedure DebuggerPause(Sender: TObject; Reason: TLfsJsPauseReason; Line: Integer; const Text: string);
     procedure ShowFrame(Frame: Integer);
     procedure ShowStack;
@@ -650,7 +652,6 @@ const
   // What an assistant is told, that the user has taken the project over from
   UserTookOver = 'The user has taken the project over: change nothing until they tell you to go on, then call ' +
     'resume_work first.';
-  ToggleGap = 6; // pixels between FToggle and the editor's edge and scroll bar
   // The status bar's panels
   PanelRun = 0;
   PanelScript = 1;
@@ -921,20 +922,12 @@ begin
   FStartPage.Title := ProgramName;
   FStartPage.Subtitle := 'Build in-game apps for Live for Speed';
   FStartPage.AddAction(actNew, 'New project');
-  FStartPage.AddAction(actNewWithAssistant, actNewWithAssistant.Caption);
+  FStartPage.AddAction(actNewWithAssistant, StripHotkey(actNewWithAssistant.Caption));
   FStartPage.AddAction(actOpen, 'Open project...');
   FStartPage.OnRecentClick := StartPageRecentClick;
-  // Made after the editors, so above them; beside their scroll bar
-  FToggle := TOverlayToggle.Create(Self);
-  FToggle.Parent := pnlEditors;
-  FToggle.SetItems(['Code', 'Test']);
-  FToggle.Hint := 'The project''s script, or its test (saved with it)';
-  FToggle.Left := pnlEditors.Width - GetSystemMetrics(SM_CXVSCROLL) - ToggleGap - FToggle.Width;
-  FToggle.Top := ToggleGap;
-  FToggle.Anchors := [akTop, akRight];
-  FToggle.OnChange := ToggleChange;
 	lstStack.DoubleBuffered := true;
   lbMessages.DoubleBuffered := true;
+  cbNavigator.Editor := edCode;
 	LoadSettings;
   UpdateMRUMenu;
   CloseProject;
@@ -1137,13 +1130,12 @@ begin
   ShowEdited(RunSession);
 end;
 
-// What runs, the script in LFS or the test: the status bar, the toggle, which keeps the editor of what is debugged
-// shown, and the debug panes, disabled while the test runs without its debugger. The focus in a pane disabled goes to
-// the editor
+// What runs, the script in LFS or the test: the status bar and the debug panes, disabled while the test runs without its
+// debugger. The focus in a pane disabled goes to the editor
 procedure TfrmMain.UpdateStatus;
 var
   Text: string;
-  Testing, Debugged, Value: boolean;
+  Testing, Value: boolean;
   i: Integer;
 begin
   Testing := LfsUIProjectTest1.Running;
@@ -1154,10 +1146,7 @@ begin
   else
     Text := FProblems;
   StatusBar1.Panels[PanelRun].Text := Text;
-  Debugged := Testing and LfsUIProjectTest1.Debugger.Enabled;
-  FToggle.ItemEnabled[Ord(false)] := not Debugged;
-  FToggle.ItemEnabled[Ord(true)] := Testing or not LfsInSim1.Active;
-  Value := Debugged or not Testing;
+  Value := not Testing or LfsUIProjectTest1.Debugger.Enabled;
   if pnlDebug.Enabled = Value then exit;
   if Assigned(ActiveControl) and (ActiveControl.Parent = pnlDebug) then FocusOn(Editor);
   pnlDebug.Enabled := Value;
@@ -1238,6 +1227,22 @@ end;
 procedure TfrmMain.actDesignerExecute(Sender: TObject);
 begin
   ShowDesigner(not DesignerShown);
+end;
+
+// The navigator takes what the buttons leave of the bar; a bar has no Align for it. The bar does not wrap (Wrapable): the
+// VCL would put the navigator before the buttons
+procedure TfrmMain.ToolBar2Resize(Sender: TObject);
+const
+  MinWidth = 120;
+begin
+  cbNavigator.Width := Max(MinWidth, ToolBar2.ClientWidth - cbNavigator.Left - 2);
+end;
+
+// The test in the script's place, or the script again
+procedure TfrmMain.actViewTestExecute(Sender: TObject);
+begin
+  ShowTest(not FTestShown);
+  FocusOn(Editor);
 end;
 
 // The race in LFS on a map, in its window
@@ -1660,7 +1665,7 @@ var
 begin
   FileName := LfsUIProject1.FileName;
   ScreenName := LfsUIProject1.Edited.Name;
-  WasTest := TestShown;
+  WasTest := FTestShown;
   Row := Editor.CaretLine;
   OpenFile(FileName);
   Edited := LfsUIProject1.Screens.Find(ScreenName);
@@ -1710,8 +1715,8 @@ end;
 
 { Actions }
 
-// An action on the script or the test, which are shown for it. Not the run in LFS and its end: the designer's screen is
-// shown there. The editing commands but Undo and Redo (DesignersOwn) are off while the designer is shown
+// An action on the script or the test, which are shown for it. Not the run in LFS and its end, as the designer's screen
+// is shown there, nor Run test, and not the editing commands, which are the designer's while it is shown (DesignersOwn)
 function TfrmMain.OfScript(Action: TBasicAction): boolean;
 begin
   Result := (Action = actFind) or (Action = actFindNext) or (Action = actFormat) or (Action = actCollapseAll) or
@@ -1719,20 +1724,34 @@ begin
     (Action = actReplace) or (Action = actGotoLine) or (Action = actComment) or (Action = actRename) or
     (Action = actInsertEvent) or
     (Action = actPause) or (Action = actStepOver) or (Action = actStepInto) or (Action = actStepOut) or
-    (Action = actTest) or (Action = actRun) and (Paused or TestShown);
+    (Action = actRun) and (Paused or FTestShown);
 end;
 
-// The designer's action that Undo or Redo stands for while the designer is shown (nil: the action is the studio's)
+// Undo ... Select all, on what is shown: an editor or the designer. The action's Tag is its TLfsUIEditCommand
+function TfrmMain.IsEditCommand(Action: TBasicAction): boolean;
+begin
+  Result := (Action = actUndo) or (Action = actRedo) or (Action = actCut) or (Action = actCopy) or
+    (Action = actPaste) or (Action = actDelete) or (Action = actSelectAll);
+end;
+
+// The designer's action that an editing command stands for while the designer is shown (nil: the action is the studio's)
 function TfrmMain.DesignersOwn(Action: TBasicAction): TAction;
 begin
   Result := nil;
-  if not DesignerShown then exit;
-  if Action = actUndo then Result := frmDesigner.actUndo
-  else if Action = actRedo then Result := frmDesigner.actRedo;
+  if DesignerShown and IsEditCommand(Action) then
+    case TLfsUIEditCommand(Action.Tag) of
+      ecUndo: Result := frmDesigner.actUndo;
+      ecRedo: Result := frmDesigner.actRedo;
+      ecCut: Result := frmDesigner.actCut;
+      ecCopy: Result := frmDesigner.actCopy;
+      ecPaste: Result := frmDesigner.actPaste;
+      ecDelete: Result := frmDesigner.actDelete;
+      ecSelectAll: Result := frmDesigner.actSelectAll;
+    end;
 end;
 
-// Before any action is executed: the script in the designer's place for its own, the designer's instead of Undo and
-// Redo
+// Before any action is executed: the script in the designer's place for its own, the designer's instead of an editing
+// command
 procedure TfrmMain.ActionList1Execute(Action: TBasicAction; var Handled: Boolean);
 var
   Own: TAction;
@@ -1746,8 +1765,8 @@ end;
 // Each action as it is updated (one at a time: its Enabled set once per pass)
 procedure TfrmMain.ActionList1Update(Action: TBasicAction; var Handled: Boolean);
 const
-  // actRun by TestShown, and while paused
-  RunCaptions: array[boolean] of string = ('Run in LFS', 'Debug test');
+  // actRun by FTestShown, and while paused
+  RunCaptions: array[boolean] of string = ('&Run in LFS', '&Debug test');
   RunImages: array[boolean] of Integer = (16, 22); // by Paused
 var
   Open, CodeShown, Dragging, IsPaused, Testing, Idle, HasTest, Value: boolean;
@@ -1770,12 +1789,12 @@ begin
   // Off while one runs, but for a pause, which it continues
   else if Action = actRun then
     begin
-      Value := Open and (IsPaused or Idle and (HasTest or not TestShown));
-      if IsPaused then actRun.Caption := 'Continue' else actRun.Caption := RunCaptions[TestShown];
+      Value := Open and (IsPaused or Idle and (HasTest or not FTestShown));
+      if IsPaused then actRun.Caption := '&Continue' else actRun.Caption := RunCaptions[FTestShown];
       actRun.ImageIndex := RunImages[IsPaused];
     end
   else if Action = actTest then
-    Value := Open and Idle and HasTest
+    Value := Open and Idle and HasTest and not Dragging
   else if Action = actStop then
     Value := not Idle
   // The letters are captured through the run's connection, not while a drag changes the layout
@@ -1821,14 +1840,18 @@ begin
       Own.Update;
       Value := Own.Enabled;
     end
-  else if (Action = actUndo) or (Action = actRedo) or (Action = actCut) or (Action = actCopy) or
-    (Action = actPaste) or (Action = actDelete) or (Action = actSelectAll) then
+  else if IsEditCommand(Action) then
     Value := CodeShown and Editor.CanEditCommand(TLfsUIEditCommand(Action.Tag))
   else if (Action = actFormat) or (Action = actReplace) or (Action = actComment) or (Action = actRename) then
     Value := Open and not Editor.ReadOnly and (Shown.Text.Count > 0)
   // Into the script, which cannot be shown while the test is debugged
   else if Action = actInsertEvent then
-    Value := Open and FToggle.ItemEnabled[Ord(false)]
+    Value := Open and MayShow(false)
+  else if Action = actViewTest then
+    begin
+      actViewTest.Checked := FTestShown;
+      Value := Open and MayShow(not FTestShown);
+    end
   else if Action = actClearRecent then
     Value := FMRU.Count > 0
   // The project's own: without one New, Open, the recent files, Exit, Options, the help and the letters
@@ -1905,14 +1928,14 @@ end;
 
 { Runs }
 
-// F9: what is paused goes on; else what the toggle has, debugged: the test, or the project's screens in LFS
+// F9: what is paused goes on; else the one shown, debugged: the test, or the project's screens in LFS
 // (LfsUIProject1 on LfsUI1, run by LfsUIProjectRunner1 with the script: the AutoShow ones and the screen edited, which
 // follows the selection; every change is sent)
 procedure TfrmMain.actRunExecute(Sender: TObject);
 begin
   if Paused then
     Shown.Debugger.Resume(jcContinue)
-  else if TestShown then
+  else if FTestShown then
     RunTest(true)
   else if Compiles(@FCodes[false]) then
     Connect;
@@ -1930,25 +1953,19 @@ begin
   RunTest(false);
 end;
 
-// The project and its test as they are now, unsaved changes too. An error in the test's code is shown where it is
+// The project and its test as they are now, unsaved changes too. An error in the code is gone to when it is debugged; else
+// what is shown stays, and the messages and the line's mark tell of it
 procedure TfrmMain.RunTest(Debug: boolean);
 begin
   ClearMessages;
-  if not (Compiles(@FCodes[false]) and Compiles(@FCodes[true])) then exit;
+  if not (Compiles(@FCodes[false], Debug) and Compiles(@FCodes[true], Debug)) then exit;
   if Debug then ShowTest(true);
   FCloseAsked := false;
   LfsUIProjectTest1.Debugger.Enabled := Debug;
   LfsUIProjectTest1.RunProject;
   if FCloseAsked then
     Close
-  else if LfsUIProjectTest1.TestError <> '' then ShowTextError(LfsUIProjectTest1.TestError, @FCodes[true]);
-end;
-
-// Code or Test, over the editor's corner
-procedure TfrmMain.ToggleChange(Sender: TObject);
-begin
-  ShowTest(TestShown);
-  FocusOn(Editor);
+  else if LfsUIProjectTest1.TestError <> '' then ShowTextError(LfsUIProjectTest1.TestError, @FCodes[true], Debug);
 end;
 
 function TfrmMain.LfsReady: boolean;
@@ -2566,16 +2583,19 @@ end;
 
 { The script editor, and the test's }
 
-// The test is shown, not the script
-function TfrmMain.TestShown: boolean;
+// Whether the test's editor, or the script's, can be shown: the one of what is debugged stays until that ends
+function TfrmMain.MayShow(Test: boolean): boolean;
 begin
-  Result := FToggle.ItemIndex = Ord(true);
+  if Test then
+    Result := LfsUIProjectTest1.Running or not LfsInSim1.Active
+  else
+    Result := not (LfsUIProjectTest1.Running and LfsUIProjectTest1.Debugger.Enabled);
 end;
 
 // The one shown, the script or the test, and its editor
 function TfrmMain.Shown: PCode;
 begin
-  Result := @FCodes[TestShown];
+  Result := @FCodes[FTestShown];
 end;
 
 function TfrmMain.Editor: TLfsUIScriptEdit;
@@ -2589,18 +2609,19 @@ begin
   Result := @FCodes[Edit = edTest];
 end;
 
-// The test's editor in the script's place, or the script's again (not the one that cannot be chosen while the other
-// runs), with its breakpoints and watches in the panes; the focus goes along when the other had it
+// The test's editor in the script's place, or the script's again (when it may be: MayShow), with its breakpoints and
+// watches in the panes; the focus goes along when the other had it
 procedure TfrmMain.ShowTest(Value: boolean);
 var
   Other: TLfsUIScriptEdit;
 begin
-  if FToggle.ItemEnabled[Ord(Value)] then FToggle.ItemIndex := Ord(Value);
-  if edTest.Visible = TestShown then exit;
-  if TestShown then Other := edCode else Other := edTest;
+  if (Value = FTestShown) or not MayShow(Value) then exit;
+  Other := Editor;
+  FTestShown := Value;
   Editor.Visible := true;
   if Other.Focused then FocusOn(Editor);
   Other.Visible := false;
+  cbNavigator.Editor := Editor;
   ShowBreakpoints;
   ShowWatches;
 end;
@@ -2625,6 +2646,7 @@ var
 begin
   for Test := false to true do
     LoadCode(@FCodes[Test]);
+  cbNavigator.ListNow;
   ShowWatches;
   FOpened := LfsUIProject1.Script.Text;
   ClearHistory;
@@ -2639,6 +2661,7 @@ begin
   Edit := Sender as TLfsUIScriptEdit;
   CodeOf(Edit).Text.Text := Edit.Text;
   SetChanged;
+  if Edit = Editor then cbNavigator.ListSoon;
   // An error Check marked goes with the next change (a pause's stays while paused)
   if not Paused then Edit.ErrorLine := 0;
   // Nothing looks again by itself: the marks would stay whatever is typed
@@ -3025,15 +3048,15 @@ begin
     begin
       Places := Editor.RenameName(NewName);
       // The buttons call the script's functions, not the test's
-      if TopLevel and not TestShown then Inc(Places, RenameUses(Kind, Name, NewName));
+      if TopLevel and not FTestShown then Inc(Places, RenameUses(Kind, Name, NewName));
     end;
   ScriptMessage(Format(RenamedText, [Name, NewName, Places]));
   FocusOn(Editor);
 end;
 
 // The script or the test compiled: what is wrong in the status bar ('The script compiles.' when nothing), its line
-// marked and shown; the error, '' when it compiles
-function TfrmMain.CheckText(Code: PCode): string;
+// marked and, with Show, gone to; the error, '' when it compiles
+function TfrmMain.CheckText(Code: PCode; Show: boolean): string;
 begin
   Result := Trim(LfsUIScriptCheck(Code.Edit.Text));
   if Result = '' then
@@ -3042,28 +3065,28 @@ begin
       if not Paused then Code.Edit.ErrorLine := 0;
       exit;
     end;
-  ShowTextError(Result, Code);
+  ShowTextError(Result, Code, Show);
 end;
 
 // Whether the script or the test can run; if not, why is in the messages too (CheckText)
-function TfrmMain.Compiles(Code: PCode): boolean;
+function TfrmMain.Compiles(Code: PCode; Show: boolean): boolean;
 var
   Error: string;
 begin
-  Error := CheckText(Code);
+  Error := CheckText(Code, Show);
   Result := Error = '';
   if not Result then Log('Not run: ' + NotCompiled + ': %s', [Code.Name, Error], lkError);
 end;
 
 // An error found in the script or the test (Check's, Format's, one a test ended with) in the status bar, its line
-// marked and gone to (not while paused: the pause's line stays)
-procedure TfrmMain.ShowTextError(const Text: string; Code: PCode);
+// marked and, with Show, gone to (not while paused: the pause's line stays)
+procedure TfrmMain.ShowTextError(const Text: string; Code: PCode; Show: boolean);
 begin
   ScriptMessage(Text);
   if Paused then exit;
-  ShowTest(Code = @FCodes[true]);
+  if Show then ShowTest(Code = @FCodes[true]);
   Code.Edit.ErrorLine := MessageLine(Text);
-  GotoCodeLine(Code, MessageLine(Text));
+  if Show then GotoCodeLine(Code, MessageLine(Text));
 end;
 
 
@@ -3088,8 +3111,8 @@ var
   Finding: TLfsUIFinding;
 begin
   if not LfsInSim1.Active then ClearMessages;
-  if (CheckText(Shown) = '') and (FCodes[not TestShown].Text.Count > 0) and
-    (CheckText(@FCodes[not TestShown]) = '') then ScriptMessage('The script and the test compile.');
+  if (CheckText(Shown) = '') and (FCodes[not FTestShown].Text.Count > 0) and
+    (CheckText(@FCodes[not FTestShown]) = '') then ScriptMessage('The script and the test compile.');
   First := FFindings.Count;
   Screen.Cursor := crHourGlass;
   try
@@ -3495,7 +3518,7 @@ end;
 
 { The debugger }
 
-// Paused, the script or the test, whose editor is the one shown (FToggle has no other while it runs): the window up,
+// Paused, the script or the test, whose editor is the one shown (MayShow has no other while it runs): the window up,
 // the line marked (an error's too) and named in the caption, the panes of the frame stopped in
 procedure TfrmMain.DebuggerPause(Sender: TObject; Reason: TLfsJsPauseReason; Line: Integer; const Text: string);
 begin
@@ -3721,6 +3744,7 @@ begin
     lbMessages.Height := Ini.ReadInteger(Name, 'MessagesHeight', lbMessages.Height);
     PauseOnErrors := Ini.ReadBool(Name, 'PauseOnErrors', false);
     AutoCheck := Ini.ReadBool(Name, 'AutoCheck', true);
+    cbNavigator.SortByName := Ini.ReadBool(Name, 'NavigatorByName', false);
     ReadFont(Ini, Name, 'EditorFont', edCode.Font);
     edCode.CompletionChars := Ini.ReadInteger(Name, 'CompletionChars', edCode.CompletionChars);
     edCode.RightMargin := Ini.ReadInteger(Name, 'RightMargin', DefaultRightMargin);
@@ -3774,6 +3798,7 @@ begin
     Ini.WriteInteger(Name, 'MessagesHeight', lbMessages.Height);
     Ini.WriteBool(Name, 'PauseOnErrors', PauseOnErrors);
     Ini.WriteBool(Name, 'AutoCheck', FAutoCheck);
+    Ini.WriteBool(Name, 'NavigatorByName', cbNavigator.SortByName);
     WriteFont(Ini, Name, 'EditorFont', edCode.Font);
     Ini.WriteInteger(Name, 'CompletionChars', edCode.CompletionChars);
     Ini.WriteInteger(Name, 'RightMargin', edCode.RightMargin);

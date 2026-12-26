@@ -47,6 +47,7 @@ type
     edtRightMargin: TEdit;
     udRightMargin: TUpDown;
     chkAutoCheck: TCheckBox;
+    chkNavigatorByName: TCheckBox;
     tsFormatter: TTabSheet;
     lblTabWidth: TLabel;
     lblTabWidthUnit: TLabel;
@@ -432,6 +433,7 @@ begin
   udRightMargin.Position := frmMain.edCode.RightMargin;
   ShowFormat(frmMain.FormatOptions);
   chkAutoCheck.Checked := frmMain.AutoCheck;
+  chkNavigatorByName.Checked := frmMain.cbNavigator.SortByName;
   chkPauseOnErrors.Checked := frmMain.PauseOnErrors;
   chkOpenLast.Checked := frmMain.OpenLastProject;
   udRecent.Position := frmMain.RecentCount;
@@ -484,6 +486,7 @@ begin
   frmMain.edCode.RightMargin := udRightMargin.Position;
   frmMain.FormatOptions := GetFormat;
   frmMain.AutoCheck := chkAutoCheck.Checked;
+  frmMain.cbNavigator.SortByName := chkNavigatorByName.Checked;
   frmMain.PauseOnErrors := chkPauseOnErrors.Checked;
   frmMain.OpenLastProject := chkOpenLast.Checked;
   frmMain.RecentCount := udRecent.Position;

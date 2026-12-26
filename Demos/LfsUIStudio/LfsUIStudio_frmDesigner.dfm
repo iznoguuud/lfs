@@ -265,7 +265,7 @@ object frmDesigner: TfrmDesigner
     end
     object actCut: TAction
       Category = 'Edit'
-      Caption = 'Cut'
+      Caption = 'Cu&t'
       Hint = 'Cut'
       ImageIndex = 10
       ShortCut = 16472
@@ -273,7 +273,7 @@ object frmDesigner: TfrmDesigner
     end
     object actCopy: TAction
       Category = 'Edit'
-      Caption = 'Copy'
+      Caption = '&Copy'
       Hint = 'Copy'
       ImageIndex = 11
       ShortCut = 16451
@@ -281,7 +281,7 @@ object frmDesigner: TfrmDesigner
     end
     object actPaste: TAction
       Category = 'Edit'
-      Caption = 'Paste'
+      Caption = '&Paste'
       Hint = 'Paste'
       ImageIndex = 12
       ShortCut = 16470
@@ -289,7 +289,7 @@ object frmDesigner: TfrmDesigner
     end
     object actDelete: TAction
       Category = 'Edit'
-      Caption = 'Delete'
+      Caption = '&Delete'
       Hint = 'Delete the selected elements'
       ImageIndex = 15
       ShortCut = 46
@@ -297,30 +297,30 @@ object frmDesigner: TfrmDesigner
     end
     object actSelectAll: TAction
       Category = 'Edit'
-      Caption = 'Select all'
+      Caption = 'Select &all'
       ShortCut = 16449
       OnExecute = actClipboardExecute
     end
     object actAlign: TAction
       Category = 'Edit'
-      Caption = 'Align...'
+      Caption = 'Al&ign...'
       Hint = 'Align the selected elements'
       ImageIndex = 17
       OnExecute = actAlignExecute
     end
     object actBringToFront: TAction
       Category = 'Edit'
-      Caption = 'Bring to front'
+      Caption = 'Bring to &front'
       OnExecute = actOrderExecute
     end
     object actSendToBack: TAction
       Category = 'Edit'
-      Caption = 'Send to back'
+      Caption = 'Send to &back'
       OnExecute = actOrderExecute
     end
     object actGroup: TAction
       Category = 'Edit'
-      Caption = 'Group'
+      Caption = '&Group'
       Hint = 
         'Group the selected elements: they are selected and moved togethe' +
         'r'
@@ -329,14 +329,14 @@ object frmDesigner: TfrmDesigner
     end
     object actUngroup: TAction
       Category = 'Edit'
-      Caption = 'Ungroup'
+      Caption = '&Ungroup'
       Hint = 'Ungroup the selected groups'
       ShortCut = 24647
       OnExecute = actGroupExecute
     end
     object actFreeIDs: TAction
       Category = 'Edit'
-      Caption = 'Give free IDs'
+      Caption = 'Give f&ree IDs'
       Hint = 
         'Give free IDs to the elements that share one with a screen shown' +
         ' with this one'
@@ -353,7 +353,7 @@ object frmDesigner: TfrmDesigner
     object actToolPanel: TAction
       Tag = 1
       Category = 'Insert'
-      Caption = 'Panel'
+      Caption = '&Panel'
       GroupIndex = 1
       Hint = 'Add a panel (Shift: add several)'
       ImageIndex = 2
@@ -362,7 +362,7 @@ object frmDesigner: TfrmDesigner
     object actToolButton: TAction
       Tag = 2
       Category = 'Insert'
-      Caption = 'Button'
+      Caption = '&Button'
       GroupIndex = 1
       Hint = 'Add a button (Shift: add several)'
       ImageIndex = 3
@@ -371,7 +371,7 @@ object frmDesigner: TfrmDesigner
     object actToolText: TAction
       Tag = 3
       Category = 'Insert'
-      Caption = 'Text'
+      Caption = '&Text'
       GroupIndex = 1
       Hint = 'Add a text (Shift: add several)'
       ImageIndex = 4
@@ -404,28 +404,28 @@ object frmDesigner: TfrmDesigner
     end
     object actAspect43: TAction
       Category = 'View'
-      Caption = '4:3'
+      Caption = '&4:3'
       GroupIndex = 2
       OnExecute = actAspectExecute
     end
     object actAspect1610: TAction
       Tag = 1
       Category = 'View'
-      Caption = '16:10'
+      Caption = '16:1&0'
       GroupIndex = 2
       OnExecute = actAspectExecute
     end
     object actAspect169: TAction
       Tag = 2
       Category = 'View'
-      Caption = '16:9'
+      Caption = '16:&9'
       GroupIndex = 2
       OnExecute = actAspectExecute
     end
     object actAspect219: TAction
       Tag = 3
       Category = 'View'
-      Caption = '21:9'
+      Caption = '&21:9'
       GroupIndex = 2
       OnExecute = actAspectExecute
     end
@@ -467,7 +467,7 @@ object frmDesigner: TfrmDesigner
     end
     object actScreenNew: TAction
       Category = 'Screen'
-      Caption = 'New screen'
+      Caption = '&New screen'
       Hint = 'Add an empty screen to the project'
       ImageIndex = 41
       ShortCut = 24654
@@ -475,36 +475,36 @@ object frmDesigner: TfrmDesigner
     end
     object actScreenDuplicate: TAction
       Category = 'Screen'
-      Caption = 'Duplicate screen'
+      Caption = '&Duplicate screen'
       Hint = 'Add a copy of the screen'
       OnExecute = actScreenDuplicateExecute
     end
     object actScreenDelete: TAction
       Category = 'Screen'
-      Caption = 'Delete screen'
+      Caption = 'De&lete screen'
       Hint = 'Remove the screen from the project'
       OnExecute = actScreenDeleteExecute
     end
     object actScreenUp: TAction
       Category = 'Screen'
-      Caption = 'Move up'
+      Caption = 'Move &up'
       OnExecute = actScreenMoveExecute
     end
     object actScreenDown: TAction
       Tag = 1
       Category = 'Screen'
-      Caption = 'Move down'
+      Caption = 'Move do&wn'
       OnExecute = actScreenMoveExecute
     end
     object actScreenImport: TAction
       Category = 'Screen'
-      Caption = 'Import screens...'
+      Caption = '&Import screens...'
       Hint = 'Add .lfsui layouts to the project as screens'
       OnExecute = actScreenImportExecute
     end
     object actScreenExport: TAction
       Category = 'Screen'
-      Caption = 'Save as layout...'
+      Caption = 'Save &as layout...'
       Hint = 'Save the screen'#39's layout as a .lfsui'
       OnExecute = actScreenExportExecute
     end
@@ -514,7 +514,7 @@ object frmDesigner: TfrmDesigner
     Left = 56
     Top = 52
     object popAddElement: TMenuItem
-      Caption = 'Add element'
+      Caption = 'Add &element'
       object popAddPanel: TMenuItem
         Action = actToolPanel
       end

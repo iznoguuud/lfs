@@ -412,4 +412,4 @@ function onLap(plid, lapTime) {
 ## Errors and debugging
 - A script that does not compile is not run: the log shows the error with its line (the studio's *Check* shows it before saving; a double click on it goes to the line).
 - An error while a function runs is logged with its line; the screens and the other functions go on. A call running longer than a second is stopped with an error.
-- To follow a script line by line, run it in LfsUI Studio (Run > Run in LFS) with breakpoints in its editor, or a `debugger;` statement; a test the same way, with *Test* shown. LfsUI Runner runs it without stopping (`debugger;` does nothing there).
+- To follow a script line by line, run it in LfsUI Studio (Run > Run in LFS) with breakpoints in its editor, or a `debugger;` statement; a test the same way, with the test shown (*Test* over the editor). LfsUI Runner runs it without stopping (`debugger;` does nothing there).

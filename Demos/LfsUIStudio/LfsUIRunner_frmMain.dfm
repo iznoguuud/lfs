@@ -450,21 +450,25 @@ object Form1: TForm1
     Top = 72
     object miAdd: TMenuItem
       Action = actAdd
+      Caption = '&Add'
     end
     object miRemove: TMenuItem
       Action = actRemove
+      Caption = '&Remove'
     end
     object N2: TMenuItem
       Caption = '-'
     end
     object miMove: TMenuItem
       Action = actMove
+      Caption = '&Move HUDs'
     end
     object N1: TMenuItem
       Caption = '-'
     end
     object miSettings: TMenuItem
       Action = actSettings
+      Caption = '&Settings'
       Default = True
     end
   end

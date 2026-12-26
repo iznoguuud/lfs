@@ -190,6 +190,7 @@ type
     FScrollMarks: TWinControl; // the problems over the scroll bar (TLfsUIScrollMarks), made when first shown
     FOnMembers: TLfsUIScriptMembersEvent;
     FOnSignatures: TNotifyEvent;
+    FOnCaretChange: TNotifyEvent;
     FOnEvaluate: TLfsUIScriptEvaluateEvent;
     FValueTip: TWinControl; // the value under the mouse (TLfsUIScriptTip), made when first shown
     FConditions: TStringList; // breakpoints' conditions, each with its MarkCondition marker's handle (Objects)
@@ -317,8 +318,8 @@ type
     procedure GetDeclarations(Items: TStrings; FunctionsOnly: boolean = false);
     // The place of the function Name in Signatures, -1 when it is none of them
     function SignatureIndex(const Name: string): Integer;
-    // The caret on Line (1 based), in view
-    procedure GotoLine(Line: Integer);
+    // The caret on Line (1 based), in view, or (AtTop) a few lines below the view's top
+    procedure GotoLine(Line: Integer; AtTop: boolean = false);
     // What searched from the selection (Down: from its end on, else from its start back), round past the text's
     // end (or start) once: found, it is selected and in view; false when the text has none
     function FindText(const What: string; MatchCase, WholeWord, Down: boolean): boolean;
@@ -378,6 +379,8 @@ type
     property Help: TStrings read FHelp;
     // Signatures and Help are about to be looked in: for functions that come and go
     property OnSignatures: TNotifyEvent read FOnSignatures write FOnSignatures;
+    // The caret moved, or the selection changed
+    property OnCaretChange: TNotifyEvent read FOnCaretChange write FOnCaretChange;
   published
     // The text as lines (in the form: the text it starts with)
     property Lines: TStrings read FLines write SetLines;
@@ -552,6 +555,7 @@ const
   SCI_POINTXFROMPOSITION = 2164;
   SCI_TEXTHEIGHT = 2279;
   SCI_POINTYFROMPOSITION = 2165;
+  SC_UPDATE_SELECTION = 2;
   SC_UPDATE_V_SCROLL = 4;
   SC_UPDATE_H_SCROLL = 8;
   SCI_GOTOLINE = 2024;
@@ -1675,11 +1679,14 @@ begin
   if HasScintilla then SciText(SCI_APPENDTEXT, Length(LfsToUtf8(Value)), Value) else SetText(FText + Value);
 end;
 
-procedure TLfsUIScriptEdit.GotoLine(Line: Integer);
+procedure TLfsUIScriptEdit.GotoLine(Line: Integer; AtTop: boolean);
+const
+  Above = 3; // lines
 begin
   if not HasScintilla or (Line < 1) then exit;
   Sci(SCI_ENSUREVISIBLEENFORCEPOLICY, Line - 1);
   Sci(SCI_GOTOLINE, Line - 1);
+  if AtTop then Sci(SCI_SETFIRSTVISIBLELINE, Max(0, Sci(SCI_VISIBLEFROMDOCLINE, Line - 1) - Above));
 end;
 
 function TLfsUIScriptEdit.CaretLine: Integer;
@@ -3795,6 +3802,7 @@ begin
         if CallTipShown then
           if N.updated and (SC_UPDATE_V_SCROLL or SC_UPDATE_H_SCROLL) <> 0 then HideCallTip else UpdateCallTip;
         if N.updated and (SC_UPDATE_V_SCROLL or SC_UPDATE_H_SCROLL) <> 0 then HideValueTip;
+        if (N.updated and SC_UPDATE_SELECTION <> 0) and Assigned(FOnCaretChange) then FOnCaretChange(Self);
       end;
     SCN_CHARADDED: CharAdded(N.ch);
     // The mouse rests on the text (a value's tip), and moves again or a key is pressed (the tip goes)

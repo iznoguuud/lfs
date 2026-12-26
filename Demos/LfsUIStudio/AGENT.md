@@ -201,7 +201,7 @@ When LfsUI Studio started you (*Tools > AI assistant*, *File > New project with 
 | `save_project` | Writes changes the user has not saved to the file, before you change it |
 | `resume_work` | The project is read only for its user while you are connected. Only after they have taken it over and then told you to go on |
 
-The user edits the test there as well (*Test* at the corner of the editor), runs it (*Run > Run test*) and debugs it with breakpoints (F9).
+The user edits the test there as well (*Test* on the tool bar over the editor), runs it (*Run > Run test*) and debugs it with breakpoints (F9).
 
 ### Not from inside LfsUI Studio
 Without these tools use [LfsUI Runner Console](LfsUIRunnerCon.md). It runs the test of a project file, and does all static checks, naming the line of each fault:

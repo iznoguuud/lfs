@@ -6,9 +6,9 @@ unit LfsUIStudio_frmDesigner;
 //   selected elements' properties, or the edited screen's name, kind, command and AutoShow while none is selected)
 //   and the design surface, all linked to the studio's project (frmMain.LfsUIProject1) and showing its Edited screen.
 // - Its tool bar holds the tools, Align, the zoom, the local preview, the view's options and a new screen; the
-//   right-click menus of the surface and the tree the rest (the clipboard, order, group, the screens' commands). Undo
-//   and Redo are the studio's, which go to the ones here (TfrmMain.DesignersOwn). Its actions' keys work while the
-//   focus is in it (TfrmMain.IsShortCut); its images are the studio's (frmMain.ImageList1).
+//   right-click menus of the surface and the tree the rest (the clipboard, order, group, the screens' commands). The
+//   studio's Edit menu goes to the editing actions here while it is shown (TfrmMain.DesignersOwn). Its actions' keys work
+//   while the focus is in it (TfrmMain.IsShortCut); its images are the studio's (frmMain.ImageList1).
 // - The studio's status bar shows its Status: the selection, the button IDs that clash with the screens shown with the
 //   one edited (its overlays: those screens' IDs are reserved in its layout, their layouts drawn under it), and the
 //   unit under the mouse.

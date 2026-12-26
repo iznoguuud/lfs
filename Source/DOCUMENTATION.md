@@ -1270,19 +1270,20 @@ In `Demos\LfsUIStudio`. Its form files link the components above; the studio add
 | `LfsUIStudio_frmRaceMap` | The race map, on the race the script asks |
 | `LfsUIStudio_frmValues`, `LfsUIStudio_frmOptions`, `LfsUIStudio_frmAlign`, `LfsUIStudio_frmAbout` | The Values, Options, Align and About dialogs. About is LfsUI Runner's too: each `.dpr` creates it. `FormCreate` fills the places `{program}`, `{version}` and `{copyright}` in its captions (the last two from the version resource). Its logo is a JPEG in the form file (`imgLogo`, read by `jpeg`) |
 | `LfsUIStudio_StartPage` | The page shown without a project |
-| `LfsUIStudio_Toggle` | `TOverlayToggle`, the *Code* / *Test* switch over the editor: a layered child window, see-through until the mouse is over it |
 | `LfsUIStudio_Events` | `ChooseEvent`: the dialog of *Insert event* |
 | `LfsUIStudio_Assistant` | *AI assistant*: the assistants known, those installed, the one chosen started on the project |
 | `LfsUIStudio_Tools` | The studio's functions as tools of an AI assistant: an MCP server on a named pipe, and the bridge to it |
 | `LfsUIStudio_Recovery` | `TRecovery`: the changes not saved, kept for a studio that ends without a word |
 | `LfsUIStudio_Common` | What the studio's units, or its window and LfsUI Runner's, share: captions, questions, another name asked for, the log list, the rows of a list view (`SetRow`), the folder of new projects, the help file opened at a page or a section of it (`OpenHelp`) |
+| `LfsUIStudio_Navigator` | The list of sections and functions on the script's tool bar: a `TComboBox` of its own class, by the unit's place after `StdCtrls` in the form's `uses` |
 | `FlatLook_Ui` | The flat look of menus, tool bars, lists, status bars and panels' borders |
 
 ### Main window
 - Every command is an action; `ActionList1Update` decides them all.
 - Without a project the start page replaces the editor: *New project*, *New project with AI*, *Open project...* and the recent files.
-- The project's test has an editor of its own, `edTest`, in the script editor's place. `FToggle` (anchored to the editor's top right corner) holds which is shown (`TestShown`) and switches by `ShowTest`. `Editor` is the one shown: editing, Find, Format, the breakpoints and the watches go to it.
-- A `TCode` holds what belongs to the script or to the test: its editor, text, breakpoints and watches, debugger. `FCodes` has the two, `Shown` is the one shown, `CodeOf` an editor's. While one is debugged, `UpdateStatus` disables the toggle's other name, so the editor shown is always the one that can be paused. *Run test* leaves the editor and the toggle as they are.
+- The project's test has an editor of its own, `edTest`, in the script editor's place. `actViewTest` switches by `ShowTest`, `FTestShown` holds which it is. `Editor` is the one shown: Find, Format, the breakpoints and the watches go to it. `ToolBar2` over them has the commands on their text, which are not in the main menu: their keys are the actions'. `pmEditor`, the editors' popup menu, has those for the caret's line or word; Scintilla moves the caret to a right click outside the selection.
+- `cbNavigator` lists the `// ---- Name` comments and `GetDeclarations`' functions of its `Editor` (`ListNow`, `ListSoon` after a change), follows `OnCaretChange` and goes by `GotoLine(Line, true)`. `ToolBar2` has `Wrapable` off: as it wraps, the VCL puts a control before the buttons.
+- A `TCode` holds what belongs to the script or to the test: its editor, text, breakpoints and watches, debugger. `FCodes` has the two, `Shown` is the one shown, `CodeOf` an editor's. While one is debugged the other cannot be shown (`MayShow`), so the editor shown is always the one that can be paused. *Run test* leaves what is shown, also when something does not compile (`Show` of `Compiles`).
 - A script message's line brings its editor; an error that ended a test (`TestError`) brings the test.
 - Before a project is closed the script is checked. With errors: discard the changes, ignore, or continue editing. Then comes the question to save.
 - The messages list (`MakeLogList`, `AddLogLine`) follows its end unless scrolled away. Errors are red, a passed test's total is green.
@@ -1304,7 +1305,7 @@ In `Demos\LfsUIStudio`. Its form files link the components above; the studio add
 - `TfrmDesigner` is a borderless form whose parent is the main form's `Panel1`. `ShowDesigner` shows it or `pnlScript` (the editors and the debug panes); F12, `actDesigner`, switches. The messages stay.
 - It has a tool bar of its own and two popup menus, nothing in the main menu. `UpdateMessage` puts its `Status` into the main status bar, in the script message's place.
 - Its keys go through `TfrmMain.IsShortCut`: a control's keys go to the top form, not to a form inside it. They count only with the focus in the designer, so Del in the messages deletes no element. For the same reason it has no `ActiveControl`.
-- An action on the script or the test (`OfScript`) brings the editor back before it is executed (`ActionList1Execute`). So do a pause (`DebuggerPause`) and `GotoCodeLine`. *Run in LFS* and *Stop* do not. The main *Undo* and *Redo* execute the designer's while it is shown (`DesignersOwn`); *Cut* to *Select all* are off then.
+- An action on the script or the test (`OfScript`) brings the editor back before it is executed (`ActionList1Execute`). So do a pause (`DebuggerPause`) and `GotoCodeLine`. *Run in LFS*, *Run test* and *Stop* do not. The main editing actions (`IsEditCommand`: *Undo* to *Select all*) execute the designer's while it is shown (`DesignersOwn`).
 - While the project runs in LFS, the edited screen is shown there only while the designer is (`ShowEdited`); an `AutoShow` screen always is.
 
 ### Side windows (`TfrmSide`)
@@ -1353,9 +1354,9 @@ In `Demos\LfsUIStudio`. Its form files link the components above; the studio add
 LfsUI Studio debugs a project's script in LFS, or its test, one at a time. *Run test* and LfsUI Runner run without the debugger.
 
 - The panes: Variables, Call stack, Watches and Breakpoints, of the editor shown. `UpdateStatus` disables them in *Run test*. Keys: F9 continue or run, F8 over, F7 into, Shift+F8 out, Ctrl+F2 stop, F5 a breakpoint.
-- *Run in LFS*, *Debug test*, *Run test* and *Apply* compile the script first (`Compiles`, the test's code too): with an error nothing starts and its line is shown. An error in a run marks its line (`ErrorLine`), with *Pause on errors* or without, until the next run or an edit.
+- *Run in LFS*, *Debug test*, *Run test* and *Apply* compile the script first (`Compiles`, the test's code too): with an error nothing starts and its line is shown, but for *Run test*, which only marks it. An error in a run marks its line (`ErrorLine`), with *Pause on errors* or without, until the next run or an edit.
 - `Connect` starts LFS first when it does not run (`StartLfs`): the user is asked, for an assistant in the question of `run_in_lfs`. A box with *Cancel* (`WaitUntil`) stays until LFS has its port open.
-- F9 is one action, `actRun`: *Run in LFS* or *Debug test* by the toggle, off while that runs, and *Continue* (caption and image too) while it is paused. Delphi gives a key to the first action that has it, enabled or not.
+- F9 is one action, `actRun`: *Run in LFS* or *Debug test* by the editor shown, off while that runs, and *Continue* (caption and image too) while it is paused. Delphi gives a key to the first action that has it, enabled or not.
 - *Stop* (`actStop`) disconnects the run in LFS, its script paused or not. In a test it ends the test (`TLfsUIProjectTest.Stop`); *Run test* and *Check* are off, *Pause* is on when it is debugged.
 - The lists are a `TListView` declared in the form's unit whose `CN_KEYDOWN` gives a key to `OnKeyDown` first. Otherwise Del, Ins and Enter would be the main form's shortcuts.
 - Breakpoints are the editor's markers. `KeepBreakpoints` puts them into the project's marks at each change of them or of the text, `SendBreakpoints` gives those that are on to the debugger, `LoadBreakpoints` sets them from the marks. While the project is read only a click in the margin is taken back by it.
@@ -1363,7 +1364,7 @@ LfsUI Studio debugs a project's script in LFS, or its test, one at a time. *Run 
 ### Settings
 | File and section | Holds |
 |---|---|
-| `LfsUIStudio.ini` `[frmMain]` | The window, the panes, the editor's font, `CompletionChars`, `RightMargin`, `PauseOnErrors`, `OpenLastProject`, `RecentProjects`, `Assistant`, `AssistantCommand` |
+| `LfsUIStudio.ini` `[frmMain]` | The window, the panes, the editor's font, `CompletionChars`, `RightMargin`, `NavigatorByName`, `PauseOnErrors`, `OpenLastProject`, `RecentProjects`, `Assistant`, `AssistantCommand` |
 | `LfsUIStudio.ini` `[Assistants]` | Where an assistant has a session: its name and the folder, the latest first (`FSessions`) |
 | `LfsUIStudio.ini` `[Format]` | The formatter's options, by Prettier's names |
 | `LfsUIStudio.ini` `[frmDesigner]` | The designer's panes, view options and screen shape |
