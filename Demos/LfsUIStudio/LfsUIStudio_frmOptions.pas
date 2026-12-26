@@ -80,6 +80,7 @@ type
     udRecent: TUpDown;
     lblStartPage: TLabel;
     cbStartPage: TComboBox;
+    chkUpdates: TCheckBox;
     btnOK: TButton;
     btnCancel: TButton;
     FontDialog1: TFontDialog;
@@ -438,6 +439,7 @@ begin
   chkNavigatorByName.Checked := frmMain.cbNavigator.SortByName;
   chkPauseOnErrors.Checked := frmMain.PauseOnErrors;
   chkOpenLast.Checked := frmMain.OpenLastProject;
+  chkUpdates.Checked := frmMain.Updater.Daily;
   udRecent.Position := frmMain.RecentCount;
   cbStartPage.ItemIndex := Ord(frmMain.StartPage.Look);
   // Those installed; the first one when none was chosen, or the one chosen is gone
@@ -492,6 +494,7 @@ begin
   frmMain.cbNavigator.SortByName := chkNavigatorByName.Checked;
   frmMain.PauseOnErrors := chkPauseOnErrors.Checked;
   frmMain.OpenLastProject := chkOpenLast.Checked;
+  frmMain.Updater.Daily := chkUpdates.Checked;
   frmMain.RecentCount := udRecent.Position;
   frmMain.StartPage.Look := TStartPageLook(cbStartPage.ItemIndex);
   KeepOwnCommand;

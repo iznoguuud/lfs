@@ -59,6 +59,7 @@ uses
   LfsOutSim, LfsJs, LfsJsDebugger,
   LfsEmulator, LfsUIProjectTest, LfsUIScriptEdit, LfsJsFormat, LfsDialogs, LfsUIStudio_Common,
   LfsUIStudio_StartPage, LfsUIStudio_Navigator, LfsUILint, LfsUIStudio_Recovery, LfsUIStudio_Tools,
+  LfsUIStudio_Update,
   FlatLook_Ui;
 
 const
@@ -160,6 +161,7 @@ type
     mnuReadme: TMenuItem;
     mnuManual: TMenuItem;
     mnuJsApi: TMenuItem;
+    mnuUpdate: TMenuItem;
     mnuAbout: TMenuItem;
     ActionList1: TActionList;
     actNew: TAction;
@@ -183,6 +185,7 @@ type
     actHelp: TAction;
     actManual: TAction;
     actJsApiHelp: TAction;
+    actUpdate: TAction;
     actAbout: TAction;
     actCheck: TAction;
     actApply: TAction;
@@ -376,6 +379,7 @@ type
     procedure actReadmeExecute(Sender: TObject);
     procedure actManualExecute(Sender: TObject);
     procedure actJsApiExecute(Sender: TObject);
+    procedure actUpdateExecute(Sender: TObject);
     procedure actAboutExecute(Sender: TObject);
     procedure actCheckExecute(Sender: TObject);
     procedure actApplyExecute(Sender: TObject);
@@ -449,6 +453,7 @@ type
     FCloseAsked: boolean; // the window closed during a test: it closes when that has ended
     FPausedAt: string; // while the script is paused: where and why, for the caption
     FStartPage: TStartPage; // on pnlNoProject: what to open while no project is
+    FUpdater: TUpdater;
     FTestShown: boolean; // the test's editor is in its place, not the script's (ShowTest)
     // The script editor
     FCodes: array[boolean] of TCode; // the script (false) and the test (true)
@@ -620,6 +625,8 @@ type
     property PauseOnErrors: boolean read GetPauseOnErrors write SetPauseOnErrors;
     // Options: its Look
     property StartPage: TStartPage read FStartPage;
+    // Options: its Daily
+    property Updater: TUpdater read FUpdater;
     // Format's options (PrintWidth not used: the editor's RightMargin is the width); the editor indents as they say
     property FormatOptions: TLfsJsFormatOptions read FFormat write SetFormatOptions;
   end;
@@ -896,6 +903,7 @@ begin
   FRecovery := TRecovery.Create(LfsUIProject1);
   FRecoveryTimer := LfsNewTimer(Self, RecoveryTimer, RecoveryInterval);
   FCheckTimer := LfsNewTimer(Self, CheckTimer, CheckDelay);
+  FUpdater := TUpdater.Create(Self);
   FSearch := FindDialog1;
   FMRU := TStringList.Create;
   FSessions := TStringList.Create;
@@ -1026,6 +1034,7 @@ begin
     Lost.Free;
   end;
   if edCode.CanFocus then ActiveControl := edCode;
+  FUpdater.CheckDaily;
 end;
 
 // The project of the command line, else the one open when the studio was last closed (Options)
@@ -1968,6 +1977,11 @@ end;
 procedure TfrmMain.actJsApiExecute(Sender: TObject);
 begin
   OpenHelp('LfsJsApi');
+end;
+
+procedure TfrmMain.actUpdateExecute(Sender: TObject);
+begin
+  FUpdater.Check(true);
 end;
 
 procedure TfrmMain.actAboutExecute(Sender: TObject);
@@ -3811,6 +3825,8 @@ begin
       end;
     FormatOptions := Options;
     FOpenLast := Ini.ReadBool(Name, 'OpenLastProject', true);
+    FUpdater.Daily := Ini.ReadBool(Name, 'CheckForUpdates', true);
+    FUpdater.Day := Ini.ReadInteger(Name, 'UpdatesChecked', 0);
     FStartPage.Look := TStartPageLook(EnsureRange(Ini.ReadInteger(Name, 'StartPage', 0), 0, Ord(High(TStartPageLook))));
     FAssistant := Ini.ReadString(Name, 'Assistant', '');
     FAssistantCommand := Ini.ReadString(Name, 'AssistantCommand', '');
@@ -3864,6 +3880,8 @@ begin
         Ini.WriteString(FormatSection, 'QuoteProps', QuoteProps);
       end;
     Ini.WriteBool(Name, 'OpenLastProject', FOpenLast);
+    Ini.WriteBool(Name, 'CheckForUpdates', FUpdater.Daily);
+    Ini.WriteInteger(Name, 'UpdatesChecked', FUpdater.Day);
     Ini.WriteInteger(Name, 'StartPage', Ord(FStartPage.Look));
     Ini.WriteString(Name, LfsInSim1.KeptServerKey('Server'), LfsInSim1.Server);
     Ini.WriteString(Name, 'Assistant', FAssistant);

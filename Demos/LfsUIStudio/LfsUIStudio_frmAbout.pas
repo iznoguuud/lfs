@@ -6,7 +6,7 @@ interface
 
 uses
   Windows, Messages, SysUtils, Variants, Classes, Graphics, Controls, Forms,
-  Dialogs, StdCtrls, ShellApi, ExtCtrls, jpeg; // jpeg: the class of the logo in the form file
+  Dialogs, StdCtrls, ExtCtrls, jpeg; // jpeg: the class of the logo in the form file
 
 type
   TfrmAbout = class(TForm)
@@ -38,35 +38,6 @@ uses
 
 {$R *.dfm}
 
-// A value of the version info of a file (ProductName, FileVersion ...), in its first language;
-// '' when it has none
-function VersionValue(const FileName, Name: string): string;
-type
-  TTranslation = packed record
-    Language, CodePage: Word;
-  end;
-var
-  Size, Handle, Length: DWORD;
-  Info: Pointer;
-  Translation: ^TTranslation;
-  Value: PChar;
-begin
-  Result := '';
-  Size := GetFileVersionInfoSize(PChar(FileName), Handle);
-  if Size = 0 then exit;
-  GetMem(Info, Size);
-  try
-    if not GetFileVersionInfo(PChar(FileName), 0, Size, Info) or
-      not VerQueryValue(Info, '\VarFileInfo\Translation', Pointer(Translation), Length) or
-      (Length < SizeOf(TTranslation)) then exit;
-    if VerQueryValue(Info, PChar(Format('\StringFileInfo\%.4x%.4x\%s',
-      [Translation.Language, Translation.CodePage, Name])), Pointer(Value), Length) then
-      Result := Trim(Value);
-  finally
-    FreeMem(Info);
-  end;
-end;
-
 // The places {program}, {version} and {copyright} in the captions of the form and its labels filled: the name of the
 // program that shows it, its version info's version and copyright
 procedure TfrmAbout.FormCreate(Sender: TObject);
@@ -74,8 +45,8 @@ procedure TfrmAbout.FormCreate(Sender: TObject);
   function Filled(const Text: string): string;
   begin
     Result := StringReplace(Text, '{program}', ProgramName, []);
-    Result := StringReplace(Result, '{version}', VersionValue(ParamStr(0), 'FileVersion'), []);
-    Result := Trim(StringReplace(Result, '{copyright}', VersionValue(ParamStr(0), 'LegalCopyright'), []));
+    Result := StringReplace(Result, '{version}', VersionValue('FileVersion'), []);
+    Result := Trim(StringReplace(Result, '{copyright}', VersionValue('LegalCopyright'), []));
   end;
 
 var
@@ -89,7 +60,7 @@ end;
 
 procedure TfrmAbout.lblLinkClick(Sender: TObject);
 begin
-  ShellExecute(0, 'open', PChar(TLabel(Sender).Caption), nil, nil, SW_SHOWNORMAL);
+  OpenLink(TLabel(Sender).Caption);
   Close;
 end;
 

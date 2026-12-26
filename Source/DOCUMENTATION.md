@@ -825,7 +825,7 @@ class Program
 ### Helpers for components
 - `TLfsUIShown` keeps what LFS shows on one connection. `Show(UI, UCID, Buttons)` sends only what changed: deleted buttons, changed ones, or only a text.
 - `TLfsUILink` follows a `TLfsUI`'s InSim and hands every packet to `OnPacket`, leaving the program's own events alone. `OnFlags` gives what its component needs of LFS (`NeededFlags`).
-- `LfsExpandPlaceholders`, `LfsOwnerMethod`, `LfsFindValue`, `LfsAttr`, `LfsNewXMLDocument`, `LfsXMLBytes`, `LfsSaveXMLDocument`, `LfsFreeClickID`, `LfsFileTitle` and `LfsProgramFile` are shared by the LfsUI units.
+- `LfsExpandPlaceholders`, `LfsOwnerMethod`, `LfsFindValue`, `LfsAttr`, `LfsNewXMLDocument`, `LfsXMLBytes`, `LfsSaveXMLDocument`, `LfsFreeClickID`, `LfsFileTitle`, `LfsTempFolder` and `LfsProgramFile` are shared by the LfsUI units.
 
 ## 12. Designing layouts
 
@@ -1274,7 +1274,8 @@ In `Demos\LfsUIStudio`. Its form files link the components above; the studio add
 | `LfsUIStudio_Assistant` | *AI assistant*: the assistants known, those installed, the one chosen started on the project |
 | `LfsUIStudio_Tools` | The studio's functions as tools of an AI assistant: an MCP server on a named pipe, and the bridge to it |
 | `LfsUIStudio_Recovery` | `TRecovery`: the changes not saved, kept for a studio that ends without a word |
-| `LfsUIStudio_Common` | What the studio's units, or its window and LfsUI Runner's, share: captions, questions, another name asked for, the log list, the rows of a list view (`SetRow`), the folder of new projects, the help file opened at a page or a section of it (`OpenHelp`) |
+| `LfsUIStudio_Update` | `TUpdater`: GitHub's latest release (`TLfsWeb`) compared with the program's version, its setup downloaded into `%TEMP%` (its size checked), and started as the main window is freed |
+| `LfsUIStudio_Common` | What the studio's units, or its window and LfsUI Runner's, share: captions, a value of the program's version info, an address opened (`OpenLink`), questions, another name asked for, the log list, the rows of a list view (`SetRow`), the folder of new projects, the help file opened at a page or a section of it (`OpenHelp`) |
 | `LfsUIStudio_Navigator` | The list of sections and functions on the script's tool bar: a `TComboBox` of its own class, by the unit's place after `StdCtrls` in the form's `uses` |
 | `FlatLook_Ui` | The flat look of menus, tool bars, lists, status bars and panels' borders |
 

@@ -651,7 +651,7 @@ object frmMain: TfrmMain
     Left = 396
     Top = 96
     Bitmap = {
-      494C01013A003B00080010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C01013A003B000C0010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       000000000000360000002800000040000000F0000000010020000000000000F0
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
@@ -2642,7 +2642,7 @@ object frmMain: TfrmMain
     Left = 428
     Top = 96
     Bitmap = {
-      494C01013A003B00080010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      494C01013A003B000C0010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
       000000000000360000002800000040000000F0000000010020000000000000F0
       0000000000000000000000000000000000000000000000000000000000000000
       0000000000000000000000000000000000000000000000000000000000000000
@@ -5054,6 +5054,12 @@ object frmMain: TfrmMain
       ImageIndex = 48
       OnExecute = actJsApiExecute
     end
+    object actUpdate: TAction
+      Category = 'Help'
+      Caption = 'Check for &updates'
+      Hint = 'Look for a newer LfsUI Studio on GitHub'
+      OnExecute = actUpdateExecute
+    end
     object actAbout: TAction
       Category = 'Help'
       Caption = '&About...'
@@ -5221,6 +5227,12 @@ object frmMain: TfrmMain
         Action = actJsApiHelp
       end
       object N14: TMenuItem
+        Caption = '-'
+      end
+      object mnuUpdate: TMenuItem
+        Action = actUpdate
+      end
+      object N2: TMenuItem
         Caption = '-'
       end
       object mnuAbout: TMenuItem

@@ -365,7 +365,6 @@ end;
 
 procedure TStudioTools.Open;
 var
-  Folder: array[0..MAX_PATH] of Char;
   Utf8: TLfsUtf8;
   Bytes: AnsiString;
   Ignored: Variant;
@@ -377,8 +376,7 @@ begin
     raise ELfsJs.Create(FEngine.Error);
   Inc(Made);
   FPipe := Format('LfsUIStudio.%d.%d', [GetCurrentProcessId, Made]);
-  GetTempPath(Length(Folder), Folder);
-  FConfigFile := IncludeTrailingPathDelimiter(Folder) + FPipe + '.json';
+  FConfigFile := LfsTempFolder + FPipe + '.json';
   Utf8 := LfsToUtf8(Format(
     '{"mcpServers":{"lfsui":{"type":"stdio","command":"%s","args":["mcp=%s"],"tools":["*"]}}}',
     [StringReplace(ParamStr(0), '\', '\\', [rfReplaceAll]), FPipe]));

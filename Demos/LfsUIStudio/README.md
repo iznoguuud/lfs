@@ -15,7 +15,7 @@ It comes with two programs that run the finished projects: LfsUI Runner, a windo
 
 ## Get started
 
-1. Download the setup from the [releases](https://github.com/iznoguuud/lfs/releases) and install it.
+1. Download the setup from the [releases](https://github.com/iznoguuud/lfs/releases) and install it. The studio offers later releases itself.
 2. Add the line `/insim 29999` to `data\script\autoexec.lfs` in LFS's folder.
 3. Start LfsUI Studio and choose *New project*: a small one that works, with two menus, a HUD, a script and a test.
 4. Press F9 (*Run in LFS*).

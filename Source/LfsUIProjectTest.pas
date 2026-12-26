@@ -645,11 +645,8 @@ end;
 
 // A new folder of Windows' folder for temporary files, for the data of one test
 function NewDataFolder: string;
-var
-  Temp: array[0..MAX_PATH] of Char;
 begin
-  GetTempPath(MAX_PATH, Temp);
-  Result := Format('%sLfsUITest\%d-%d\', [Temp, GetCurrentProcessId, GetTickCount]);
+  Result := Format('%sLfsUITest\%d-%d\', [LfsTempFolder, GetCurrentProcessId, GetTickCount]);
   ForceDirectories(Result);
 end;
 

@@ -17,6 +17,12 @@ function NewProjectFolder: string;
 // title follows the caption, which names the document)
 function ProgramName: string;
 
+// A value of the program's version info (ProductName, FileVersion ...), in its first language; '' when it has none
+function VersionValue(const Name: string): string;
+
+// An address, or a file, opened with what Windows has for it
+procedure OpenLink(const Address: string);
+
 // Form's caption 'Document - Program' ('Program' without a document), the application's title with it: a Delphi 7
 // program's taskbar button is the application's window (with MainFormOnTaskbar it is the form's)
 procedure SetProgramCaption(Form: TForm; const Document: string);
@@ -54,9 +60,9 @@ procedure CutRows(List: TListView; Count: Integer);
 // A message box centred over the active window (the main window when none is)
 function Ask(const Text: string; DlgType: TMsgDlgType; Buttons: TMsgDlgButtons): Integer; overload;
 // ... its buttons named by Captions, in the order of TMsgDlgBtn (each as wide as its caption); Default, from 0, is the
-// one Enter presses
+// one Enter presses. Link: an address mbHelp opens, the box stays
 function Ask(const Text: string; DlgType: TMsgDlgType; Buttons: TMsgDlgButtons;
-  const Captions: array of string; Default: Integer = 0): Integer; overload;
+  const Captions: array of string; Default: Integer = 0; const Link: string = ''): Integer; overload;
 
 type
   TCondition = function: boolean of object;
@@ -92,6 +98,11 @@ type
     procedure Look(Sender: TObject);
   end;
 
+  // The click of a box's mbHelp (Ask): its Hint is the address
+  TBoxLink = class
+    class procedure Click(Sender: TObject);
+  end;
+
 var
   FProgramName: string;
 
@@ -124,6 +135,38 @@ function ProgramName: string;
 begin
   if FProgramName = '' then FProgramName := Application.Title;
   Result := FProgramName;
+end;
+
+function VersionValue(const Name: string): string;
+type
+  TTranslation = packed record
+    Language, CodePage: Word;
+  end;
+var
+  Size, Handle, Length: DWORD;
+  Info: Pointer;
+  Translation: ^TTranslation;
+  Value: PChar;
+begin
+  Result := '';
+  Size := GetFileVersionInfoSize(PChar(ParamStr(0)), Handle);
+  if Size = 0 then exit;
+  GetMem(Info, Size);
+  try
+    if not GetFileVersionInfo(PChar(ParamStr(0)), 0, Size, Info) or
+      not VerQueryValue(Info, '\VarFileInfo\Translation', Pointer(Translation), Length) or
+      (Length < SizeOf(TTranslation)) then exit;
+    if VerQueryValue(Info, PChar(Format('\StringFileInfo\%.4x%.4x\%s',
+      [Translation.Language, Translation.CodePage, Name])), Pointer(Value), Length) then
+      Result := Trim(Value);
+  finally
+    FreeMem(Info);
+  end;
+end;
+
+procedure OpenLink(const Address: string);
+begin
+  ShellExecute(0, 'open', PChar(Address), nil, nil, SW_SHOWNORMAL);
 end;
 
 procedure SetProgramCaption(Form: TForm; const Document: string);
@@ -294,8 +337,13 @@ begin
   end;
 end;
 
+class procedure TBoxLink.Click(Sender: TObject);
+begin
+  OpenLink(TButton(Sender).Hint);
+end;
+
 function Ask(const Text: string; DlgType: TMsgDlgType; Buttons: TMsgDlgButtons;
-  const Captions: array of string; Default: Integer): Integer;
+  const Captions: array of string; Default: Integer; const Link: string): Integer;
 const
   Gap = 8;
 var
@@ -318,6 +366,11 @@ begin
                 begin
                   Button.Caption := Captions[Shown.Count];
                   Button.Width := Max(Button.Width, Dialog.Canvas.TextWidth(StripHotkey(Button.Caption)) + 24);
+                end;
+              if Button.ModalResult = mrNone then
+                begin
+                  Button.Hint := Link;
+                  Button.OnClick := TBoxLink.Click;
                 end;
               Shown.Add(Button);
             end;

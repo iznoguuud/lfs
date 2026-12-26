@@ -81,6 +81,14 @@ object frmOptions: TfrmOptions
           'A stripe at the left'
           'A band across the top')
       end
+      object chkUpdates: TCheckBox
+        Left = 12
+        Top = 122
+        Width = 380
+        Height = 17
+        Caption = 'Check for updates once a day at start'
+        TabOrder = 4
+      end
     end
     object tsConnection: TTabSheet
       Caption = 'Connections'

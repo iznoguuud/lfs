@@ -215,6 +215,8 @@ function LfsProgramFile(const FileName: string): string;
 function LfsFileFrom(const Folder, FileName: string): string;
 // The file Name in Folder, or in Other when it is there alone ('': no other folder), both with their backslash
 function LfsFileInEither(const Folder, Other, Name: string): string;
+// Windows' folder for temporary files, with its backslash
+function LfsTempFolder: string;
 // The name of a file without its folder and extension
 function LfsFileTitle(const FileName: string): string;
 // Whether Name is a file's or a name alone, without a folder or what no file's name has
@@ -1149,6 +1151,14 @@ function LfsFileInEither(const Folder, Other, Name: string): string;
 begin
   Result := Folder + Name;
   if (Other <> '') and not FileExists(Result) and FileExists(Other + Name) then Result := Other + Name;
+end;
+
+function LfsTempFolder: string;
+var
+  Folder: array[0..MAX_PATH] of Char;
+begin
+  GetTempPath(Length(Folder), Folder);
+  Result := Folder;
 end;
 
 function LfsFileTitle(const FileName: string): string;

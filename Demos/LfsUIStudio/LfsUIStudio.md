@@ -14,6 +14,7 @@ A finished project runs without the studio in [LfsUI Runner](LfsUIRunner.md).
 - [Testing a project](#testing-a-project)
 - [AI assistant](#ai-assistant)
 - [Options](#options)
+- [Updates](#updates)
 - [Connection settings (insim.ini)](#connection-settings-insimini)
 - [The files](#the-files)
 - [Keys](#keys)
@@ -295,12 +296,20 @@ The example project [teleporter](.projects/teleporter.md) was made from a module
 
 | Page | Sets |
 |---|---|
-| General | Whether the last project opens at start, how many recent projects are kept, and how the start page looks: a dark stripe at the left, or a band across the top |
+| General | Whether the last project opens at start, how many recent projects are kept, how the start page looks: a dark stripe at the left, or a band across the top, and whether the studio looks for updates |
 | LFS connection | Which server to connect to, and for each where it is, its admin password, how often car positions come, and *Host mode*: when that LFS hosts a server, every player on it sees the project's screens and can use them, not only you. Written to `insim.ini`, below |
 | Editor | The font, when the completion list opens, the right margin (also the width *Format* wraps at), whether the project is checked while you edit, and whether the list of functions over the editor is sorted by name |
 | Formatter | How *Format* lays out the script: indent, quotes, semicolons and more |
 | Debugger | *Pause on errors* |
 | AI assistant | Which assistant the *Tools* menu starts, and its command line ([AI assistant](#ai-assistant)) |
+
+## Updates
+Once a day, as it starts, LfsUI Studio asks GitHub for its latest release, and offers a newer one. *Help > Check for updates* looks at any time.
+
+- *Update* downloads its setup. The studio then closes, asking about changes not saved, and the setup starts. When you keep the studio open instead, the setup starts as you close it.
+- *What's new* shows the release's page. *Later* leaves it for another day.
+- LfsUI Runner has to be closed for the setup too.
+- *Tools > Options*, General, turns the daily look off.
 
 ## Connection settings (insim.ini)
 Without changes, LfsUI Studio and LfsUI Runner connect to the LFS running on this computer. `insim.ini` beside the programs names the servers they can connect to, a section `[Server <name>]` for each, with all its settings. [Its keys](LfsUIRunner.md#connection-settings-insimini).
