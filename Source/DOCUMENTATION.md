@@ -864,7 +864,7 @@ It draws the layout as LFS does: the 200 x 200 units on a screen of `AspectRatio
 - **Mouse**: click, Shift+click and band selection; a drag moves, the handles resize; an element dropped in a panel becomes its child. A click on a group's element selects the group, a double click goes into it.
 - **Keys**: arrows move by a unit, Shift+arrows resize.
 - **Snapping**: to the grid (`SnapToGrid`, `GridSize`) and to other elements' edges, centres and text baselines (`SnapLines`, `SnapDistance`). Alt turns it off.
-- **Zoom and pan**: Ctrl+wheel, Ctrl+Plus, Ctrl+Minus, Ctrl+0; `Zoom` (1 fits, up to 8). The middle button or Shift+drag pans.
+- **Zoom and pan**: Ctrl+wheel, Ctrl+Plus, Ctrl+Minus, Ctrl+0; `Zoom` (1 fits, up to 8). The middle button or Shift+drag pans; the cursor is `crSizeAll` meanwhile, and while Shift is held where a drag would pan.
 - **Shown**: `ShowIDs`; clashing IDs in red; `SetBackgrounds(Layouts)` draws other layouts dimmed underneath; `Preview` shows it as LFS does, nothing edited.
 - **Border**: `LfsPaintFrame` (`LfsUILayout`) draws the designer's, the inspector's and the script editor's line as the theme has it round lists and trees.
 - **Colours**: `SurfaceColor`, `ScreenColor`, `ScreenBorderColor`, `GridColor`, `SelectionColor`, `GroupColor`, `GuideColor`.

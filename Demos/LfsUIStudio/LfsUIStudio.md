@@ -158,7 +158,7 @@ Ctrl+G groups the selected elements: a click on one selects them all. Double cli
 
 ### Seeing it better
 - **Snapping**: to the grid, and to other elements' edges, centres and text lines (Ctrl+L). Hold Alt to place freely.
-- **Zoom**: Ctrl+wheel, Ctrl+Plus, Ctrl+Minus; Ctrl+0 shows the whole screen. Drag with the middle button to pan.
+- **Zoom**: Ctrl+wheel, Ctrl+Plus, Ctrl+Minus; Ctrl+0 shows the whole screen. Drag with the middle button to pan, or hold Shift, which shows a cursor of four arrows, and drag.
 - **Local preview** (F5) shows the screen as LFS does, without grid and outlines. Esc ends it.
 - **Show IDs** (Ctrl+I) shows each element's ID.
 - **Screen shape** (4:3, 16:10, 16:9, 21:9): choose your monitor's, as LFS stretches the screen to it.
@@ -323,7 +323,7 @@ Without changes, LfsUI Studio and LfsUI Runner connect to the LFS running on thi
 - *Open* and *Save* begin in the folder `.projects` beside LfsUI Studio, where the example projects are, or, with a project open that has a file, in its folder. Where you cannot write in `.projects` it is `LfsUI Projects` in your Documents.
 - An upgrade brings the example projects as they are in the new version. One you changed is kept beside it as `<project> (changed).lfsproj`; removing LfsUI Studio keeps it too, and your own projects.
 - *File > Reopen*, the arrow beside *Open* on the tool bar and the start page list your recent projects. The start page, shown while no project is open, tells when each was changed. It has some of the example projects too, and a link to [all of them](.projects/README.md).
-- A project dropped on the window opens; a layout becomes a new project with that screen.
+- A project dropped on the window, or double clicked in the Explorer, opens; a layout becomes a new project with that screen.
 - Layouts made when LfsUI Studio was still called UI Builder can be imported as they are.
 
 To have an AI agent write a project, see [AI assistant](#ai-assistant); to write one by hand, [AGENT.md](AGENT.md).

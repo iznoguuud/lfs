@@ -106,7 +106,7 @@ LfsUIRunnerCon.exe .projects\laptimes.lfsproj .projects\director.lfsproj move=0,
 - Two projects with the same command, such as `/i menu`, both answer it. The camera and the start lights follow the project that set them last; one that ends gives them back only when no other has them. An AI car stays with the first project that drives it.
 - Some projects work together when they run at once: with `cruise` beside it `tow` takes money for a tow. Their readmes tell.
 
-For the same projects every time write a list, a text file whose name ends in `.lfsrun`. Start it with `LfsUIRunnerCon.exe evening.lfsrun`, or add it in the window:
+For the same projects every time write a list, a text file whose name ends in `.lfsrun`. Double click it to open LfsUI Runner with it (your own list stays as it was), start it with `LfsUIRunnerCon.exe evening.lfsrun`, or add it in the window:
 
 ```
 # my server's evening; a path is from this file's folder

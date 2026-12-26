@@ -24,7 +24,8 @@ unit LfsUIDesigner;
 // - Ctrl+wheel zooms round the mouse, Ctrl+Plus / Ctrl+Minus zoom, Ctrl+0 fits the screen in the
 //   control again (Zoom); a drag with the middle button, or with Shift held, pans, and so do the
 //   wheel (Shift+wheel across) and the scroll bars while zoomed in (Shift+click still adds or
-//   removes an element, Ctrl+Shift+drag adds a band);
+//   removes an element, Ctrl+Shift+drag adds a band); the cursor is four arrows meanwhile, and while
+//   Shift is held where a drag would pan;
 // - Preview shows the layout as LFS does: no grid, outlines, IDs, selection or handles, nothing
 //   edited; a drag pans, zoom stays, Esc ends it.
 
@@ -135,7 +136,8 @@ type
     procedure EndBand(Shift: TShiftState);
     procedure EndInsert(Shift: TShiftState);
     procedure KeyEdit(DX, DY: Integer; Resize: boolean);
-    procedure UpdateHover(X, Y: Integer);
+    procedure UpdateHover(Shift: TShiftState; X, Y: Integer);
+    procedure ModifierChanged(Key: Word; Shift: TShiftState);
     procedure WMGetDlgCode(var Message: TWMGetDlgCode); message WM_GETDLGCODE;
     procedure UpdateView;
     procedure StartPan(X, Y: Integer);
@@ -158,6 +160,7 @@ type
     procedure MouseUp(Button: TMouseButton; Shift: TShiftState; X, Y: Integer); override;
     procedure DblClick; override;
     procedure KeyDown(var Key: Word; Shift: TShiftState); override;
+    procedure KeyUp(var Key: Word; Shift: TShiftState); override;
     procedure DoContextPopup(MousePos: TPoint; var Handled: Boolean); override;
     function DoMouseWheel(Shift: TShiftState; WheelDelta: Integer; MousePos: TPoint): Boolean; override;
   public
@@ -260,6 +263,7 @@ const
   // The outline and ID of an element with an ID a layout shown with it has (Reserved)
   ClashColor = clRed;
   ToolKinds: array[dtPanel..dtText] of TLfsUIElementKind = (ekPanel, ekButton, ekText);
+  PanCursor = crSizeAll; // as the race map's
   // Handles: 0 top left, then clockwise; the edges each one moves
   HandleCursors: array[0..7] of TCursor = (crSizeNWSE, crSizeNS, crSizeNESW, crSizeWE,
     crSizeNWSE, crSizeNS, crSizeNESW, crSizeWE);
@@ -455,13 +459,21 @@ begin
   UpdateView;
 end;
 
-// A pan from the mouse at X, Y
+// The keys with which a drag pans
+function PanKeys(Shift: TShiftState): boolean;
+begin
+  Result := (ssShift in Shift) and not (ssCtrl in Shift);
+end;
+
+// A pan from the mouse at X, Y. Its cursor is set at once too: Cursor shows only when the mouse is
+// not captured
 procedure TLfsUIDesigner.StartPan(X, Y: Integer);
 begin
   FDrag := ddPan;
   FPanStart := Point(X, Y);
   FPanFrom := FPan;
-  Cursor := crHandPoint;
+  Cursor := PanCursor;
+  Windows.SetCursor(Screen.Cursors[PanCursor]);
 end;
 
 procedure TLfsUIDesigner.PanTo(X, Y: Integer);
@@ -1057,7 +1069,7 @@ begin
       Layout.BeginUpdate;
       FDrag := ddResize;
     end
-  else if (ssShift in Shift) and not (ssCtrl in Shift) then
+  else if PanKeys(Shift) then
     begin
       // A click adds or removes the element, a drag pans
       FPressed := Element;
@@ -1086,7 +1098,7 @@ begin
   inherited;
   FSnapOff := ssAlt in Shift;
   case FDrag of
-    ddNone: UpdateHover(X, Y);
+    ddNone: UpdateHover(Shift, X, Y);
     ddPanPending:
       if PastThreshold(X, Y) then
         begin
@@ -1133,7 +1145,7 @@ begin
   if FDrag = ddPan then
     begin
       FDrag := ddNone;
-      UpdateHover(X, Y);
+      UpdateHover(Shift, X, Y);
       exit;
     end;
   if Button <> mbLeft then exit;
@@ -1328,13 +1340,14 @@ begin
   Layout.Select(Element);
 end;
 
-procedure TLfsUIDesigner.UpdateHover(X, Y: Integer);
+procedure TLfsUIDesigner.UpdateHover(Shift: TShiftState; X, Y: Integer);
 var
   Element: TLfsUIElement;
   ID, Handle: Integer;
 begin
   // A preview: no hover, the arrow back after a pan
-  if FPreview then Cursor := crDefault;
+  if FPreview then
+    if PanKeys(Shift) then Cursor := PanCursor else Cursor := crDefault;
   if (Layout = nil) or FPreview then exit;
   Handle := HandleAt(X, Y);
   // Over a handle (which sticks out of its element) nothing else is outlined: a press there
@@ -1347,13 +1360,14 @@ begin
       FHoverID := ID;
       InvalidateOverlay;
     end;
-  if Project.ReadOnly then
-    Cursor := crDefault
-  else if FTool <> dtSelect then
+  // What a press there does (MouseDown); a project that is read only has no handles
+  if (FTool <> dtSelect) and not Project.ReadOnly then
     Cursor := crCross
   else if Handle >= 0 then
     Cursor := HandleCursors[Handle]
-  else if Assigned(Element) and Layout.IsSelected(Element) then
+  else if PanKeys(Shift) then
+    Cursor := PanCursor
+  else if Assigned(Element) and Layout.IsSelected(Element) and not Project.ReadOnly then
     Cursor := crSizeAll
   else
     Cursor := crDefault;
@@ -1403,9 +1417,26 @@ begin
   Invalidate;
 end;
 
+// Shift or Ctrl pressed or released: the cursor for a press where the mouse rests
+procedure TLfsUIDesigner.ModifierChanged(Key: Word; Shift: TShiftState);
+var
+  P: TPoint;
+begin
+  if not (Key in [VK_SHIFT, VK_CONTROL]) or (FDrag <> ddNone) or not GetCursorPos(P) then exit;
+  P := ScreenToClient(P);
+  if PtInRect(ClientRect, P) then UpdateHover(Shift, P.X, P.Y);
+end;
+
+procedure TLfsUIDesigner.KeyUp(var Key: Word; Shift: TShiftState);
+begin
+  inherited;
+  ModifierChanged(Key, Shift);
+end;
+
 procedure TLfsUIDesigner.KeyDown(var Key: Word; Shift: TShiftState);
 begin
   inherited;
+  ModifierChanged(Key, Shift);
   case Key of
     VK_LEFT: KeyEdit(-1, 0, ssShift in Shift);
     VK_RIGHT: KeyEdit(1, 0, ssShift in Shift);
@@ -1437,6 +1468,5 @@ begin
   inherited;
   if FPreview then Handled := true;
 end;
-
 
 end.
