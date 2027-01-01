@@ -256,7 +256,7 @@ dcc32 LfsUIRunnerCon.dpr
 dcc32 LfsUIPlayer.dpr
 ```
 
-Copy the three DLLs of `External\bin\Win32` beside the programs. The version resources and the help file are in [Source/DOCUMENTATION.md](Source/DOCUMENTATION.md#building-lfsui-studio-and-lfsui-runner).
+Copy the three DLLs of `External\bin\Win32` beside the programs. The version resources and the help file are in [Source/Docs/building.md](Source/Docs/building.md#building-lfsui-studio-and-lfsui-runner).
 
 > **Note:** Delphi 7 builds the programs as it is, or with the modernized RTL and VCL of [D7 Studio](https://github.com/iznoguuud/d7studio), whose setup updates an installed Delphi 7 in place: the code finds out by itself which it has. With the modernized ones the programs also follow the scale of each monitor and have Windows' current file dialogs and message boxes.
 >
