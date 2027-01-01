@@ -1,0 +1,104 @@
+/* WinHelp pages of Delphi 7 */
+
+/* Window: an outer border on its edges, a gap, and an inner border in which the page scrolls */
+html {
+    background: #f0f0f0;
+    height: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+    border: 1px solid #828790;
+}
+body {
+    font: 10pt/1.25 Arial,sans-serif;
+    color: #000;
+    background: #fff;
+    margin: 0;
+    position: absolute;
+    top: 11px;
+    right: 11px;
+    bottom: 11px;
+    left: 11px;
+    overflow: auto;
+    border: 1px solid #828790;
+}
+
+/* Page: padding between the inner border and the text */
+.page { margin: 0 auto; padding: 20px 26px 28px; box-sizing: border-box; }
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    font-family: inherit;
+    color: #000;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 1.4em 0 .6em;
+}
+h1 { font-size: 1.8em; margin-top: .2em; padding-bottom: .25em; border-bottom: 1px solid #808080; }
+h2 { font-size: 1.4em; padding-bottom: .2em; border-bottom: 1px solid #808080; }
+h3 { font-size: 1.17em; }
+h4 { font-size: 1em; }
+h5 { font-size: .9em; }
+h6 { font-size: .85em; color: #000; }
+
+/* Text and links */
+p, ul, ol, pre, table, blockquote { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li p { margin-bottom: .4em; }
+a { color: #008000; text-decoration: none; }
+a:hover { border-bottom: 1px solid; }  /* the viewer draws a real underline across letters such as g */
+
+/* Code */
+code, pre, kbd, samp { font-family: 'Courier New',monospace; font-size: .92em; }
+code { background: transparent; padding: .15em .35em; border-radius: 4px; }
+pre { background: #ffffe2; padding: 10px 12px; border-radius: 5px; overflow: auto; line-height: 1.4; }
+pre code { background: none; padding: 0; font-size: 1em; }
+
+/* Quotes, tables, lines, images */
+blockquote { padding: 0 1em; color: #000; border-left: 4px solid #808080; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #808080; padding: 5px 11px; vertical-align: top; }
+th { background: #ffffe2; font-weight: 600; }
+hr { border: 0; border-top: 2px solid #808080; margin: 1.6em 0; }
+img { max-width: 100%; border: 0; }
+
+/* Task lists */
+.task-list-item { list-style: none; }
+.task-list-item-checkbox { margin: 0 .4em 0 -1.4em; vertical-align: middle; }
+
+/* What sets this style apart; overrides the rules above */
+.page { padding: 8px 12px 16px; }
+a { border-bottom: 1px solid; }
+h1, h2, h3, h4, h5, h6 { font-weight: 700; margin: 1em 0 .1em; }
+h1 { font-size: 1.2em; }
+h2 { border: 0; padding: 0; }
+h1, h2, h3 { line-height: 1.3; }
+h2, h3, h6 { font-size: 1em; }
+h3 { font-style: italic; }
+h1, .page > h1:first-child { border-bottom-color: #000; }
+.page > h1:first-child { margin: -8px -12px 4px; padding: 10px 12px 5px; }
+p, ul, ol, pre, table, blockquote { margin-bottom: .9em; }
+code, pre, kbd, samp { font-size: 1em; }
+code { padding: 0; }
+pre { border: 1px solid #808080; border-radius: 0; padding: 5px 8px; line-height: 1.2; }
+blockquote { border: 0; padding: 0 0 0 1.5em; }
+th, td { border: 0; padding: 2px 18px 2px 0; text-align: left; }
+th { background: none; border-bottom: 1px solid #000; font-weight: 700; }
+
+/* Syntax highlighting */
+.hk { color: #0033b3; }  /* keywords */
+.ht { color: #00627a; }  /* types, built-in names, keys, attributes */
+.hs { color: #a31515; }  /* strings */
+.hc { color: #38692f; }  /* comments */
+.hn { color: #8a4b00; }  /* numbers */
+.hp { color: #7a3e9d; }  /* directives, variables, decorators */
+.hf { color: #665500; }  /* functions */
+.hi { color: #1a6b2b; }  /* added lines of a diff */
+.hd { color: #b31d28; }  /* removed lines of a diff */
+
+/* Printing: everything black on white, without borders */
+@media print {
+    html, body { height: auto; overflow: visible; position: static; border: 0; }
+    .page { padding: 0; }
+    pre { white-space: pre-wrap; }
+    html, body, body * { color: #000!important; background: none!important; }
+}

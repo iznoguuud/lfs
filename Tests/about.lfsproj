@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <about description="Sends what it does not say" group="Tools" author="iznoguuud" version="1.0" licence="MIT" packets="true"/>
+  <script><![CDATA[
+// The project of about.test.js: it says that it sends packets, not that it gives commands
+function onChat(ucid, plid, name, text) {
+  const send = globalThis["send" + "Command"]; // not to be seen by reading the script
+  try {
+    if (text === "command") send("/msg hello");
+    if (text === "packet") sendPacket("MST", { Msg: "/msg packet" });
+  } catch (error) {
+    log(error.message);
+  }
+}
+]]></script>
+</project>

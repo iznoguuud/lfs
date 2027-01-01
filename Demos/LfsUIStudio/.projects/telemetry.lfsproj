@@ -1,0 +1,567 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <about description="Draws one or two laps of a replay over the game: speed, pedals, the time between them and the line on a map" group="Driving" author="iznoguuud" version="1.0" licence="GPL-3.0-or-later" needs="1.0.0.0"/>
+  <value name="l1" value=""/>
+  <value name="l2" value=""/>
+  <value name="l3" value=""/>
+  <value name="l4" value=""/>
+  <value name="l5" value=""/>
+  <value name="l6" value=""/>
+  <value name="l7" value=""/>
+  <value name="l8" value=""/>
+  <value name="up" value="▲"/>
+  <value name="down" value="▼"/>
+  <value name="laps" value=""/>
+  <value name="title" value=""/>
+  <value name="worst" value=""/>
+  <screen name="Laps" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="10" top="36" width="164" height="126" bstyle="32">
+        <element type="text" id="1" left="12" top="38" width="160" height="14" bstyle="17" text="Laps of replays"/>
+        <element type="button" id="100" left="14" top="56" width="142" height="10" bstyle="107" text="{l1}" onclick="lapClick"/>
+        <element type="button" id="110" left="14" top="66" width="142" height="10" bstyle="107" text="{l2}" onclick="lapClick"/>
+        <element type="button" id="120" left="14" top="76" width="142" height="10" bstyle="107" text="{l3}" onclick="lapClick"/>
+        <element type="button" id="130" left="14" top="86" width="142" height="10" bstyle="107" text="{l4}" onclick="lapClick"/>
+        <element type="button" id="140" left="14" top="96" width="142" height="10" bstyle="107" text="{l5}" onclick="lapClick"/>
+        <element type="button" id="150" left="14" top="106" width="142" height="10" bstyle="107" text="{l6}" onclick="lapClick"/>
+        <element type="button" id="160" left="14" top="116" width="142" height="10" bstyle="107" text="{l7}" onclick="lapClick"/>
+        <element type="button" id="170" left="14" top="126" width="142" height="10" bstyle="107" text="{l8}" onclick="lapClick"/>
+        <element type="button" id="3" left="158" top="56" width="12" height="40" bstyle="43" text="{up}" onclick="upClick"/>
+        <element type="button" id="4" left="158" top="96" width="12" height="40" bstyle="43" text="{down}" onclick="downClick"/>
+        <element type="text" id="9" left="14" top="138" width="156" height="8" bstyle="64" text="{laps}"/>
+        <element type="button" id="5" left="14" top="148" width="40" height="12" bstyle="44" text="Show" onclick="showClick"/>
+        <element type="button" id="6" left="130" top="148" width="40" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Telemetry" kind="overlay">
+    <ui>
+      <element type="text" id="200" left="20" top="222" width="260" height="10" bstyle="96" text="{title}"/>
+      <element type="text" id="201" left="20" top="232" width="116" height="10" bstyle="96" text="{worst}"/>
+      <element type="button" id="202" left="138" top="232" width="16" height="10" bstyle="43" text="&lt;&lt;" onclick="farBackClick"/>
+      <element type="button" id="203" left="154" top="232" width="16" height="10" bstyle="43" text="&lt;" onclick="backwardClick"/>
+      <element type="button" id="204" left="170" top="232" width="16" height="10" bstyle="43" text="&gt;" onclick="forwardClick"/>
+      <element type="button" id="205" left="186" top="232" width="16" height="10" bstyle="43" text="&gt;&gt;" onclick="farForwardClick"/>
+      <element type="button" id="206" left="204" top="232" width="14" height="10" bstyle="43" text="-" onclick="widerClick"/>
+      <element type="button" id="207" left="218" top="232" width="14" height="10" bstyle="43" text="+" onclick="closerClick"/>
+      <element type="button" id="208" left="234" top="232" width="22" height="10" bstyle="43" text="Laps" onclick="lapsClick"/>
+      <element type="button" id="209" left="256" top="232" width="24" height="10" bstyle="45" text="Close" onclick="closeClick"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// Draws one or two laps that LFS wrote of a replay ("Output lap data") over the game: speed, throttle and brake along the
+// track, the time between the two, and the line on a map, with the values at a place moved along the lap.
+
+// ---- Settings
+const STEP = 5; // setting: Metres between two values that are compared [1 to 50]
+const LAP_ROWS = 8;
+const FIRST_ROW = 100; // the button of the first row, each next one 10 higher
+const SECTIONS = 20; // parts of the lap, to find where most time was lost
+const MOST_POINTS = 400; // of a line drawn
+const ZOOMS = [1, 2, 4, 8, 16];
+const COLORS = ["#40e070", "#ffc030"]; // the two laps
+const SIDES = ["^2", "^3"]; // the same in the menu
+
+// ---- Where it is drawn: LFS's units, and in it 1/200 of the screen's height
+const PLACE = [10, 24];
+const WIDTH = 232;
+const HEIGHT = 86;
+const CHART = { x: 20, width: 136 };
+// From the top down: each with its place, its height and what it shows
+const LINES = [
+  { field: "speed", name: "Speed", y: 8, height: 34 },
+  { field: "throttle", name: "Throttle", y: 46, height: 11, most: 1 },
+  { field: "brake", name: "Brake", y: 60, height: 9, most: 1 },
+];
+const GAP = { y: 72, height: 10 };
+const MAP = { x: 166, y: 24, size: 56 };
+
+// ---- State
+let files = [];
+let scroll = 0;
+let chosen = []; // the names of up to two
+let laps = []; // what is drawn: { name, track, ms, at: [{ time, speed, ... }] }, a value each STEP metres
+let gaps = []; // ms the second one is behind at each of them
+let length = 0; // metres of the lap
+let zoom = 0;
+let from = 0; // metres where the part shown begins
+let cursor = 0; // metres
+
+// ---- A lap by its metres
+// LFS's points go on in time, and a file can begin before the line or end behind it: the longest piece between two
+// passes of the line is the lap
+function wholeLap({ points, trackLength }) {
+  const pieces = [[]];
+  // Below every distance, so that the first point of a piece is always taken
+  let last = -Infinity;
+  for (const point of points) {
+    // The distance fell by more than half a lap: the car passed the line
+    if (last - point.trackDistance > trackLength / 2) {
+      pieces.push([]);
+      last = -Infinity;
+    }
+    // A car that rolls back is there twice: the first time counts
+    if (point.trackDistance <= last) continue;
+    pieces.at(-1).push(point);
+    last = point.trackDistance;
+  }
+  return pieces.reduce((longest, piece) => (piece.length > longest.length ? piece : longest));
+}
+
+const between = (a, b, part) => a + (b - a) * part;
+
+// The values each STEP metres, between the two points around it
+function atEachStep(points, metres) {
+  const list = [];
+  let i = 0;
+  for (let d = 0; d <= metres; d += STEP) {
+    while (i < points.length - 2 && points[i + 1].trackDistance < d) i++;
+    const [a, b] = [points[i], points[i + 1]];
+    // 0 to 1: a step before the first point or behind the last one takes that point's values
+    const part = Math.min(Math.max((d - a.trackDistance) / (b.trackDistance - a.trackDistance), 0), 1);
+    const value = { gear: part < 0.5 ? a.gear : b.gear };
+    for (const field of ["time", "speed", "throttle", "brake", "x", "y"])
+      value[field] = between(a[field], b[field], part);
+    list.push(value);
+  }
+  return list;
+}
+
+function readLap(name) {
+  const lap = loadLap(name);
+  const points = lap ? wholeLap(lap) : [];
+  if (points.length < 2) throw new Error("there is no lap in it");
+  const at = atEachStep(points, lap.trackLength);
+  // The last split is the lap time; a file without it has the time of its points
+  const ms = lap.splits.at(-1) || at.at(-1).time - at[0].time;
+  return { name, driver: lap.name, car: lap.car, track: lap.track, metres: lap.trackLength, ms, at };
+}
+
+// How far the second lap is behind the first at each step, both from the line
+function gapsOf([a, b]) {
+  if (!b) return [];
+  return a.at.map((value, i) => b.at[i].time - b.at[0].time - (value.time - a.at[0].time));
+}
+
+// The part of the lap where the second one lost most: { from, to, ms }
+function worstPart() {
+  const each = gaps.length / SECTIONS;
+  let worst = { ms: 0 };
+  for (let s = 0; s < SECTIONS; s++) {
+    const [first, last] = [Math.floor(s * each), Math.min(Math.floor((s + 1) * each), gaps.length - 1)];
+    const ms = gaps[last] - gaps[first];
+    if (ms > worst.ms) worst = { from: first * STEP, to: last * STEP, ms };
+  }
+  return worst;
+}
+
+// ---- Texts
+const tell = (text) => sendMessage(0, `^3Telemetry: ^8${text}`);
+const seconds = (ms) => `${ms < 0 ? "-" : "+"}${(Math.abs(ms) / 1000).toFixed(2)}`;
+const lapText = (ms) => `${Math.floor(ms / 60000)}:${((ms % 60000) / 1000).toFixed(2).padStart(5, "0")}`;
+
+// ---- Drawing
+const text = (x, y, words, more = {}) => ({ shape: "text", x, y, text: words, size: 4, bold: false, ...more });
+const shownLength = () => length / ZOOMS[zoom];
+const chartX = (metres) => CHART.x + ((metres - from) / shownLength()) * CHART.width;
+const round = (value) => Math.round(value * 100) / 100;
+
+// The steps of the part shown, no more than a line needs
+function shownSteps() {
+  const first = Math.ceil(from / STEP);
+  const last = Math.min(Math.floor((from + shownLength()) / STEP), laps[0].at.length - 1);
+  const every = Math.max(1, Math.ceil((last - first) / MOST_POINTS));
+  const steps = [];
+  for (let i = first; i <= last; i += every) steps.push(i);
+  return steps;
+}
+
+const lineOf = (steps, y) => steps.flatMap((i) => [round(chartX(i * STEP)), round(y(i))]);
+
+function chartShapes({ field, name, y, height, most }) {
+  // Both laps have one scale; the pedals go up to 1 whatever was pressed
+  const top = most ?? Math.max(...laps.flatMap(({ at }) => at.map((value) => value[field])));
+  const steps = shownSteps();
+  const lines = laps.map(({ at }, side) => ({
+    shape: "line",
+    // y grows downwards
+    points: lineOf(steps, (i) => y + height * (1 - at[i][field] / top)),
+    color: COLORS[side],
+    thickness: 0.6,
+  }));
+  return [
+    { shape: "box", x: CHART.x, y, width: CHART.width, height, color: "#ffffff10" },
+    text(2, y + height / 2, name),
+    ...lines.reverse(), // the first lap last: it lies over the second
+  ];
+}
+
+// Above the middle the second lap is behind
+function gapShapes() {
+  if (!gaps.length) return [];
+  // At least 0.1 s, or the smallest difference would fill the chart
+  const most = Math.max(100, ...gaps.map(Math.abs));
+  const middle = GAP.y + GAP.height / 2;
+  const line = lineOf(shownSteps(), (i) => middle - (gaps[i] / most) * (GAP.height / 2));
+  return [
+    { shape: "line", points: [CHART.x, middle, CHART.x + CHART.width, middle], color: "#ffffff60", thickness: 0.2 },
+    text(2, middle, `Gap ${(most / 1000).toFixed(1)}`),
+    { shape: "line", points: line, color: COLORS[1], thickness: 0.6 },
+  ];
+}
+
+// The first lap's line made to fit, north up
+function mapScale() {
+  const [xs, ys] = ["x", "y"].map((axis) => laps[0].at.map((value) => value[axis]));
+  const [left, right, bottom, top] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  const scale = MAP.size / Math.max(right - left, top - bottom, 1);
+  // y of the map grows to the north, that of a drawing downwards
+  return ({ x, y }) => [
+    round(MAP.x + MAP.size / 2 + (x - (left + right) / 2) * scale),
+    round(MAP.y + MAP.size / 2 - (y - (bottom + top) / 2) * scale),
+  ];
+}
+
+function mapShapes() {
+  const place = mapScale();
+  const every = Math.max(1, Math.ceil(laps[0].at.length / MOST_POINTS));
+  const line = (list) => list.flatMap(place);
+  const whole = laps[0].at.filter((_, i) => i % every === 0);
+  const part = shownSteps().map((i) => laps[0].at[i]);
+  return [
+    // Closed by its first point
+    { shape: "line", points: line([...whole, whole[0]]), color: "#ffffff50", thickness: 0.8 },
+    { shape: "line", points: line(part), color: "white", thickness: 1.2 },
+  ];
+}
+
+function drawLaps() {
+  draw("telemetry.back", ...PLACE, [
+    { shape: "box", x: 0, y: 0, width: WIDTH, height: HEIGHT, color: "#101418d8", corner: 2 },
+    ...LINES.flatMap(chartShapes),
+    ...gapShapes(),
+    ...mapShapes(),
+  ]);
+  drawCursor();
+}
+
+// What changes as the place is moved: its line, the values there, the dots on the map
+function drawCursor() {
+  const i = Math.min(Math.round(cursor / STEP), laps[0].at.length - 1);
+  const x = round(chartX(i * STEP));
+  const place = mapScale();
+  const values = laps.flatMap(({ at }, side) => {
+    const { speed, gear, throttle, brake } = at[i];
+    const words = `${speedText(0, speed)}  gear ${gear}  ${Math.round(throttle * 100)} / ${Math.round(brake * 100)} %`;
+    return [text(MAP.x - 4, 10 + 5 * side, words, { color: COLORS[side] })];
+  });
+  const dots = laps.map(({ at }, side) => {
+    const [mapX, mapY] = place(at[i]);
+    // The second one smaller, so that both are seen where they are at one place
+    return { shape: "circle", x: mapX, y: mapY, radius: 1.6 - 0.5 * side, color: COLORS[side] };
+  });
+  draw("telemetry.cursor", ...PLACE, [
+    { shape: "line", points: [x, 6, x, GAP.y + GAP.height], color: "white", thickness: 0.3 },
+    text(MAP.x - 4, 5, `${i * STEP} m${gaps.length ? `   ${seconds(gaps[i])}` : ""}`, { color: "white" }),
+    ...values,
+    ...dots,
+  ]);
+}
+
+// ---- The menu
+// Gives how far the list is scrolled, kept within it; the arrow of a way that goes no further is black
+function setArrows(first, count, rows) {
+  const last = Math.max(0, count - rows);
+  const at = Math.min(Math.max(first, 0), last);
+  setValue(0, "up", at > 0 ? "▲" : "^0▲");
+  setValue(0, "down", at < last ? "▼" : "^0▼");
+  return at;
+}
+
+function fillLaps() {
+  scroll = setArrows(scroll, files.length, LAP_ROWS);
+  for (let r = 0; r < LAP_ROWS; r++) {
+    const file = files[scroll + r];
+    // -1 for one not chosen, which SIDES has no colour for
+    const side = file ? chosen.indexOf(file.name) : -1;
+    setValue(0, `l${r + 1}`, file ? (SIDES[side] ?? "") + file.name : "");
+  }
+  const hint = chosen.length ? "Show it, or click another to compare" : "Click a lap, then one to compare";
+  setValue(0, "laps", files.length ? hint : "No laps: Esc, Output lap data in a replay");
+}
+
+function openLaps() {
+  files = lfsFiles("lap");
+  chosen = [];
+  scroll = 0;
+  fillLaps();
+  show(0, "Laps");
+}
+
+// Reads the chosen laps and draws them; one that cannot be is told, and the menu stays
+function showLaps() {
+  let list = [];
+  try {
+    list = chosen.map(readLap);
+  } catch (error) {
+    chosen = [];
+    fillLaps();
+    return tell(`^1${error.message}`);
+  }
+  if (list.length > 1 && list[0].track !== list[1].track) {
+    chosen.pop();
+    fillLaps();
+    return tell(`^1one is of ${list[0].track}, the other of ${list[1].track}`);
+  }
+  laps = list;
+  length = laps[0].metres;
+  gaps = gapsOf(laps);
+  [zoom, from, cursor] = [0, 0, 0];
+  const names = laps.map(({ driver, car, ms }, side) => `${SIDES[side]}${driver}, ${car} ${lapText(ms)}`);
+  setValue(0, "title", `${laps[0].track}: ${names.join(" ^8| ")}`);
+  const worst = gaps.length ? worstPart() : { ms: 0 };
+  setValue(0, "worst", worst.ms ? `Most lost: ${seconds(worst.ms)} from ${worst.from} to ${worst.to} m` : "");
+  closeMenus(0);
+  show(0, "Telemetry");
+  drawLaps();
+}
+
+function closeLaps() {
+  hide(0, "Telemetry");
+  removeDrawing();
+  laps = [];
+}
+
+// ---- Buttons
+function lapClick(ucid, clickId) {
+  // From the button's ID to its row
+  const file = files[scroll + (clickId - FIRST_ROW) / 10];
+  if (!file) return;
+  // A click on one chosen takes it out again
+  chosen = chosen.includes(file.name) ? chosen.filter((name) => name !== file.name) : [...chosen, file.name];
+  if (chosen.length === 2) showLaps();
+  else fillLaps();
+}
+
+function showClick() {
+  if (chosen.length) showLaps();
+}
+
+function upClick() {
+  scroll -= LAP_ROWS;
+  fillLaps();
+}
+
+function downClick() {
+  scroll += LAP_ROWS;
+  fillLaps();
+}
+
+// The part shown follows the place
+function moveCursor(part) {
+  cursor = Math.min(Math.max(cursor + part * shownLength(), 0), length);
+  // centre() moves the part shown only as the place has left it; then all is drawn anew
+  const before = from;
+  if (cursor < from || cursor > from + shownLength()) centre();
+  if (from === before) drawCursor();
+  else drawLaps();
+}
+
+function centre() {
+  // Not beyond the lap's ends
+  from = Math.min(Math.max(cursor - shownLength() / 2, 0), length - shownLength());
+}
+
+function zoomTo(value) {
+  // Past either end of ZOOMS there is none
+  if (!ZOOMS[value]) return;
+  zoom = value;
+  centre();
+  drawLaps();
+}
+
+function farBackClick() {
+  moveCursor(-0.1);
+}
+
+function backwardClick() {
+  moveCursor(-0.01);
+}
+
+function forwardClick() {
+  moveCursor(0.01);
+}
+
+function farForwardClick() {
+  moveCursor(0.1);
+}
+
+function closerClick() {
+  zoomTo(zoom + 1);
+}
+
+function widerClick() {
+  zoomTo(zoom - 1);
+}
+
+function lapsClick() {
+  closeLaps();
+  openLaps();
+}
+
+function closeClick() {
+  closeLaps();
+}
+
+// ---- Events
+function onCommand(ucid, name) {
+  if (ucid !== 0 || name.toLowerCase() !== "telemetry") return false;
+  if (laps.length) closeLaps();
+  openLaps();
+  return true;
+}
+]]></script>
+  <test><![CDATA[
+// The test of telemetry.lfsproj: laps of a round track with speeds it knows, drawn, compared, moved along and zoomed.
+
+fastClock();
+
+const LENGTH = 2000;
+const RADIUS = LENGTH / (2 * Math.PI);
+// A lap round a circle, its speed (km/h) by the metres; begin: where the file begins
+function lap(speedAt, { begin = 0, more = 0, ...fields } = {}) {
+  const points = [];
+  // A file that begins before the line has its first metres below 0
+  let metres = begin - LENGTH * (begin > 0);
+  let time = 0;
+  while (metres < LENGTH + more) {
+    const at = (metres + LENGTH) % LENGTH;
+    const speed = speedAt(at);
+    const a = (at / LENGTH) * 2 * Math.PI;
+    const isSlow = speed < 150;
+    points.push({
+      x: RADIUS * Math.cos(a),
+      y: RADIUS * Math.sin(a),
+      speed,
+      gear: isSlow ? 2 : 4,
+      throttle: isSlow ? 0.2 : 1,
+      brake: isSlow ? 0.8 : 0,
+      trackDistance: at,
+    });
+    // km/h to the metres of 100 ms
+    metres += speed / 3.6 / 10;
+    time += 100;
+  }
+  // The half and the whole of the time, as LFS's splits with the lap time as the last
+  return lapFile({ interval: 100, trackLength: LENGTH, points, splits: [Math.round(time / 2), time], ...fields });
+}
+const even = () => 180; // 50 m/s: 40 s
+// 100 m at 25 m/s take 4 s, not 2
+const slow = (at) => (at >= 1000 && at < 1100 ? 90 : 180); // 2 s lost there
+startLfs("BL1");
+joinMe();
+
+const drawing = (name) => drawings().find((one) => one.name === name);
+const words = () =>
+  drawing("telemetry.cursor")
+    .shapes.filter((shape) => shape.shape === "text")
+    .map((shape) => shape.text);
+const lines = (name) => drawing(name).shapes.filter((shape) => shape.shape === "line");
+
+// ---- No laps
+typeLine("/i telemetry");
+checkButton("where they come from", 9, "No laps: Esc, Output lap data in a replay");
+checkFit("an empty list");
+click("Close");
+
+// ---- One lap
+saveBytes("even.raf", lap(even, { name: "Ann" }));
+saveBytes("slow.raf", lap(slow, { name: "Bob", car: "XR GT" }));
+saveBytes("other.raf", lap(even, { track: "SO4" }));
+saveBytes("empty.raf", lapFile({ points: [] }));
+typeLine("/i telemetry");
+check("the laps", tableRows(100, 10, 8).sort().join(), "empty,even,other,slow");
+checkFit("the list");
+click("even");
+checkButton("one is enough", 9, "Show it, or click another to compare");
+savePicture("laps");
+click("Show");
+checkNotShown("the menu is gone", "Show");
+checkButton("whose it is", 200, "BL1: Ann, XF GTI 0:40.00");
+check("no gap without another", words()[0], "0 m");
+check("the values at the line", words()[1], "180 km/h  gear 4  100 / 0 %");
+checkFit("the buttons");
+
+// ---- Two
+click("Laps");
+check("nothing drawn under the menu", drawings().length, 0);
+click("even");
+click("slow");
+checkButton("both", 200, "BL1: Ann, XF GTI 0:40.00 | Bob, XR GT 0:42.00");
+checkButton("where it was lost", 201, "Most lost: +2.00 from 1000 to 1100 m");
+checkFit("with both");
+// >> is a tenth of the 2000 m
+for (let i = 0; i < 5; i++) click(205);
+check("half way", words()[0], /^1000 m\s+[+-]0\.0\d$/);
+// > is a hundredth: 20 m
+for (let i = 0; i < 5; i++) click(204);
+check("behind the slow part", words()[0], /^1100 m\s+\+(1\.9\d|2\.00)$/);
+// To 1060 m
+click(203);
+click(203);
+check("in it", words()[2], "90 km/h  gear 2  20 / 80 %");
+// Three charts with a line each, the gap with its middle, the map's lap and part
+check("the lines of both", lines("telemetry.back").length, 2 * 3 + 2 + 2);
+savePicture("telemetry");
+
+// ---- Closer
+const left = () => lines("telemetry.back")[0].points[0];
+const whole = lines("telemetry.back")[0].points.length;
+// Twice closer: ZOOMS has 4 there
+click(207);
+click(207);
+check("a quarter of the lap has fewer points", lines("telemetry.back")[0].points.length < whole / 2);
+checkNear("from the left edge", left(), 20, 2);
+const before = JSON.stringify(drawing("telemetry.back").shapes);
+// 5 m now, a quarter of the lap being shown
+click(204);
+check("a small step leaves the lines", JSON.stringify(drawing("telemetry.back").shapes), before);
+for (let i = 0; i < 6; i++) click(205);
+check("a long way takes them along", JSON.stringify(drawing("telemetry.back").shapes) !== before);
+for (let i = 0; i < 30; i++) click(205);
+check("no further than the lap", words()[0], /^2000 m/);
+// More than there are steps, to see that it ends at the whole lap
+for (let i = 0; i < 9; i++) click(206);
+check("the whole lap again", lines("telemetry.back")[0].points.length, whole);
+savePicture("closer");
+click("Close");
+check("all gone", drawings().length + buttons().length, 0);
+
+// ---- A file that begins before the line and ends behind it
+// No splits: the time comes from the points
+saveBytes("long.raf", lap(slow, { begin: 1900, more: 60, name: "Eve", splits: [] }));
+typeLine("/i telemetry");
+click("even");
+click("long");
+checkButton("the lap between two passes of the line", 200, /Eve, XF GTI 0:4[12]\.\d\d$/);
+checkButton("its loss is in the same place", 201, "Most lost: +2.00 from 1000 to 1100 m");
+
+// ---- What cannot be compared
+messages({ clear: true });
+typeLine("/i telemetry");
+click("even");
+click("other");
+checkSaid("another track", "Telemetry: one is of BL1, the other of SO4");
+checkButton("the first stays chosen", 9, "Show it, or click another to compare");
+click("empty");
+checkSaid("an empty file", "Telemetry: there is no lap in it");
+check("nothing is drawn", drawings().length, 0);
+
+// ---- In miles
+typeLine("/i run units mph");
+click("even");
+click("Show");
+// 180 km/h in miles
+check("speeds as the driver wants them", words()[1], /^112 mph/);
+]]></test>
+</project>

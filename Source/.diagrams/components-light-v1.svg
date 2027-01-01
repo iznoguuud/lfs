@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="660" viewBox="0 0 920 660" role="img" aria-labelledby="components-light-title components-light-desc">
+<title id="components-light-title">How the components fit together</title>
+<desc id="components-light-desc">Three games give LFS's packets: TLfsGame those of Live for Speed, TLfsGameEmulator a simulated one's, TLfsGamePlayer a recording's. TLfsRace and TLfsUI take any of them, TLfsUIProjectRunner and TLfsGameRecorder one of the first two. The runner takes the race too; TLfsUIProject has the views to design its screens; a TLfsUIProjectGroup is a list of projects. TLfsUIProjectTester and TLfsGameRecorder work on the runner. TLfsDatabase, TLfsUIScriptEdit, TLfsLogView and TLfsSplitPanel stand on their own.</desc>
+<style>
+text { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Noto Sans", Helvetica, Arial, sans-serif; text-anchor: middle; }
+.name { font-size: 15px; font-weight: 600; fill: #232C3E; }
+.note, .title { font-size: 12.5px; fill: #5A6781; }
+.title { font-weight: 600; }
+.box { fill: #F6F8FB; stroke: #7C89A3; }
+.focal { fill: #E3F5F3; stroke: #0A8F88; stroke-width: 2; }
+.zone { fill: #EDF1F6; stroke: #7C89A3; stroke-dasharray: 4 4; }
+.rule { stroke: #7C89A3; stroke-opacity: 0.5; }
+.arrow { fill: none; stroke: #5A6781; stroke-width: 1.5; }
+.head { fill: #5A6781; }
+</style>
+<rect class="zone" x="44" y="136" width="844" height="136" rx="8"/>
+<text class="title" x="252" y="157">each a TLfsBaseGame</text>
+<rect class="zone" x="336" y="144" width="540" height="120" rx="8"/>
+<text class="title" x="660" y="165">these can be told something</text>
+<path class="arrow" d="M460,112 L460,173"/>
+<path class="head" d="M460,180 L464.2,173 L455.8,173 Z"/>
+<path class="arrow" d="M168,180 L168,119"/>
+<path class="head" d="M168,112 L163.8,119 L172.2,119 Z"/>
+<path class="arrow" d="M860,218 L896,218 Q904,218 904,226 L904,604 Q904,612 896,612 L867,612"/>
+<path class="head" d="M860,612 L867,607.8 L867,616.2 Z"/>
+<path class="arrow" d="M168,272 L168,305"/>
+<path class="head" d="M168,312 L172.2,305 L163.8,305 Z"/>
+<path class="arrow" d="M336,212 L304,212 Q296,212 296,220 L296,352 A6,6 0 0 1 296,364 L296,592 Q296,600 288,600 L283,600"/>
+<path class="head" d="M276,600 L283,595.8 L283,604.2 Z"/>
+<path class="arrow" d="M336,236 L320,236 Q312,236 312,244 L312,352 A6,6 0 0 1 312,364 L312,586 Q312,594 320,594 L345,594"/>
+<path class="head" d="M352,594 L345,598.2 L345,589.8 Z"/>
+<path class="arrow" d="M460,272 L460,305"/>
+<path class="head" d="M460,312 L464.2,305 L455.8,305 Z"/>
+<path class="arrow" d="M168,376 L168,421"/>
+<path class="head" d="M168,428 L172.2,421 L163.8,421 Z"/>
+<path class="arrow" d="M276,358 L320,358 Q328,358 328,366 L328,604 Q328,612 336,612 L345,612"/>
+<path class="head" d="M352,612 L345,616.2 L345,607.8 Z"/>
+<path class="arrow" d="M568,464 L637,464"/>
+<path class="head" d="M644,464 L637,468.2 L637,459.8 Z"/>
+<path class="arrow" d="M460,500 L460,573"/>
+<path class="head" d="M460,580 L464.2,573 L455.8,573 Z"/>
+
+<path class="arrow" d="M568,630 L637,630"/>
+<path class="head" d="M644,630 L637,634.2 L637,625.8 Z"/>
+<path class="arrow" d="M568,484 L598,484 Q606,484 606,492 L606,592 Q606,600 614,600 L637,600"/>
+<path class="head" d="M644,600 L637,604.2 L637,595.8 Z"/>
+<path class="arrow" d="M352,630 L283,630"/>
+<path class="head" d="M276,630 L283,625.8 L283,634.2 Z"/>
+<rect class="box" x="60" y="32" width="216" height="80" rx="6"/>
+<text class="name" x="168" y="57">TLfsTimeline</text>
+<text class="name" x="168" y="77">TLfsMomentList</text>
+<text class="name" x="168" y="97">TLfsScreenView</text>
+<rect class="box" x="352" y="44" width="216" height="68" rx="6"/>
+<text class="name" x="460" y="74">Live for Speed</text>
+<text class="note" x="460" y="94">the game itself</text>
+<rect class="box" x="644" y="32" width="216" height="80" rx="6"/>
+<text class="name" x="752" y="57">TLfsUIScriptEdit</text>
+<text class="name" x="752" y="77">TLfsLogView</text>
+<text class="name" x="752" y="97">TLfsSplitPanel</text>
+<rect class="focal" x="60" y="180" width="216" height="76" rx="6"/>
+<text class="name" x="168" y="214">TLfsGamePlayer</text>
+<text class="note" x="168" y="234">a recorded run, at any moment</text>
+<rect class="focal" x="352" y="180" width="216" height="76" rx="6"/>
+<text class="name" x="460" y="214">TLfsGame</text>
+<text class="note" x="460" y="234">InSim, OutGauge, OutSim</text>
+<rect class="box" x="60" y="312" width="216" height="64" rx="6"/>
+<text class="name" x="168" y="340">TLfsRace</text>
+<text class="note" x="168" y="360">players, positions, laps</text>
+<rect class="box" x="352" y="312" width="216" height="64" rx="6"/>
+<text class="name" x="460" y="340">TLfsUI</text>
+<text class="note" x="460" y="360">LFS's buttons</text>
+<rect class="focal" x="644" y="180" width="216" height="76" rx="6"/>
+<text class="name" x="752" y="214">TLfsGameEmulator</text>
+<text class="note" x="752" y="234">a simulated LFS, for tests</text>
+<rect class="box" x="60" y="428" width="216" height="72" rx="6"/>
+<text class="name" x="168" y="449">TLfsRaceMap</text>
+<text class="name" x="168" y="469">TLfsRadar</text>
+<text class="name" x="168" y="489">TLfsRace3D</text>
+<rect class="box" x="352" y="428" width="216" height="72" rx="6"/>
+<text class="name" x="460" y="459">TLfsUIProject</text>
+<text class="name" x="460" y="479">TLfsUIProjectGroup</text>
+<rect class="box" x="644" y="428" width="216" height="72" rx="6"/>
+<text class="name" x="752" y="449">TLfsUIDesigner</text>
+<text class="name" x="752" y="469">TLfsUIInspector</text>
+<text class="name" x="752" y="489">TLfsUITreeView</text>
+<rect class="box" x="60" y="580" width="216" height="64" rx="6"/>
+<text class="name" x="168" y="608">TLfsGameRecorder</text>
+<text class="note" x="168" y="628">records a run, or a game</text>
+<rect class="box" x="352" y="580" width="216" height="64" rx="6"/>
+<text class="name" x="460" y="608">TLfsUIProjectRunner</text>
+<text class="note" x="460" y="628">projects with their scripts</text>
+<rect class="box" x="644" y="312" width="216" height="64" rx="6"/>
+<text class="name" x="752" y="340">TLfsDatabase</text>
+<text class="note" x="752" y="360">SQLite, on its own</text>
+<rect class="box" x="644" y="580" width="216" height="64" rx="6"/>
+<text class="name" x="752" y="608">TLfsUIProjectTester</text>
+<text class="note" x="752" y="628">tests one or several</text>
+</svg>

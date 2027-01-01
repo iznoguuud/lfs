@@ -1,0 +1,231 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <about description="Tells the result of each race as a table, with the gaps, penalties and the fastest lap, for your Discord channel" group="Races" author="iznoguuud" version="1.0" licence="GPL-3.0-or-later" needs="1.0.0.0" host="true"/>
+  <script><![CDATA[
+// results: the result of each race on the server, told to the other projects as news, which discord writes to a channel, and
+// shared as the answer to !results there. It goes by the race as LFS tells it, whoever hosts it.
+
+// ---- Settings
+const TELL_NEWS = true; // setting: Tell the Discord channel each race's result (needs the project discord)
+
+const RESULT_WAIT = 180; // seconds after the last result that a race is over, whoever still drives
+const CAR_SIZE = 12; // characters of a car's name in the table, so that it fits on a phone
+
+// ---- The race
+const cars = {}; // by plid: name, ai
+let race = newRace("", 0, 0); // the one that runs as the script loads: LFS does not tell which it is
+
+// laps, minutes: its length, the one not given 0; since: seconds since the newest result; told: it is done with, later
+// results do not count
+function newRace(kind, laps, minutes) {
+  return { kind, laps, minutes, results: [], since: 0, told: false };
+}
+
+function onPlayerJoin(plid, ucid, name, car, inRace, ai) {
+  cars[plid] = { name, ai };
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+}
+
+function onRaceStart(kind, laps, minutes) {
+  tellResults();
+  race = newRace(kind, laps, minutes);
+}
+
+function onRaceEnd() {
+  tellResults();
+}
+
+// By the name: LFS gives the plid 0 for a driver who has left
+const resultOf = (name) => race.results.find((result) => result.name === name);
+const isAi = ({ name }) => Object.values(cars).some((car) => car.ai && car.name === name);
+
+function onResult(plid, name, model, position, time, best, laps, penalty, disqualified) {
+  // Without a kind it ran already as the script loaded, and is taken for a race
+  if (race.told || (race.kind && race.kind !== "race")) return;
+  race.results = race.results.filter((result) => result.name !== name); // LFS corrects one
+  race.results.push({ name, model, position, time, best, laps, penalty, disqualified });
+  race.since = 0;
+}
+
+// Over when every car has its result, or some time after the last one
+function onTimer() {
+  if (!race.results.length) return;
+  race.since++;
+  // The cars of those who left are not among them, so nobody waits for them
+  if (race.since >= RESULT_WAIT || Object.values(cars).every((car) => resultOf(car.name))) tellResults();
+}
+
+// ---- Its result
+const count = (n, what) => `${n} ${what}${n === 1 ? "" : "s"}`;
+const clock = (ms) => `${Math.floor(ms / 60000)}:${((ms % 60000) / 1000).toFixed(2).padStart(5, "0")}`;
+
+// The name of a mod, which the project mods tells; the code of any other car, and of a mod while its name is not known
+const carName = (car) => getShared("carNames")?.[car] ?? car;
+
+function gapText(result, winner) {
+  const behind = winner.laps - result.laps;
+  if (result === winner) return clock(result.time);
+  return behind > 0 ? `+${count(behind, "lap")}` : `+${((result.time - winner.time) / 1000).toFixed(2)}`;
+}
+
+function raceTitle() {
+  // With neither laps nor minutes the length is not known, and left out
+  const length = race.laps ? count(race.laps, "lap") : race.minutes && count(race.minutes, "minute");
+  return `${race.kind ? "Race" : "Results"} on ${trackName()}${length ? `, ${length}` : ""}`;
+}
+
+const rowOf = ({ name, model }, first, last) => [first, name, [...carName(model)].slice(0, CAR_SIZE).join(""), last];
+
+// "news" as discord takes it: a table with notes under it, and the same as lines of text. The last one is shared as "!results"
+function tellResults() {
+  const { results, told } = race;
+  // Before the checks below: a race not worth telling is done with too
+  race.told = told || results.length > 0;
+  if (told || results.every(isAi)) return; // AI drivers among themselves are no news
+  // Position 0: a result that is not in LFS's table
+  const table = results.filter((result) => result.position && !result.disqualified);
+  table.sort((a, b) => a.position - b.position);
+  const out = results.filter(({ disqualified }) => disqualified);
+  if (!table.length && !out.length) return;
+
+  // best is 0 for a driver without a lap of their own to count
+  const quickest = results.filter((result) => result.best).sort((a, b) => a.best - b.best)[0];
+  const penalties = table.filter(({ penalty }) => penalty);
+  const title = raceTitle();
+  const notes = [
+    ...penalties.map(({ name, penalty }) => `${name}^8: ${penalty} s penalty`),
+    ...(quickest ? [`Fastest lap: ${quickest.name}^8 ${clock(quickest.best)}`] : []),
+  ];
+  // The places are numbered here, as LFS's positions can have a gap where somebody was disqualified
+  const rows = [
+    ...table.map((result, i) => rowOf(result, String(i + 1), gapText(result, table[0]))),
+    ...out.map((result) => rowOf(result, "-", "disqualified")),
+  ];
+  const lines = rows.map(([place, name, car, gap]) => `${place === "-" ? "-" : `${place}.`} ${name}^8 (${car}) ${gap}`);
+  // ^8 ends the colours of a name
+  const news = { kind: "results", title, rows, notes, text: [title, ...lines, ...notes].join("\n") };
+  setShared("!results", news);
+  if (TELL_NEWS) tellProjects("news", news);
+}
+
+setShared("!results", { text: "No race was finished yet" });
+]]></script>
+  <test><![CDATA[
+// The test of results.lfsproj: races won, corrected, ended early, by the clock and by AI drivers alone, and what is told of them.
+// Run it: LfsUIRunnerCon.exe results.lfsproj test=1
+
+fastClock();
+
+// What the other projects were told since the last time, after some seconds
+function told(seconds = 3) {
+  wait(seconds * 1000);
+  return toldProjects({ clear: true })
+    .map(({ name, data }) => `${name} ${data.kind}: ${plain(data.text)}`)
+    .join(" | ");
+}
+
+startLfs("BL1");
+joinMe();
+check("before a race there is none", getShared("!results").text, "No race was finished yet");
+playerJoin(2, 1, "^1Eve_", "XRG");
+playerJoin(3, 1, "Cem", "C52608");
+playerJoin(4, 0, "AI 1", "XFG", { ai: true });
+shared("mods", "carNames", { C52608: "Super Long GT-R" });
+raceStart("race", 5);
+result(1, "Me", "XFG", 1, 500000, 98000, 5);
+result(2, "^1Eve_", "XRG", 2, 503210, 97500, 5);
+check("not before all are home", told(), "");
+result(4, "AI 1", "XFG", 3, 530000, 99000, 5, 30);
+result(3, "Cem", "C52608", 4, 505000, 105000, 4);
+// The timer looks once a second whether all are home
+wait(1100);
+const [{ name, data }] = toldProjects();
+check("a table for the others", `${name} ${data.kind}, ${data.title}`, "news results, Race on BL1, 5 laps");
+check(
+  "its rows",
+  data.rows.map((row) => plain(row).join(" ")).join(" | "),
+  "1 Me XFG 8:20.00 | 2 Eve_ XRG +3.21 | 3 AI 1 XFG +30.00 | 4 Cem Super Long G +1 lap",
+);
+check("and what is under it", plain(data.notes).join(" | "), "AI 1: 30 s penalty | Fastest lap: Eve_ 1:37.50");
+check(
+  "the same as lines",
+  told(0),
+  [
+    "news results: Race on BL1, 5 laps",
+    "1. Me (XFG) 8:20.00",
+    "2. Eve_ (XRG) +3.21",
+    "3. AI 1 (XFG) +30.00",
+    "4. Cem (Super Long G) +1 lap",
+    "AI 1: 30 s penalty",
+    "Fastest lap: Eve_ 1:37.50",
+  ].join("\n"),
+);
+check("shared, for who asks later", JSON.stringify(getShared("!results")), JSON.stringify(data));
+// Another result and the end of the race: it is told already
+result(3, "Cem", "XFG", 4, 505000, 105000, 4);
+raceEnd();
+check("once", told(200), "");
+
+raceStart("race", 1);
+result(1, "Me", "XFG", 2, 100000, 100000, 1);
+// LFS changes both results: first Eve wins, then Eve is disqualified and Me is moved up
+result(2, "^1Eve_", "XRG", 1, 99000, 99000, 1);
+result(2, "^1Eve_", "XRG", 0, 99000, 99000, 1, 0, true);
+result(1, "Me", "XFG", 1, 100000, 100000, 1);
+// 170 s are less than RESULT_WAIT, 20 more are past it: cars 3 and 4 have no result
+check("others still drive", told(170), "");
+check(
+  "some time after the last one, as LFS corrected them",
+  told(20),
+  /^news results: Race on BL1, 1 lap\n1\. Me \(XFG\) 1:40\.00\n- Eve_ \(XRG\) disqualified\nFastest lap: Eve_ 1:39\.00$/,
+);
+
+raceStart("race", 3);
+result(1, "Me", "XFG", 1, 300000, 98000, 3);
+raceStart("race", 3);
+check("a restart: those who were home", told(), /Race on BL1, 3 laps\n1\. Me \(XFG\) 5:00\.00\nFastest/);
+result(1, "Me", "XFG", 1, 300000, 98000, 3);
+[2, 3, 4].forEach((plid) => playerLeave(plid));
+check("who left is not waited for", told(), /1\. Me/);
+
+raceStart("race", 0, 60);
+result(1, "Me", "XFG", 1, 3600000, 0, 36);
+check("a race by the clock, no fastest lap known", told(), /Race on BL1, 60 minutes\n1\. Me \(XFG\) 60:00\.00$/);
+raceStart("race", 1);
+result(1, "Me", "XFG", 0, 100000, 0, 1, 0, true);
+raceEnd();
+check("nobody but who was disqualified", told(), /1 lap\n- Me \(XFG\) disqualified$/);
+raceStart("race", 1);
+result(1, "Me", "XFG", 0, 0, 0, 0);
+raceEnd();
+check("nothing to tell of it", told(), "");
+raceStart("qualifying", 0, 10);
+result(1, "Me", "XFG", 1, 600000, 98000, 5);
+check("no qualifying", told(200), "");
+raceStart("race", 2);
+raceEnd();
+check("a race nobody finished", told(200), "");
+playerJoin(4, 0, "AI 1", "XFG", { ai: true });
+playerLeave(1);
+raceStart("race", 2);
+result(4, "AI 1", "XFG", 1, 200000, 98000, 2);
+check("AI drivers among themselves", told(200), "");
+
+reload();
+// The script has heard neither of the race's start nor of this driver's car
+result(9, "Bob", "XFG", 1, 200000, 98000, 2);
+raceEnd();
+check("loaded in the middle of a race", told(), /^news results: Results on BL1\n1\. Bob/);
+
+settings({ TELL_NEWS: false });
+startLfs("BL1");
+joinMe();
+raceStart("race", 5);
+result(1, "Me", "XFG", 1, 500000, 98000, 5);
+check("switched off: nothing is told", told(), "");
+check("but there for who asks", getShared("!results").title, "Race on BL1, 5 laps");
+]]></test>
+</project>

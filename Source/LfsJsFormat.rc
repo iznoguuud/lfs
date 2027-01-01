@@ -1,0 +1,5 @@
+// Prettier (its files in External\Js\prettier_src.7z, unpacked by External\Js\prettier.ps1, which compiles this into LfsJsFormat.res)
+// for LfsJsFormat.pas: its standalone build and the plugins JavaScript needs, run in that order
+PRETTIER_STANDALONE RCDATA "standalone.js"
+PRETTIER_BABEL RCDATA "babel.js"
+PRETTIER_ESTREE RCDATA "estree.js"

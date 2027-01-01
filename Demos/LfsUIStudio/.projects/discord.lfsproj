@@ -1,0 +1,1261 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <about description="Tells a Discord channel the results of races, records, a season's standings, wins, kicks and contacts, whatever your projects tell it, as cards with tables. With a bot it reads there too: chat, questions, commands" group="Servers and communities" author="iznoguuud" version="1.0" licence="GPL-3.0-or-later" needs="1.0.0.0" host="true" commands="true"/>
+  <script><![CDATA[
+// discord: tells a Discord channel the results of races, and what the other projects that run at once have to tell, such
+// as lap records, a season's standings and kicks. It writes to the channel's webhook, one message at a time. With the token
+// of a bot it reads the channel too: its chat for LFS, questions, and commands of those who may.
+
+// ---- Settings
+const WEB_DISCORD = false; // web: discord.com
+const WEBHOOK = ""; // secret: Address of the channel's webhook, from its settings in Discord
+const SERVER = ""; // setting: Name the messages come under; empty: the webhook's own
+const TOKEN = ""; // secret: Token of your bot in Discord, to read the channel; empty: nothing is read
+const READ_CHAT = true; // setting: Show in LFS what is written in the channel (needs the bot)
+const TELL_CHAT = false; // setting: Tell the channel what is written in the chat of LFS
+const QUESTIONS = true; // setting: Answer questions such as !players in the channel (needs the bot)
+const COMMANDERS = ""; // setting: Discord users who may give commands, by their user IDs, with commas; empty: nobody
+const COMMANDS = "restart, qualify, end, clear, kick, spec, ban, unban, track, laps, msg"; // setting: LFS's commands they may give
+const READ_EVERY = 3; // setting: Seconds between two looks at the channel [2 to 60]
+const LOOK = "cards"; // setting: Cards with colours and a table of the results, or lines of text [cards, lines]
+
+// A webhook as Discord gives it, also with the version of its API, and of a thread in the channel
+const ADDRESS = /^https:\/\/discord\.com\/api\/(v\d+\/)?webhooks\/\d+\/[\w-]+(\?thread_id=\d+)?$/;
+const CARDS = LOOK === "cards";
+const MESSAGE_SIZE = 6000; // characters Discord takes in cards
+const LINES_SIZE = 2000; // ... in lines
+const MESSAGE_CARDS = 10; // cards it takes in a message
+const CARD_SIZE = 4096; // characters of a card's text
+const TABLE_ROWS = 50; // of a table at most, so that it fits into a card
+const LINE_SIZE = 300; // characters of a line, before those of formatting are marked
+const NAME_SIZE = 18; // characters of a name, and of what is in a table, so that it fits on a phone
+const NEWS_KEPT = 200; // waiting while Discord cannot be reached
+// The colour of a card, by the kind of news
+const COLOURS = { results: 0x3498db, record: 0xf1c40f, kick: 0xe74c3c, standings: 0x9b59b6, win: 0x2ecc71, contact: 0xe67e22 };
+const OTHER_COLOUR = 0x95a5a6;
+const PAUSE = 2; // seconds between two messages
+const LONGEST_PAUSE = 300; // seconds until the next try, at most
+const UNKNOWN = [401, 403, 404]; // Discord's answers for a webhook that is gone, or whose address is wrong
+const API = "https://discord.com/api/v10/channels/";
+const READ_MOST = 50; // messages in an answer
+const READ_GAP = 60000; // ms without an answer after which what was written meanwhile is left out: a command would come late
+const CHAT_SIZE = 100; // of a line in LFS's chat, letters of two bytes counting twice
+const CHAT_LINES = 3; // of a message at most
+const COMMAND_SIZE = 63; // bytes LFS takes
+const COMMAND_WAIT = 4; // seconds in which LFS answers a command
+const LINK = /^https:\/\/lfsui\.io\/[\w\-/#?=&.]{1,1500}$/; // that news can have; no other address becomes one
+const NO_EMBEDS = 4; // Discord's SUPPRESS_EMBEDS: no preview of an address in a name; its cards are embeds too
+
+// ---- What goes to the channel
+const address = WEBHOOK.trim();
+const waiting = []; // { kind, title, text, at }: cards, or lines of text without a title; the oldest first
+// A line of LFS's chat is written as a line, with cards too
+const isCard = ({ kind }) => CARDS && kind !== "chat";
+let sending = null; // those on their way
+let pause = 0; // seconds until the next message
+let failed = 0; // tries in a row without an answer
+let sent = 0; // messages
+let fault = faultOf(); // why nothing is sent, "" when all is well
+
+function faultOf() {
+  if (!WEB_DISCORD) return `"May reach discord.com on the web" is off in the settings`;
+  if (!address) return "the settings have no webhook address";
+  return ADDRESS.test(address) ? "" : "the webhook address has to be https://discord.com/api/webhooks/...";
+}
+
+if (fault) log(`Nothing is sent to Discord: ${fault}`);
+else
+  // Some seconds later: the project results may be loaded after this one
+  setTimeout(() => {
+    if (!getShared("!results")) log("The results of races come from the project results, which does not run");
+  }, 10000);
+
+const count = (n, what) => `${n} ${what}${n === 1 ? "" : "s"}`;
+
+// A text of LFS without its colour codes, as one line of so many characters at most
+function lineOf(text, size) {
+  const line = text.replace(/\^\d/g, "").replace(/\s+/g, " ").trim();
+  // By code points, so that no emoji is cut in half
+  return [...line].slice(0, size).join("");
+}
+
+// ... as Discord shows it unchanged: its signs of formatting marked as plain ones
+const plain = (text) => lineOf(text, LINE_SIZE).replace(/[\\*_~`|<>#[\]()]/g, "\\$&");
+
+// The name of a mod, which the project mods tells; the code of any other car, and of a mod while its name is not known
+const carName = (car) => getShared("carNames")?.[car] ?? car;
+
+// A text in the pieces Discord takes, cut between its lines
+function piecesOf(text, size) {
+  const pieces = [""];
+  for (const line of text.split("\n")) {
+    const longer = pieces.at(-1) ? `${pieces.at(-1)}\n${line}` : line;
+    if (longer.length <= size) pieces[pieces.length - 1] = longer;
+    // A single line longer than a piece loses its end
+    else pieces.push(line.slice(0, size));
+  }
+  return pieces;
+}
+
+function tellChannel(kind, text, title = "") {
+  if (fault) return;
+  const at = new Date().toISOString();
+  // takeNews counts a line break for each text
+  const size = isCard({ kind }) ? CARD_SIZE : LINES_SIZE - 1;
+  piecesOf(text, size).forEach((piece, i) => waiting.push({ kind, title: i ? "" : title, text: piece, at }));
+  const over = waiting.length - NEWS_KEPT;
+  if (over <= 0) return;
+  waiting.splice(0, over);
+  log(`Discord: ${over} left out, too many are waiting`);
+}
+
+// As many of those waiting as fit into one message, which has either cards or lines
+function takeNews() {
+  let size = 0;
+  const cards = isCard(waiting[0]);
+  // The first one that does not fit any more, or is of the other kind, ends the message
+  const fitting = waiting.findIndex((news, i) => {
+    size += news.title.length + news.text.length + 1;
+    return isCard(news) !== cards || size > (cards ? MESSAGE_SIZE : LINES_SIZE) || (cards && i === MESSAGE_CARDS);
+  });
+  return waiting.splice(0, fitting < 0 ? waiting.length : fitting);
+}
+
+const cardOf = ({ kind, title, text, at }) => ({
+  title: title || undefined,
+  description: text || undefined,
+  color: COLOURS[kind] ?? OTHER_COLOUR,
+  timestamp: at, // each reader sees it in their own time
+});
+
+function post() {
+  if (pause > 0) pause--;
+  if (fault || sending || pause || !waiting.length) return;
+  sending = takeNews();
+  webRequest("discord", address, {
+    ...(isCard(sending[0])
+      ? { embeds: sending.map(cardOf) }
+      : { content: sending.map(({ text }) => text).join("\n"), flags: NO_EMBEDS }),
+    username: SERVER.trim() || undefined,
+    allowed_mentions: { parse: [] }, // a player called @everyone calls nobody
+  });
+}
+
+// An answer's JSON, null for none
+function dataOf(text) {
+  try {
+    return JSON.parse(text);
+  } catch {
+    return null;
+  }
+}
+
+// The seconds Discord asks to wait, and those to wait when it did not answer so many times
+// Without a time, or without JSON, the sum is NaN and the longest pause counts
+const waitAsked = (text) => Math.ceil(dataOf(text)?.retry_after) || LONGEST_PAUSE;
+// 10 s, 20, 40 and so on
+const waitAfter = (failures) => Math.min(LONGEST_PAUSE, 10 * 2 ** failures);
+
+function sendAgain(seconds) {
+  waiting.unshift(...sending);
+  pause = seconds;
+}
+
+function onWebAnswer(name, status, text) {
+  if (name === "discord") taken(status, text);
+  else heard(name, status, text);
+}
+
+// What Discord says to the messages on their way
+function taken(status, text) {
+  if (!sending) return;
+  // Status 0 is no answer at all, from 500 on Discord has a fault of its own: both are tried again
+  const answered = status > 0 && status < 500;
+  if (status >= 200 && status < 300) {
+    sent++;
+    pause = PAUSE;
+  } else if (status === 429) {
+    sendAgain(waitAsked(text));
+  } else if (!answered) {
+    if (!failed) log(`Discord does not answer, trying again: ${status || ""} ${text}`);
+    sendAgain(waitAfter(failed));
+  } else if (UNKNOWN.includes(status)) {
+    // Discord wants no more requests to it
+    fault = `Discord does not know the webhook (${status}), it needs a new address`;
+    waiting.length = 0;
+    log(`Nothing is sent to Discord: ${fault}`);
+    // The answers to what is read go by the webhook too
+    reader.fault ||= "the webhook is gone";
+  } else {
+    log(`Discord did not take a message: ${status} ${text}`);
+    pause = PAUSE;
+  }
+  if (answered && failed) log("Discord answers again");
+  failed = answered ? 0 : failed + 1;
+  sending = null;
+}
+
+// ---- What is written in the channel
+// Discord is asked for it again and again, by the bot. The webhook tells which channel it is
+const token = TOKEN.trim().replace(/^Bot\s+/i, "");
+const reader = {
+  // A fault of the webhook is told by itself
+  fault: fault ? "" : token ? "" : "the settings have no token of a bot", // why nothing is read
+  // Discord's API takes a thread as a channel; else the webhook is asked which one it has
+  channel: /thread_id=(\d+)/.exec(address)?.[1] ?? "",
+  last: "", // the number of the message read last, "" while it is not known where to begin
+  isAsking: false,
+  pause: 0, // seconds
+  failed: 0,
+  heardAt: 0, // when it answered last, ms
+  hasText: false, // whether a message has had its text, or it was told that they lack it
+};
+const commanders = COMMANDERS.split(",")
+  .map((id) => id.trim())
+  .filter((id) => {
+    const isRight = /^\d{5,20}$/.test(id);
+    if (id && !isRight) log(`COMMANDERS: ${id} is left out, a user ID has digits only`);
+    return isRight;
+  });
+const commands = COMMANDS.split(/[,\s]+/)
+  .map((word) => word.replace(/^\//, "").toLowerCase())
+  .filter(Boolean);
+const wantsReading = token && (READ_CHAT || QUESTIONS || commanders.length > 0);
+
+const botHeaders = {
+  Authorization: `Bot ${token}`,
+  // Discord wants to know a bot by a name of this form
+  "User-Agent": "DiscordBot (https://github.com/iznoguuud/lfs, 1)",
+};
+
+function listen() {
+  if (reader.pause > 0) reader.pause--;
+  if (fault || reader.fault || !wantsReading || reader.isAsking || reader.pause) return;
+  // Begins anew with the newest message, as at the start
+  if (reader.heardAt && Date.now() - reader.heardAt > READ_GAP) reader.last = "";
+  reader.isAsking = true;
+  if (!reader.channel) return webRequest("channel", address, null, "GET");
+  // Without a last message only the newest one is asked for, to know where to begin
+  const from = reader.last ? `after=${reader.last}&limit=${READ_MOST}` : "limit=1";
+  webRequest("messages", `${API}${reader.channel}/messages?${from}`, null, "GET", botHeaders);
+}
+
+const READ_FAULTS = {
+  401: "Discord does not know the bot's token",
+  403: "the bot may not read the channel: invite it, with the rights to view the channel and read its history",
+  404: "the bot does not see the channel: invite it to your Discord server",
+};
+
+function stopReading(why) {
+  reader.fault = why;
+  log(`The channel is not read: ${why}`);
+}
+
+function heard(name, status, text) {
+  reader.isAsking = false;
+  reader.pause = READ_EVERY;
+  if (status === 429) {
+    reader.pause = Math.max(READ_EVERY, waitAsked(text));
+    return;
+  }
+  const data = status === 200 ? dataOf(text) : null;
+  if (status >= 400 && status < 500) {
+    const why = READ_FAULTS[status] ?? `Discord says ${status} ${text.slice(0, 200)}`;
+    return stopReading(name === "channel" ? `Discord does not know the webhook (${status})` : why);
+  }
+  if (!data) {
+    if (!reader.failed) log(`The channel cannot be read now, trying again: ${status || ""} ${text.slice(0, 200)}`);
+    reader.pause = waitAfter(reader.failed++);
+    return;
+  }
+  if (reader.failed) log("The channel can be read again");
+  reader.failed = 0;
+  if (name === "channel") {
+    reader.channel = String(data.channel_id ?? "");
+    reader.pause = 0;
+    if (!reader.channel) stopReading("Discord does not tell which channel the webhook has");
+    return;
+  }
+  reader.heardAt = Date.now();
+  if (!Array.isArray(data)) return;
+  const isFirst = !reader.last;
+  // An empty channel is read from its beginning on
+  reader.last = String(data[0]?.id ?? (reader.last || "0"));
+  // The first answer only tells where to begin
+  if (!isFirst) data.reverse().forEach(readMessage); // Discord gives the newest first
+}
+
+// A message as LFS can show it: who and what is named in it by its name
+function textOf({ content = "", mentions = [], attachments = [] }) {
+  // In turn: <@123> or <@!123> is a user, <:name:123> an emoji of that Discord server, moving ones with an a before the
+  // name; what is left are channels, <#123>, and roles, <@&123>
+  const named = content
+    .replace(/<@!?(\d+)>/g, (all, id) => `@${nameIn(mentions.find((user) => user.id === id) ?? {})}`)
+    .replace(/<a?(:\w+:)\d+>/g, "$1")
+    .replace(/<[@#]&?\d+>/g, "#...");
+  return lineOf(named + (attachments.length ? ` [${count(attachments.length, "file")}]` : ""), LINE_SIZE * 2);
+}
+
+const nameIn = ({ global_name: shown, username }) => lineOf(shown || username || "?", NAME_SIZE);
+
+function readMessage(message) {
+  const { author = {}, webhook_id: webhook, content, attachments, type = 0 } = message;
+  // Its own news come back too; other types are such as "Bob has joined"
+  // 0 is a plain message, 19 an answer to another one
+  if (webhook || author.bot || (type !== 0 && type !== 19)) return;
+  if (content) reader.hasText = true;
+  if (!content && !reader.hasText && isBare(message)) {
+    reader.hasText = true;
+    log("Discord leaves the texts of messages out: switch on Message Content Intent for the bot, at Discord");
+  }
+  const text = textOf(message);
+  if (!text) return;
+  if (!text.startsWith("!")) {
+    if (READ_CHAT) chatLines(text).forEach((line) => sendMessage(255, `^6Discord ${nameIn(author)}: ^8${line}`));
+    return;
+  }
+  const [word, ...rest] = text.slice(1).trim().split(" ");
+  answer(message, word.toLowerCase(), rest.join(" "));
+}
+
+// Nothing in it at all, which nobody can write
+const isBare = (message) =>
+  !["attachments", "embeds", "sticker_items", "components", "message_snapshots"].some(
+    (part) => message[part]?.length,
+  ) && !message.poll;
+
+// From the Korean letters on LFS takes two bytes for one
+const sizeOf = (text) => [...text].reduce((size, letter) => size + (letter.codePointAt(0) < 0x1100 ? 1 : 2), 0);
+
+// A long text in lines LFS takes, between its words where that goes
+function chatLines(text) {
+  const lines = [""];
+  // A word longer than 40 letters is cut, so that every piece fits into a line
+  for (const word of text.split(" ").flatMap((long) => long.match(/.{1,40}/gu) ?? [])) {
+    const line = `${lines.at(-1)} ${word}`.trim();
+    if (sizeOf(line) <= CHAT_SIZE) lines[lines.length - 1] = line;
+    else lines.push(word);
+  }
+  return lines.length > CHAT_LINES ? [...lines.slice(0, CHAT_LINES - 1), `${lines[CHAT_LINES - 1]} ...`] : lines;
+}
+
+// ---- Questions and commands
+// Another project answers a word with news it shares under it, as results does with "!results". Those known, for !help
+const OTHERS = ["results"];
+
+// What each question gives: its text and its title
+const ANSWERS = {
+  help: () => [helpText(), ""],
+  players: () => [playersText(), `On the server: ${here().length}`],
+  track: () => [trackText(), ""],
+};
+
+function helpText() {
+  const given = commanders.length ? `\nFor those who may: ${commands.map((word) => `!${word}`).join(", ")}` : "";
+  const others = OTHERS.filter((word) => getShared(`!${word}`)).map((word) => `, !${word}`);
+  return `!players, !track${others.join("")}${given}`;
+}
+
+const sessions = new Set(); // ucids
+const carOf = (ucid) => Object.values(cars).find((car) => car.ucid === ucid && !car.ai);
+// A server without a player of its own is a connection too, called host: it has no user name
+const isPlayer = (ucid) => playerName(ucid) && (ucid > 0 || !isHost() || userName(0) || carOf(0));
+const here = () => [...sessions].filter(isPlayer);
+
+function playersText() {
+  const lines = here().map((ucid) => {
+    const user = userName(ucid);
+    const known = user && user.toLowerCase() !== playerName(ucid).toLowerCase() ? ` (${plain(user)})` : "";
+    const car = carOf(ucid);
+    return `${plain(playerName(ucid))}${known}: ${car ? `driving ${plain(carName(car.model))}` : "spectating"}`;
+  });
+  const drivers = Object.values(cars).filter(({ ai }) => ai).length;
+  if (drivers) lines.push(count(drivers, "AI driver"));
+  return lines.join("\n") || "Nobody is here";
+}
+
+const RUNS = { race: "a race runs", qualifying: "qualifying runs", practice: "practice runs" };
+
+function trackText() {
+  const what = runs ? `${RUNS[runs] ?? "a race runs"}: ${count(Object.keys(cars).length, "car")} on the track` : "no race runs now";
+  return `${trackName()}, ${what}`;
+}
+
+function answer({ author }, word, params) {
+  const reply = (text, title = "") =>
+    CARDS || !title ? tellChannel("answer", text, title) : tellChannel("answer", `**${title}**\n${text}`);
+  const isCommand = commands.includes(word);
+  const may = commanders.includes(author.id);
+  // A word such as track is a question alone and LFS's command with something behind it
+  if (QUESTIONS && ANSWERS[word] && !(params && isCommand)) return reply(...ANSWERS[word]());
+  const shared = QUESTIONS && word && !isCommand && getShared(`!${word}`);
+  if (typeof shared?.text === "string") return writeNews(shared, "answer");
+  // Where nobody may give commands a word with ! that is no question has no answer
+  if (!commanders.length || !word) return;
+  // Only those who may are told, as anybody can begin a text with !
+  if (!isCommand) return may && reply(`!${plain(word)} is none of the commands: ${commands.join(", ")}`);
+  if (!may) return reply(`${plain(nameIn(author))} may not give commands here`);
+  if (word === "ban" && !params) return reply("!ban <user name> <days>, without a number 12 hours");
+  // LFS wants the days of a ban: 0 is 12 hours, as in the menu of admin
+  const days = word === "ban" && !/ \d+$/.test(params) ? " 0" : "";
+  const command = `/${word} ${params}${days}`.trim();
+  if (sizeOf(command) > COMMAND_SIZE) return reply(`LFS takes ${COMMAND_SIZE} characters at most`);
+  log(`${command}, by ${nameIn(author)} (${author.id}) in Discord`);
+  given.push({ command, left: COMMAND_WAIT });
+  sendCommand(command);
+}
+
+const given = []; // commands LFS has not answered yet: { command, left (seconds) }
+const RESULTS_OF = { 1: "done", 2: "LFS does not allow it", 3: "LFS does not know this command" };
+
+// LFS tells what became of a command
+function onPacket(type, data) {
+  if (type !== "ACR" || !given.length) return;
+  const { Text: text, Result: result } = packetFields(type, data);
+  // LFS repeats the command it answers
+  const at = given.findIndex(({ command }) => command.toLowerCase() === text.trim().toLowerCase());
+  if (at < 0) return;
+  const [{ command }] = given.splice(at, 1);
+  tellChannel("answer", `${plain(command)}: ${RESULTS_OF[result] ?? "sent"}`);
+}
+
+function stepCommands() {
+  // LFS says nothing to some commands. All wait equally long, so the first is the oldest
+  for (const one of given) one.left--;
+  while (given[0]?.left <= 0) tellChannel("answer", `${plain(given.shift().command)}: sent`);
+}
+
+// ---- The chat of LFS for the channel
+function onChat(ucid, plid, name, text) {
+  if (TELL_CHAT) tellChannel("chat", `${plain(name)}: ${plain(text)}`);
+}
+
+function onSessionStart(ucid) {
+  sessions.add(ucid);
+}
+
+function onSessionEnd(ucid) {
+  sessions.delete(ucid);
+}
+
+// ---- What other projects tell: "news" { kind, text }, the text a line as LFS shows it. With { title, rows, notes } a card
+// has a table instead: rows of as many texts each, the first and the last of them numbers, and the notes, lines under it.
+// Without cards the text is written, which can have several lines then, the first of them a title. Either can have a link, an
+// address on lfsui.io such as contactLink gives. All of it is written: what is worth telling the project that tells it decides
+const isTable = (rows) =>
+  // As many cells in every row, at least two
+  Array.isArray(rows) && rows.length > 0 && rows.every((row) => row?.length > 1 && row.length === rows[0].length);
+
+function onProjectMessage(project, name, data) {
+  if (name === "news" && typeof data?.text === "string") writeNews(data);
+}
+
+function writeNews({ kind, text, title = "", rows, notes = [], link }, as = kind) {
+  // as: the kind it is sent as, when it is an answer
+  const watch = typeof link === "string" && LINK.test(link) ? [`[Watch](${link})`] : [];
+  if (CARDS && isTable(rows)) {
+    const cells = rows.map((row) => row.map((cell) => lineOf(String(cell), NAME_SIZE)));
+    return tellChannel(as, cardText(cells, [...notes.map(plain), ...watch]), plain(title));
+  }
+  const lines = text.split("\n").map(plain).filter(Boolean);
+  if (lines.length > 1) lines[0] = `**${lines[0]}**`;
+  tellChannel(as, [...lines, ...watch].join("\n"));
+}
+
+// Rows of texts under each other, in letters of one width, where Discord marks nothing: only its own sign ends the table
+function tableOf(rows) {
+  const widths = rows[0].map((_, i) => Math.max(...rows.map((row) => [...row[i]].length)));
+  const pad = (text, i) => " ".repeat(widths[i] - [...text].length);
+  // The first and the last column stand at the right
+  const isNumber = (i) => i === 0 || i === widths.length - 1;
+  const lines = rows.map((row) =>
+    row.map((text, i) => (isNumber(i) ? pad(text, i) + text : text + pad(text, i))).join("  "),
+  );
+  // A backquote in a cell would end the table
+  return "```\n" + lines.join("\n").replaceAll("`", "'") + "\n```";
+}
+
+// A table and lines under it
+function cardText(rows, lines) {
+  // What is over the size of a card is cut off
+  return [tableOf(rows.slice(0, TABLE_ROWS)), ...lines].join("\n").slice(0, CARD_SIZE);
+}
+
+// ---- Who is on the track
+const cars = {}; // by plid: ai, ucid, model
+let runs = ""; // what runs: race, qualifying or practice, "?" when it did as the script loaded
+
+function onPlayerJoin(plid, ucid, name, car, inRace, ai) {
+  cars[plid] = { ai, ucid, model: car };
+  if (inRace) runs ||= "?";
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+}
+
+function onRaceStart(kind) {
+  runs = kind;
+}
+
+function onRaceEnd() {
+  runs = "";
+}
+
+// ---- Events
+function onTimer() {
+  stepCommands();
+  listen();
+  post();
+}
+
+function stateText() {
+  if (fault) return `nothing is sent: ${fault}`;
+  const left = waiting.length + (sending?.length ?? 0);
+  return `${count(sent, "message")} sent, ${left} waiting${failed ? ", Discord does not answer" : ""}${readText()}`;
+}
+
+function readText() {
+  if (!token) return "";
+  if (reader.fault) return `, not read: ${reader.fault}`;
+  return reader.last ? ", the channel is read" : "";
+}
+
+// /i discord tells how it goes, /i discord <text> sends the text to the channel
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "discord") return false;
+  const text = params.trim();
+  const may = !isHost() || ucid === 0 || isAdmin(ucid); // without host mode it is this computer's player
+  if (may && text) tellChannel("text", `${plain(playerName(ucid))}: ${plain(text)}`);
+  sendMessage(ucid, `^3Discord: ^8${may ? stateText() : "only the host and admins may do this"}`);
+  return true;
+}
+]]></script>
+  <test><![CDATA[
+// The test of discord.lfsproj: what is sent to the channel, and what happens when Discord does not take it. Nothing is
+// sent in a test: webRequests has what would have been.
+// Run it: LfsUIRunnerCon.exe discord.lfsproj test=1
+
+fastClock();
+
+const HOOK = "https://discord.com/api/webhooks/123/abc-DEF_4";
+const news = (text, kind = "other") => projectMessage("laptimes", "news", { kind, text });
+const logged = (pattern) => runLog().filter((line) => pattern.test(line)).length;
+const answer = (status, text = "") => webAnswer("discord", status, text);
+
+// The messages asked for since the last time, their texts
+const asked = () => webRequests({ clear: true });
+const contents = (requests) => requests.map(({ data }) => JSON.parse(data.body).content).join(" | ");
+const said = () => contents(asked());
+
+// Some seconds pass, Discord takes what comes; gives the texts
+function taken(seconds = 10) {
+  let texts = [];
+  for (let s = 0; s < seconds; s++) {
+    wait(1000);
+    const text = said();
+    if (text) answer(204);
+    texts = texts.concat(text || []);
+  }
+  return texts.join(" | ");
+}
+
+function begin(options, lfs = { track: "BL1" }) {
+  settings(options);
+  startLfs(lfs);
+  joinMe();
+  asked();
+}
+
+const cards = (more, lfs) => begin({ WEB_DISCORD: true, WEBHOOK: HOOK, ...more }, lfs);
+const allowed = (more, lfs) => cards({ LOOK: "lines", ...more }, lfs);
+
+// ================= Not set up: nothing goes out, and the log says why
+begin({});
+check(
+  "as it comes: why nothing is sent",
+  // The log is asked how often it says so
+  logged(/Nothing is sent to Discord: "May reach discord.com on the web" is off/),
+  1,
+);
+news("A record");
+check("and nothing is", taken(), "");
+begin({ WEB_DISCORD: true });
+check("no address", logged(/Nothing is sent to Discord: the settings have no webhook address/), 1);
+for (const wrong of [
+  "https://discord.com/channels/1/2",
+  "https://example.com/api/webhooks/123/abc",
+  "http://discord.com/api/webhooks/123/abc",
+]) {
+  begin({ WEB_DISCORD: true, WEBHOOK: wrong });
+  news("A record");
+  check(`not to ${wrong}`, `${logged(/the webhook address has to be/)} ${taken()}`, "1 ");
+}
+for (const right of [`${HOOK}?thread_id=77`, "https://discord.com/api/v10/webhooks/123/abc"]) {
+  allowed({ WEBHOOK: ` ${right} ` });
+  news("A record");
+  wait(1100);
+  check(`to ${right}`, asked()[0]?.data.url, right);
+}
+
+// ================= News of other projects
+allowed({ SERVER: "My server" });
+check("nothing to tell, nothing sent", taken(), "");
+news("^1Bob^8: a ^3new  record");
+wait(1100);
+const [first] = asked();
+const body = JSON.parse(first.data.body);
+check("to the webhook", `${first.data.method} ${first.data.url}`, `POST ${HOOK}`);
+check("without colour codes", body.content, "Bob: a new record");
+check("under the server's name", body.username, "My server");
+check("calls nobody", JSON.stringify(body.allowed_mentions), '{"parse":[]}');
+check("no previews", body.flags, 4);
+news("second");
+news("third");
+check("one at a time", taken(0) + said(), "");
+wait(5000);
+check("the next one waits for the answer", said(), "");
+answer(204);
+check("then those that came meanwhile together", taken(), "second\nthird");
+news("*Bob_* `x` <@1> [a](b) \\ # > ~~ ||");
+check(
+  "signs of formatting are plain",
+  taken(),
+  "\\*Bob\\_\\* \\`x\\` \\<@1\\> \\[a\\]\\(b\\) \\\\ \\# \\> \\~\\~ \\|\\|",
+);
+projectMessage("laptimes", "bestLaps", { text: "no news" });
+projectMessage("other", "news", null);
+projectMessage("other", "news", { text: 5 });
+check("other messages and wrong ones are not told", taken(), "");
+// Ten lines of 299 characters: six fit into 2000
+for (let n = 10; n < 20; n++) news(`${n} ${"x".repeat(296)}`);
+const parts = taken().split(" | ");
+check("a long one goes in parts", parts.length, 2);
+check("each fits", Math.max(...parts.map((part) => part.length)) <= 2000);
+check("all lines, in their order", parts.join("\n").match(/^\d+/gm).join(" "), "10 11 12 13 14 15 16 17 18 19");
+news("y".repeat(400));
+// LINE_SIZE
+check("a line has its end", taken().length, 300);
+
+allowed({});
+news("A record", "record");
+news("A kick", "kick");
+wait(1100);
+const [plainName] = asked();
+check("the webhook's own name", "username" in JSON.parse(plainName.data.body), false);
+check("records and kicks are told", contents([plainName]), "A record\nA kick");
+allowed();
+projectMessage("steward", "news", { kind: "contact", text: "Me and Eve touch", link: "https://lfsui.io/incident#1abc" });
+check("as a line with a link", taken(), "Me and Eve touch\n[Watch](https://lfsui.io/incident#1abc)");
+allowed();
+for (const kind of ["standings", "record", "win", "mine"]) news(`A ${kind}`, kind);
+check("whatever they tell is written", taken(), "A standings\nA record\nA win\nA mine");
+
+// ================= Discord does not take it
+allowed({});
+news("one");
+wait(1100);
+check("sent", said(), "one");
+// The seconds are taken whole: 20
+answer(429, '{"message":"You are being rate limited.","retry_after":19.2,"global":false}');
+news("two");
+wait(18000);
+check("too many: as long as Discord wants", said(), "");
+wait(3000);
+check("then again, with what came meanwhile", said(), "one\ntwo");
+answer(429, "no JSON");
+// LONGEST_PAUSE is 300 s
+wait(290000);
+check("without a time: long", said(), "");
+wait(11000);
+check("and again", said(), "one\ntwo");
+answer(0, "no answer in time");
+check("no answer: told", logged(/Discord does not answer, trying again: .*no answer in time/), 1);
+// The first pause is 10 s, the second one 20
+wait(11000);
+check("again after some seconds", said(), "one\ntwo");
+answer(503, "down");
+wait(11000);
+check("the next time later", said(), "");
+wait(10000);
+check("but it comes", said(), "one\ntwo");
+check("told once", logged(/Discord does not answer/), 1);
+typeLine("/i discord");
+checkSaid("how it goes", /0 messages sent, 2 waiting, Discord does not answer/);
+// The pause doubles up to LONGEST_PAUSE, so there is one try in each of the 12 rounds
+for (let tries = 0; tries < 12; tries++) {
+  answer(0, "no answer in time");
+  wait(301000);
+}
+check("never longer than 5 minutes between two tries", asked().length, 12);
+// More than NEWS_KEPT by 50, each told as it comes; the two on their way do not count
+for (let n = 1; n <= 250; n++) news(`line ${n}`);
+check("not without end", logged(/Discord: 1 left out, too many are waiting/), 50);
+answer(204);
+check("it answers again: told", logged(/Discord answers again/), 1);
+const kept = taken(20);
+check(
+  "the oldest are gone, the others sent",
+  `${/line 50\n/.test(kept)} ${/^line 51\n/.test(kept)} ${/line 250$/.test(kept)}`,
+  "false true true",
+);
+news("odd");
+wait(3000);
+check("sent", said(), "odd");
+answer(400, '{"username":["not allowed"]}');
+check("a message Discord does not want: told", logged(/Discord did not take a message: 400 .*not allowed/), 1);
+news("next");
+check("and left out", taken(), "next");
+news("last");
+wait(3000);
+said();
+answer(404, '{"message":"Unknown Webhook","code":10015}');
+news("later");
+check("the webhook is gone: no more requests", taken(400), "");
+check("told", logged(/Nothing is sent to Discord: Discord does not know the webhook \(404\)/), 1);
+check("without the project results", logged(/come from the project results, which does not run/), 1);
+typeLine("/i discord");
+checkSaid("the command tells it too", /nothing is sent: Discord does not know the webhook/);
+
+// ================= News of several lines, such as the results of a race
+const race = {
+  kind: "results",
+  title: "Race on BL1, 5 laps",
+  rows: [
+    ["1", "Me", "XFG", "8:20.00"],
+    ["2", "^1Eve_```", "Super Long G", "+3.21"],
+  ],
+  notes: ["Fastest lap: ^1Eve_```^8 1:37.50"],
+  text: "Race on BL1, 5 laps\n1. Me 8:20.00\n\n2. ^1Eve_^8 +3.21",
+};
+allowed({});
+projectMessage("results", "news", race);
+check("as lines, the first one a title", taken(), "**Race on BL1, 5 laps**\n1. Me 8:20.00\n2. Eve\\_ +3.21");
+
+// ================= The command
+allowed({});
+typeLine("/i discord Race night at 20:00, *all* welcome");
+checkSaid("a text for the channel", /0 messages sent, 1 waiting$/);
+check("under the name of who wrote it", taken(), "Me: Race night at 20:00, \\*all\\* welcome");
+typeLine("/i discord");
+checkSaid("how it goes", /1 message sent, 0 waiting$/);
+check("asking sends nothing", taken(), "");
+
+allowed({}, { track: "BL1", host: true });
+connectionJoin(5, "bob", "Bob", { remote: true });
+typeLine("/i discord hello", 5);
+checkSaid("a guest may not", /^5: Discord: only the host and admins may do this/);
+check("nothing is sent", taken(), "");
+adminChange(5, true);
+wait(6000);
+typeLine("/i discord hello", 5);
+check("an admin may", taken(), "Bob: hello");
+
+// ================= Cards
+const sentCards = () => {
+  const requests = asked();
+  if (requests.length) answer(204);
+  return requests.flatMap(({ data }) => JSON.parse(data.body).embeds);
+};
+const cardText = ({ title, description, color }) => `${title ?? "-"} | ${description} | ${color.toString(16)}`;
+cards({ SERVER: "My server" });
+news("^1Bob^8: a ^3new *record*", "record");
+news("Bob was kicked", "kick");
+news("something");
+typeLine("/i discord hello");
+wait(1100);
+const [cardRequest] = asked();
+const cardBody = JSON.parse(cardRequest.data.body);
+check(
+  "a card for each, in its colour",
+  cardBody.embeds.map(cardText).join("\n"),
+  [
+    "- | Bob: a new \\*record\\* | f1c40f",
+    "- | Bob was kicked | e74c3c",
+    "- | something | 95a5a6",
+    "- | Me: hello | 95a5a6",
+  ].join("\n"),
+);
+check("with its time", cardBody.embeds[0].timestamp, /^\d{4}-\d\d-\d\dT\d\d:\d\d:\d\d\.\d{3}Z$/);
+check("nothing that would hide them", "flags" in cardBody || "content" in cardBody, false);
+check(
+  "the name and nobody called",
+  `${cardBody.username} ${JSON.stringify(cardBody.allowed_mentions)}`,
+  'My server {"parse":[]}',
+);
+answer(204);
+
+// A link that news can have: one of lfsui.io alone, whoever tells it
+const WATCH = "https://lfsui.io/incident#1abc-_";
+// news with a link, as another project tells it
+const linked = (link, more) =>
+  projectMessage("steward", "news", { kind: "contact", text: "^1Me^8 and Eve touch, 43 km/h", link, ...more });
+linked(WATCH);
+linked("https://example.com/#1abc");
+linked("https://lfsui.io/x)[Click](https://example.com/");
+linked("https://lfsui.io.example.com/x");
+linked(5);
+// One character more than LINK takes
+linked("https://lfsui.io/" + "a".repeat(1501));
+wait(3000);
+const linkCards = sentCards().map(cardText);
+check(
+  "a contact with its link",
+  linkCards[0],
+  `- | Me and Eve touch, 43 km/h\n[Watch](${WATCH}) | e67e22`,
+);
+check("any other address is left out", linkCards.slice(1).join(), Array(5).fill("- | Me and Eve touch, 43 km/h | e67e22").join());
+// The link has its line under the table, whatever else is there
+linked(WATCH, { title: "Two of them", rows: [["1", "Me"], ["2", "Eve"]] });
+wait(3000);
+check("under a table too", sentCards()[0].description, /```\n\[Watch\]\(https:\/\/lfsui\.io\/incident#1abc-_\)$/);
+
+projectMessage("results", "news", race);
+wait(3000);
+check(
+  "the results: a table",
+  sentCards().map(cardText).join("\n"),
+  [
+    "Race on BL1, 5 laps | ```",
+    "1  Me       XFG           8:20.00",
+    "2  Eve_'''  Super Long G    +3.21",
+    "```",
+    "Fastest lap: Eve\\_\\`\\`\\` 1:37.50 | 3498db",
+  ].join("\n"),
+);
+
+// ---- A table another project tells
+const table = {
+  kind: "standings",
+  title: "Cup *1*: after round 1 of 3",
+  rows: [
+    ["1", "^1Ann", "26"],
+    ["2", "A very long name of a driver", 9],
+  ],
+  notes: ["^3Ann^8 won on BL1_"],
+  text: "Cup *1*: 1. ^1Ann^8 26",
+};
+const told = (more) => {
+  projectMessage("season", "news", { ...table, ...more });
+  wait(3000);
+  return sentCards().map(cardText).join("\n");
+};
+check(
+  "a card with it",
+  told({}),
+  [
+    "Cup \\*1\\*: after round 1 of 3 | ```",
+    "1  Ann                 26",
+    "2  A very long name o   9",
+    "```",
+    "Ann won on BL1\\_ | 9b59b6",
+  ].join("\n"),
+);
+check(
+  "without title and notes",
+  told({ title: undefined, notes: undefined }),
+  /^- \| ```\n1  Ann.*\n.*\n``` \| 9b59b6$/,
+);
+// Nothing that is a table of equally long rows: the text is written instead
+for (const rows of [
+  null,
+  [],
+  "text",
+  [["1"]],
+  [
+    ["1", "a", "2"],
+    ["2", "b"],
+  ],
+  [null],
+])
+  check(`no table: ${JSON.stringify(rows)}`, told({ rows }), "- | Cup \\*1\\*: 1. Ann 26 | 9b59b6");
+// Only TABLE_ROWS of the 200 are shown
+const long = told({ rows: Array.from({ length: 200 }, (_, i) => [`${i + 1}`, "x".repeat(40), "1000"]) });
+check("a long one has its end", /\n50  x+  1000\n```\n/.test(long) && long.length < 4096);
+check("a win in its colour", told({ kind: "win", rows: undefined }), /\| 2ecc71$/);
+cards({ LOOK: "lines" });
+projectMessage("season", "news", table);
+check("the line where cards are off", taken(), "Cup \\*1\\*: 1. Ann 26");
+cards({ SERVER: "My server" });
+
+const MANY = Array.from({ length: 47 }, (_, i) => [`${i + 1}`, `Driver ${i + 1} with a long name`, "XFG", `+${i}.05`]);
+projectMessage("results", "news", { ...race, rows: MANY });
+wait(3000);
+const [large] = sentCards();
+check("a full server fits", /^47  Driver 47 with a l  XFG +\+46\.05\n```\nFastest/m.test(large.description));
+check("within what Discord takes", large.description.length < 4096);
+
+for (let n = 10; n < 35; n++) news(`${n} ${"x".repeat(100)}`);
+const amounts = [];
+for (let s = 0; s < 20; s++) {
+  wait(1000);
+  const some = sentCards();
+  if (some.length) amounts.push(some.length);
+}
+check("ten in a message at most", amounts.join(), "10,10,5");
+// Each * is marked with a \, so a text of 300 has 600 characters and nine or so fill a message
+for (let n = 10; n < 35; n++) news(`${n} ${"*".repeat(300)}`);
+const sizes = [];
+const numbers = [];
+for (let s = 0; s < 40; s++) {
+  wait(1000);
+  const some = sentCards();
+  if (some.length) sizes.push(some.reduce((sum, { description }) => sum + description.length, 0));
+  numbers.push(...some.map(({ description }) => description.slice(0, 2)));
+}
+check("nor more than it takes in all", Math.max(...sizes) <= 6000);
+check("all of them, in their order", numbers.join(), Array.from({ length: 25 }, (_, i) => i + 10).join());
+news("again");
+wait(3000);
+asked();
+answer(500, "down");
+wait(12000);
+check("one that failed comes again", sentCards().map(cardText).join(), "- | again | 95a5a6");
+
+// ================= The channel read
+const TOKEN = "abc.DEF-ghi";
+const BOB = { id: "100001", username: "bob", global_name: "^1Bob_" };
+const EVE = { id: "100002", username: "eve" };
+// Discord numbers its messages upwards, which "after" goes by
+let number = 5000;
+const written = (content, author = BOB, more) => ({ id: String(++number), type: 0, author, content, ...more });
+const requests = () =>
+  asked().map(({ name, data }) => name + " " + data.method + " " + data.url.replace("https://discord.com/api/", ""));
+// The next look at the channel: what was asked, then these messages, the newest first as Discord has them
+function look(...messages) {
+  let what = [];
+  for (let s = 0; s < 4 && !what.length; s++) {
+    wait(1000);
+    what = requests().filter((text) => text.startsWith("messages"));
+  }
+  webAnswer("messages", 200, JSON.stringify([...messages].reverse()));
+  return what.join();
+}
+// What came into LFS's chat from the channel
+const chat = () => {
+  const lines = plain(messages({ clear: true }).filter((text) => /Discord/.test(text)));
+  return lines.join(" | ");
+};
+// The project set up to read: Discord tells which channel it is, then its last message, from which on it is read
+const readers = (more, lfs) => {
+  cards({ TOKEN, ...more }, lfs);
+  wait(1000);
+  webAnswer("channel", 200, '{"id":"123","channel_id":"777"}');
+  look(written("an old one"));
+  asked();
+  messages({ clear: true });
+};
+// What the channel is told next
+function replies(seconds = 4) {
+  const cardsOf = [];
+  for (let s = 0; s < seconds; s++) {
+    wait(1000);
+    for (const { name, data } of asked()) {
+      if (name !== "discord") continue;
+      const { embeds, content } = JSON.parse(data.body);
+      cardsOf.push(
+        ...(embeds ?? [{ description: content }]).map(
+          ({ title, description }) => (title ? title + ": " : "") + description,
+        ),
+      );
+      answer(204);
+    }
+  }
+  return cardsOf.join(" | ");
+}
+
+cards({});
+wait(5000);
+check("without a token nothing is read", requests().join(), "");
+cards({ TOKEN, READ_CHAT: false, QUESTIONS: false });
+wait(5000);
+// Without chat, questions and commanders there is nothing to read for
+check("nor when nobody wants it", requests().join(), "");
+cards({ TOKEN: " Bot " + TOKEN + " " });
+wait(1000);
+const [whichChannel] = asked();
+check("first which channel it is", whichChannel.data.method + " " + whichChannel.data.url, "GET " + HOOK);
+check("without the token", /abc/.test(JSON.stringify(whichChannel.data.headers)), false);
+webAnswer("channel", 200, '{"id":"123","channel_id":"777"}');
+wait(1000);
+const [firstLook] = asked();
+check("then the last message there", firstLook.data.url, "https://discord.com/api/v10/channels/777/messages?limit=1");
+check("as the bot", firstLook.data.headers.Authorization, "Bot " + TOKEN);
+messages({ clear: true });
+webAnswer("messages", 200, JSON.stringify([written("!restart, written long ago")]));
+check("which is not read any more", chat(), "");
+// The number of the last message there was
+const before = number;
+check(
+  "from there on",
+  look(written("hello"), written("second one", EVE)),
+  "messages GET v10/channels/777/messages?after=" + before + "&limit=50",
+);
+check("in LFS, in their order", chat(), "Discord Bob_: hello | Discord eve: second one");
+look();
+check("nothing new", chat(), "");
+check("the number stays", look(), /after=5\d+&/);
+wait(20000);
+check("one look at a time, until its answer", requests().length, 1);
+webAnswer("messages", 200, "[]");
+typeLine("/i discord");
+check("the command tells it", chat(), /the channel is read/);
+check(
+  "the token is not in the log",
+  runLog().some((line) => line.includes(TOKEN)),
+  false,
+);
+// The address of a thread names it: Discord is not asked which channel it is
+cards({ TOKEN, WEBHOOK: HOOK + "?thread_id=99" });
+wait(1000);
+check("a thread is a channel of its own", requests().join(), "messages GET v10/channels/99/messages?limit=1");
+
+readers({});
+const emoji = String.fromCodePoint(0x1f600);
+look(
+  written("hi <@100002> and <@!5>  <:lol:77> <#88>\nnew ^1line", BOB, { mentions: [EVE] }),
+  written("", BOB, { attachments: [{ id: 1 }] }),
+  written("mine", BOB, { webhook_id: "123" }),
+  written("a bot", { id: "7", username: "robot", bot: true }),
+  written("", BOB, { type: 7 }),
+  written("an answer", EVE, { type: 19 }),
+);
+check(
+  "as LFS can show it, without bots and Discord's own words",
+  chat(),
+  "Discord Bob_: hi @eve and @? :lol: #... new line | Discord Bob_: [1 file] | Discord eve: an answer",
+);
+look(written("word ".repeat(100)));
+const longOnes = chat().split(" | ");
+check("a long one in three lines", longOnes.length, 3);
+check("each fits, the last tells of more", longOnes.every((line) => line.length < 127) && longOnes[2].endsWith("..."));
+// Without spaces it is cut; an Asian letter counts twice
+look(written("x".repeat(250) + " " + "語".repeat(60)));
+check("also without spaces", chat().split(" | ").length, 3);
+readers({ READ_CHAT: false });
+look(written("hello"));
+check("switched off", chat(), "");
+
+// ---- Questions
+readers({}, { track: "BL1", host: true });
+connectionJoin(2, "eve_x", "^2Eve", { remote: true });
+connectionJoin(3, "Cem", "Cem", { remote: true });
+playerJoin(2, 2, "^2Eve", "XRG");
+playerJoin(4, 0, "AI 1", "XFG", { ai: true });
+look(written("!players"));
+check("a question is no chat", chat(), "");
+check(
+  "who is here",
+  replies(),
+  "On the server: 3: Me: driving XFG\nEve (eve\\_x): driving XRG\nCem: spectating\n1 AI driver",
+);
+look(written("!Track"), written("!results"));
+check("before a race; a word nobody answers", replies(), "BL1, no race runs now");
+raceStart("race", 5);
+look(written("!track"));
+check("while it runs", replies(), "BL1, a race runs: 3 cars on the track");
+raceStart("qualifying", 0, 10);
+look(written("!track"));
+check("or a qualifying", replies(), "BL1, qualifying runs: 3 cars on the track");
+shared("results", "!results", { text: "No race was finished yet" });
+look(written("!results"));
+check("a word another project answers", replies(), "No race was finished yet");
+shared("results", "!results", race);
+look(written("!RESULTS"));
+check("with a table", replies(), /^Race on BL1, 5 laps: ```\n1  Me /);
+look(written("!help"), written("!nonsense"), written("!"), written("! "));
+check("help, and nothing for what is none", replies(), "!players, !track, !results");
+cards({ TOKEN });
+startLfs({ track: "BL1", host: true });
+// The connection of a rented server itself, without a user name
+connectionJoin(0, "", "host");
+connectionJoin(2, "eve", "Eve", { remote: true });
+wait(1000);
+webAnswer("channel", 200, '{"channel_id":"777"}');
+look();
+look(written("!players"));
+check("a rented server is no player", replies(), "On the server: 1: Eve: spectating");
+readers({ QUESTIONS: false });
+look(written("!players"));
+check("switched off, not chat either", replies() + chat(), "");
+readers({ LOOK: "lines" });
+look(written("!players"));
+check("as lines", replies(), "**On the server: 1**\nMe: driving XFG");
+// ---- A full server: more than Discord takes in one message
+// 47 players with long names, whose signs of formatting are marked too
+const crowd = (LOOK) => {
+  readers({ LOOK }, { track: "BL1", host: true });
+  for (let i = 1; i <= 46; i++) connectionJoin(i, `a_long_user_name_${i}`, `*[Long player ${i}]*`, { remote: true });
+  look(written("!players"));
+  const sizes = [];
+  const lines = [];
+  for (let s = 0; s < 12; s++) {
+    wait(1000);
+    for (const { name, data } of asked()) {
+      if (name !== "discord") continue;
+      const { embeds, content } = JSON.parse(data.body);
+      const texts = embeds ? embeds.map(({ description }) => description) : [content];
+      sizes.push(...texts.map((text) => text.length));
+      lines.push(
+        ...texts
+          .join("\n")
+          .split("\n")
+          .filter((line) => /spectating|driving/.test(line)),
+      );
+      answer(204);
+    }
+  }
+  return { sizes, lines };
+};
+for (const [kind, most, parts] of [
+  ["lines", 2000, 2],
+  ["cards", 4096, 1],
+]) {
+  const { sizes, lines } = crowd(kind);
+  check(`as ${kind}: how many parts`, sizes.length, parts);
+  check("each as long as Discord takes", Math.max(...sizes) <= most);
+  check(
+    "every player once, in their order",
+    lines.length === 47 && lines.every((line, i) => !i || line.includes(`Long player ${i}\\]`)),
+  );
+  news("still written");
+  check("and what comes then", replies(), "still written");
+}
+
+// ---- Commands
+const commandsTo = () =>
+  messages({ clear: true })
+    .filter((text) => text.startsWith("/"))
+    .join();
+const lfsSays = (Text, Result) => packet("ACR", { Admin: 1, Result, Text });
+readers({}, { track: "BL1", host: true });
+look(written("!restart"), written("!kick eve"));
+check("as it comes nobody may", commandsTo() + replies(), "");
+// The number of BOB, a name, and a number of nobody
+readers({ COMMANDERS: " 100001, bob, 99999999" }, { track: "BL1", host: true });
+check("a name is no user ID", logged(/COMMANDERS: bob is left out/), 1);
+// Another user with BOB's name but not their number
+look(written("!restart", EVE), written("!restart", { id: "100003", username: "bob", global_name: "Bob_" }));
+check("not another one, whatever the name", commandsTo(), "");
+check("who is told", replies(), "eve may not give commands here | Bob\\_ may not give commands here");
+look(written("!restart"));
+check("who may", commandsTo(), "/restart");
+check("in the log, with the number", logged(/^\/restart, by Bob_ \(100001\) in Discord$/), 1);
+lfsSays("/restart", 1);
+check("and what became of it", replies(), "/restart: done");
+look(written("!KICK  Eve"), written("!track BL1"), written("!track"));
+check("with what stands behind it", commandsTo(), "/kick Eve,/track BL1");
+lfsSays("/kick Eve", 3);
+lfsSays("/track BL1", 2);
+lfsSays("/other", 1);
+check(
+  "each its answer",
+  replies(),
+  "BL1, no race runs now | /kick Eve: LFS does not know this command | /track BL1: LFS does not allow it",
+);
+// A number at the end is taken for the days, also where it may belong to a name
+look(written("!ban eve"), written("!ban eve 7"), written("!ban Mr 5"), written("!unban eve"), written("!ban"));
+check("a ban: 12 hours without its days", commandsTo(), "/ban eve 0,/ban eve 7,/ban Mr 5,/unban eve");
+check("nobody named", replies(8), /^!ban <user name> <days>, without a number 12 hours/);
+look(written("!laps 5"));
+// LFS answers nothing in COMMAND_WAIT seconds
+check("no word of LFS", commandsTo() + " " + replies(8), "/laps 5 /laps 5: sent");
+// Line breaks become spaces, so no second command gets in
+look(written("!exit"), written("!insim 0"), written("!pass=x"), written("!/restart"), written("!kick a\n/exit"));
+check("none but those allowed, in one line", commandsTo(), "/kick a /exit");
+check("told which", replies(), /^!exit is none of the commands: restart, qualify, .*!insim is none/s);
+look(written("!msg " + "x".repeat(70)));
+check("not longer than LFS takes", commandsTo() + replies(), "LFS takes 63 characters at most");
+readers({ COMMANDERS: "100001", COMMANDS: "/restart" });
+look(written("!help"), written("!end"));
+check(
+  "the list is a setting",
+  replies(),
+  "!players, !track\nFor those who may: !restart | !end is none of the commands: restart",
+);
+
+// ---- Discord does not let it read
+readers({});
+wait(4000);
+asked();
+webAnswer("messages", 429, '{"retry_after":20.5}');
+// 20.5 s are taken as 21
+wait(20000);
+check("too many: as long as it wants", requests().length, 0);
+check("then again", look(written("back")), /after=/);
+check("nothing is lost", chat(), /back/);
+wait(4000);
+asked();
+webAnswer("messages", 0, "no answer in time");
+wait(9000);
+check("no answer: some seconds", requests().length, 0);
+check("then from where it was", look(written("late")), /after=/);
+check("told once", logged(/The channel cannot be read now/) + logged(/The channel can be read again/), 2);
+messages({ clear: true });
+// Three tries without an answer, and then a pause: longer than READ_GAP
+for (let tries = 0; tries < 3; tries++) {
+  for (let s = 0; s < 60 && !requests().length; s++) wait(1000);
+  webAnswer("messages", 503, "down");
+}
+wait(85000);
+check("a long time: not what was written meanwhile", look(written("!restart from an hour ago")), /limit=1$/);
+check("it is left out", chat(), "");
+check("and read on", look(written("now")), /after=/);
+check("what comes then", chat(), /now$/);
+for (const [status, why] of [
+  [401, /does not know the bot's token/],
+  [403, /may not read the channel/],
+  [404, /does not see the channel/],
+  [400, /Discord says 400/],
+]) {
+  readers({});
+  wait(4000);
+  webAnswer("messages", status, "{}");
+  asked();
+  // More than LONGEST_PAUSE: it does not even try again
+  wait(400000);
+  check(status + ": no more", requests().length, 0);
+  check("told why", logged(new RegExp("The channel is not read: .*" + why.source)), 1);
+  news("still written");
+  check("news go on", replies(), "still written");
+  typeLine("/i discord");
+  check("and the command tells it", chat(), why);
+}
+cards({ TOKEN });
+wait(1000);
+webAnswer("channel", 404, "{}");
+check("the webhook is gone", logged(/The channel is not read: Discord does not know the webhook \(404\)/), 1);
+readers({});
+// A poll alone has no text of its own, which is no sign of a missing right
+look(written("", BOB, { poll: {} }));
+check("a poll has no text", logged(/Message Content Intent/), 0);
+look(written(""), written(""));
+check("without the right to the texts: told once", logged(/Message Content Intent/), 1);
+
+// ================= The chat of LFS for the channel
+cards({});
+typeLine("hello there");
+check("not as it comes", replies(), "");
+cards({ TELL_CHAT: true });
+news("before");
+typeLine("hello *all*");
+typeLine("@everyone look");
+typeLine("/i discord");
+news("after");
+wait(1000);
+const inTurn = [];
+for (let s = 0; s < 8; s++) {
+  for (const { data } of asked()) {
+    const { embeds, content } = JSON.parse(data.body);
+    inTurn.push(embeds ? "card " + embeds.map(({ description }) => description) : content);
+    answer(204);
+  }
+  wait(1000);
+}
+check(
+  "lines between the cards, in their order",
+  inTurn.join(" | "),
+  "card before | Me: hello \\*all\\*\nMe: @everyone look | card after",
+);
+]]></test>
+</project>

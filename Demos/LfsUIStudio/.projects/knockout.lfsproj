@@ -1,0 +1,1697 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <about description="An elimination race: the last car of each lap is out" group="Races" author="iznoguuud" version="1.0" licence="GPL-3.0-or-later" needs="1.0.0.0" host="true" commands="true"/>
+  <value name="k1place" value=""/>
+  <value name="k1name" value=""/>
+  <value name="k1laps" value=""/>
+  <value name="k1state" value=""/>
+  <value name="k2place" value=""/>
+  <value name="k2name" value=""/>
+  <value name="k2laps" value=""/>
+  <value name="k2state" value=""/>
+  <value name="k3place" value=""/>
+  <value name="k3name" value=""/>
+  <value name="k3laps" value=""/>
+  <value name="k3state" value=""/>
+  <value name="k4place" value=""/>
+  <value name="k4name" value=""/>
+  <value name="k4laps" value=""/>
+  <value name="k4state" value=""/>
+  <value name="k5place" value=""/>
+  <value name="k5name" value=""/>
+  <value name="k5laps" value=""/>
+  <value name="k5state" value=""/>
+  <value name="k6place" value=""/>
+  <value name="k6name" value=""/>
+  <value name="k6laps" value=""/>
+  <value name="k6state" value=""/>
+  <value name="k7place" value=""/>
+  <value name="k7name" value=""/>
+  <value name="k7laps" value=""/>
+  <value name="k7state" value=""/>
+  <value name="k8place" value=""/>
+  <value name="k8name" value=""/>
+  <value name="k8laps" value=""/>
+  <value name="k8state" value=""/>
+  <value name="status" value=""/>
+  <value name="on" value=""/>
+  <value name="warmup" value=""/>
+  <value name="outs" value=""/>
+  <value name="spectate" value=""/>
+  <value name="page" value=""/>
+  <value name="r1no" value=""/>
+  <value name="r1name" value=""/>
+  <value name="r1races" value=""/>
+  <value name="r1wins" value=""/>
+  <value name="r1run" value=""/>
+  <value name="r1rounds" value=""/>
+  <value name="r2no" value=""/>
+  <value name="r2name" value=""/>
+  <value name="r2races" value=""/>
+  <value name="r2wins" value=""/>
+  <value name="r2run" value=""/>
+  <value name="r2rounds" value=""/>
+  <value name="r3no" value=""/>
+  <value name="r3name" value=""/>
+  <value name="r3races" value=""/>
+  <value name="r3wins" value=""/>
+  <value name="r3run" value=""/>
+  <value name="r3rounds" value=""/>
+  <value name="r4no" value=""/>
+  <value name="r4name" value=""/>
+  <value name="r4races" value=""/>
+  <value name="r4wins" value=""/>
+  <value name="r4run" value=""/>
+  <value name="r4rounds" value=""/>
+  <value name="r5no" value=""/>
+  <value name="r5name" value=""/>
+  <value name="r5races" value=""/>
+  <value name="r5wins" value=""/>
+  <value name="r5run" value=""/>
+  <value name="r5rounds" value=""/>
+  <value name="r6no" value=""/>
+  <value name="r6name" value=""/>
+  <value name="r6races" value=""/>
+  <value name="r6wins" value=""/>
+  <value name="r6run" value=""/>
+  <value name="r6rounds" value=""/>
+  <value name="r7no" value=""/>
+  <value name="r7name" value=""/>
+  <value name="r7races" value=""/>
+  <value name="r7wins" value=""/>
+  <value name="r7run" value=""/>
+  <value name="r7rounds" value=""/>
+  <value name="r8no" value=""/>
+  <value name="r8name" value=""/>
+  <value name="r8races" value=""/>
+  <value name="r8wins" value=""/>
+  <value name="r8run" value=""/>
+  <value name="r8rounds" value=""/>
+  <value name="round" value=""/>
+  <value name="mine" value=""/>
+  <screen name="Knockout" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="18" top="34" width="164" height="154" bstyle="32">
+        <element type="text" id="1" left="20" top="36" width="160" height="14" bstyle="17" text="Knockout"/>
+        <element type="text" id="21" left="36" top="52" width="66" height="8" bstyle="65" text="{driver}"/>
+        <element type="text" id="22" left="102" top="52" width="18" height="8" bstyle="129" text="{laps}"/>
+        <element type="text" id="100" left="22" top="62" width="14" height="8" bstyle="128" text="{k1place}"/>
+        <element type="text" id="101" left="36" top="62" width="66" height="8" bstyle="64" text="{k1name}"/>
+        <element type="text" id="102" left="102" top="62" width="18" height="8" bstyle="128" text="{k1laps}"/>
+        <element type="text" id="103" left="120" top="62" width="58" height="8" bstyle="128" text="{k1state}"/>
+        <element type="text" id="110" left="22" top="72" width="14" height="8" bstyle="128" text="{k2place}"/>
+        <element type="text" id="111" left="36" top="72" width="66" height="8" bstyle="64" text="{k2name}"/>
+        <element type="text" id="112" left="102" top="72" width="18" height="8" bstyle="128" text="{k2laps}"/>
+        <element type="text" id="113" left="120" top="72" width="58" height="8" bstyle="128" text="{k2state}"/>
+        <element type="text" id="120" left="22" top="82" width="14" height="8" bstyle="128" text="{k3place}"/>
+        <element type="text" id="121" left="36" top="82" width="66" height="8" bstyle="64" text="{k3name}"/>
+        <element type="text" id="122" left="102" top="82" width="18" height="8" bstyle="128" text="{k3laps}"/>
+        <element type="text" id="123" left="120" top="82" width="58" height="8" bstyle="128" text="{k3state}"/>
+        <element type="text" id="130" left="22" top="92" width="14" height="8" bstyle="128" text="{k4place}"/>
+        <element type="text" id="131" left="36" top="92" width="66" height="8" bstyle="64" text="{k4name}"/>
+        <element type="text" id="132" left="102" top="92" width="18" height="8" bstyle="128" text="{k4laps}"/>
+        <element type="text" id="133" left="120" top="92" width="58" height="8" bstyle="128" text="{k4state}"/>
+        <element type="text" id="140" left="22" top="102" width="14" height="8" bstyle="128" text="{k5place}"/>
+        <element type="text" id="141" left="36" top="102" width="66" height="8" bstyle="64" text="{k5name}"/>
+        <element type="text" id="142" left="102" top="102" width="18" height="8" bstyle="128" text="{k5laps}"/>
+        <element type="text" id="143" left="120" top="102" width="58" height="8" bstyle="128" text="{k5state}"/>
+        <element type="text" id="150" left="22" top="112" width="14" height="8" bstyle="128" text="{k6place}"/>
+        <element type="text" id="151" left="36" top="112" width="66" height="8" bstyle="64" text="{k6name}"/>
+        <element type="text" id="152" left="102" top="112" width="18" height="8" bstyle="128" text="{k6laps}"/>
+        <element type="text" id="153" left="120" top="112" width="58" height="8" bstyle="128" text="{k6state}"/>
+        <element type="text" id="160" left="22" top="122" width="14" height="8" bstyle="128" text="{k7place}"/>
+        <element type="text" id="161" left="36" top="122" width="66" height="8" bstyle="64" text="{k7name}"/>
+        <element type="text" id="162" left="102" top="122" width="18" height="8" bstyle="128" text="{k7laps}"/>
+        <element type="text" id="163" left="120" top="122" width="58" height="8" bstyle="128" text="{k7state}"/>
+        <element type="text" id="170" left="22" top="132" width="14" height="8" bstyle="128" text="{k8place}"/>
+        <element type="text" id="171" left="36" top="132" width="66" height="8" bstyle="64" text="{k8name}"/>
+        <element type="text" id="172" left="102" top="132" width="18" height="8" bstyle="128" text="{k8laps}"/>
+        <element type="text" id="173" left="120" top="132" width="58" height="8" bstyle="128" text="{k8state}"/>
+        <element type="text" id="9" left="22" top="146" width="156" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="10" left="22" top="156" width="32" height="10" bstyle="43" text="{on}" onclick="onClick"/>
+        <element type="button" id="11" left="56" top="156" width="38" height="10" bstyle="43" text="{warmup}" onclick="warmupClick"/>
+        <element type="button" id="12" left="96" top="156" width="38" height="10" bstyle="43" text="{outs}" onclick="outsClick"/>
+        <element type="button" id="13" left="136" top="156" width="42" height="10" bstyle="43" text="{spectate}" onclick="spectateClick"/>
+        <element type="button" id="14" left="22" top="174" width="28" height="10" bstyle="44" text="{records}" onclick="openRecords"/>
+        <element type="button" id="15" left="54" top="174" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="16" left="66" top="174" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="17" left="86" top="174" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="18" left="150" top="174" width="28" height="10" bstyle="45" text="{close}" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Records" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="18" top="34" width="164" height="144" bstyle="32">
+        <element type="text" id="1" left="20" top="36" width="160" height="14" bstyle="17" text="{recordsTitle}"/>
+        <element type="text" id="21" left="34" top="52" width="58" height="8" bstyle="65" text="{driver}"/>
+        <element type="text" id="22" left="92" top="52" width="18" height="8" bstyle="129" text="{races}"/>
+        <element type="text" id="23" left="110" top="52" width="16" height="8" bstyle="129" text="{wins}"/>
+        <element type="text" id="24" left="126" top="52" width="24" height="8" bstyle="129" text="{inARow}"/>
+        <element type="text" id="25" left="150" top="52" width="22" height="8" bstyle="129" text="{rounds}"/>
+        <element type="text" id="100" left="22" top="62" width="12" height="8" bstyle="128" text="{r1no}"/>
+        <element type="text" id="101" left="34" top="62" width="58" height="8" bstyle="64" text="{r1name}"/>
+        <element type="text" id="102" left="92" top="62" width="18" height="8" bstyle="128" text="{r1races}"/>
+        <element type="text" id="103" left="110" top="62" width="16" height="8" bstyle="128" text="{r1wins}"/>
+        <element type="text" id="104" left="126" top="62" width="24" height="8" bstyle="128" text="{r1run}"/>
+        <element type="text" id="105" left="150" top="62" width="22" height="8" bstyle="128" text="{r1rounds}"/>
+        <element type="text" id="110" left="22" top="72" width="12" height="8" bstyle="128" text="{r2no}"/>
+        <element type="text" id="111" left="34" top="72" width="58" height="8" bstyle="64" text="{r2name}"/>
+        <element type="text" id="112" left="92" top="72" width="18" height="8" bstyle="128" text="{r2races}"/>
+        <element type="text" id="113" left="110" top="72" width="16" height="8" bstyle="128" text="{r2wins}"/>
+        <element type="text" id="114" left="126" top="72" width="24" height="8" bstyle="128" text="{r2run}"/>
+        <element type="text" id="115" left="150" top="72" width="22" height="8" bstyle="128" text="{r2rounds}"/>
+        <element type="text" id="120" left="22" top="82" width="12" height="8" bstyle="128" text="{r3no}"/>
+        <element type="text" id="121" left="34" top="82" width="58" height="8" bstyle="64" text="{r3name}"/>
+        <element type="text" id="122" left="92" top="82" width="18" height="8" bstyle="128" text="{r3races}"/>
+        <element type="text" id="123" left="110" top="82" width="16" height="8" bstyle="128" text="{r3wins}"/>
+        <element type="text" id="124" left="126" top="82" width="24" height="8" bstyle="128" text="{r3run}"/>
+        <element type="text" id="125" left="150" top="82" width="22" height="8" bstyle="128" text="{r3rounds}"/>
+        <element type="text" id="130" left="22" top="92" width="12" height="8" bstyle="128" text="{r4no}"/>
+        <element type="text" id="131" left="34" top="92" width="58" height="8" bstyle="64" text="{r4name}"/>
+        <element type="text" id="132" left="92" top="92" width="18" height="8" bstyle="128" text="{r4races}"/>
+        <element type="text" id="133" left="110" top="92" width="16" height="8" bstyle="128" text="{r4wins}"/>
+        <element type="text" id="134" left="126" top="92" width="24" height="8" bstyle="128" text="{r4run}"/>
+        <element type="text" id="135" left="150" top="92" width="22" height="8" bstyle="128" text="{r4rounds}"/>
+        <element type="text" id="140" left="22" top="102" width="12" height="8" bstyle="128" text="{r5no}"/>
+        <element type="text" id="141" left="34" top="102" width="58" height="8" bstyle="64" text="{r5name}"/>
+        <element type="text" id="142" left="92" top="102" width="18" height="8" bstyle="128" text="{r5races}"/>
+        <element type="text" id="143" left="110" top="102" width="16" height="8" bstyle="128" text="{r5wins}"/>
+        <element type="text" id="144" left="126" top="102" width="24" height="8" bstyle="128" text="{r5run}"/>
+        <element type="text" id="145" left="150" top="102" width="22" height="8" bstyle="128" text="{r5rounds}"/>
+        <element type="text" id="150" left="22" top="112" width="12" height="8" bstyle="128" text="{r6no}"/>
+        <element type="text" id="151" left="34" top="112" width="58" height="8" bstyle="64" text="{r6name}"/>
+        <element type="text" id="152" left="92" top="112" width="18" height="8" bstyle="128" text="{r6races}"/>
+        <element type="text" id="153" left="110" top="112" width="16" height="8" bstyle="128" text="{r6wins}"/>
+        <element type="text" id="154" left="126" top="112" width="24" height="8" bstyle="128" text="{r6run}"/>
+        <element type="text" id="155" left="150" top="112" width="22" height="8" bstyle="128" text="{r6rounds}"/>
+        <element type="text" id="160" left="22" top="122" width="12" height="8" bstyle="128" text="{r7no}"/>
+        <element type="text" id="161" left="34" top="122" width="58" height="8" bstyle="64" text="{r7name}"/>
+        <element type="text" id="162" left="92" top="122" width="18" height="8" bstyle="128" text="{r7races}"/>
+        <element type="text" id="163" left="110" top="122" width="16" height="8" bstyle="128" text="{r7wins}"/>
+        <element type="text" id="164" left="126" top="122" width="24" height="8" bstyle="128" text="{r7run}"/>
+        <element type="text" id="165" left="150" top="122" width="22" height="8" bstyle="128" text="{r7rounds}"/>
+        <element type="text" id="170" left="22" top="132" width="12" height="8" bstyle="128" text="{r8no}"/>
+        <element type="text" id="171" left="34" top="132" width="58" height="8" bstyle="64" text="{r8name}"/>
+        <element type="text" id="172" left="92" top="132" width="18" height="8" bstyle="128" text="{r8races}"/>
+        <element type="text" id="173" left="110" top="132" width="16" height="8" bstyle="128" text="{r8wins}"/>
+        <element type="text" id="174" left="126" top="132" width="24" height="8" bstyle="128" text="{r8run}"/>
+        <element type="text" id="175" left="150" top="132" width="22" height="8" bstyle="128" text="{r8rounds}"/>
+        <element type="text" id="9" left="22" top="146" width="156" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="10" left="22" top="164" width="20" height="10" bstyle="43" text="{back}" onclick="openKnockout"/>
+        <element type="button" id="11" left="44" top="164" width="26" height="10" bstyle="43" text="{forget}" onclick="forgetClick"/>
+        <element type="button" id="12" left="74" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="13" left="86" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="14" left="106" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="15" left="150" top="164" width="28" height="10" bstyle="45" text="{close}" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="KnockoutHud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="134" top="0" width="132" height="8" bstyle="32" text="{round}"/>
+      <element type="text" id="201" left="134" top="8" width="132" height="8" bstyle="32" text="{mine}"/>
+      <element type="button" id="202" left="267" top="0" width="28" height="8" bstyle="43" text="Knockout" onclick="openKnockout"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// knockout: an elimination race. After the warm-up laps the last cars of every lap are out, until one is left
+
+const DEFAULTS = { on: true, warmup: 1, outs: 1, spectate: true };
+const WARMUP_MAX = 5; // laps before the first knockout
+const OUTS_MAX = 3; // cars out each lap
+const RACERS_LEAST = 2; // cars a knockout takes
+const SPLITS = 4; // timing points of a lap: its three splits and the line
+const LIST_ROWS = 8;
+const CONFIRM_TIME = 5000; // ms in which a second click acts
+const TELL_NEWS = true; // setting: Tell the Discord channel who won (needs the project discord)
+const LANGUAGE = "en"; // setting: Language of the news, and of a player whose LFS does not tell its own [en, de, el, es, fr, nl, no, tr]
+
+// ---- Database
+
+dbExec(`CREATE TABLE IF NOT EXISTS events (id INTEGER PRIMARY KEY, at TEXT, track TEXT, cars INTEGER, rounds INTEGER);
+CREATE TABLE IF NOT EXISTS results (event INTEGER, name TEXT, ai INTEGER, place INTEGER, rounds INTEGER, who TEXT);
+CREATE INDEX IF NOT EXISTS results_event ON results (event)`);
+
+// who: whose result it is, the LFS user name in small letters, else '?' and the player name; name: the player name they had
+// last. A table of an older version has the player names alone
+if (!dbQuery("SELECT name FROM pragma_table_info('results')").some(({ name }) => name === "who"))
+  dbExec("BEGIN; ALTER TABLE results ADD COLUMN who TEXT; UPDATE results SET who = '?' || name; COMMIT");
+dbExec("CREATE INDEX IF NOT EXISTS results_who ON results (who)");
+
+const SQL = {
+  // rounds: how many the race took
+  addEvent: "INSERT INTO events (at, track, cars, rounds) VALUES (?, ?, ?, ?) RETURNING id",
+  // rounds: those the driver survived
+  addResult: "INSERT INTO results (event, name, ai, place, rounds, who) VALUES (?, ?, ?, ?, ?, ?)",
+  results: "SELECT who, name, ai, place, rounds FROM results ORDER BY event",
+  // The results of a player name, from before its user was known, are the user's
+  claim: "UPDATE results SET who = ? WHERE who = ? AND ai = 0",
+  rename: "UPDATE results SET name = ? WHERE who = ? AND name <> ?",
+  forget: "DELETE FROM results; DELETE FROM events",
+};
+
+// ---- Texts, each by the language of a player's LFS. sendMessage, setValue and setGlobal take one as [name, given], and
+// a screen shows a {name} that has no value by itself. One whose words depend on what is given is a function
+
+const TEXTS = {
+  driver: {
+    en: "Driver",
+    de: "Fahrer",
+    el: "Οδηγός",
+    es: "Piloto",
+    tr: "Sürücü",
+    fr: "Pilote",
+    nl: "Coureur",
+    no: "Fører",
+  },
+  laps: { en: "Laps", de: "Runden", el: "Γύροι", es: "Vueltas", tr: "Tur", fr: "Tours", nl: "Ronden", no: "Runder" },
+  records: {
+    en: "Records",
+    de: "Rekorde",
+    el: "Ρεκόρ",
+    es: "Récords",
+    tr: "Rekorlar",
+    fr: "Records",
+    nl: "Records",
+    no: "Rekorder",
+  },
+  recordsTitle: {
+    en: "Knockout records",
+    de: "Knockout-Rekorde",
+    el: "Ρεκόρ knockout",
+    es: "Récords de knockout",
+    tr: "Knockout rekorları",
+    fr: "Records Knockout",
+    nl: "Knockoutrecords",
+    no: "Knockout-rekorder",
+  },
+  close: {
+    en: "Close",
+    de: "Schließen",
+    el: "Κλείσιμο",
+    es: "Cerrar",
+    tr: "Kapat",
+    fr: "Fermer",
+    nl: "Sluiten",
+    no: "Lukk",
+  },
+  races: { en: "Races", de: "Rennen", el: "Αγώνες", es: "Carr.", tr: "Yarış", fr: "Courses", nl: "Races", no: "Løp" },
+  wins: { en: "Wins", de: "Siege", el: "Νίκες", es: "Vict.", tr: "Zafer", fr: "Vict.", nl: "Zeges", no: "Seire" },
+  inARow: {
+    en: "In a row",
+    de: "In Folge",
+    el: "Στη σειρά",
+    es: "Seguidas",
+    tr: "Üst üste",
+    fr: "D'affilée",
+    nl: "Op rij",
+    no: "På rad",
+  },
+  rounds: {
+    en: "Rounds",
+    de: "Etappen",
+    el: "Φάσεις",
+    es: "Rondas",
+    tr: "Etaplar",
+    fr: "Manches",
+    nl: "Rondes",
+    no: "Omganger",
+  },
+  back: { en: "Back", de: "Zurück", el: "Πίσω", es: "Atrás", tr: "Geri", fr: "Retour", nl: "Terug", no: "Tilbake" },
+  forget: {
+    en: "Forget",
+    de: "Löschen",
+    el: "Διαγραφή",
+    es: "Borrar",
+    tr: "Sil",
+    fr: "Oublier",
+    nl: "Vergeten",
+    no: "Glem",
+  },
+  ai: {
+    en: "AI {name}",
+    de: "KI {name}",
+    el: "AI {name}",
+    es: "IA {name}",
+    tr: "YZ {name}",
+    fr: "IA {name}",
+    nl: "AI {name}",
+    no: "AI {name}",
+  },
+
+  // The settings
+  yes: { en: "yes", de: "ja", el: "ναι", es: "sí", tr: "evet", fr: "oui", nl: "ja", no: "ja" },
+  no: { en: "no", de: "nein", el: "όχι", es: "no", tr: "hayır", fr: "non", nl: "nee", no: "nei" },
+  active: {
+    en: "Active: {what}",
+    de: "Aktiv: {what}",
+    el: "Ενεργό: {what}",
+    es: "Activo: {what}",
+    tr: "Açık: {what}",
+    fr: "Actif : {what}",
+    nl: "Actief: {what}",
+    no: "Aktiv: {what}",
+  },
+  warmupLaps: {
+    en: "Warm-up: {count}",
+    de: "Aufwärmen: {count}",
+    el: "Ζέσταμα: {count}",
+    es: "Calentam.: {count}",
+    tr: "Isınma: {count}",
+    fr: "Chauffe : {count}",
+    nl: "Opwarmen: {count}",
+    no: "Oppvarming: {count}",
+  },
+  outsALap: {
+    en: "Out a lap: {count}",
+    de: "Raus/Runde: {count}",
+    el: "Έξω/γύρο: {count}",
+    es: "Fuera/v.: {count}",
+    tr: "Tur/elenen: {count}",
+    fr: "Par tour : {count}",
+    nl: "Per ronde: {count}",
+    no: "Per runde: {count}",
+  },
+  toSpectate: {
+    en: "Spectate: {what}",
+    de: "Zuschauen: {what}",
+    el: "Θεατής: {what}",
+    es: "Espectador: {what}",
+    tr: "İzleyici: {what}",
+    fr: "Regarder : {what}",
+    nl: "Toekijken: {what}",
+    no: "Tilskuer: {what}",
+  },
+
+  // The race
+  rule: {
+    en: ({ outs }) => `^3Knockout: ^7the last ${outs === 1 ? "car is" : `${outs} are`} out each lap`,
+    de: ({ outs }) =>
+      `^3Knockout: ^7jede Runde ${outs === 1 ? "fliegt das letzte Auto" : `fliegen die letzten ${outs}`} raus`,
+    el: ({ outs }) =>
+      `^3Knockout: ^7σε κάθε γύρο ${outs === 1 ? "βγαίνει ο τελευταίος" : `βγαίνουν οι τελευταίοι ${outs}`}`,
+    es: ({ outs }) => `^3Knockout: ^7en cada vuelta ${outs === 1 ? "cae el último" : `caen los ${outs} últimos`}`,
+    tr: ({ outs }) => `^3Knockout: ^7her turda ${outs === 1 ? "sonuncu elenir" : `son ${outs} araç elenir`}`,
+    fr: ({ outs }) =>
+      `^3Knockout : ^7${outs === 1 ? "le dernier est éliminé" : `les ${outs} derniers sont éliminés`} à chaque tour`,
+    nl: ({ outs }) => `^3Knockout: ^7elke ronde ${outs === 1 ? "valt de laatste af" : `vallen de laatste ${outs} af`}`,
+    no: ({ outs }) => `^3Knockout: ^7${outs === 1 ? "den siste ryker" : `de siste ${outs} ryker`} hver runde`,
+  },
+  tooShort: {
+    en: "^1The race is too short for one winner: that takes {laps} laps",
+    de: "^1Das Rennen ist zu kurz für einen Sieger: dafür braucht es {laps} Runden",
+    el: "^1Ο αγώνας είναι μικρός για έναν νικητή: χρειάζονται {laps} γύροι",
+    es: "^1La carrera es corta para un solo ganador: hacen falta {laps} vueltas",
+    tr: "^1Yarış tek kazanan için çok kısa: {laps} tur gerekir",
+    fr: "^1La course est trop courte pour un vainqueur : il faut {laps} tours",
+    nl: "^1De race is te kort voor één winnaar: dat kost {laps} ronden",
+    no: "^1Løpet er for kort til én vinner: det tar {laps} runder",
+  },
+  isOut: {
+    en: "{name}^7 is ^1out^7: P{place} of {count}",
+    de: "{name}^7 ist ^1raus^7: P{place} von {count}",
+    el: "^1Εκτός^7: {name}^7, P{place} από {count}",
+    es: "{name}^7 queda ^1fuera^7: P{place} de {count}",
+    tr: "{name}^7 ^1elendi^7: P{place}/{count}",
+    fr: "{name}^7 est ^1éliminé^7 : P{place} sur {count}",
+    nl: "{name}^7 is ^1uitgeschakeld^7: P{place} van {count}",
+    no: "{name}^7 er ^1ute^7: P{place} av {count}",
+  },
+  youAreOut: {
+    en: "^1You are out^7 in round {round}",
+    de: "^1Du bist raus^7 in Etappe {round}",
+    el: "^1Βγήκες εκτός^7 στη φάση {round}",
+    es: "^1Quedas fuera^7 en la ronda {round}",
+    tr: "{round}. etapta ^1elendin",
+    fr: "^1Tu es éliminé^7 à la manche {round}",
+    nl: "^1Je ligt eruit^7 in ronde {round}",
+    no: "^1Du er ute^7 i omgang {round}",
+  },
+  winsIt: {
+    en: "{name}^2 wins the knockout",
+    de: "{name}^2 gewinnt das Knockout",
+    el: "^2Νίκη στο knockout: {name}",
+    es: "{name}^2 gana el knockout",
+    tr: "{name}^2 knockout'u kazandı",
+    fr: "{name}^2 gagne le knockout",
+    nl: "{name}^2 wint de knockout",
+    no: "{name}^2 vinner knockouten",
+  },
+  news: {
+    en: "Knockout on {track}: {name}^8 won against {count}, in round {round}",
+    de: "Knockout auf {track}: {name}^8 gewann gegen {count}, in Etappe {round}",
+    el: "Knockout στην {track}: νίκη για {name}^8 με {count} αντιπάλους, στη φάση {round}",
+    es: "Knockout en {track}: {name}^8 ganó contra {count}, en la ronda {round}",
+    tr: "{track} pistinde knockout: {name}^8 {count} rakibi {round}. etapta geçti",
+    fr: "Knockout sur {track} : {name}^8 a gagné contre {count}, à la manche {round}",
+    nl: "Knockout op {track}: {name}^8 won van {count}, in ronde {round}",
+    no: "Knockout på {track}: {name}^8 vant mot {count}, i omgang {round}",
+  },
+
+  // The HUD
+  needsCars: {
+    en: "Knockout: needs {count} cars",
+    de: "Knockout: braucht {count} Autos",
+    el: "Knockout: χρειάζονται {count} αμάξια",
+    es: "Knockout: hacen falta {count} coches",
+    tr: "Knockout: {count} araç gerekli",
+    fr: "Knockout : il faut {count} voitures",
+    nl: "Knockout: {count} auto's nodig",
+    no: "Knockout: trenger {count} biler",
+  },
+  waits: {
+    en: "Knockout: waits for a race start",
+    de: "Knockout: wartet auf einen Rennstart",
+    el: "Knockout: περιμένει εκκίνηση αγώνα",
+    es: "Knockout: espera la salida de una carrera",
+    tr: "Knockout: yarış başlangıcını bekliyor",
+    fr: "Knockout : attend un départ",
+    nl: "Knockout: wacht op een start",
+    no: "Knockout: venter på en start",
+  },
+  isOff: {
+    en: "Knockout: off",
+    de: "Knockout: aus",
+    el: "Knockout: ανενεργό",
+    es: "Knockout: apagado",
+    tr: "Knockout: kapalı",
+    fr: "Knockout : inactif",
+    nl: "Knockout: uit",
+    no: "Knockout: av",
+  },
+  over: {
+    en: "Knockout over: {name} won",
+    de: "Knockout vorbei: {name} hat gewonnen",
+    el: "Τέλος knockout: νίκη για {name}",
+    es: "Knockout terminado: ganó {name}",
+    tr: "Knockout bitti: kazanan {name}",
+    fr: "Knockout fini : {name} a gagné",
+    nl: "Knockout voorbij: {name} won",
+    no: "Knockout over: {name} vant",
+  },
+  warmupNow: {
+    en: "Warm-up lap {lap} of {laps}: {cars} cars",
+    de: "Aufwärmrunde {lap} von {laps}: {cars} Autos",
+    el: "Γύρος ζεστάματος {lap} από {laps}: {cars} αμάξια",
+    es: "Vuelta de calentamiento {lap} de {laps}: {cars} coches",
+    tr: "Isınma turu {lap}/{laps}: {cars} araç",
+    fr: "Tour de chauffe {lap} sur {laps} : {cars} voitures",
+    nl: "Opwarmronde {lap} van {laps}: {cars} auto's",
+    no: "Oppvarmingsrunde {lap} av {laps}: {cars} biler",
+  },
+  roundNow: {
+    en: "Round {round}: {cars} cars left, the last {outs} out",
+    de: "Etappe {round}: noch {cars} Autos, raus: {outs}",
+    el: "Φάση {round}: μένουν {cars} αμάξια, εκτός: {outs}",
+    es: "Ronda {round}: quedan {cars} coches, caen: {outs}",
+    tr: "Etap {round}: {cars} araç kaldı, elenecek: {outs}",
+    fr: "Manche {round} : {cars} voitures, {outs} éliminée(s)",
+    nl: "Ronde {round}: nog {cars} auto's, laatste {outs} eruit",
+    no: "Omgang {round}: {cars} biler igjen, siste {outs} ut",
+  },
+  notInIt: {
+    en: "You are not in this one",
+    de: "Du bist diesmal nicht dabei",
+    el: "Δεν είσαι σε αυτό",
+    es: "No estás en este",
+    tr: "Bunda yoksun",
+    fr: "Tu n'es pas dans celui-ci",
+    nl: "Je doet hier niet aan mee",
+    no: "Du er ikke med i denne",
+  },
+  youWin: {
+    en: "^2You win",
+    de: "^2Du gewinnst",
+    el: "^2Κέρδισες",
+    es: "^2Has ganado",
+    tr: "^2Kazandın",
+    fr: "^2Tu gagnes",
+    nl: "^2Je wint",
+    no: "^2Du vinner",
+  },
+  placeOf: {
+    en: "P{place} of {count}",
+    de: "P{place} von {count}",
+    el: "P{place} από {count}",
+    es: "P{place} de {count}",
+    tr: "P{place}/{count}",
+    fr: "P{place} sur {count}",
+    nl: "P{place} van {count}",
+    no: "P{place} av {count}",
+  },
+  outPlace: {
+    en: "^1Out: P{place} of {count}",
+    de: "^1Raus: P{place} von {count}",
+    el: "^1Εκτός: P{place} από {count}",
+    es: "^1Fuera: P{place} de {count}",
+    tr: "^1Elendin: P{place}/{count}",
+    fr: "^1Éliminé : P{place} sur {count}",
+    nl: "^1Eruit: P{place} van {count}",
+    no: "^1Ute: P{place} av {count}",
+  },
+  placeNow: "P{place}",
+  isThrough: {
+    en: "^2Through this round, P{place}",
+    de: "^2Diese Etappe überstanden, P{place}",
+    el: "^2Πέρασες αυτή τη φάση, P{place}",
+    es: "^2Ronda superada, P{place}",
+    tr: "^2Bu etabı geçtin, P{place}",
+    fr: "^2Manche passée, P{place}",
+    nl: "^2Deze ronde door, P{place}",
+    no: "^2Videre denne omgangen, P{place}",
+  },
+  isSafe: {
+    en: "Safe, P{place}{gap}",
+    de: "Sicher, P{place}{gap}",
+    el: "Ασφαλής, P{place}{gap}",
+    es: "A salvo, P{place}{gap}",
+    tr: "Güvende, P{place}{gap}",
+    fr: "À l'abri, P{place}{gap}",
+    nl: "Veilig, P{place}{gap}",
+    no: "Trygg, P{place}{gap}",
+  },
+  inDanger: {
+    en: "^1In danger, P{place}{gap}",
+    de: "^1In Gefahr, P{place}{gap}",
+    el: "^1Σε κίνδυνο, P{place}{gap}",
+    es: "^1En peligro, P{place}{gap}",
+    tr: "^1Tehlikede, P{place}{gap}",
+    fr: "^1En danger, P{place}{gap}",
+    nl: "^1In gevaar, P{place}{gap}",
+    no: "^1I fare, P{place}{gap}",
+  },
+  before: {
+    en: ", {seconds} s before {name}",
+    de: ", {seconds} s vor {name}",
+    el: ", {seconds} s πριν από {name}",
+    es: ", {seconds} s antes que {name}",
+    tr: ", {name} {seconds} s arkada",
+    fr: ", {seconds} s devant {name}",
+    nl: ", {seconds} s voor {name}",
+    no: ", {seconds} s foran {name}",
+  },
+  behind: {
+    en: ", {seconds} s behind {name}",
+    de: ", {seconds} s hinter {name}",
+    el: ", {seconds} s πίσω από {name}",
+    es: ", {seconds} s detrás de {name}",
+    tr: ", {name} {seconds} s önde",
+    fr: ", {seconds} s derrière {name}",
+    nl: ", {seconds} s achter {name}",
+    no: ", {seconds} s bak {name}",
+  },
+
+  // How a racer stands in the table
+  won: {
+    en: "^2winner",
+    de: "^2Sieger",
+    el: "^2νικητής",
+    es: "^2ganador",
+    tr: "^2kazanan",
+    fr: "^2vainqueur",
+    nl: "^2winnaar",
+    no: "^2vinner",
+  },
+  out: {
+    en: "out in round {round}",
+    de: "raus in Etappe {round}",
+    el: "εκτός στη φάση {round}",
+    es: "fuera en la ronda {round}",
+    tr: "{round}. etapta elendi",
+    fr: "éliminé manche {round}",
+    nl: "eruit in ronde {round}",
+    no: "ute i omgang {round}",
+  },
+  left: {
+    en: "left in round {round}",
+    de: "weg in Etappe {round}",
+    el: "έφυγε στη φάση {round}",
+    es: "se fue en la ronda {round}",
+    tr: "{round}. etapta ayrıldı",
+    fr: "parti manche {round}",
+    nl: "weg in ronde {round}",
+    no: "forlot i omgang {round}",
+  },
+  in: {
+    en: "still in in round {round}",
+    de: "noch dabei in Etappe {round}",
+    el: "μέσα στη φάση {round}",
+    es: "dentro en la ronda {round}",
+    tr: "{round}. etapta yarışta",
+    fr: "encore là manche {round}",
+    nl: "nog in ronde {round}",
+    no: "fortsatt med i omgang {round}",
+  },
+  through: {
+    en: "^2through",
+    de: "^2durch",
+    el: "^2πέρασε",
+    es: "^2superada",
+    tr: "^2geçti",
+    fr: "^2passé",
+    nl: "^2door",
+    no: "^2videre",
+  },
+  danger: {
+    en: "^1in danger",
+    de: "^1in Gefahr",
+    el: "^1σε κίνδυνο",
+    es: "^1en peligro",
+    tr: "^1tehlikede",
+    fr: "^1en danger",
+    nl: "^1in gevaar",
+    no: "^1i fare",
+  },
+  safe: {
+    en: "safe",
+    de: "sicher",
+    el: "ασφαλής",
+    es: "a salvo",
+    tr: "güvende",
+    fr: "à l'abri",
+    nl: "veilig",
+    no: "trygg",
+  },
+
+  // What the menus tell
+  fromNext: {
+    en: "Settings count from the next race start",
+    de: "Einstellungen gelten ab dem nächsten Rennstart",
+    el: "Οι ρυθμίσεις ισχύουν από την επόμενη εκκίνηση",
+    es: "Los ajustes valen desde la próxima salida",
+    tr: "Ayarlar bir sonraki yarış başlangıcında geçerli",
+    fr: "Les réglages valent dès le prochain départ",
+    nl: "Instellingen gelden vanaf de volgende start",
+    no: "Innstillingene gjelder fra neste start",
+  },
+  hostRules: {
+    en: "The host sets the rules",
+    de: "Der Host bestimmt die Regeln",
+    el: "Τους κανόνες τους ορίζει ο host",
+    es: "Las reglas las pone el host",
+    tr: "Kuralları host belirler",
+    fr: "L'hôte fixe les règles",
+    nl: "De host bepaalt de regels",
+    no: "Verten setter reglene",
+  },
+  hostOnly: {
+    en: "^1Only the host or an admin can change this",
+    de: "^1Das kann nur der Host oder ein Admin ändern",
+    el: "^1Μόνο ο host ή ένας admin το αλλάζει αυτό",
+    es: "^1Solo el host o un admin puede cambiarlo",
+    tr: "^1Bunu yalnızca host veya bir admin değiştirebilir",
+    fr: "^1Seul l'hôte ou un admin peut changer ça",
+    nl: "^1Alleen de host of een admin kan dit wijzigen",
+    no: "^1Bare verten eller en admin kan endre dette",
+  },
+  roundsNote: {
+    en: "Rounds: those survived in all races",
+    de: "Etappen: die in allen Rennen überstandenen",
+    el: "Φάσεις: όσες πέρασε σε όλους τους αγώνες",
+    es: "Rondas: las superadas en todas las carreras",
+    tr: "Etaplar: tüm yarışlarda geçilenler",
+    fr: "Manches : celles survécues dans toutes les courses",
+    nl: "Rondes: overleefd in alle races",
+    no: "Omganger: de overlevde i alle løp",
+  },
+  clickForget: {
+    en: "Click again to forget every record",
+    de: "Noch einmal klicken: alle Rekorde löschen",
+    el: "Κλικ ξανά για διαγραφή όλων των ρεκόρ",
+    es: "Haz clic otra vez para borrar todos los récords",
+    tr: "Tüm rekorları silmek için tekrar tıkla",
+    fr: "Reclique pour oublier tous les records",
+    nl: "Klik nog eens om alle records te vergeten",
+    no: "Klikk igjen for å glemme alle rekorder",
+  },
+};
+
+setTexts(TEXTS, LANGUAGE);
+
+// ---- Saved settings
+
+// A saved JSON object, empty when there is none or it cannot be read
+function readSaved(name) {
+  try {
+    return JSON.parse(loadData(name) || "{}");
+  } catch (e) {
+    log(`${name}: ${e.message}`);
+    return {};
+  }
+}
+
+const settings = { ...DEFAULTS, ...readSaved("settings") };
+
+function saveSettings() {
+  saveData("settings", JSON.stringify(settings));
+}
+
+// ---- Whose results they are
+// The driver's by driverKey: the LFS user's, whatever their player name is. Results under the player name alone, from
+// before its user was known, become the user's; a driver is shown under the name they had last
+
+const sessions = {}; // by ucid: { page (of the menu's list) }
+
+function onPlayerKnown(ucid, key, nameKey) {
+  if (key !== nameKey) dbExec(SQL.claim, key, nameKey);
+  dbExec(SQL.rename, playerName(ucid), key, playerName(ucid));
+  setValue(ucid, "mine", standText(ucid));
+}
+
+// ---- The race
+// A game is { racers, raceLaps, warmup, outs, round, over }: its settings are those of its start. A racer is { plid,
+// ucid, name, ai, who, laps, marks, finished, place, state, round, survived }: marks[n] the race time at timing point n,
+// place 0 while still in, state "out", "left", "won" or "in", round the one its place was settled in, survived how many
+// rounds it got through
+
+const cars = {}; // the cars in the race, by plid: { plid, ucid, name, ai, who }
+let game = null;
+let waiting = null; // the laps of a race that began with too few cars for a game, null for none
+
+function addRacer(car) {
+  game.racers.push({ ...car, laps: 0, marks: [0], finished: false, place: 0, state: "", round: 0, survived: 0 });
+}
+
+function racerOf(plid) {
+  return game?.racers.find((racer) => racer.plid === plid && !racer.place);
+}
+
+// Whether somebody has finished a lap: before that cars can still come and go
+function isUnderWay() {
+  return game.racers.some((racer) => racer.laps);
+}
+
+// The racer a connection's driver is or was: the one it still drives, else theirs by the user name, as somebody else can
+// have the ucid by then and a driver who came back has another
+function racerAt(ucid) {
+  const drivers = game?.racers.filter((racer) => racer.ucid >= 0 && !racer.ai) ?? [];
+  const driven = drivers.find((racer) => racer.ucid === ucid && !racer.place);
+  return driven ?? drivers.find((racer) => racer.who === playerKey(ucid));
+}
+
+// How far two racers are apart, in ms at the last timing point both have passed: above 0 when `b` is behind `a`; null
+// when there is none
+function gapBetween(a, b) {
+  // The last point both can have passed; from there back, as one can be missing
+  const point = Math.min(a.marks.length, b.marks.length) - 1;
+  for (let i = point; i > 0; i--) {
+    if (a.marks[i] !== undefined && b.marks[i] !== undefined) return b.marks[i] - a.marks[i];
+  }
+  return null;
+}
+
+// Sorts by who is ahead: by laps, then where LFS sees them now, then the timing points
+function whoLeads(a, b) {
+  if (a.laps !== b.laps) return b.laps - a.laps;
+  // 0 while LFS has told no position. Of two that have finished the times decide
+  const placeA = racePosition(a.plid);
+  const placeB = racePosition(b.plid);
+  if (placeA > 0 && placeB > 0 && !(a.finished && b.finished)) return placeA - placeB;
+  // More points passed is ahead, else the one who was there first
+  return b.marks.length - a.marks.length || -(gapBetween(a, b) ?? 0);
+}
+
+// The racers still in, the leader first
+function stillIn() {
+  return game.racers.filter((racer) => !racer.place).sort(whoLeads);
+}
+
+// The lap a racer must finish to survive this round
+// Round 1 ends with the lap after the warm-up
+function roundLap() {
+  return game.warmup + game.round;
+}
+
+// How many of the racers still in this round takes out: one always stays
+function outsNow(left) {
+  return Math.min(game.outs, left.length - 1);
+}
+
+// Begins a game, or waits for more cars when there are too few
+function startGame(raceLaps) {
+  // raceLaps can be 0, for a race by time: only null stands for not waiting
+  waiting = Object.keys(cars).length < RACERS_LEAST ? raceLaps : null;
+  if (waiting !== null) return;
+  game = { racers: [], raceLaps, warmup: settings.warmup, outs: settings.outs, round: 1, over: false };
+  Object.values(cars).forEach(addRacer);
+  // The rounds it takes until one is left, after the warm-up
+  const needed = game.warmup + Math.ceil((game.racers.length - 1) / game.outs);
+  announce("rule", { outs: game.outs });
+  if (raceLaps && raceLaps < needed) announce("tooShort", { laps: needed });
+}
+
+// Settles a racer's place
+function settle(racer, place, state) {
+  // The round going on counts when its lap is done: a driver who leaves behind the line has survived it
+  const survived = racer.laps >= roundLap() ? game.round : game.round - 1;
+  Object.assign(racer, { place, state, round: game.round, survived });
+}
+
+function knockOut(racer, place) {
+  settle(racer, place, "out");
+  announce("isOut", { name: racer.name, place, count: game.racers.length });
+  // 0 is the host, -1 a driver who cannot be reached
+  if (racer.ucid > 0 && !racer.ai) sendMessage(racer.ucid, ["youAreOut", { round: game.round }]);
+  sendAway(racer);
+}
+
+// In host mode a driver who is out is sent to spectate; LFS takes their user name, which AI drivers do not have
+function sendAway({ ucid, ai }) {
+  if (!settings.spectate || !isHost() || ai) return;
+  const user = userName(ucid);
+  if (user) sendCommand(`/spec ${user}`);
+}
+
+// Ends every round that is decided: when no more racers have its lap still to finish than it takes out, they are out
+function judge() {
+  while (!game.over) {
+    const left = stillIn();
+    if (left.length <= 1) return endGame();
+    const behind = left.filter((racer) => racer.laps < roundLap());
+    // Nobody has finished the lap yet, or more are still on it than are to go
+    if (behind.length === left.length || behind.length > outsNow(left)) return;
+    // first: the best place of those who go; the one farthest behind is told first and gets the last
+    const first = left.length - behind.length + 1;
+    for (let i = behind.length - 1; i >= 0; i--) knockOut(behind[i], first + i);
+    // The loop then looks whether the next round is decided too
+    if (left.length - behind.length > 1) game.round++;
+  }
+}
+
+// Settles the places of those still in, by who is ahead, and keeps the results
+function endGame() {
+  stillIn().forEach((racer, i) => settle(racer, i + 1, i ? "in" : "won"));
+  game.over = true;
+  const winner = game.racers.find((racer) => racer.state === "won");
+  if (winner) announce("winsIt", { name: winner.name });
+  if (winner) tellNews(winner);
+  const at = formatDateTime("yyyy-mm-dd hh:nn");
+  dbExec("BEGIN");
+  try {
+    const { id } = dbQuery(SQL.addEvent, at, trackName(), game.racers.length, game.round)[0];
+    for (const { name, ai, place, survived, who } of game.racers)
+      dbExec(SQL.addResult, id, name, ai, place, survived, who);
+    dbExec("COMMIT");
+  } catch (e) {
+    dbExec("ROLLBACK");
+    log(`The results are not kept: ${e.message}`);
+  }
+}
+
+// "news" for other projects, such as discord; none of AI drivers among themselves
+function tellNews({ name }) {
+  if (!TELL_NEWS || game.racers.every((racer) => racer.ai)) return;
+  const given = { track: trackName(), name, count: game.racers.length - 1, round: game.round };
+  tellProjects("news", { kind: "win", text: textIn(LANGUAGE, "news", given) });
+}
+
+// ---- Screens
+
+const RACE_COLUMNS = ["place", "name", "laps", "state"];
+const RECORD_COLUMNS = ["no", "name", "races", "wins", "run", "rounds"];
+
+// A name without its colour codes, cut to `length` characters
+function plainName(name, length = 24) {
+  return name.replace(/\^\d/g, "").slice(0, length);
+}
+
+const everybody = () => Object.keys(sessions).map(Number);
+
+// A text of TEXTS on every screen the project reaches
+function announce(...text) {
+  sendMessage(255, text);
+}
+
+// Whether the leader is still in a warm-up lap, in which nobody goes out
+function isWarmUp(left) {
+  return (left[0]?.laps ?? 0) < game.warmup;
+}
+
+function roundText() {
+  if (waiting !== null) return ["needsCars", { count: RACERS_LEAST }];
+  if (!game) return [settings.on ? "waits" : "isOff"];
+  if (game.over) return ["over", { name: plainName(game.racers.find((racer) => racer.place === 1)?.name ?? "") }];
+  const left = stillIn();
+  const count = { cars: left.length, outs: outsNow(left) };
+  if (isWarmUp(left)) return ["warmupNow", { lap: (left[0]?.laps ?? 0) + 1, laps: game.warmup, ...count }];
+  return ["roundNow", { round: game.round, ...count }];
+}
+
+// The seconds between two racers as a text, "" when they are not known or no longer true: of the first before the
+// second, or of the second behind the first
+function gapText(a, b, text) {
+  // Above 0: b is behind a, as each of the two texts wants it
+  const gap = gapBetween(a, b);
+  const { name } = text === "before" ? b : a;
+  return gap === null || gap <= 0 ? "" : [text, { seconds: (gap / 1000).toFixed(1), name: plainName(name, 12) }];
+}
+
+// How a connection's driver stands
+function standText(ucid) {
+  const me = racerAt(ucid);
+  if (!me) return game ? ["notInIt"] : "";
+  if (me.state === "won") return ["youWin"];
+  // "in" is a driver who was still in as the race ended: a place, but not out
+  if (me.place) return [me.state === "in" ? "placeOf" : "outPlace", { place: me.place, count: game.racers.length }];
+  const left = stillIn();
+  // left is sorted by who leads
+  const place = left.indexOf(me) + 1;
+  if (isWarmUp(left)) return ["placeNow", { place }];
+  const safe = left.length - outsNow(left);
+  if (me.laps >= roundLap()) return ["isThrough", { place }];
+  // left[safe] is the first of those in danger, left[safe - 1] the last who is safe
+  if (place <= safe) return ["isSafe", { place, gap: gapText(me, left[safe], "before") }];
+  return ["inDanger", { place, gap: gapText(left[safe - 1], me, "behind") }];
+}
+
+function refreshHud() {
+  setGlobal("round", roundText());
+  for (const ucid of everybody()) setValue(ucid, "mine", standText(ucid));
+}
+
+function refreshSettings() {
+  const yesNo = (value) => [value ? "yes" : "no"];
+  setGlobal("on", ["active", { what: yesNo(settings.on) }]);
+  setGlobal("warmup", ["warmupLaps", { count: settings.warmup }]);
+  setGlobal("outs", ["outsALap", { count: settings.outs }]);
+  setGlobal("spectate", ["toSpectate", { what: yesNo(settings.spectate) }]);
+}
+
+// Fills the rows 1 to `count` of a table, the values <prefix><row><column>: toRow gives an item's columns, the rows
+// past the items are emptied
+function fillRows(ucid, prefix, count, columns, items, toRow) {
+  for (let r = 1; r <= count; r++) {
+    const row = r <= items.length ? toRow(items[r - 1], r) : {};
+    for (const column of columns) setValue(ucid, prefix + r + column, row[column] ?? "");
+  }
+}
+
+// Shows a connection's page of the items in the table of a prefix
+function showPageOf(ucid, items, prefix, columns, toRow) {
+  const count = Math.max(1, Math.ceil(items.length / LIST_ROWS));
+  const page = Math.min(Math.max(0, sessions[ucid].page), count - 1);
+  sessions[ucid].page = page;
+  setValue(ucid, "page", `${page + 1}/${count}`);
+  const first = page * LIST_ROWS;
+  const shown = items.slice(first, first + LIST_ROWS);
+  fillRows(ucid, prefix, LIST_ROWS, columns, shown, (item, r) => toRow(item, first + r));
+}
+
+// A driver's name in a list, marked as an AI driver's unless the name says so itself, as LFS's own do ("AI 1")
+function listName({ name, ai }, length) {
+  const plain = plainName(name, length);
+  if (!ai) return plain;
+  return /^AI\b/.test(plain) ? `^7${plain}` : ["ai", { name: `^7${plain}` }];
+}
+
+function raceRow(racer, place, left) {
+  const row = { place: racer.place || place, name: listName(racer, 22), laps: racer.laps };
+  if (racer.place) return { ...row, state: [racer.state, { round: racer.round }] };
+  if (isWarmUp(left)) return row;
+  if (racer.laps >= roundLap()) return { ...row, state: ["through"] };
+  return { ...row, state: place > left.length - outsNow(left) ? ["danger"] : ["safe"] };
+}
+
+// Every driver's record: { name, ai, races, wins, run: the most wins in a row, rounds: survived }, the most wins first
+function records() {
+  const all = {};
+  for (const { who, name, ai, place, rounds } of dbQuery(SQL.results)) {
+    // An AI driver can have the name of a player: ai keeps them apart
+    const record = (all[who + ai] ??= { name, ai, races: 0, wins: 0, run: 0, running: 0, rounds: 0 });
+    record.races++;
+    record.wins += place === 1 ? 1 : 0;
+    // The wins in a row up to this race; the results come in the order of the races
+    record.running = place === 1 ? record.running + 1 : 0;
+    record.run = Math.max(record.run, record.running);
+    record.rounds += rounds;
+  }
+  return Object.values(all).sort((a, b) => b.wins - a.wins || b.rounds - a.rounds || a.races - b.races);
+}
+
+// The table of the menu that is open on a connection's screen
+function refreshList(ucid) {
+  if (showing(ucid, "Knockout")) {
+    const left = game ? stillIn() : [];
+    const settled = game ? game.racers.filter((racer) => racer.place).sort((a, b) => a.place - b.place) : [];
+    showPageOf(ucid, [...left, ...settled], "k", RACE_COLUMNS, (racer, place) => raceRow(racer, place, left));
+  } else if (showing(ucid, "Records")) {
+    showPageOf(ucid, records(), "r", RECORD_COLUMNS, (record, no) => ({ ...record, no, name: listName(record, 20) }));
+  }
+}
+
+// After anything that changes the race
+function refresh() {
+  refreshHud();
+  for (const ucid of everybody()) if (showing(ucid, "Knockout")) refreshList(ucid);
+}
+
+function openMenu(ucid, name, status) {
+  sessions[ucid].page = 0;
+  show(ucid, name);
+  setValue(ucid, "status", [status]);
+  refreshList(ucid);
+}
+
+function openKnockout(ucid) {
+  openMenu(ucid, "Knockout", mayChange(ucid) ? "fromNext" : "hostRules");
+}
+
+function openRecords(ucid) {
+  openMenu(ucid, "Records", "roundsNote");
+}
+
+function turnPage(ucid, by) {
+  sessions[ucid].page += by;
+  refreshList(ucid);
+}
+
+function previousClick(ucid) {
+  turnPage(ucid, -1);
+}
+
+function nextClick(ucid) {
+  turnPage(ucid, 1);
+}
+
+// ---- Settings: the host's, or an admin's
+
+function mayChange(ucid) {
+  return ucid === 0 || isAdmin(ucid);
+}
+
+function change(ucid, name, value) {
+  if (!mayChange(ucid)) return setValue(ucid, "status", ["hostOnly"]);
+  settings[name] = value;
+  saveSettings();
+  refreshSettings();
+  refreshHud();
+}
+
+function onClick(ucid) {
+  change(ucid, "on", !settings.on);
+}
+
+function warmupClick(ucid) {
+  // 0 to WARMUP_MAX, then 0 again
+  change(ucid, "warmup", (settings.warmup + 1) % (WARMUP_MAX + 1));
+}
+
+function outsClick(ucid) {
+  // 1 to OUTS_MAX, then 1 again
+  change(ucid, "outs", (settings.outs % OUTS_MAX) + 1);
+}
+
+function spectateClick(ucid) {
+  change(ucid, "spectate", !settings.spectate);
+}
+
+let askedAt = {}; // when a connection last clicked Forget, by ucid
+function forgetClick(ucid) {
+  if (!mayChange(ucid)) return setValue(ucid, "status", ["hostOnly"]);
+  const again = Date.now() - (askedAt[ucid] ?? 0) <= CONFIRM_TIME;
+  askedAt[ucid] = again ? 0 : Date.now();
+  if (!again) return setValue(ucid, "status", ["clickForget"]);
+  dbExec(SQL.forget);
+  openRecords(ucid);
+}
+
+// ---- Events
+
+refreshSettings();
+refreshHud();
+
+function onSessionStart(ucid) {
+  sessions[ucid] = { page: 0 };
+  refreshHud();
+}
+
+function onSessionEnd(ucid) {
+  delete sessions[ucid];
+}
+
+// The session's AI drivers keep theirs
+function onPlayerRename(ucid, name, oldName) {
+  for (const one of [...Object.values(cars), ...(game?.racers ?? [])]) {
+    if (one.ucid !== ucid || one.ai || one.name !== oldName) continue;
+    one.name = name;
+    // By name while LFS has not told the user
+    one.who = playerKey(ucid) || `?${name}`;
+  }
+  refresh();
+}
+
+// /i knockout opens the race, /i knockout records the records
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "knockout") return false;
+  if (params.trim().toLowerCase() === "records") openRecords(ucid);
+  else openKnockout(ucid);
+  return true;
+}
+
+function onTimer() {
+  refresh();
+}
+
+// A car known comes out of its garage and keeps its race; a new one can join until somebody has finished a lap. A
+// driver who is out and comes back is sent away again
+function onPlayerJoin(plid, ucid, name, model, inRace, ai) {
+  const known = cars[plid] !== undefined;
+  const who = driverKey(plid);
+  cars[plid] = { plid, ucid, name, ai, who };
+  if (waiting !== null) {
+    // One more car: is it enough now?
+    startGame(waiting);
+    return refresh();
+  }
+  // One that is known only left its garage
+  if (known || !game || game.over) return;
+  const before = game.racers.find((racer) => racer.who === who && racer.ai === ai);
+  if (before?.state === "out") sendAway(cars[plid]);
+  else if (!before && !isUnderWay()) addRacer(cars[plid]);
+  refresh();
+}
+
+// Leaving the race is being out at once, and the round goes on for the others. Before a lap is finished the car was
+// never in it, and a game left with too few waits for others
+function onPlayerLeave(plid) {
+  const racer = racerOf(plid);
+  delete cars[plid];
+  if (!racer || game.over) return;
+  if (!isUnderWay()) {
+    game.racers = game.racers.filter((other) => other !== racer);
+    if (game.racers.length < RACERS_LEAST) {
+      waiting = game.raceLaps;
+      game = null;
+    }
+    return refresh();
+  }
+  const left = stillIn();
+  // The last place of those still in; the leaver is one of them
+  settle(racer, left.length, "left");
+  if (left.length > 1) judge();
+  else endGame();
+  refresh();
+}
+
+function onRaceStart(kind, raceLaps) {
+  closeRace();
+  if (kind === "race" && settings.on) startGame(raceLaps);
+  refresh();
+}
+
+function onRaceEnd() {
+  closeRace();
+  refresh();
+}
+
+// A race that is over or begins again: it counts only when somebody finished it
+function closeRace() {
+  waiting = null;
+  if (game && !game.over && game.racers.some((racer) => racer.finished)) endGame();
+  else if (game && !game.over) game = null;
+}
+
+function mark(plid, point, total) {
+  const racer = racerOf(plid);
+  if (racer) racer.marks[point] = total;
+  return racer;
+}
+
+function onSplit(plid, split, splitTime, total) {
+  const racer = racerOf(plid);
+  // Splits are told in the lap going on, so after `laps` whole ones
+  if (racer) mark(plid, racer.laps * SPLITS + split, total);
+}
+
+function onLap(plid, ms, total, lapsDone) {
+  if (waiting !== null) {
+    // A lap is done: too late for another car to make it a game
+    waiting = null;
+    refresh();
+  }
+  // The line is the last point of the lap: the same count as split 0 of the next one
+  const racer = mark(plid, lapsDone * SPLITS, total);
+  if (!racer || game.over) return;
+  racer.laps = lapsDone;
+  judge();
+  refresh();
+}
+
+function onFinish(plid) {
+  const racer = racerOf(plid);
+  if (!racer || game.over) return;
+  racer.finished = true;
+  if (stillIn().every((other) => other.finished)) endGame();
+  refresh();
+}
+]]></script>
+  <test><![CDATA[
+// The test of knockout.lfsproj: races whose laps are given one by one, with who is out after each; two out a lap, a
+// driver who leaves, a race cut short, the records, and host mode: with a second player, a race driven by AI drivers, and
+// drivers who take another name.
+// Run it: LfsUIRunnerCon.exe knockout.lfsproj test=1
+
+fastClock(); // what it waits for passes at once
+
+const NAMES = { 1: "Me", 2: "^1Bob", 3: "AI 1", 4: "AI 2" };
+
+// The cars drive a lap in this order, a second apart; lap n ends about n minutes into the race
+function driveLap(n, plids) {
+  carUpdate(...plids.map((plid, i) => ({ plid, position: i + 1, lap: n })));
+  plids.forEach((plid, i) => lap(plid, 60000, { totalTime: 60000 * n + 1000 * i, lapsDone: n }));
+}
+
+function joinAll() {
+  joinMe();
+  connectionJoin(4, "bob", NAMES[2], { remote: true });
+  playerJoin(2, 4, NAMES[2]);
+  playerJoin(3, 0, NAMES[3], { ai: true });
+  playerJoin(4, 0, NAMES[4], { ai: true });
+}
+
+function newRace(laps = 10) {
+  messages({ clear: true });
+  raceStart("race", laps);
+}
+
+// ================= Run 1: a race alone
+startLfs();
+joinMe();
+newRace();
+// 200 is the line of the race on the HUD, 201 the driver's own
+checkButton("one car is no knockout", 200, "Knockout: needs 2 cars");
+checkNotSaid("and none is announced", /Knockout/);
+connectionJoin(4, "bob", NAMES[2], { remote: true });
+playerJoin(2, 4, NAMES[2]);
+checkButton("until a second one joins", 200, "Warm-up lap 1 of 1: 2 cars");
+playerLeave(2);
+connectionLeave(4);
+checkButton("and leaving before a lap gives nobody a win", 200, "Knockout: needs 2 cars");
+checkNotSaid("nobody has won", /wins/);
+newRace();
+driveLap(1, [1]);
+playerJoin(3, 0, NAMES[3], { ai: true });
+checkButton("which is too late after a lap", 200, "Knockout: waits for a race start");
+
+// ================= Run 2
+startLfs();
+joinAll();
+checkButton("it waits for a race", 200, "Knockout: waits for a race start");
+raceStart("qualifying");
+checkButton("qualifying is none", 200, "Knockout: waits for a race start");
+
+// ---- One out a lap after a warm-up lap
+newRace();
+checkSaid("the rule is announced", "Knockout: the last car is out each lap");
+checkNotSaid("the race is long enough", /too short/);
+checkButton("the warm-up", 200, "Warm-up lap 1 of 1: 4 cars");
+carUpdate(...[3, 2, 4, 1].map((plid, i) => ({ plid, position: i + 1 })));
+wait(1100);
+checkButton("nobody is in danger in it", 201, "P4");
+typeLine("/i knockout");
+check("nor in the menu", tableRows().join(", "), "1 AI 1 0, 2 Bob 0, 3 AI 2 0, 4 Me 0");
+click("Close");
+driveLap(1, [3, 2, 1, 4]);
+checkButton("nobody is out in it", 200, "Round 1: 4 cars left, the last 1 out");
+checkButton("the driver sees the margin", 201, "Safe, P3, 1.0 s before AI 2");
+checkFit("the HUD");
+carUpdate({ plid: 3, position: 1 }, { plid: 2, position: 2 }, { plid: 4, position: 3 }, { plid: 1, position: 4 });
+split(4, 1, 20000, { totalTime: 81000 });
+split(1, 1, 20000, { totalTime: 82500 });
+wait(1100);
+// 82500 - 81000 ms at the first split
+checkButton("and the danger", 201, "In danger, P4, 1.5 s behind AI 2");
+// AI 2 is the only one who has not finished lap 2, and one goes a round
+driveLap(2, [3, 2, 1]);
+checkSaid("the last one is out as soon as the others are over the line", "AI 2 is out: P4 of 4");
+checkButton("the next round", 200, "Round 2: 3 cars left, the last 1 out");
+// AI 2 drives on: what it does no longer counts
+lap(4, 60000, { totalTime: 125000, lapsDone: 2 });
+typeLine("/i knockout");
+check(
+  "the order with the one out at the end",
+  tableRows().join(", "),
+  /^1 AI 1 2 safe, 2 Bob 2 safe, 3 Me 2 in danger, 4 AI 2 1 out in round 1$/,
+);
+checkFit("Knockout");
+lap(3, 60000, { totalTime: 180000, lapsDone: 3 });
+lap(1, 60000, { totalTime: 181000, lapsDone: 3 });
+checkSaid("overtaking counts", "Bob is out: P3 of 4");
+lap(1, 58000, { totalTime: 239000, lapsDone: 4 });
+checkSaid("the winner", "Me wins the knockout");
+checkButton("on the HUD", 200, "Knockout over: Me won");
+checkButton("and for the driver", 201, "You win");
+check("nobody is sent away without host mode", messages().filter((text) => /^\/spec/.test(text)).length, 0);
+
+// ---- Two out a lap, no warm-up, a race too short
+for (let i = 0; i < 5; i++) click(/^Warm-up:/);
+checkShown("the warm-up goes round to none", "Warm-up: 0");
+click(/^Out a lap/);
+newRace(1);
+checkSaid("two are out each lap", "Knockout: the last 2 are out each lap");
+checkSaid("a race too short is told", "The race is too short for one winner: that takes 2 laps");
+// Two of four have the lap: the other two are the ones to go
+driveLap(1, [2, 3]);
+checkSaid("both are out, the later one last", "Me is out: P3 of 4");
+checkSaid("both are out", "AI 2 is out: P4 of 4");
+checkButton("the driver is told the place", 201, "Out: P3 of 4");
+for (const plid of [2, 3]) finish(plid, 61000);
+checkSaid("at the finish the leader wins", "Bob wins the knockout");
+
+// ---- Leaving, and a race that is begun again
+newRace();
+// Of the three others two may go: with one more gone it is over
+driveLap(1, [1]);
+playerLeave(3);
+checkSaid("who leaves is out, the others go on", "Me wins the knockout");
+playerJoin(5, 0, NAMES[3], { ai: true });
+newRace();
+checkButton("a race begun again is a new one", 200, "Round 1: 4 cars left, the last 2 out");
+driveLap(1, [1, 2]);
+newRace();
+click("Records");
+check(
+  "races cut short do not count",
+  plain(tableRows()).join(", "),
+  // Races, wins, most in a row and rounds survived, in the three races that counted
+  "1 Me 3 2 1 4, 2 Bob 3 1 1 2, 3 AI 1 3 0 0 3, 4 AI 2 3 0 0 0",
+);
+checkFit("Records");
+
+// ================= Run 3: host mode, the records kept
+startLfs({ host: true });
+connectionJoin(0, "me", "Me");
+connectionJoin(5, "bob", "Bob", { remote: true });
+playerJoin(1, 0, "Me");
+playerJoin(2, 5, "Bob");
+playerJoin(3, 0, "AI 1", { ai: true });
+check("the settings are kept", getGlobal("outs"), "Out a lap: 2");
+typeLine("/i knockout", 5);
+click(12, { ucid: 5 }); // Out a lap
+check("a guest cannot change them", getGlobal("outs"), "Out a lap: 2");
+checkButton("and is told", 9, "Only the host or an admin can change this", 5);
+typeLine("/i knockout");
+click(/^Out a lap/); // three
+click(/^Out a lap/); // and round to one
+check("the host can", getGlobal("outs"), "Out a lap: 1");
+newRace();
+driveLap(1, [1, 3]);
+check("a driver who is out is sent to spectate", messages(), "/spec bob");
+checkSaid("and told so", "5: You are out in round 1");
+checkButton("each sees their own standing", 201, "Out: P3 of 3", 5);
+playerLeave(2);
+messages({ clear: true });
+playerJoin(6, 5, "Bob");
+check("coming back does not help", messages(), "/spec bob");
+playerLeave(6);
+connectionLeave(5);
+connectionJoin(5, "eve", "Eve", { remote: true });
+connectionJoin(7, "bob", "Bob", { remote: true });
+wait(1100);
+// Eve has the ucid Bob had
+checkButton("a new player with the same ucid is not taken for the one before", 201, "You are not in this one", 5);
+checkButton("who keeps the place on another ucid", 201, "Out: P3 of 3", 7);
+driveLap(2, [1]);
+check("an AI driver is not sent away", messages().filter((text) => text.startsWith("/spec")).length, 1);
+typeLine("/i knockout records", 5);
+checkButton("the records are kept", 103, "3", 5);
+typeLine("/i knockout records");
+click("Forget");
+checkShown("forgetting asks first", "Click again to forget every record");
+click("Forget");
+check("and then forgets", dbQuery("SELECT count(*) AS n FROM results")[0].n, 0);
+
+// ================= Run 4: host mode, a race the cars drive by themselves, /spec done as LFS does it. With speed=1 on
+// the command line it takes its own time, three minutes, else a few seconds
+const RACE_SPEED = Number(param("speed", 40));
+const REFRESH_TIME = 1200; // ms in which a HUD must follow a change of the order
+const GUESTS = {
+  ann: { ucid: 3, plid: 2, name: "Ann", skill: 5 },
+  bob: { ucid: 5, plid: 3, name: "Bob", skill: 2 },
+  cem: { ucid: 8, plid: 4, name: "Cem", skill: 4 },
+};
+const DRIVERS = { me: { ucid: 0, plid: 1, skill: 3 }, ...GUESTS };
+
+startLfs({ host: true });
+joinMe();
+for (const [user, { ucid, plid, name }] of Object.entries(GUESTS)) {
+  connectionJoin(ucid, user, name, { remote: true });
+  playerJoin(plid, ucid, name);
+}
+for (const { plid, skill } of Object.values(DRIVERS)) aiDrive(plid, skill);
+const robots = [...aiDrivers(1, 1), ...aiDrivers(1, 5)];
+typeLine("/i knockout");
+click(/^Warm-up:/);
+check("one lap of warm-up again", getGlobal("warmup"), "Warm-up: 1");
+click("Close");
+
+const racing = new Set([...Object.values(DRIVERS).map(({ plid }) => plid), ...robots]); // the plids not out yet
+const standing = (user) => plain(button(201, DRIVERS[user].ucid)) ?? "";
+const sentAway = () => messages().filter((text) => text.startsWith("/spec "));
+const isOver = () => /^Knockout over/.test(button(200));
+let done = 0; // the /spec commands carried out
+let wrongDanger = ""; // a HUD that calls the wrong driver in danger
+let laterSince = 0; // since when a HUD has not shown the order of the cars, 0 while all do
+let latest = 0; // the longest that lasted, in ms
+
+// What LFS does with a driver sent to spectate
+function spectate() {
+  // slice(6): what follows "/spec "
+  for (const command of sentAway().slice(done)) {
+    const { plid } = DRIVERS[command.slice(6)];
+    playerLeave(plid);
+    racing.delete(plid);
+    done++;
+  }
+}
+
+// Compares what every driver's HUD says with where the cars are
+function watch() {
+  if (/ is out: /.test(plain(messages()).join())) racing.delete(robots[0]); // the slowest: the first one out
+  if ([...racing].some((plid) => !racePosition(plid))) return; // before the first car update
+  const order = [...racing].sort((a, b) => racePosition(a) - racePosition(b));
+  const left = /^Round \d+: (\d) cars left/.exec(button(200))?.[1];
+  let isLate = false;
+  for (const user in DRIVERS) {
+    const text = standing(user);
+    // What is before "P" is "Safe, ", "In danger, " or nothing, as in the warm-up
+    const [, place] = /^(?:Safe, |In danger, |)P(\d)/.exec(text) ?? [];
+    if (!place) continue; // through this round, or out
+    // Only the last place may be called in danger, as one goes a round
+    if (left && /^In danger/.test(text) !== (place === left)) wrongDanger ||= `${user}: ${text}, ${left} left`;
+    if (racing.has(DRIVERS[user].plid)) isLate ||= Number(place) !== order.indexOf(DRIVERS[user].plid) + 1;
+  }
+  if (!isLate) laterSince = 0;
+  // The time since the first look that found one out of date
+  else latest = Math.max(latest, Date.now() - (laterSince ||= Date.now()));
+}
+
+// Lets the race go on until the condition is true, for so many seconds of it at most
+function raceUntil(condition, seconds) {
+  return waitFor(
+    () => {
+      spectate();
+      if (!isOver()) watch();
+      return condition();
+    },
+    // The cars' time runs faster than the clock by RACE_SPEED
+    (seconds * 1000) / RACE_SPEED,
+  );
+}
+
+newRace();
+aiSpeed(RACE_SPEED);
+check("the slowest guest is sent away", raceUntil(() => done === 1, 150) && sentAway(), "/spec bob");
+// Bob comes back in another car: a new plid
+DRIVERS.bob.plid = 9;
+playerJoin(9, 5, "Bob");
+check("and again on coming back", raceUntil(() => done === 2, 5) && sentAway().join(), "/spec bob,/spec bob");
+connectionJoin(11, "dee", "Dee", { remote: true });
+playerJoin(10, 11, "Dee");
+aiDrive(10);
+wait(1100);
+checkButton("a guest who comes late is not in it", 201, "You are not in this one", 11);
+check("the race goes on to one winner", raceUntil(isOver, 150));
+check(
+  "the slower ones went first",
+  plain(messages())
+    .filter((text) => /^0: .* (is out:|wins)/.test(text))
+    .map((text) => text.slice(3).replace(/ of 6$/, ""))
+    .join(),
+  // The better the skill the later: 1, 2, 3, 4, then the two of 5, of whom Ann leads
+  "AI 1 is out: P6,Bob is out: P5,Me is out: P4,Cem is out: P3,AI 2 is out: P2,Ann wins the knockout",
+);
+check("those with a user name were sent away", sentAway().join(), "/spec bob,/spec bob,/spec me,/spec cem");
+check(
+  "each guest is told alone",
+  plain(messages())
+    .filter((text) => /You are out/.test(text))
+    .join(),
+  "5: You are out in round 2,8: You are out in round 4",
+);
+check(
+  "everybody sees their own end",
+  Object.keys(DRIVERS).map(standing).join(),
+  "Out: P4 of 6,You win,Out: P5 of 6,Out: P3 of 6",
+);
+check("only the last car was in danger", wrongDanger, "");
+// At a higher speed the order changes faster than a HUD that follows each second
+if (RACE_SPEED === 1) check(`every HUD followed the order of the cars (${latest} ms)`, latest <= REFRESH_TIME);
+check("the results are kept", dbQuery("SELECT count(*) AS n FROM results")[0].n, 6);
+
+// ================= Run 5: whose results they are
+const newsTold = () =>
+  toldProjects({ clear: true })
+    .filter(({ name }) => name === "news")
+    .map(({ data }) => `${data.kind}: ${plain(data.text)}`)
+    .join(" | ");
+// Six cars in the race: five others
+check("the winner is news", newsTold(), "win: Knockout on BL1: Ann won against 5, in round 5");
+dbExec("DELETE FROM results");
+startLfs({ host: true });
+connectionJoin(0, "", "Host");
+connectionJoin(5, "Bob", "Bob", { remote: true });
+connectionJoin(7, "eve", "Eve", { remote: true });
+playerJoin(2, 5, "Bob");
+playerJoin(3, 7, "Eve");
+newRace();
+driveLap(1, [2, 3]);
+playerRename(5, "Bob the 1st");
+driveLap(2, [2]);
+checkSaid("by the name they have now", "7: Bob the 1st wins the knockout");
+playerLeave(3);
+playerRename(7, "Eva");
+messages({ clear: true });
+playerJoin(8, 7, "Eva");
+wait(1100);
+checkButton("another name keeps the place", 201, "Out: P2 of 2", 7);
+playerRename(7, "Bob");
+newRace();
+driveLap(1, [2, 8]);
+driveLap(2, [2]);
+playerJoin(8, 7, "Bob");
+check("nor does it bring a driver who is out back", messages(), "/spec eve");
+typeLine("/i knockout records", 7);
+check(
+  "a user has one record, whatever the names",
+  plain(tableRows(100, 10, 8, 7)).join(", "),
+  // Bob won both: 2 races, 2 wins, 2 in a row, 2 rounds; Eve, by the name she took last, none
+  "1 Bob the 1st 2 2 2 2, 2 Bob 2 0 0 0",
+);
+newsTold();
+
+// Single player, then the user is known; a driver of another computer with the same name
+startLfs();
+connectionJoin(0, "", "Solo");
+playerJoin(1, 0, "Solo");
+playerJoin(3, 0, "AI 1", { ai: true });
+newRace();
+driveLap(1, [1, 3]);
+driveLap(2, [1]);
+const whose = () =>
+  dbQuery("SELECT DISTINCT who FROM results WHERE name = 'Solo' ORDER BY who")
+    .map(({ who }) => who)
+    .join();
+check("single player: the user of the last time online", whose(), "me");
+dbExec("UPDATE results SET who = '?Solo' WHERE who = 'me'"); // as an older version kept them
+startLfs();
+connectionJoin(0, "MyUser", "Solo");
+check("results under the player name become the user's", whose(), "myuser");
+startLfs();
+connectionJoin(0, "", "Solo");
+playerJoin(1, 0, "Solo");
+playerJoin(3, 0, "Solo", { ai: true });
+newRace();
+driveLap(1, [1, 3]);
+driveLap(2, [1]);
+check("single player again: the user's; an AI driver of the name has its own", whose(), "?Solo,myuser");
+typeLine("/i knockout records");
+check("each a row", plain(tableRows()).join(", "), /Solo 2 2 2 2, .*AI Solo 1 0 0 0/);
+newsTold();
+playerLeave(1);
+playerJoin(4, 0, "AI 2", { ai: true });
+newRace();
+driveLap(1, [3, 4]);
+driveLap(2, [3]);
+check("AI drivers among themselves are no news", newsTold(), "");
+
+// ================= The languages
+check("every text in every language, with the same put in", textProblems(), "");
+for (const language of ["en", "de", "el", "es", "fr", "nl", "no", "tr"]) {
+  settings({ LANGUAGE: language });
+  startLfs({ track: "BL1", host: true });
+  connectionJoin(0, "me", "Me", { language: "en" });
+  connectionJoin(5, "bob", "Bob with a long name 1", { remote: true, language });
+  connectionJoin(6, "ann", "Ann", { remote: true, language });
+  const say = (name, given) => plain(textIn(language, name, given));
+  checkButton(`${language}: before a race`, 200, say("waits"), 5);
+  playerJoin(1, 0, "Me");
+  playerJoin(2, 5, "Bob with a long name 1");
+  playerJoin(3, 0, "Robot", { ai: true });
+  playerJoin(4, 6, "Ann");
+  newRace(2);
+  checkSaid("the rule", `5: ${say("rule", { outs: 1 })}`);
+  checkSaid("in English for the host", "0: Knockout: the last car is out each lap");
+  // 1 of warm-up and 3 rounds for four cars
+  checkSaid("too short", `5: ${say("tooShort", { laps: 4 })}`);
+  checkButton("the warm-up", 200, say("warmupNow", { lap: 1, laps: 1, cars: 4 }), 5);
+  checkFit("the HUD in it", 5);
+  driveLap(1, [1, 2, 3, 4]);
+  typeLine("/i knockout", 5);
+  checkButton("a round", 200, say("roundNow", { round: 1, cars: 4, outs: 1 }), 5);
+  // Bob is second, Ann fourth, a second from car to car
+  const gap = ["before", { seconds: "2.0", name: "Ann" }];
+  checkButton("safe", 201, say("isSafe", { place: 2, gap }), 5);
+  checkButton("in danger", 201, new RegExp(`^${say("inDanger", { place: 4, gap: "" })}, .*Robot`), 6);
+  checkFit("the race", 5);
+  driveLap(2, [1, 2, 3]);
+  checkButton("out", 201, say("outPlace", { place: 4, count: 4 }), 6);
+  checkSaid("told so", `6: ${say("youAreOut", { round: 1 })}`);
+  playerLeave(3);
+  driveLap(3, [2]);
+  checkFit("the end", 5);
+  const states = tableRows(100, 10, 8, 5).join(", ");
+  check(
+    "who has won and who left",
+    // Bob's one opponent left in round 2, Ann was out in round 1
+    ["won", "left", "out"].every((name) => states.includes(say(name, { round: name === "out" ? 1 : 2 }))),
+  );
+  checkSaid("the winner", `6: ${say("winsIt", { name: "Bob with a long name 1" })}`);
+  check(
+    "the news in the language set",
+    newsTold(),
+    // Four cars in the race: three others
+    `win: ${say("news", { track: "BL1", name: "Bob with a long name 1", count: 3, round: 2 })}`,
+  );
+  click(14, { ucid: 5 });
+  checkFit("the records", 5);
+  click(11, { ucid: 5 });
+  checkButton("a guest does not forget them", 9, say("hostOnly"), 5);
+  checkFit("what is told", 5);
+}
+settings({ TELL_NEWS: false });
+startLfs();
+connectionJoin(0, "MyUser", "Solo");
+dbExec("DELETE FROM results");
+playerJoin(1, 0, "Solo");
+playerJoin(3, 0, "Solo", { ai: true });
+newRace();
+newsTold();
+driveLap(1, [1, 3]);
+driveLap(2, [1]);
+check(
+  "a win that is no news when these are off",
+  // Two results kept, and no news behind the space
+  `${dbQuery("SELECT count(*) AS n FROM results")[0].n} ${newsTold()}`,
+  "2 ",
+);
+
+// ---- A database of a version with the player names alone
+dbExec("DROP INDEX results_who; ALTER TABLE results DROP COLUMN who");
+const kept = dbQuery("SELECT count(*) AS n FROM results")[0].n;
+reload();
+check("its results are kept", dbQuery("SELECT count(who) AS n FROM results")[0].n, kept);
+check("those of the player here are the user's, an AI driver's of the name are not", whose(), "?Solo,myuser");
+]]></test>
+</project>

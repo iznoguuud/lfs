@@ -1,0 +1,780 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <about description="Keeps the results of every multiplayer replay LFS has saved, and shows them again: the races, their results, your wins and best laps" group="Races" author="iznoguuud" version="1.0" licence="GPL-3.0-or-later" needs="1.0.0.0"/>
+  <value name="a1d" value=""/>
+  <value name="a1t" value=""/>
+  <value name="a1c" value=""/>
+  <value name="a1w" value=""/>
+  <value name="a1p" value=""/>
+  <value name="a2d" value=""/>
+  <value name="a2t" value=""/>
+  <value name="a2c" value=""/>
+  <value name="a2w" value=""/>
+  <value name="a2p" value=""/>
+  <value name="a3d" value=""/>
+  <value name="a3t" value=""/>
+  <value name="a3c" value=""/>
+  <value name="a3w" value=""/>
+  <value name="a3p" value=""/>
+  <value name="a4d" value=""/>
+  <value name="a4t" value=""/>
+  <value name="a4c" value=""/>
+  <value name="a4w" value=""/>
+  <value name="a4p" value=""/>
+  <value name="a5d" value=""/>
+  <value name="a5t" value=""/>
+  <value name="a5c" value=""/>
+  <value name="a5w" value=""/>
+  <value name="a5p" value=""/>
+  <value name="a6d" value=""/>
+  <value name="a6t" value=""/>
+  <value name="a6c" value=""/>
+  <value name="a6w" value=""/>
+  <value name="a6p" value=""/>
+  <value name="a7d" value=""/>
+  <value name="a7t" value=""/>
+  <value name="a7c" value=""/>
+  <value name="a7w" value=""/>
+  <value name="a7p" value=""/>
+  <value name="a8d" value=""/>
+  <value name="a8t" value=""/>
+  <value name="a8c" value=""/>
+  <value name="a8w" value=""/>
+  <value name="a8p" value=""/>
+  <value name="up" value="▲"/>
+  <value name="down" value="▼"/>
+  <value name="races" value=""/>
+  <value name="race" value=""/>
+  <value name="r1p" value=""/>
+  <value name="r1n" value=""/>
+  <value name="r1c" value=""/>
+  <value name="r1t" value=""/>
+  <value name="r1b" value=""/>
+  <value name="r1s" value=""/>
+  <value name="r2p" value=""/>
+  <value name="r2n" value=""/>
+  <value name="r2c" value=""/>
+  <value name="r2t" value=""/>
+  <value name="r2b" value=""/>
+  <value name="r2s" value=""/>
+  <value name="r3p" value=""/>
+  <value name="r3n" value=""/>
+  <value name="r3c" value=""/>
+  <value name="r3t" value=""/>
+  <value name="r3b" value=""/>
+  <value name="r3s" value=""/>
+  <value name="r4p" value=""/>
+  <value name="r4n" value=""/>
+  <value name="r4c" value=""/>
+  <value name="r4t" value=""/>
+  <value name="r4b" value=""/>
+  <value name="r4s" value=""/>
+  <value name="r5p" value=""/>
+  <value name="r5n" value=""/>
+  <value name="r5c" value=""/>
+  <value name="r5t" value=""/>
+  <value name="r5b" value=""/>
+  <value name="r5s" value=""/>
+  <value name="r6p" value=""/>
+  <value name="r6n" value=""/>
+  <value name="r6c" value=""/>
+  <value name="r6t" value=""/>
+  <value name="r6b" value=""/>
+  <value name="r6s" value=""/>
+  <value name="r7p" value=""/>
+  <value name="r7n" value=""/>
+  <value name="r7c" value=""/>
+  <value name="r7t" value=""/>
+  <value name="r7b" value=""/>
+  <value name="r7s" value=""/>
+  <value name="r8p" value=""/>
+  <value name="r8n" value=""/>
+  <value name="r8c" value=""/>
+  <value name="r8t" value=""/>
+  <value name="r8b" value=""/>
+  <value name="r8s" value=""/>
+  <value name="r9p" value=""/>
+  <value name="r9n" value=""/>
+  <value name="r9c" value=""/>
+  <value name="r9t" value=""/>
+  <value name="r9b" value=""/>
+  <value name="r9s" value=""/>
+  <value name="r10p" value=""/>
+  <value name="r10n" value=""/>
+  <value name="r10c" value=""/>
+  <value name="r10t" value=""/>
+  <value name="r10b" value=""/>
+  <value name="r10s" value=""/>
+  <value name="who" value=""/>
+  <value name="total" value=""/>
+  <value name="wins" value=""/>
+  <value name="average" value=""/>
+  <value name="b1t" value=""/>
+  <value name="b1c" value=""/>
+  <value name="b1b" value=""/>
+  <value name="b1d" value=""/>
+  <value name="b1n" value=""/>
+  <value name="b2t" value=""/>
+  <value name="b2c" value=""/>
+  <value name="b2b" value=""/>
+  <value name="b2d" value=""/>
+  <value name="b2n" value=""/>
+  <value name="b3t" value=""/>
+  <value name="b3c" value=""/>
+  <value name="b3b" value=""/>
+  <value name="b3d" value=""/>
+  <value name="b3n" value=""/>
+  <value name="b4t" value=""/>
+  <value name="b4c" value=""/>
+  <value name="b4b" value=""/>
+  <value name="b4d" value=""/>
+  <value name="b4n" value=""/>
+  <value name="b5t" value=""/>
+  <value name="b5c" value=""/>
+  <value name="b5b" value=""/>
+  <value name="b5d" value=""/>
+  <value name="b5n" value=""/>
+  <value name="b6t" value=""/>
+  <value name="b6c" value=""/>
+  <value name="b6b" value=""/>
+  <value name="b6d" value=""/>
+  <value name="b6n" value=""/>
+  <value name="b7t" value=""/>
+  <value name="b7c" value=""/>
+  <value name="b7b" value=""/>
+  <value name="b7d" value=""/>
+  <value name="b7n" value=""/>
+  <value name="b8t" value=""/>
+  <value name="b8c" value=""/>
+  <value name="b8b" value=""/>
+  <value name="b8d" value=""/>
+  <value name="b8n" value=""/>
+  <screen name="Races" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="10" top="36" width="188" height="138" bstyle="32">
+        <element type="text" id="1" left="12" top="38" width="184" height="14" bstyle="17" text="Race archive"/>
+        <element type="text" id="20" left="14" top="54" width="46" height="8" bstyle="65" text="Date"/>
+        <element type="text" id="21" left="60" top="54" width="18" height="8" bstyle="65" text="Track"/>
+        <element type="text" id="22" left="78" top="54" width="14" height="8" bstyle="129" text="Cars"/>
+        <element type="text" id="23" left="92" top="54" width="66" height="8" bstyle="65" text="Winner"/>
+        <element type="text" id="24" left="158" top="54" width="20" height="8" bstyle="129" text="You"/>
+        <element type="button" id="100" left="14" top="64" width="46" height="10" bstyle="107" text="{a1d}" onclick="raceClick"/>
+        <element type="text" id="101" left="60" top="64" width="18" height="10" bstyle="64" text="{a1t}"/>
+        <element type="text" id="102" left="78" top="64" width="14" height="10" bstyle="128" text="{a1c}"/>
+        <element type="text" id="103" left="92" top="64" width="66" height="10" bstyle="64" text="{a1w}"/>
+        <element type="text" id="104" left="158" top="64" width="20" height="10" bstyle="128" text="{a1p}"/>
+        <element type="button" id="110" left="14" top="74" width="46" height="10" bstyle="107" text="{a2d}" onclick="raceClick"/>
+        <element type="text" id="111" left="60" top="74" width="18" height="10" bstyle="64" text="{a2t}"/>
+        <element type="text" id="112" left="78" top="74" width="14" height="10" bstyle="128" text="{a2c}"/>
+        <element type="text" id="113" left="92" top="74" width="66" height="10" bstyle="64" text="{a2w}"/>
+        <element type="text" id="114" left="158" top="74" width="20" height="10" bstyle="128" text="{a2p}"/>
+        <element type="button" id="120" left="14" top="84" width="46" height="10" bstyle="107" text="{a3d}" onclick="raceClick"/>
+        <element type="text" id="121" left="60" top="84" width="18" height="10" bstyle="64" text="{a3t}"/>
+        <element type="text" id="122" left="78" top="84" width="14" height="10" bstyle="128" text="{a3c}"/>
+        <element type="text" id="123" left="92" top="84" width="66" height="10" bstyle="64" text="{a3w}"/>
+        <element type="text" id="124" left="158" top="84" width="20" height="10" bstyle="128" text="{a3p}"/>
+        <element type="button" id="130" left="14" top="94" width="46" height="10" bstyle="107" text="{a4d}" onclick="raceClick"/>
+        <element type="text" id="131" left="60" top="94" width="18" height="10" bstyle="64" text="{a4t}"/>
+        <element type="text" id="132" left="78" top="94" width="14" height="10" bstyle="128" text="{a4c}"/>
+        <element type="text" id="133" left="92" top="94" width="66" height="10" bstyle="64" text="{a4w}"/>
+        <element type="text" id="134" left="158" top="94" width="20" height="10" bstyle="128" text="{a4p}"/>
+        <element type="button" id="140" left="14" top="104" width="46" height="10" bstyle="107" text="{a5d}" onclick="raceClick"/>
+        <element type="text" id="141" left="60" top="104" width="18" height="10" bstyle="64" text="{a5t}"/>
+        <element type="text" id="142" left="78" top="104" width="14" height="10" bstyle="128" text="{a5c}"/>
+        <element type="text" id="143" left="92" top="104" width="66" height="10" bstyle="64" text="{a5w}"/>
+        <element type="text" id="144" left="158" top="104" width="20" height="10" bstyle="128" text="{a5p}"/>
+        <element type="button" id="150" left="14" top="114" width="46" height="10" bstyle="107" text="{a6d}" onclick="raceClick"/>
+        <element type="text" id="151" left="60" top="114" width="18" height="10" bstyle="64" text="{a6t}"/>
+        <element type="text" id="152" left="78" top="114" width="14" height="10" bstyle="128" text="{a6c}"/>
+        <element type="text" id="153" left="92" top="114" width="66" height="10" bstyle="64" text="{a6w}"/>
+        <element type="text" id="154" left="158" top="114" width="20" height="10" bstyle="128" text="{a6p}"/>
+        <element type="button" id="160" left="14" top="124" width="46" height="10" bstyle="107" text="{a7d}" onclick="raceClick"/>
+        <element type="text" id="161" left="60" top="124" width="18" height="10" bstyle="64" text="{a7t}"/>
+        <element type="text" id="162" left="78" top="124" width="14" height="10" bstyle="128" text="{a7c}"/>
+        <element type="text" id="163" left="92" top="124" width="66" height="10" bstyle="64" text="{a7w}"/>
+        <element type="text" id="164" left="158" top="124" width="20" height="10" bstyle="128" text="{a7p}"/>
+        <element type="button" id="170" left="14" top="134" width="46" height="10" bstyle="107" text="{a8d}" onclick="raceClick"/>
+        <element type="text" id="171" left="60" top="134" width="18" height="10" bstyle="64" text="{a8t}"/>
+        <element type="text" id="172" left="78" top="134" width="14" height="10" bstyle="128" text="{a8c}"/>
+        <element type="text" id="173" left="92" top="134" width="66" height="10" bstyle="64" text="{a8w}"/>
+        <element type="text" id="174" left="158" top="134" width="20" height="10" bstyle="128" text="{a8p}"/>
+        <element type="button" id="3" left="182" top="64" width="12" height="40" bstyle="43" text="{up}" onclick="upClick"/>
+        <element type="button" id="4" left="182" top="104" width="12" height="40" bstyle="43" text="{down}" onclick="downClick"/>
+        <element type="text" id="9" left="14" top="148" width="164" height="8" bstyle="64" text="{races}"/>
+        <element type="button" id="5" left="14" top="160" width="50" height="12" bstyle="44" text="Statistics" onclick="statisticsClick"/>
+        <element type="button" id="6" left="154" top="160" width="40" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Race" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="10" top="36" width="198" height="150" bstyle="32">
+        <element type="text" id="1" left="12" top="38" width="194" height="14" bstyle="17" text="{race}"/>
+        <element type="text" id="21" left="28" top="54" width="62" height="8" bstyle="65" text="Driver"/>
+        <element type="text" id="22" left="90" top="54" width="22" height="8" bstyle="65" text="Car"/>
+        <element type="text" id="23" left="112" top="54" width="34" height="8" bstyle="129" text="Time"/>
+        <element type="text" id="24" left="146" top="54" width="30" height="8" bstyle="129" text="Best lap"/>
+        <element type="text" id="25" left="176" top="54" width="16" height="8" bstyle="129" text="Stops"/>
+        <element type="text" id="100" left="14" top="64" width="14" height="10" bstyle="128" text="{r1p}"/>
+        <element type="text" id="101" left="28" top="64" width="62" height="10" bstyle="64" text="{r1n}"/>
+        <element type="text" id="102" left="90" top="64" width="22" height="10" bstyle="64" text="{r1c}"/>
+        <element type="text" id="103" left="112" top="64" width="34" height="10" bstyle="128" text="{r1t}"/>
+        <element type="text" id="104" left="146" top="64" width="30" height="10" bstyle="128" text="{r1b}"/>
+        <element type="text" id="105" left="176" top="64" width="16" height="10" bstyle="128" text="{r1s}"/>
+        <element type="text" id="110" left="14" top="74" width="14" height="10" bstyle="128" text="{r2p}"/>
+        <element type="text" id="111" left="28" top="74" width="62" height="10" bstyle="64" text="{r2n}"/>
+        <element type="text" id="112" left="90" top="74" width="22" height="10" bstyle="64" text="{r2c}"/>
+        <element type="text" id="113" left="112" top="74" width="34" height="10" bstyle="128" text="{r2t}"/>
+        <element type="text" id="114" left="146" top="74" width="30" height="10" bstyle="128" text="{r2b}"/>
+        <element type="text" id="115" left="176" top="74" width="16" height="10" bstyle="128" text="{r2s}"/>
+        <element type="text" id="120" left="14" top="84" width="14" height="10" bstyle="128" text="{r3p}"/>
+        <element type="text" id="121" left="28" top="84" width="62" height="10" bstyle="64" text="{r3n}"/>
+        <element type="text" id="122" left="90" top="84" width="22" height="10" bstyle="64" text="{r3c}"/>
+        <element type="text" id="123" left="112" top="84" width="34" height="10" bstyle="128" text="{r3t}"/>
+        <element type="text" id="124" left="146" top="84" width="30" height="10" bstyle="128" text="{r3b}"/>
+        <element type="text" id="125" left="176" top="84" width="16" height="10" bstyle="128" text="{r3s}"/>
+        <element type="text" id="130" left="14" top="94" width="14" height="10" bstyle="128" text="{r4p}"/>
+        <element type="text" id="131" left="28" top="94" width="62" height="10" bstyle="64" text="{r4n}"/>
+        <element type="text" id="132" left="90" top="94" width="22" height="10" bstyle="64" text="{r4c}"/>
+        <element type="text" id="133" left="112" top="94" width="34" height="10" bstyle="128" text="{r4t}"/>
+        <element type="text" id="134" left="146" top="94" width="30" height="10" bstyle="128" text="{r4b}"/>
+        <element type="text" id="135" left="176" top="94" width="16" height="10" bstyle="128" text="{r4s}"/>
+        <element type="text" id="140" left="14" top="104" width="14" height="10" bstyle="128" text="{r5p}"/>
+        <element type="text" id="141" left="28" top="104" width="62" height="10" bstyle="64" text="{r5n}"/>
+        <element type="text" id="142" left="90" top="104" width="22" height="10" bstyle="64" text="{r5c}"/>
+        <element type="text" id="143" left="112" top="104" width="34" height="10" bstyle="128" text="{r5t}"/>
+        <element type="text" id="144" left="146" top="104" width="30" height="10" bstyle="128" text="{r5b}"/>
+        <element type="text" id="145" left="176" top="104" width="16" height="10" bstyle="128" text="{r5s}"/>
+        <element type="text" id="150" left="14" top="114" width="14" height="10" bstyle="128" text="{r6p}"/>
+        <element type="text" id="151" left="28" top="114" width="62" height="10" bstyle="64" text="{r6n}"/>
+        <element type="text" id="152" left="90" top="114" width="22" height="10" bstyle="64" text="{r6c}"/>
+        <element type="text" id="153" left="112" top="114" width="34" height="10" bstyle="128" text="{r6t}"/>
+        <element type="text" id="154" left="146" top="114" width="30" height="10" bstyle="128" text="{r6b}"/>
+        <element type="text" id="155" left="176" top="114" width="16" height="10" bstyle="128" text="{r6s}"/>
+        <element type="text" id="160" left="14" top="124" width="14" height="10" bstyle="128" text="{r7p}"/>
+        <element type="text" id="161" left="28" top="124" width="62" height="10" bstyle="64" text="{r7n}"/>
+        <element type="text" id="162" left="90" top="124" width="22" height="10" bstyle="64" text="{r7c}"/>
+        <element type="text" id="163" left="112" top="124" width="34" height="10" bstyle="128" text="{r7t}"/>
+        <element type="text" id="164" left="146" top="124" width="30" height="10" bstyle="128" text="{r7b}"/>
+        <element type="text" id="165" left="176" top="124" width="16" height="10" bstyle="128" text="{r7s}"/>
+        <element type="text" id="170" left="14" top="134" width="14" height="10" bstyle="128" text="{r8p}"/>
+        <element type="text" id="171" left="28" top="134" width="62" height="10" bstyle="64" text="{r8n}"/>
+        <element type="text" id="172" left="90" top="134" width="22" height="10" bstyle="64" text="{r8c}"/>
+        <element type="text" id="173" left="112" top="134" width="34" height="10" bstyle="128" text="{r8t}"/>
+        <element type="text" id="174" left="146" top="134" width="30" height="10" bstyle="128" text="{r8b}"/>
+        <element type="text" id="175" left="176" top="134" width="16" height="10" bstyle="128" text="{r8s}"/>
+        <element type="text" id="180" left="14" top="144" width="14" height="10" bstyle="128" text="{r9p}"/>
+        <element type="text" id="181" left="28" top="144" width="62" height="10" bstyle="64" text="{r9n}"/>
+        <element type="text" id="182" left="90" top="144" width="22" height="10" bstyle="64" text="{r9c}"/>
+        <element type="text" id="183" left="112" top="144" width="34" height="10" bstyle="128" text="{r9t}"/>
+        <element type="text" id="184" left="146" top="144" width="30" height="10" bstyle="128" text="{r9b}"/>
+        <element type="text" id="185" left="176" top="144" width="16" height="10" bstyle="128" text="{r9s}"/>
+        <element type="text" id="190" left="14" top="154" width="14" height="10" bstyle="128" text="{r10p}"/>
+        <element type="text" id="191" left="28" top="154" width="62" height="10" bstyle="64" text="{r10n}"/>
+        <element type="text" id="192" left="90" top="154" width="22" height="10" bstyle="64" text="{r10c}"/>
+        <element type="text" id="193" left="112" top="154" width="34" height="10" bstyle="128" text="{r10t}"/>
+        <element type="text" id="194" left="146" top="154" width="30" height="10" bstyle="128" text="{r10b}"/>
+        <element type="text" id="195" left="176" top="154" width="16" height="10" bstyle="128" text="{r10s}"/>
+        <element type="button" id="3" left="194" top="64" width="12" height="50" bstyle="43" text="{up}" onclick="upClick"/>
+        <element type="button" id="4" left="194" top="114" width="12" height="50" bstyle="43" text="{down}" onclick="downClick"/>
+        <element type="button" id="5" left="14" top="170" width="40" height="12" bstyle="43" text="Back" onclick="backClick"/>
+        <element type="button" id="6" left="164" top="170" width="40" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Statistics" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="10" top="36" width="164" height="168" bstyle="32">
+        <element type="text" id="1" left="12" top="38" width="160" height="14" bstyle="17" text="Statistics"/>
+        <element type="text" id="2" left="14" top="54" width="156" height="8" bstyle="64" text="{who}"/>
+        <element type="text" id="3" left="14" top="64" width="156" height="8" bstyle="64" text="{total}"/>
+        <element type="text" id="4" left="14" top="74" width="78" height="8" bstyle="64" text="{wins}"/>
+        <element type="text" id="8" left="92" top="74" width="78" height="8" bstyle="64" text="{average}"/>
+        <element type="text" id="20" left="14" top="88" width="22" height="8" bstyle="65" text="Track"/>
+        <element type="text" id="21" left="36" top="88" width="26" height="8" bstyle="65" text="Car"/>
+        <element type="text" id="22" left="62" top="88" width="34" height="8" bstyle="129" text="Best lap"/>
+        <element type="text" id="23" left="96" top="88" width="46" height="8" bstyle="129" text="On"/>
+        <element type="text" id="24" left="142" top="88" width="28" height="8" bstyle="129" text="Races"/>
+        <element type="text" id="100" left="14" top="98" width="22" height="10" bstyle="64" text="{b1t}"/>
+        <element type="text" id="101" left="36" top="98" width="26" height="10" bstyle="64" text="{b1c}"/>
+        <element type="text" id="102" left="62" top="98" width="34" height="10" bstyle="128" text="{b1b}"/>
+        <element type="text" id="103" left="96" top="98" width="46" height="10" bstyle="128" text="{b1d}"/>
+        <element type="text" id="104" left="142" top="98" width="28" height="10" bstyle="128" text="{b1n}"/>
+        <element type="text" id="110" left="14" top="108" width="22" height="10" bstyle="64" text="{b2t}"/>
+        <element type="text" id="111" left="36" top="108" width="26" height="10" bstyle="64" text="{b2c}"/>
+        <element type="text" id="112" left="62" top="108" width="34" height="10" bstyle="128" text="{b2b}"/>
+        <element type="text" id="113" left="96" top="108" width="46" height="10" bstyle="128" text="{b2d}"/>
+        <element type="text" id="114" left="142" top="108" width="28" height="10" bstyle="128" text="{b2n}"/>
+        <element type="text" id="120" left="14" top="118" width="22" height="10" bstyle="64" text="{b3t}"/>
+        <element type="text" id="121" left="36" top="118" width="26" height="10" bstyle="64" text="{b3c}"/>
+        <element type="text" id="122" left="62" top="118" width="34" height="10" bstyle="128" text="{b3b}"/>
+        <element type="text" id="123" left="96" top="118" width="46" height="10" bstyle="128" text="{b3d}"/>
+        <element type="text" id="124" left="142" top="118" width="28" height="10" bstyle="128" text="{b3n}"/>
+        <element type="text" id="130" left="14" top="128" width="22" height="10" bstyle="64" text="{b4t}"/>
+        <element type="text" id="131" left="36" top="128" width="26" height="10" bstyle="64" text="{b4c}"/>
+        <element type="text" id="132" left="62" top="128" width="34" height="10" bstyle="128" text="{b4b}"/>
+        <element type="text" id="133" left="96" top="128" width="46" height="10" bstyle="128" text="{b4d}"/>
+        <element type="text" id="134" left="142" top="128" width="28" height="10" bstyle="128" text="{b4n}"/>
+        <element type="text" id="140" left="14" top="138" width="22" height="10" bstyle="64" text="{b5t}"/>
+        <element type="text" id="141" left="36" top="138" width="26" height="10" bstyle="64" text="{b5c}"/>
+        <element type="text" id="142" left="62" top="138" width="34" height="10" bstyle="128" text="{b5b}"/>
+        <element type="text" id="143" left="96" top="138" width="46" height="10" bstyle="128" text="{b5d}"/>
+        <element type="text" id="144" left="142" top="138" width="28" height="10" bstyle="128" text="{b5n}"/>
+        <element type="text" id="150" left="14" top="148" width="22" height="10" bstyle="64" text="{b6t}"/>
+        <element type="text" id="151" left="36" top="148" width="26" height="10" bstyle="64" text="{b6c}"/>
+        <element type="text" id="152" left="62" top="148" width="34" height="10" bstyle="128" text="{b6b}"/>
+        <element type="text" id="153" left="96" top="148" width="46" height="10" bstyle="128" text="{b6d}"/>
+        <element type="text" id="154" left="142" top="148" width="28" height="10" bstyle="128" text="{b6n}"/>
+        <element type="text" id="160" left="14" top="158" width="22" height="10" bstyle="64" text="{b7t}"/>
+        <element type="text" id="161" left="36" top="158" width="26" height="10" bstyle="64" text="{b7c}"/>
+        <element type="text" id="162" left="62" top="158" width="34" height="10" bstyle="128" text="{b7b}"/>
+        <element type="text" id="163" left="96" top="158" width="46" height="10" bstyle="128" text="{b7d}"/>
+        <element type="text" id="164" left="142" top="158" width="28" height="10" bstyle="128" text="{b7n}"/>
+        <element type="text" id="170" left="14" top="168" width="22" height="10" bstyle="64" text="{b8t}"/>
+        <element type="text" id="171" left="36" top="168" width="26" height="10" bstyle="64" text="{b8c}"/>
+        <element type="text" id="172" left="62" top="168" width="34" height="10" bstyle="128" text="{b8b}"/>
+        <element type="text" id="173" left="96" top="168" width="46" height="10" bstyle="128" text="{b8d}"/>
+        <element type="text" id="174" left="142" top="168" width="28" height="10" bstyle="128" text="{b8n}"/>
+        <element type="button" id="5" left="14" top="188" width="40" height="12" bstyle="43" text="Back" onclick="backClick"/>
+        <element type="button" id="6" left="130" top="188" width="40" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// The archive of your races: every multiplayer replay LFS has saved is read once, its results are kept in the project's
+// database, and menus show the races, the results of each, and what you did in all of them. A replay deleted later
+// leaves its race here.
+
+// ---- Settings
+const DRIVER = ""; // setting: LFS user name whose places and bests are shown; empty: yours
+const TELL_NEW = true; // setting: Tell how many new races were found
+const BATCH = 20; // replays read in one go: a call may take a second at most
+const PAUSE = 50; // ms between two of them, for the game
+const RACE_ROWS = 8;
+const RESULT_ROWS = 10;
+const BEST_ROWS = 8;
+const FIRST_ROW = 100; // the button of the first row, each next one 10 higher
+
+// ---- The database
+// started: ms, as Date.now(). A race saved under two names is one: LFS writes when it began
+// files: every replay looked at, with the time of the file, whatever was in it; races: file is the one it was first
+// found in; results: user in small letters, ms the race time, best the best lap
+dbExec(`
+  CREATE TABLE IF NOT EXISTS files (file TEXT PRIMARY KEY, time INTEGER);
+  CREATE TABLE IF NOT EXISTS races (id INTEGER PRIMARY KEY, file TEXT, started INTEGER, track TEXT, laps INTEGER,
+    minutes INTEGER, UNIQUE (started, track));
+  CREATE TABLE IF NOT EXISTS results (race INTEGER, position INTEGER, name TEXT, user TEXT, car TEXT, ms INTEGER,
+    best INTEGER, laps INTEGER, stops INTEGER, disqualified INTEGER, PRIMARY KEY (race, position));
+  CREATE INDEX IF NOT EXISTS results_user ON results (user);
+`);
+
+const SQL = {
+  known: "SELECT file, time FROM files",
+  fileRead: "INSERT INTO files VALUES (?, ?) ON CONFLICT (file) DO UPDATE SET time = excluded.time",
+  addRace: `INSERT INTO races (file, started, track, laps, minutes) VALUES (?, ?, ?, ?, ?)
+    ON CONFLICT DO NOTHING RETURNING id`,
+  addResult: "INSERT INTO results VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+  count: "SELECT count(*) AS races FROM races",
+  // place: that of the driver asked for, NULL when they were not in it
+  races: `SELECT id, started, track, (SELECT count(*) FROM results WHERE race = id) AS cars,
+      (SELECT name FROM results WHERE race = id AND position = 1) AS winner,
+      (SELECT min(position) FROM results WHERE race = id AND user = ?) AS place
+    FROM races ORDER BY started DESC LIMIT ? OFFSET ?`,
+  race: "SELECT * FROM races WHERE id = ?",
+  results: "SELECT * FROM results WHERE race = ? ORDER BY position",
+  // A comparison is 1 or 0 in SQL, so sum() counts the rows it is true for
+  totals: `SELECT count(*) AS races, sum(position = 1) AS wins, sum(position <= 3) AS podiums, avg(position) AS place,
+      sum(laps) AS laps FROM results WHERE user = ? AND NOT disqualified`,
+  // With min() the other columns are those of the row it is in
+  bests: `SELECT track, car, min(best) AS best, started, count(*) AS races FROM results JOIN races ON id = race
+    WHERE user = ? AND best > 0 GROUP BY track, car ORDER BY races DESC, track, car LIMIT ?`,
+};
+
+// ---- State
+let waiting = []; // the replays still to be read
+let added = 0; // races found since looking began
+let scroll = 0; // races above the first row
+let race = null; // the one whose results are shown
+let resultScroll = 0;
+
+// ---- Reading the replays
+// Those LFS has written since they were read last. The one it is recording changes until the race is over
+function look() {
+  // Still reading: what is new is found the next time
+  if (waiting.length) return;
+  const known = new Map(dbQuery(SQL.known).map(({ file, time }) => [file, time]));
+  const isNew = ({ file, time }) => /\.mpr$/i.test(file) && known.get(file) !== time;
+  waiting = lfsFiles("replay").filter(isNew);
+  added = 0;
+  if (waiting.length) readSome();
+}
+
+function readSome() {
+  // One transaction for the whole portion: a commit for each row would take far longer
+  dbExec("BEGIN");
+  for (const file of waiting.splice(0, BATCH)) keep(file);
+  dbExec("COMMIT");
+  if (waiting.length) setTimeout(readSome, PAUSE);
+  else if (added && TELL_NEW) tell(counted(added, "new race"));
+  if (showing(0, "Races")) fillRaces();
+}
+
+function keep({ file, time }) {
+  let replay = null;
+  try {
+    replay = loadReplay(file);
+  } catch (error) {
+    log(`Left out: ${error.message}`);
+  }
+  // One that cannot be read is noted too, or it would be tried again each time; it is read anew once its time changes
+  dbExec(SQL.fileRead, file, time);
+  // No results: a race that was not finished, or is still being recorded
+  if (!replay?.results.length) return;
+  const [row] = dbQuery(SQL.addRace, file, replay.started ?? time, replay.track, replay.laps, replay.minutes);
+  // No id: the race is there already, from a file of another name
+  if (!row) return;
+  added++;
+  for (const r of replay.results) {
+    const user = r.user.toLowerCase();
+    dbExec(
+      SQL.addResult,
+      row.id,
+      r.position,
+      r.name,
+      user,
+      r.car,
+      r.raceTime,
+      r.bestLap,
+      r.lapsDone,
+      r.stops,
+      r.disqualified,
+    );
+  }
+}
+
+// ---- Texts
+const tell = (text) => sendMessage(0, `^3Archive: ^8${text}`);
+const driver = () => (DRIVER || userName(0)).toLowerCase();
+const counted = (n, one, many = `${one}s`) => `${n} ${n === 1 ? one : many}`;
+const two = (n) => String(n).padStart(2, "0");
+
+function dayText(ms) {
+  const d = new Date(ms);
+  return `${d.getFullYear()}-${two(d.getMonth() + 1)}-${two(d.getDate())}`;
+}
+
+function dateText(ms) {
+  const d = new Date(ms);
+  return `${dayText(ms)} ${two(d.getHours())}:${two(d.getMinutes())}`;
+}
+
+function timeText(ms) {
+  // 0: no time
+  if (!ms) return "-";
+  const hours = Math.floor(ms / 3600000);
+  const minutes = Math.floor(ms / 60000) % 60;
+  const seconds = ((ms % 60000) / 1000).toFixed(2).padStart(5, "0");
+  return hours ? `${hours}:${two(minutes)}:${seconds}` : `${minutes}:${seconds}`;
+}
+
+// A race by time is always of whole hours in LFS
+const lengthText = ({ laps, minutes }) => (minutes ? `${minutes / 60} h` : counted(laps, "lap"));
+const placeText = (place) => (place ? `${place <= 3 ? "^2" : "^8"}${place}` : "-");
+
+// The winner's time, and what the others were behind
+function resultText(result, winner) {
+  if (result.disqualified) return "^1out";
+  if (result === winner) return timeText(result.ms);
+  // The results are in LFS's order, so the first one has the most laps
+  const lapsBehind = winner.laps - result.laps;
+  if (lapsBehind > 0) return `-${counted(lapsBehind, "lap")}`;
+  return `+${timeText(result.ms - winner.ms)}`;
+}
+
+// ---- Screens
+function setRow(prefix, r, columns) {
+  for (const c in columns) setValue(0, prefix + r + c, columns[c]);
+}
+
+// The first row for a list so long, and whether there is more: the arrows of its menu
+function setArrows(first, count, rows) {
+  const last = Math.max(0, count - rows);
+  const at = Math.min(Math.max(first, 0), last);
+  // ^0 is black: an arrow that leads nowhere hardly shows
+  setValue(0, "up", at > 0 ? "▲" : "^0▲");
+  setValue(0, "down", at < last ? "▼" : "^0▼");
+  return at;
+}
+
+function shownRaces() {
+  return dbQuery(SQL.races, driver(), RACE_ROWS, scroll);
+}
+
+function fillRaces() {
+  const count = dbQuery(SQL.count)[0].races;
+  scroll = setArrows(scroll, count, RACE_ROWS);
+  const list = shownRaces();
+  for (let r = 0; r < RACE_ROWS; r++) {
+    const one = list[r];
+    const columns = one
+      ? { d: dateText(one.started), t: one.track, c: one.cars, w: one.winner, p: placeText(one.place) }
+      : { d: "", t: "", c: "", w: "", p: "" };
+    setRow("a", r + 1, columns);
+  }
+  const reading = waiting.length ? `, ${counted(waiting.length, "replay")} to read` : "";
+  setValue(0, "races", count ? counted(count, "race") + reading : `No races yet${reading}`);
+}
+
+function fillRace() {
+  const { results } = race;
+  resultScroll = setArrows(resultScroll, results.length, RESULT_ROWS);
+  setValue(0, "race", `${race.track}, ${lengthText(race)} ^8| ${dateText(race.started)}`);
+  for (let r = 0; r < RESULT_ROWS; r++) {
+    const result = results[resultScroll + r];
+    const mark = result?.user === driver() ? "^3" : "";
+    const columns = result
+      ? {
+          p: mark + result.position,
+          n: mark + result.name,
+          c: result.car,
+          t: resultText(result, results[0]),
+          b: timeText(result.best),
+          s: result.stops,
+        }
+      : { p: "", n: "", c: "", t: "", b: "", s: "" };
+    setRow("r", r + 1, columns);
+  }
+}
+
+function fillStatistics() {
+  const who = driver();
+  const all = dbQuery(SQL.totals, who)[0];
+  setValue(0, "who", who || "nobody: LFS has not told your user name yet");
+  setValue(0, "total", `${counted(all.races, "race")}, ${counted(all.laps ?? 0, "lap")}`);
+  setValue(0, "wins", `${counted(all.wins ?? 0, "win")}, ${counted(all.podiums ?? 0, "podium")}`);
+  setValue(0, "average", all.races ? `average place ${all.place.toFixed(1)}` : "");
+  const bests = dbQuery(SQL.bests, who, BEST_ROWS);
+  for (let r = 0; r < BEST_ROWS; r++) {
+    const best = bests[r];
+    const columns = best
+      ? { t: best.track, c: best.car, b: timeText(best.best), d: dayText(best.started), n: best.races }
+      : { t: "", c: "", b: "", d: "", n: "" };
+    setRow("b", r + 1, columns);
+  }
+}
+
+// ---- Buttons
+function raceClick(ucid, clickId) {
+  // The rows are read again as they were shown: the same query, the same scroll
+  const one = shownRaces()[(clickId - FIRST_ROW) / 10];
+  if (!one) return;
+  race = { ...dbQuery(SQL.race, one.id)[0], results: dbQuery(SQL.results, one.id) };
+  resultScroll = 0;
+  fillRace();
+  show(0, "Race");
+}
+
+function scrollBy(rows) {
+  if (showing(0, "Race")) {
+    resultScroll += rows;
+    fillRace();
+  } else {
+    scroll += rows;
+    fillRaces();
+  }
+}
+
+function upClick() {
+  scrollBy(showing(0, "Race") ? -RESULT_ROWS : -RACE_ROWS);
+}
+
+function downClick() {
+  scrollBy(showing(0, "Race") ? RESULT_ROWS : RACE_ROWS);
+}
+
+// The arrows are both menus' own
+function backClick() {
+  fillRaces();
+  back(0);
+}
+
+function statisticsClick() {
+  fillStatistics();
+  show(0, "Statistics");
+}
+
+// ---- Events
+function onCommand(ucid, name) {
+  if (ucid !== 0 || name.toLowerCase() !== "archive") return false;
+  look();
+  scroll = 0;
+  fillRaces();
+  show(0, "Races");
+  return true;
+}
+
+function onSessionStart(ucid) {
+  if (ucid === 0) look();
+}
+
+// LFS has written the replay of the race by then
+function onRaceEnd() {
+  // ms for LFS to finish writing the file
+  setTimeout(look, 2000);
+}
+]]></script>
+  <test><![CDATA[
+// The test of archive.lfsproj: replays read once, the races, the results of one, the statistics, and what is left out.
+
+fastClock();
+
+const DAY = 86400000;
+// The month counts from 0: 11 is December
+const FIRST = Date.UTC(2026, 11, 1, 18, 0);
+// The n-th at the finish, 1.5 s behind the one before
+const field = (n) => ({ name: `Driver ${n}`, car: "XRG", raceTime: 600000 + 1500 * n, bestLap: 95000 + 10 * n });
+const save = (name, race) => saveBytes(name, replayFile(race));
+// A race that "me" ends at a place, among so many
+const race = (day, place, count, more = {}) => {
+  const results = Array.from({ length: count }, (_, i) => field(i + 1));
+  results[place - 1] = {
+    name: "Me",
+    user: "Me",
+    car: "XFG",
+    raceTime: 600000 + 1500 * place,
+    // "me" is faster by 0.1 s each day, so the last race on a track has the best lap
+    bestLap: 94000 - 100 * day,
+    ...more,
+  };
+  return { track: "BL1", started: FIRST + day * DAY, results };
+};
+
+// ---- No replays
+startLfs("BL1");
+joinMe();
+typeLine("/i archive");
+check("nothing yet", button(9), "No races yet");
+checkFit("an empty archive");
+click("Close");
+
+// ---- Some races, one saved twice, one not finished, one damaged, one of single player
+save("one.mpr", race(0, 1, 3));
+save("two.mpr", race(1, 2, 14, { stops: 1 }));
+save("again.mpr", race(1, 2, 14, { stops: 1 }));
+save("three.mpr", { ...race(2, 3, 5), track: "SO4X" });
+save("running.mpr", { started: FIRST + 9 * DAY, results: [] });
+save("alone.spr", { name: "Me", length: 5000 });
+saveBytes("damaged.mpr", replayFile(race(3, 1, 4)).slice(0, 200));
+messages({ clear: true });
+raceEnd();
+wait(3000);
+// One, two and three: again.mpr is the race of two.mpr, the others have no results, are of single player or damaged
+checkSaid("told of the new ones", "Archive: 3 new races");
+check("a damaged one is in the log", runLog(), /Left out: .*damaged/);
+typeLine("/i archive");
+check("the races, the newest first", tableRows(100, 10, 8).length, 3);
+// The menu shows the local time, in which it can be the next day
+const when = new Date(FIRST + 2 * DAY);
+const day = `2026-12-${String(when.getDate()).padStart(2, "0")}`;
+checkButton("when it was", 100, new RegExp(`^${day} \\d\\d:\\d\\d$`));
+check(
+  "the track, the cars, the winner, your place",
+  [101, 102, 103, 104].map((id) => plain(button(id))).join(),
+  "SO4X,5,Driver 1,3",
+);
+checkButton("how many", 9, "3 races");
+checkFit("the races");
+savePicture("races");
+
+// ---- The results of one
+click(110);
+checkButton("which race", 1, /^BL1, 5 laps \| 2026-12-/);
+check("a page of results", tableRows(100, 10, 10).length, 10);
+check("the winner", tableRows(100, 10, 10)[0], "1 Driver 1 XRG 10:01.50 1:35.01 0");
+check("you, a stop more", tableRows(100, 10, 10)[1], "2 Me XFG +0:01.50 1:33.90 1");
+check("you are marked", button(111), "^3Me");
+checkFit("the results");
+savePicture("race");
+click(4);
+check("the others", tableRows(100, 10, 10).at(-1), /^14 Driver 14/);
+click(3);
+check("and back up", tableRows(100, 10, 10)[0], /^1 Driver 1/);
+click("Back");
+check("the races again", tableRows(100, 10, 8).length, 3);
+
+// ---- The statistics
+click("Statistics");
+// 5 laps each, as a replay made here has when none are given
+checkShown("the races and laps", "3 races, 15 laps");
+checkShown("wins and podiums", "1 win, 3 podiums");
+checkShown("the average", "average place 2.0");
+check(
+  "the best of each track",
+  tableRows(100, 10, 8)
+    .map((row) => row.replace(/ 2026-\S+/, ""))
+    .join("; "),
+  "BL1 XFG 1:33.90 2; SO4X XFG 1:33.80 1",
+);
+checkFit("the statistics");
+savePicture("statistics");
+click("Close");
+
+// ---- Read once: only what is new or changed
+messages({ clear: true });
+typeLine("/i archive");
+wait(1000);
+checkNotSaid("nothing new", /new race/);
+wait(1000);
+// LFS's number for the length of a race: from 191 on hours, so 192 is 2 h
+save("running.mpr", { ...race(9, 1, 2), laps: 192 });
+typeLine("/i archive");
+wait(1000);
+checkSaid("the race that was running is over", "Archive: 1 new race");
+click(100);
+checkButton("by hours", 1, /^BL1, 2 h/);
+click("Back");
+
+// ---- Behind by laps, and out
+save("laps.mpr", {
+  started: FIRST + 20 * DAY,
+  results: [
+    { name: "Ann", lapsDone: 10 },
+    { name: "Bob", lapsDone: 9 },
+    { name: "Me", lapsDone: 7 },
+    { name: "Eve", disqualified: true },
+  ],
+});
+typeLine("/i archive");
+wait(500);
+click(100);
+check("laps behind, and out", [113, 123, 133].map((id) => plain(button(id))).join(), "-1 lap,-3 laps,out");
+click("Close");
+
+// ---- Many at once: read in portions
+for (let i = 0; i < 45; i++) save(`many ${i}.mpr`, race(30 + i, 5, 6));
+messages({ clear: true });
+typeLine("/i archive");
+// 45 less the first portion, BATCH
+checkButton("the first of them", 9, /, 25 replays to read$/);
+wait(1000);
+checkSaid("all of them", "Archive: 45 new races");
+// 3 + running.mpr + laps.mpr + 45
+checkButton("fifty races", 9, "50 races");
+click(4);
+click(4);
+checkButton("scrolled by pages", 9, "50 races");
+check("a full page", tableRows(100, 10, 8).length, 8);
+check("both ways", button(3) + button(4), "▲▼");
+
+// ---- The next run, with another driver
+settings({ DRIVER: "Driver 1", TELL_NEW: false });
+startLfs("BL1");
+joinMe();
+typeLine("/i archive");
+checkButton("kept", 9, "50 races");
+click("Statistics");
+checkButton("another driver's", 2, "driver 1");
+// All but one.mpr and running.mpr, won by "me", and laps.mpr, won by Ann
+checkShown("their wins", /^47 wins/);
+]]></test>
+</project>

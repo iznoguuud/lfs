@@ -1,0 +1,2 @@
+// The screens of the settings' menu in LFS, for LfsUISettingsMenu.pas, compiled into LfsUISettingsMenu.res by Demos\LfsUIStudio\build.ps1
+LFSUISETTINGSMENU RCDATA "LfsUISettingsMenu.lfsproj"

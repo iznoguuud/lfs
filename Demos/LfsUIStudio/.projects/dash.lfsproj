@@ -1,0 +1,1482 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <about description="A dashboard drawn over LFS: rev counter, pedals, fuel, warning lights, a map of the track, lap times and speed against the best lap, a radar, flags, forces, tyres and the steering wheel. It needs OutGauge, and OutSim for the last three" group="The car" author="iznoguuud" version="1.0" licence="GPL-3.0-or-later" needs="1.0.0.0"/>
+  <screen name="Main" kind="menu">
+    <ui/>
+  </screen>
+  <script>
+    <![CDATA[
+// dash: a dashboard drawn over LFS, and a guide to what `draw` and `moveDrawing` can do. Each item is drawings of its own:
+//   dial      a rev counter with the gear and the speed, its red part learned from LFS's shift light. The needle is drawn
+//             once and turned; a new gear pops up, the shift light glows and fades; a picture of yours, if you like
+//   pedals    the throttle and the brake of the last seconds as lines, in colours that run into each other
+//   fuel      a bar that empties inside round corners, with an icon
+//   lights    the warning lights: icons (paths, as in an SVG file), drawn once and faded in and out
+//   map       the track with a dot for each car and an arrow for yours
+//   laps      the driver in their own colours, the lap's time, the last and the best one, the gap to the best as a bar
+//   news      a sign that slides in for a new best lap, and out again
+//   speed     the speed along the lap as a filled line over that of the best lap
+//   radar     the cars around, turned with the one viewed, cut off at its edge
+//   flags     a glow around the screen, blue or yellow
+//   forces    braking, acceleration and cornering as a dot with a tail
+//   tyres     the load and the slip of the four wheels
+//   wheel     the steering wheel, drawn once and turned
+//
+// They come from three sources, each with its own function below: LFS's gauges (onGauges), the cars' places
+// (onCarUpdate) and the physics (onPhysics). What a source feeds goes when it falls silent.
+//
+// Moving them, in LfsUI Studio and LfsUI Runner alike:
+// 1. While they are on the screen (a car is driven or viewed) type /i run move in LFS. Each gets a frame.
+// 2. Drag one with the left mouse button. The wheel over it makes it larger or smaller.
+// 3. A double click on one puts it back to the place and size this script gives it.
+// 4. A right click, or /i run move again, ends it.
+// The places are kept in dash.data\<server>\drawings.ini beside the project, as a distance from those of PLACES below.
+// /i dash switches the dashboard off and on.
+//
+// An item of your own: a place in PLACES, a setting, its name in `sources`, and a function that draws it.
+
+// ---- Settings
+const PEDALS_SHOWN = true; // setting: Show the lines of the pedals
+const PEDALS_WIDTH = 90; // setting: Length of the pedals' lines, 200 is the screen's height [20 to 300]
+const PEDALS_SECONDS = 8; // setting: Seconds the pedals' lines go back [2 to 30]
+const FUEL_SHOWN = true; // setting: Show the fuel
+const LIGHTS_SHOWN = true; // setting: Show the warning lights
+const MAP_SHOWN = true; // setting: Show the map of the track
+const LAPS_SHOWN = true; // setting: Show the lap times and the gap to the best lap
+const NEWS_SHOWN = true; // setting: Show a sign for a new best lap
+const SPEED_SHOWN = true; // setting: Show the speed along the lap over that of the best lap
+const RADAR_SHOWN = true; // setting: Show the cars around
+const FLAGS_SHOWN = true; // setting: Show a glow around the screen for a blue or yellow flag
+const FORCES_SHOWN = true; // setting: Show the forces on the car, needs OutSim
+const TYRES_SHOWN = true; // setting: Show the tyres, needs OutSim
+const WHEEL_SHOWN = true; // setting: Show the steering wheel, needs OutSim
+const DIAL_IMAGE = ""; // setting: Picture on the dial, a PNG or JPEG in the project's data folder; empty: none
+
+// ---- The rest of the look
+// The places before anything is moved with the mouse, 0 to 200 across the screen and down it: the middle of the dial,
+// the map, the news, the radar, the forces and the steering wheel, the left upper corner of the others
+const PLACES = {
+  dial: [185, 172],
+  pedals: [2, 164],
+  fuel: [147, 173],
+  lights: [147, 181],
+  map: [185, 93],
+  laps: [2, 125],
+  news: [100, 24],
+  speed: [2, 96],
+  radar: [157, 156],
+  forces: [178.5, 133],
+  tyres: [186.5, 121],
+  wheel: [61.5, 177],
+};
+
+// Lengths inside a drawing are 1/200 of the screen's height, across and down
+const DIAL_RADIUS = 24;
+const FROM = -135; // degrees of 0 rpm on the dial, 0 is up
+const TO = 135; // ... of the last number on it
+const LEAST_TOP = 6000; // rpm the dial reaches at least
+const PEDALS_HEIGHT = 26;
+const FUEL_WIDTH = 40;
+const FUEL_HEIGHT = 6;
+const FUEL_LOW = 10; // % from which on the bar is red
+const LIGHT_WIDTH = 8;
+const LIGHT_HEIGHT = 7;
+const LIGHTS_A_ROW = 5;
+const MAP_SIZE = 44; // of the longer side of the track
+const MAP_POINTS = 500; // the track's line has at most, of 2000 a line can have
+const LAPS_WIDTH = 42;
+const LAPS_HEIGHT = 37;
+const LAPS_ROW = 6;
+const NEWS_WIDTH = 76;
+const NEWS_HEIGHT = 12;
+const GAP_WIDTH = 17; // of the gap's bar to either side
+const SPEED_WIDTH = 90;
+const SPEED_HEIGHT = 26;
+const SPEED_STEP = 50; // km/h the graph's top goes up by
+const RADAR_RADIUS = 15;
+const FORCES_RADIUS = 12;
+const TYRE_WIDTH = 5;
+const TYRE_HEIGHT = 9;
+const WHEEL_RADIUS = 12;
+const WHEEL_TURN = 15; // times the angle of the front wheels, which is all LFS tells
+const FONT = "Bahnschrift"; // of the numbers; where it is not installed Windows takes another
+const BACK = { color: "#101418", opacity: 0.6 }; // what lies behind the map's line
+const CORNER = 2.5; // the radius of a panel's corners
+
+// The warning lights: the drawing's name, the names of onGauges that light it, its colour (`slight`: the one it has for
+// a name that is on alone), and its shapes about the middle of its field. A path is written as in an SVG file: M moves, L or a number pair draws a line, H and V one across
+// or down, A an arc, Q a curve, Z closes it, small letters count from the last place. Icons from the web go the same
+// way: copy the d="..." of an SVG file's <path>, most need `scale`
+const word = (value, size) => ({ shape: "text", x: 0, y: 0, text: value, size, align: "center", font: FONT });
+const ARROW = "M3.4 0L.4-2.6V-1.1H-3.2V1.1H.4V2.6Z";
+const LAMP = { shape: "path", d: "M.7-2.1H1.1A2.1 2.1 0 0 1 1.1 2.1H.7Z" };
+const beam = (d) => ({ shape: "path", d, thickness: 0.45, ends: "round" });
+const LIGHTS = [
+  {
+    name: "left",
+    lit: ["signalLeft", "signalAny"],
+    color: "green",
+    shapes: [{ shape: "path", d: ARROW, rotate: 180 }],
+  },
+  {
+    name: "dipped",
+    lit: ["dipped"],
+    color: "green",
+    shapes: [LAMP, beam("M-.2-1.6l-2.4.9M-.2-.2l-2.4.9M-.2 1.2l-2.4.9")],
+  },
+  { name: "fullBeam", lit: ["fullBeam"], color: "blue", shapes: [LAMP, beam("M-.2-1.5H-2.8M-.2 0H-2.8M-.2 1.5H-2.8")] },
+  {
+    name: "fog",
+    lit: ["fogFront", "fogRear"],
+    color: "yellow",
+    shapes: [LAMP, beam("M-.2-1.5H-2.8M-.2 0H-2.8M-.2 1.5H-2.8M-1.5-2.4q.9 1.2 0 2.4t0 2.4")],
+  },
+  { name: "right", lit: ["signalRight", "signalAny"], color: "green", shapes: [{ shape: "path", d: ARROW }] },
+  {
+    name: "handbrake",
+    lit: ["handbrake"],
+    color: "red",
+    shapes: [
+      { shape: "circle", x: 0, y: 0, radius: 1.8, thickness: 0.4 },
+      { shape: "arc", x: 0, y: 0, radius: 2.7, from: 50, to: 130, thickness: 0.4, ends: "round" },
+      { shape: "arc", x: 0, y: 0, radius: 2.7, from: 230, to: 310, thickness: 0.4, ends: "round" },
+      word("P", 2.8),
+    ],
+  },
+  { name: "abs", lit: ["abs"], color: "yellow", shapes: [word("ABS", 3.6)] },
+  { name: "traction", lit: ["tractionControl"], color: "yellow", shapes: [word("TC", 3.6)] },
+  { name: "pit", lit: ["pitSpeed"], color: "orange", shapes: [word("PIT", 3.6)] },
+  {
+    name: "warning",
+    lit: ["oil", "battery", "engine", "engineSevere"],
+    color: "red",
+    slight: { light: "engine", color: "orange" },
+    // The parts inside another one are holes in it
+    shapes: [{ shape: "path", d: "M0-2.7L3 2.4H-3ZM-.3-1.1V.8H.3V-1.1ZM-.3 1.3V1.9H.3V1.3Z", evenOdd: true }],
+  },
+];
+const LIGHT_OFF = 0.15; // how much of a light is seen that is off
+const PUMP = "M-2-2.6H.6V2.6H-2ZM-1.5-2V-.4H.1V-2ZM.6-1.2L1.9-.2V1.7H1.3V.1L.6-.4Z";
+const STOPWATCH =
+  "M12 2A10 10 0 1 0 12 22A10 10 0 1 0 12 2ZM12 4.5A7.5 7.5 0 1 1 12 19.5A7.5 7.5 0 1 1 12 4.5Z" +
+  "M11 7H13V11.5L16.2 13.5L15.2 15.2L11 12.6Z"; // 24 units large, as most icons are
+
+// The glow of a flag: four bars, each placed at its own edge. A drawing's place follows the shape of LFS's window; what
+// is in it does not. So the bars across are placed in the middle, as wide as a 16:9 screen: a narrower one cuts them
+// off. `ways`: from the edge inwards, where the colour fades
+const FLAG_BARS = {
+  flagTop: {
+    place: [100, 0],
+    bar: [-178, 0, 356, 9],
+    ways: [
+      [0, 0],
+      [0, 9],
+    ],
+  },
+  flagBottom: {
+    place: [100, 200],
+    bar: [-178, -9, 356, 9],
+    ways: [
+      [0, 0],
+      [0, -9],
+    ],
+  },
+  flagLeft: {
+    place: [0, 0],
+    bar: [0, 0, 9, 200],
+    ways: [
+      [0, 0],
+      [9, 0],
+    ],
+  },
+  flagRight: {
+    place: [200, 0],
+    bar: [-9, 0, 9, 200],
+    ways: [
+      [0, 0],
+      [-9, 0],
+    ],
+  },
+};
+const FLAG_COLORS = { blue: "#4090ff", yellow: "#ffd840" };
+
+// ---- What is measured
+const REDRAW_TIME = 30; // ms between two pictures at the least
+const GLIDE_TIME = 60; // ms a needle is on its way: a little longer than until the next message, so it never stops
+const FADE_TIME = 250; // ms a light takes to go out
+const NEWS_TIME = 4000; // ms the news stay
+const LOST_TIME = 1500; // ms a source is silent until its drawings go
+const LEVEL = 0.01; // a change of a pedal worth a point on its line
+const MARK_LENGTH = 10; // metres, about, between two marks of a lap, at which its time and speed are kept
+const NO_TIME = 3600000; // ms LFS gives for a lap without a time
+const JUMP = 150; // metres between two places of a car that are no driving
+const MOST_GAP = 2000; // ms at the end of the gap's bar
+const G = 9.81; // m/s²
+const MOST_G = 2; // at the edge of the forces' circle
+const FORCE_SMOOTHING = 60; // ms, evens out the noise of the forces
+const TAIL_TIME = 700; // ms the tail of the forces' dot goes back
+const RADAR_RANGE = 20; // metres at the edge of the radar
+const CAR_LENGTH = 4.4; // metres, of every car on the radar
+const CAR_WIDTH = 1.9;
+const BESIDE = 4; // metres to the side up to which a car alongside is red
+const YELLOW_AHEAD = 300; // metres ahead a car in a dangerous place is told of
+
+// ---- State
+let shown = true; // not switched off by /i dash
+// What the drawings are fed by: their names, Date.now() of when the source was heard last and of its last picture, 0
+// for not at all, and the points of its line over time, the oldest first
+const sources = {
+  gauges: {
+    drawings: [
+      ...["dial.face", "dial.needle", "dial.shift", "dial.gear", "dial.speed", "pedals", "fuel", "lights.back"],
+      ...LIGHTS.map(({ name }) => `lights.${name}`),
+    ],
+    heardAt: 0,
+    drawnAt: 0,
+    trail: [],
+  },
+  updates: {
+    drawings: [
+      ...["map.track", "map.cars", "laps", "news", "speed.best", "speed.now", "radar.face", "radar.cars"],
+      ...Object.keys(FLAG_BARS),
+    ],
+    heardAt: 0,
+    drawnAt: 0,
+    trail: [],
+  },
+  physics: {
+    drawings: ["forces.face", "forces.dot", "tyres", "wheel.face", "wheel.rim"],
+    heardAt: 0,
+    drawnAt: 0,
+    trail: [],
+  },
+};
+let newsTimer = 0; // of the news on the screen: until they go, then until they are taken away
+const looks = {}; // what the drawings that seldom change look like now, by name
+
+let dialPlid = 0; // the car the gauges are of
+let model = "";
+let top = LEAST_TOP; // the last number on the dial, in rpm
+const redFrom = {}; // the rpm LFS's shift light first came on at, by the car's model
+
+const cars = {}; // the cars in the race, by plid
+let track = { name: "", nodes: [], marks: 0 }; // the lap's nodes, and how many marks it has
+let force = { forward: 0, right: 0 }; // on the car viewed, in g
+
+// ---- The sources
+// Whether it is time for a picture of what a source feeds. Every message of the source asks
+function due(source) {
+  const now = Date.now();
+  source.heardAt = now;
+  if (!shown || now - source.drawnAt < REDRAW_TIME) return false;
+  source.drawnAt = now;
+  return true;
+}
+
+// Whether a drawing is to look another way than it does: one that seldom changes is drawn only then
+function changed(name, look) {
+  if (looks[name] === look) return false;
+  looks[name] = look;
+  return true;
+}
+
+function forget(source) {
+  for (const name of source.drawings) {
+    removeDrawing(name);
+    delete looks[name];
+    delete looks[`${name} on`]; // a light's second look, on or off, as its first one is its colour
+  }
+  Object.assign(source, { heardAt: 0, drawnAt: 0, trail: [] });
+}
+
+// ---- Moved instead of drawn
+// Draws it the first time only; whether it did. From then on moveDrawing has it elsewhere, which is smoother and cheaper
+function once(name, place, shapes) {
+  if (!changed(name, "")) return false;
+  draw(name, ...place, shapes());
+  return true;
+}
+
+// Turned to an angle: at once as it was just drawn, else on its way until the next message
+const turnTo = (name, angle, fresh) => moveDrawing(name, { rotate: angle }, fresh ? 0 : GLIDE_TIME);
+
+// ---- Shapes that several drawings have
+const tenth = (value) => Math.round(value * 10) / 10;
+const box = (x, y, width, height, more) => ({ shape: "box", x, y, width, height, ...more });
+const text = (x, y, value, size, more) => ({
+  shape: "text",
+  x,
+  y,
+  text: value,
+  size,
+  align: "center",
+  font: FONT,
+  ...more,
+});
+const line = (points, color, more) => ({ shape: "line", points, color, ...more });
+const circle = (x, y, radius, more) => ({ shape: "circle", x, y, radius, ...more });
+// A colour that runs from one place to another: two digits more than #rrggbb say how much of it is seen
+const fade = (from, to, ...colors) => ({ from, to, colors });
+const panel = (width, height) => [
+  box(0, 0, width, height, { corner: CORNER, color: fade([0, 0], [0, height], "#28303ac0", "#0c1014b0") }),
+  box(0, 0, width, height, {
+    corner: CORNER,
+    color: fade([0, 0], [0, height], "#ffffff60", "#ffffff10"),
+    thickness: 0.3,
+  }),
+];
+// A round one, lighter in its middle
+const disc = (radius) => [
+  circle(0, 0, radius, { color: { x: 0, y: 0, radius, colors: ["#303a46b0", "#0c1014c0"], at: [0.2, 1] } }),
+  circle(0, 0, radius, { color: fade([0, -radius], [0, radius], "#ffffff90", "#ffffff18"), thickness: 0.4 }),
+];
+const signed = (value, digits) => (value < 0 ? "-" : "+") + Math.abs(value).toFixed(digits);
+
+// A way along the world's axes, x east and y north, as a car sees it that points to `heading`: its front is (-sin, cos)
+// of it, its right (cos, sin)
+function turned(x, y, heading) {
+  const a = (heading * Math.PI) / 180;
+  return { forward: y * Math.cos(a) - x * Math.sin(a), right: x * Math.cos(a) + y * Math.sin(a) };
+}
+
+// ---- The dial: the face stays, the needle is turned, the shift light fades, the numbers change
+const angleOf = (rpm) => FROM + ((TO - FROM) * Math.min(rpm, top)) / top;
+
+// The place at an angle of the dial, so far from its middle
+// The angle goes clockwise from the top, and y grows down
+function dialPlace(angle, radius) {
+  const a = (angle * Math.PI) / 180;
+  return [tenth(Math.sin(a) * radius), tenth(-Math.cos(a) * radius)];
+}
+
+const dialArc = (radius, from, color, more) => ({ shape: "arc", x: 0, y: 0, radius, from, to: TO, color, ...more });
+
+function drawFace() {
+  const r = DIAL_RADIUS;
+  const red = redFrom[model] ?? top;
+  if (!changed("dial.face", `${top} ${red}`)) return;
+  const shapes = disc(r);
+  if (DIAL_IMAGE) shapes.push({ shape: "image", file: DIAL_IMAGE, x: -5, y: -r * 0.55, width: 10, opacity: 0.8 });
+  if (red < top) {
+    shapes.push(dialArc(r * 0.95, angleOf(red), fade([0, -r], [0, r], "#ff9030", "red"), { thickness: r * 0.06 }));
+  }
+  // A line in pieces makes the small marks, one for each 200 rpm: a piece and a gap are as long as the way between two
+  const way = (((TO - FROM) * Math.PI) / 180) * r * 0.93;
+  const each = way / (top / 200);
+  shapes.push(dialArc(r * 0.93, FROM, "#ffffff80", { thickness: r * 0.04, dash: [0.2, each - 0.2] }));
+  for (let rpm = 0; rpm <= top; rpm += 1000) {
+    const angle = angleOf(rpm);
+    const color = rpm < red ? "white" : "red";
+    shapes.push(line([...dialPlace(angle, r * 0.84), ...dialPlace(angle, r * 0.95)], color, { ends: "round" }));
+    shapes.push(text(...dialPlace(angle, r * 0.7), rpm / 1000, r * 0.2, { color }));
+  }
+  shapes.push(text(0, -r * 0.36, "x1000 rpm", r * 0.09, { color: "grey", bold: false, italic: true }));
+  draw("dial.face", ...PLACES.dial, shapes);
+}
+
+function drawNeedle(rpm) {
+  const r = DIAL_RADIUS;
+  // It points up, which is 0 degrees
+  const fresh = once("dial.needle", PLACES.dial, () => [
+    {
+      shape: "area",
+      points: [-0.9, -r * 0.3, 0, -r * 0.93, 0.9, -r * 0.3],
+      color: fade([0, -r * 0.3], [0, -r], "#ff9020", "#ffe080"),
+    },
+  ]);
+  turnTo("dial.needle", tenth(angleOf(rpm)), fresh);
+}
+
+// A ring that is there at once, and goes slowly
+function drawShift(on) {
+  const r = DIAL_RADIUS;
+  const fresh = once("dial.shift", PLACES.dial, () => [
+    circle(0, 0, r * 1.02, { color: "red", thickness: 1.2 }),
+    circle(0, 0, r, { color: { x: 0, y: 0, radius: r, colors: ["#ff404000", "#ff4040a0"], at: [0.6, 1] } }),
+  ]);
+  if (fresh) moveDrawing("dial.shift", { opacity: 0 });
+  if (changed("dial.shift on", on)) moveDrawing("dial.shift", { opacity: on ? 1 : 0 }, on || fresh ? 0 : FADE_TIME);
+}
+
+function drawNumbers(gear, speed, rpm) {
+  const r = DIAL_RADIUS;
+  const name = gear < 0 ? "R" : gear === 0 ? "N" : gear;
+  const color = rpm < (redFrom[model] ?? top) ? "white" : "red";
+  const before = looks["dial.gear"];
+  if (changed("dial.gear", `${name} ${color}`)) {
+    draw("dial.gear", ...PLACES.dial, [text(0, 0, name, r * 0.52, { color, outline: "#00000090" })]);
+    // The gear without its colour: getting red alone does not make it pop
+    // Drawn again it is as large as drawn: larger at once, then back
+    if (before && before.split(" ")[0] !== String(name)) {
+      moveDrawing("dial.gear", { scale: 1.5 });
+      moveDrawing("dial.gear", { scale: 1 }, FADE_TIME, "out");
+    }
+  }
+  const [value, units] = speedText(0, speed).split(" ");
+  if (!changed("dial.speed", `${value} ${units}`)) return;
+  draw("dial.speed", ...PLACES.dial, [
+    text(0, r * 0.62, value, r * 0.3),
+    text(0, r * 0.84, units, r * 0.15, { color: "grey", bold: false }),
+  ]);
+}
+
+// ---- The pedals: lines over time, `trail` has { time, throttle, brake }
+// A pedal that stays as it is needs the two ends of its line only
+function keepPedals(trail, now, throttle, brake) {
+  const same = (p) => p && Math.abs(p.throttle - throttle) < LEVEL && Math.abs(p.brake - brake) < LEVEL;
+  if (same(trail.at(-1)) && same(trail.at(-2))) trail.pop();
+  trail.push({ time: now, throttle, brake });
+  // The point before the oldest one that is seen would lie outside: it is moved to the edge
+  const oldest = now - PEDALS_SECONDS * 1000;
+  while (trail.length > 1 && trail[1].time <= oldest) trail.shift();
+  if (trail[0].time < oldest) trail[0].time = oldest;
+}
+
+function drawPedals(trail, now) {
+  // The higher, the brighter: the colour runs along the height of the graph, not along the line
+  // A twentieth of the height stays free above full and below none
+  const pedalLine = (pedal, bright, dark) =>
+    line(
+      trail.flatMap((p) => [
+        tenth(PEDALS_WIDTH * (1 - (now - p.time) / (PEDALS_SECONDS * 1000))),
+        tenth(PEDALS_HEIGHT * (0.95 - 0.9 * p[pedal])),
+      ]),
+      fade([0, 0], [0, PEDALS_HEIGHT], bright, dark),
+      { thickness: 0.8 },
+    );
+  const half = line([1, PEDALS_HEIGHT / 2, PEDALS_WIDTH - 1, PEDALS_HEIGHT / 2], "#ffffff40", {
+    thickness: 0.2,
+    dash: [1, 1],
+  });
+  const shapes = [...panel(PEDALS_WIDTH, PEDALS_HEIGHT), half];
+  if (trail.length > 1)
+    shapes.push(pedalLine("throttle", "#60ff50", "#289020"), pedalLine("brake", "#ff5040", "#a02018"));
+  draw("pedals", ...PLACES.pedals, shapes);
+}
+
+// ---- The fuel: a bar in a group that is cut off along round corners, an icon beside it
+function drawFuel(fuel, low) {
+  const full = Math.round(fuel);
+  const isLow = low || full <= FUEL_LOW;
+  if (!changed("fuel", `${full} ${isLow}`)) return;
+  const [left, width] = [7, FUEL_WIDTH - 7];
+  const tank = box(left, 0, width, FUEL_HEIGHT, { corner: FUEL_HEIGHT / 2 });
+  const colors = isLow ? ["#ff7060", "#a01810"] : ["#80f070", "#208018"];
+  draw("fuel", ...PLACES.fuel, [
+    { shape: "path", d: PUMP, x: 3, y: FUEL_HEIGHT / 2, evenOdd: true, color: isLow ? "red" : "white" },
+    {
+      shape: "group",
+      clip: tank,
+      shapes: [
+        box(left, 0, width, FUEL_HEIGHT, BACK),
+        box(left, 0, tenth((width * full) / 100), FUEL_HEIGHT, { color: fade([0, 0], [0, FUEL_HEIGHT], ...colors) }),
+      ],
+    },
+    { ...tank, color: "#ffffff60", thickness: 0.3 },
+    text(left + width / 2, FUEL_HEIGHT / 2, `FUEL ${full}%`, 4, { outline: "#000000a0" }),
+  ]);
+}
+
+// ---- The warning lights: each a drawing of its own, drawn once for its colour, then faded in and out
+function drawLights(on) {
+  const rows = Math.ceil(LIGHTS.length / LIGHTS_A_ROW);
+  const [left, upper] = PLACES.lights;
+  once("lights.back", PLACES.lights, () => panel(LIGHTS_A_ROW * LIGHT_WIDTH, rows * LIGHT_HEIGHT));
+  LIGHTS.forEach(({ name, lit, color, slight, shapes }, i) => {
+    const drawing = `lights.${name}`;
+    // All have the panel's place and stand in it by a group: a place across the screen is in other units
+    const x = LIGHT_WIDTH * ((i % LIGHTS_A_ROW) + 0.5);
+    const y = LIGHT_HEIGHT * (Math.floor(i / LIGHTS_A_ROW) + 0.5);
+    const lamps = lit.filter((light) => on.includes(light));
+    const isOn = lamps.length > 0;
+    // Its own colour only while no other lamp of the light is on
+    const now = lamps.join() === slight?.light ? slight.color : color;
+    // One that goes out fades in the colour it had
+    const fresh = (isOn || looks[drawing] === undefined) && changed(drawing, now);
+    if (fresh) {
+      const colored = shapes.map((shape) => ({ ...shape, color: now }));
+      draw(drawing, left, upper, [{ shape: "group", x, y, shapes: colored }]);
+    }
+    if (changed(`${drawing} on`, isOn) || fresh) {
+      moveDrawing(drawing, { opacity: isOn ? 1 : LIGHT_OFF }, isOn || fresh ? 0 : FADE_TIME);
+    }
+  });
+}
+
+// ---- The track's path
+// Another track has another path, and the laps driven before do not count on it
+function followTrack() {
+  const name = trackName();
+  if (name === track.name) return;
+  const path = trackPath(); // null for a track without one
+  const nodes = path ? path.lap.map((number) => path.nodes[number]) : [];
+  const length = nodes.length ? path.length : 0;
+  const xs = nodes.map((node) => node.x);
+  const ys = nodes.map((node) => node.y);
+  const [left, right, bottom, up] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
+  track = {
+    name,
+    nodes,
+    length,
+    marks: Math.ceil(length / MARK_LENGTH),
+    x: (left + right) / 2, // the middle of the map
+    y: (bottom + up) / 2,
+    scale: MAP_SIZE / Math.max(right - left, up - bottom),
+  };
+  for (const plid in cars) cars[plid] = newCar(cars[plid].model);
+  forget(sources.updates); // one without a path has no map
+}
+
+// ---- The map, in two parts as the dial: the track stays, the cars move
+// A place of the track on the map, north is up: y grows to the north in LFS, and down in a drawing
+const mapPlace = ({ x, y }) => [tenth((x - track.x) * track.scale), tenth((track.y - y) * track.scale)];
+
+function drawTrack() {
+  if (!changed("map.track", track.name)) return;
+  const each = Math.ceil(track.nodes.length / MAP_POINTS);
+  // Every so many nodes, so that no more than MAP_POINTS are left
+  const points = track.nodes.filter((_, i) => i % each === 0).flatMap(mapPlace);
+  points.push(points[0], points[1]); // round to the start again
+  // The finish line, across the road at the first node
+  const [x, y] = mapPlace(track.nodes[0]);
+  const a = (track.nodes[0].direction * Math.PI) / 180;
+  // The road's right is (cos, sin) of its direction, y turned over for the drawing: 1.8 to either side of the middle
+  const [dx, dy] = [1.8 * Math.cos(a), -1.8 * Math.sin(a)];
+  draw("map.track", ...PLACES.map, [
+    line(points, BACK.color, { thickness: 2.4, opacity: BACK.opacity }), // a wide dark line under a thin one
+    line(points, "#c0c8d0", { thickness: 0.9 }),
+    line([x - dx, y - dy, x + dx, y + dy].map(tenth), "black", { thickness: 1.2 }),
+    line([x - dx, y - dy, x + dx, y + dy].map(tenth), "white", { thickness: 1.2, dash: [0.6, 0.6] }), // a chequered one
+  ]);
+}
+
+// The cars on the track but the one viewed: one in its garage sends no places
+const othersOf = (viewed, now) => Object.values(cars).filter((car) => car !== viewed && now - car.seenAt < LOST_TIME);
+
+// The car viewed is the last one, so that it lies over the others
+function drawCars(viewed, now) {
+  const dots = othersOf(viewed, now).map((car) =>
+    circle(...mapPlace(car), 1, { color: car.position === 1 ? "yellow" : "white" }),
+  );
+  // An arrow turned to where the car points: LFS's headings go to the left, a drawing's angles clockwise
+  const [x, y] = mapPlace(viewed);
+  const own = { shape: "path", d: "M0-2.6L1.9 2.1L0 1.1L-1.9 2.1Z", x, y, rotate: tenth(-viewed.heading) };
+  draw("map.cars", ...PLACES.map, [...dots, { ...own, color: "black", thickness: 0.8 }, { ...own, color: "orange" }]);
+}
+
+// ---- The laps of a car
+const newCar = (name) => ({
+  model: name,
+  x: 0,
+  y: 0,
+  speed: 0, // km/h
+  heading: 0,
+  position: 0,
+  flags: {}, // those that are up for it, by name
+  seenAt: 0, // Date.now() of its last place
+  last: 0, // ms, 0 for none
+  best: 0,
+  start: 0, // Date.now() at the start of its lap, 0: not known
+  at: null, // its last place on the lap: { along, ms, speed }, metres and ms since the start
+  trace: null, // { ms, speed } at each mark of this lap, null when it was not followed from its start
+  bestTrace: null, // ... of the fastest lap that was
+});
+
+const carOf = (plid) => (cars[plid] ??= newCar(carModel(plid)));
+
+// The lap in progress has no start that is known
+const dropLap = (car) => Object.assign(car, { start: 0, trace: null });
+
+function startLap(car) {
+  const at = { along: 0, ms: 0, speed: car.speed };
+  Object.assign(car, { start: Date.now(), at, trace: track.marks ? [] : null });
+}
+
+// The time and the speed a part of the way from one place to the next
+const between = (a, b, part) => ({ ms: a.ms + (b.ms - a.ms) * part, speed: a.speed + (b.speed - a.speed) * part });
+
+// Keeps the time and the speed at every mark passed on the way from the car's last place to the one it is at now
+function followLap(car, now) {
+  const { trace, at } = car;
+  if (!trace) return;
+  const moved = now.along - at.along;
+  // More than half a lap: the car is over the line and LFS has not told of the lap yet, or its place is the one before
+  if (Math.abs(moved) > track.length / 2) return;
+  if (Math.abs(moved) > JUMP) {
+    car.trace = null; // it was not viewed meanwhile, or put elsewhere
+    return;
+  }
+  // Marks lie evenly from 0 at the start to `marks` at the line, so a whole lap has one entry more than there are marks
+  const mark = track.length / track.marks;
+  // 0.001: rounding, or the last mark could be missed
+  while (trace.length <= track.marks && trace.length * mark <= now.along + 0.001) {
+    trace.push(between(at, now, moved > 0 ? (trace.length * mark - at.along) / moved : 1));
+  }
+  car.at = now;
+}
+
+// Gives whether it is a new best one
+function endLap(car, lapTime) {
+  followLap(car, { along: track.length, ms: lapTime, speed: car.speed });
+  car.last = lapTime;
+  const better = !car.best || lapTime < car.best;
+  if (better) car.best = lapTime;
+  const whole = car.trace?.length > track.marks; // with the mark at the line too
+  if (whole && (!car.bestTrace || lapTime < car.bestTrace.at(-1).ms)) car.bestTrace = car.trace;
+  startLap(car);
+  return better;
+}
+
+// How a car's lap differs from its best one at this place, null when there is none to compare with: the ms it is
+// behind, below 0 ahead of it, and the km/h it is faster
+function againstBest(car) {
+  if (!car.trace || !car.bestTrace) return null;
+  const along = (car.at.along * track.marks) / track.length; // in marks, the fraction being the way to the next one
+  const mark = Math.min(Math.floor(along), track.marks - 1);
+  const best = between(car.bestTrace[mark], car.bestTrace[mark + 1], along - mark);
+  return { gap: car.at.ms - best.ms, faster: car.at.speed - best.speed };
+}
+
+// ---- The lap times: texts in two columns, and a bar that grows to either side of its middle
+// A time in ms as m:ss with so many digits behind, cut off as a clock's
+function formatTime(ms, digits) {
+  const unit = 10 ** (3 - digits);
+  const time = Math.floor(ms / unit) * unit;
+  // The seconds with two digits before the point
+  return `${Math.floor(time / 60000)}:${((time % 60000) / 1000).toFixed(digits).padStart(digits + 3, "0")}`;
+}
+
+function gapShapes(gap) {
+  const middle = LAPS_WIDTH / 2;
+  const y = 4.5 * LAPS_ROW;
+  const color = gap > 0 ? "red" : "green";
+  // Brighter to its end, wherever that is
+  const run = fade(
+    [middle, 0],
+    [gap > 0 ? middle + GAP_WIDTH : middle - GAP_WIDTH, 0],
+    ...(gap > 0 ? ["#802018", "#ff5040"] : ["#207018", "#60ff50"]),
+  );
+  const width = tenth((GAP_WIDTH * Math.min(Math.abs(gap), MOST_GAP)) / MOST_GAP);
+  return [
+    box(middle - GAP_WIDTH, y, 2 * GAP_WIDTH, 2, { color: "grey", opacity: 0.35, corner: 1 }),
+    box(gap > 0 ? middle : middle - width, y, width, 2, { color: run, corner: 1 }),
+    line([middle, y - 0.6, middle, y + 2.6], "white"),
+    text(middle, y + 5.5, signed(gap / 1000, 2), 5, { color }),
+  ];
+}
+
+function drawLaps(plid, car, now) {
+  const rows = [
+    ["Lap", car.start ? formatTime(now - car.start, 1) : "-"],
+    ["Last", car.last ? formatTime(car.last, 2) : "-"],
+    ["Best", car.best ? formatTime(car.best, 2) : "-"],
+  ];
+  const difference = againstBest(car);
+  // The name in the colours the driver gave it; a long one is cut off by the group's clip, not written over the edge
+  const name = text(2, LAPS_ROW * 0.65, driverName(plid), 4.5, { align: "left", codes: true, outline: "#000000a0" });
+  draw("laps", ...PLACES.laps, [
+    ...panel(LAPS_WIDTH, LAPS_HEIGHT),
+    { shape: "group", clip: box(2, 0, LAPS_WIDTH - 4, LAPS_ROW + 1), shapes: [name] },
+    ...rows.flatMap(([title, time], i) => [
+      text(2, LAPS_ROW * (i + 1.7), title, 4.2, { align: "left", color: "grey", bold: false }),
+      text(LAPS_WIDTH - 2, LAPS_ROW * (i + 1.7), time, 5, { align: "right" }),
+    ]),
+    ...(difference ? gapShapes(difference.gap) : []),
+  ]);
+}
+
+// ---- The news: slides in from over the screen, waits, and goes the same way
+function showNews(value) {
+  const [x, y] = PLACES.news;
+  const [w, h] = [NEWS_WIDTH, NEWS_HEIGHT];
+  draw("news", x, -h, [
+    box(-w / 2, -h / 2, w, h, { corner: h / 2, color: fade([-w / 2, 0], [w / 2, 0], "#7020c0e0", "#d040a0e0") }),
+    box(-w / 2, -h / 2, w, h, { corner: h / 2, color: "#ffffffa0", thickness: 0.4 }),
+    { shape: "path", d: STOPWATCH, x: -w / 2 + 3, y: -4.2, scale: 0.35, evenOdd: true },
+    text(4, 0, value, 5.6, { outline: "#00000080" }),
+  ]);
+  moveDrawing("news", { y }, 450, "out");
+  clearTimeout(newsTimer);
+  newsTimer = setTimeout(hideNews, NEWS_TIME);
+}
+
+function hideNews() {
+  moveDrawing("news", { y: -NEWS_HEIGHT, opacity: 0 }, 450, "in");
+  newsTimer = setTimeout(removeDrawing, 450, "news");
+}
+
+// ---- The speed along the lap, in two parts: the best lap stays, this one grows at each mark
+function drawSpeed(plid, car) {
+  const best = car.bestTrace ?? [];
+  const own = car.trace ?? [];
+  // Room for two steps at least, over a car that stands
+  const most = Math.max(2 * SPEED_STEP, ...best.map((p) => p.speed), ...own.map((p) => p.speed));
+  const highest = Math.ceil(most / SPEED_STEP) * SPEED_STEP; // both lines have the same scale
+  const graph = (trace) =>
+    trace.flatMap(({ speed }, i) => [
+      tenth((SPEED_WIDTH * i) / track.marks),
+      tenth(SPEED_HEIGHT * (0.97 - (0.92 * speed) / highest)),
+    ]);
+  if (changed("speed.best", `${plid} ${speedText(0, highest)} ${best.at(-1)?.ms}`)) {
+    draw("speed.best", ...PLACES.speed, [
+      ...panel(SPEED_WIDTH, SPEED_HEIGHT),
+      ...(best.length > 1 ? [line(graph(best), "white", { thickness: 0.5, dash: [1.6, 0.8] })] : []),
+      // Turned about its own place: written upwards along the edge
+      text(SPEED_WIDTH - 2.5, SPEED_HEIGHT / 2 - 2, "SPEED", 3, { rotate: -90, color: "#ffffff60", bold: false }),
+      text(1.5, SPEED_HEIGHT - 3, speedText(0, highest), 3.4, { align: "left", color: "grey" }),
+    ]);
+  }
+  if (!changed("speed.now", `${plid} ${highest} ${car.start} ${own.length}`)) return;
+  const difference = againstBest(car);
+  const shapes = [];
+  if (own.length > 1) {
+    // Under the line an area down to the bottom, which fades out
+    const points = graph(own);
+    // Closed by the bottom, from below the line's last point back to its first
+    const under = [...points, points.at(-2), SPEED_HEIGHT, 0, SPEED_HEIGHT];
+    shapes.push({
+      shape: "group",
+      clip: box(0, 0, SPEED_WIDTH, SPEED_HEIGHT, { corner: CORNER }),
+      shapes: [{ shape: "area", points: under, color: fade([0, 0], [0, SPEED_HEIGHT], "#ff9020a0", "#ff902000") }],
+    });
+    shapes.push(line(points, "orange", { thickness: 0.8 }));
+  }
+  if (difference) {
+    const { faster } = difference;
+    shapes.push(
+      text(SPEED_WIDTH - 1.5, SPEED_HEIGHT - 3, signed(speedText(0, faster, false), 0), 4.5, {
+        align: "right",
+        color: faster < 0 ? "red" : "green",
+      }),
+    );
+  }
+  draw("speed.now", ...PLACES.speed, shapes);
+}
+
+// ---- The radar, in two parts: its face stays, the cars move. Up is where the one viewed points to
+// A car at a place seen from the middle, its nose turned by so many degrees clockwise: a box turned about its middle
+function carShape({ forward, right }, turn, color) {
+  const scale = RADAR_RADIUS / RADAR_RANGE;
+  const [w, h] = [CAR_WIDTH * scale, CAR_LENGTH * scale];
+  return box(tenth(right * scale - w / 2), tenth(-forward * scale - h / 2), w, h, {
+    rotate: tenth(turn),
+    corner: 0.5,
+    color,
+  });
+}
+
+function drawRadar(viewed, now) {
+  const r = RADAR_RADIUS;
+  once("radar.face", PLACES.radar, () => [
+    ...disc(r),
+    circle(0, 0, r / 2, { color: "#ffffff50", thickness: 0.2, dash: [1, 1] }),
+    line([-r, 0, r, 0], "#ffffff28", { thickness: 0.2 }),
+    line([0, -r, 0, r], "#ffffff28", { thickness: 0.2 }),
+  ]);
+  const shapes = [];
+  for (const car of othersOf(viewed, now)) {
+    const place = turned(car.x - viewed.x, car.y - viewed.y, viewed.heading);
+    // One whose middle is out of range can still reach in
+    if (Math.hypot(place.forward, place.right) > RADAR_RANGE + CAR_LENGTH) continue;
+    const alongside = Math.abs(place.forward) < CAR_LENGTH && Math.abs(place.right) < BESIDE;
+    shapes.push(carShape(place, viewed.heading - car.heading, alongside ? "red" : "white"));
+  }
+  shapes.push(carShape({ forward: 0, right: 0 }, 0, "orange"));
+  // What reaches out of the circle is cut off
+  draw("radar.cars", ...PLACES.radar, [{ shape: "group", clip: circle(0, 0, r), shapes }]);
+}
+
+// ---- The flags: a glow as large as the screen, there only while one is up
+// The metres from one car to another in driving order; 0 for the car itself
+function aheadOf(car, other) {
+  if (car === other) return 0;
+  if (!track.marks) return Infinity;
+  const along = ({ x, y }) => trackPosition(x, y).along;
+  return (along(other) - along(car) + track.length) % track.length; // over the line too
+}
+
+// LFS raises yellow for the car that is in a dangerous place: it matters to those who come up to it
+function flagFor(car, now) {
+  if (car.flags.blue) return "blue";
+  const inDanger = [car, ...othersOf(car, now)].filter((other) => other.flags.yellow);
+  return inDanger.some((other) => aheadOf(car, other) < YELLOW_AHEAD) ? "yellow" : "";
+}
+
+function drawFlag(color) {
+  for (const [name, { place, bar, ways }] of Object.entries(FLAG_BARS)) {
+    if (!changed(name, color)) continue;
+    removeDrawing(name);
+    if (!color) continue;
+    const strong = FLAG_COLORS[color];
+    draw(name, ...place, [box(...bar, { color: fade(...ways, strong, `${strong}00`) })]);
+    // At once unseen, as it is drawn fully visible, then faded in
+    moveDrawing(name, { opacity: 0 });
+    moveDrawing(name, { opacity: 1 }, FADE_TIME, "inOut");
+  }
+}
+
+// ---- The forces, in two parts: the rings stay, a dot moves in them, `trail` has { time, forward, right } of its tail
+// LFS gives the acceleration along the world's axes
+function feelForce({ acceleration: [x, y], heading }, ms) {
+  const { forward, right } = turned(x / G, y / G, heading);
+  // The part of the difference taken up in ms: the longer since the last message, the more; after some three times
+  // FORCE_SMOOTHING nearly all
+  const part = 1 - Math.exp(-ms / FORCE_SMOOTHING);
+  force = {
+    forward: force.forward + (forward - force.forward) * part,
+    right: force.right + (right - force.right) * part,
+  };
+}
+
+// Up is faster, down braking, to the side a bend; more than the circle holds stays at its edge
+function forcePlace({ forward, right }) {
+  const part = FORCES_RADIUS / Math.max(MOST_G, Math.hypot(forward, right));
+  return [tenth(right * part), tenth(-forward * part)];
+}
+
+function drawForces(trail, now) {
+  const r = FORCES_RADIUS;
+  trail.push({ time: now, ...force });
+  while (trail[0].time < now - TAIL_TIME) trail.shift();
+  once("forces.face", PLACES.forces, () => {
+    const shapes = disc(r);
+    for (let g = 1; g < MOST_G; g++) {
+      shapes.push(circle(0, 0, (r * g) / MOST_G, { color: "#ffffff60", thickness: 0.25, dash: [0.8, 0.8] }));
+    }
+    const cross = { thickness: 0.4, dash: [1, 1.4], ends: "square" };
+    return [...shapes, line([-r, 0, r, 0], "#ffffff40", cross), line([0, -r, 0, r], "#ffffff40", cross)];
+  });
+  const [x, y] = forcePlace(force);
+  const shapes = [];
+  if (trail.length > 1) {
+    // The two ends lie a little apart, also with the tail's start and the dot at one place
+    const color = fade(forcePlace(trail[0]), [x + 0.01, y], "#ff902000", "#ff9020"); // out of nothing up to the dot
+    shapes.push(line(trail.flatMap(forcePlace), color, { smooth: true, thickness: 0.9, ends: "round" }));
+  }
+  shapes.push(circle(x, y, 1.5, { color: { x: x - 0.4, y: y - 0.4, radius: 1.8, colors: ["#fff0c0", "orange"] } }));
+  shapes.push(
+    text(0, r * 0.75, `${Math.hypot(force.forward, force.right).toFixed(1)} g`, 3.6, { outline: "#00000090" }),
+  );
+  draw("forces.dot", ...PLACES.forces, shapes);
+}
+
+// ---- The tyres: the higher one is filled, the more of the car lies on it; from green to red the more it slips
+// Red is full from a slip of 0.5 on, where green begins to fall: yellow lies between green and red
+function slipColor(slip) {
+  const hex = (part) =>
+    Math.round(255 * Math.min(1, part))
+      .toString(16)
+      .padStart(2, "0");
+  return `#${hex(2 * slip)}${hex(2 - 2 * slip)}33`;
+}
+
+// The wheels come rear left, rear right, front left, front right
+function drawTyres(wheels) {
+  const all = wheels.reduce((sum, wheel) => sum + Math.max(0, wheel.load), 0);
+  const shapes = wheels.flatMap(({ load, slip }, i) => {
+    const x = i % 2 ? 2.5 * TYRE_WIDTH + 1 : 1.5;
+    const y = i < 2 ? TYRE_HEIGHT + 4.5 : 1.5;
+    // A quarter of the car on each fills half of it
+    const height = all > 0 ? tenth(TYRE_HEIGHT * Math.min(1, (2 * Math.max(0, load)) / all)) : 0;
+    const tyre = box(x, y, TYRE_WIDTH, TYRE_HEIGHT, { corner: 1.2 });
+    const fill = box(x, tenth(y + TYRE_HEIGHT - height), TYRE_WIDTH, height, { color: slipColor(slip) });
+    return [
+      { shape: "group", clip: tyre, opacity: 0.85, shapes: [fill] },
+      { ...tyre, color: "#ffffff90", thickness: 0.4 },
+    ];
+  });
+  draw("tyres", ...PLACES.tyres, [...panel(3.5 * TYRE_WIDTH + 2.5, 2 * TYRE_HEIGHT + 6), ...shapes]);
+}
+
+// ---- The steering wheel: a rim, three spokes and a mark on top, drawn once as it stands straight, then turned
+function drawWheel(steer) {
+  const r = WHEEL_RADIUS;
+  once("wheel.face", PLACES.wheel, () => disc(r));
+  const spoke = (rotate) => ({ shape: "path", d: `M-.9 0L-.6 ${-r * 0.85}H.6L.9 0Z`, rotate, color: "#e0e4e8" });
+  const fresh = once("wheel.rim", PLACES.wheel, () => [
+    circle(0, 0, r * 0.88, { color: "#e0e4e8", thickness: 1.6 }),
+    ...[-90, 90, 180].map(spoke),
+    circle(0, 0, r * 0.22, { color: { x: 0, y: -1, radius: r * 0.3, colors: ["white", "#808890"] } }),
+    { shape: "arc", x: 0, y: 0, radius: r * 0.88, from: -10, to: 10, color: "orange", thickness: 1.8, ends: "round" },
+  ]);
+  turnTo("wheel.rim", tenth(-steer * WHEEL_TURN), fresh); // LFS counts to the left, a drawing's angles go clockwise
+}
+
+// ---- What the gauges tell
+// The dial's last number and its red part, for the car the gauges are of
+function learn(plid, rpm, shiftLight) {
+  if (plid !== dialPlid || carModel(plid) !== model) {
+    dialPlid = plid;
+    model = carModel(plid);
+    top = LEAST_TOP;
+    sources.gauges.trail = [];
+  }
+  if (shiftLight && model) redFrom[model] = Math.min(redFrom[model] ?? Infinity, Math.floor(rpm / 100) * 100);
+  // The next full thousand above the red part, so that some of it is on the dial even when it begins at one
+  top = Math.max(top, Math.ceil(rpm / 1000) * 1000, Math.ceil(((redFrom[model] ?? 0) + 1) / 1000) * 1000);
+}
+
+function onGauges(plid, gear, speed, rpm, throttle, brake, clutch, fuel, lights) {
+  learn(plid, rpm, lights.includes("shift"));
+  if (!due(sources.gauges)) return;
+  const { trail, drawnAt } = sources.gauges;
+  drawFace();
+  drawNeedle(rpm);
+  drawShift(lights.includes("shift"));
+  drawNumbers(gear, speed, rpm);
+  if (PEDALS_SHOWN) {
+    keepPedals(trail, drawnAt, throttle, brake);
+    drawPedals(trail, drawnAt);
+  }
+  if (FUEL_SHOWN) drawFuel(fuel, lights.includes("fuel"));
+  if (LIGHTS_SHOWN) drawLights(lights);
+}
+
+// ---- What the cars' places tell
+// All are kept, and the car viewed has them drawn: its update comes once in each round of them
+function onCarUpdate(plid, position, lap, speed, x, y, heading) {
+  const now = Date.now();
+  followTrack();
+  const car = Object.assign(carOf(plid), { x, y, speed, heading, position, seenAt: now });
+  if (plid !== viewedCar()) return;
+  if (car.trace) followLap(car, { along: trackPosition(x, y).along, ms: now - car.start, speed });
+  if (!due(sources.updates)) return;
+  if (MAP_SHOWN && track.nodes.length) {
+    drawTrack();
+    drawCars(car, now);
+  }
+  if (LAPS_SHOWN) drawLaps(plid, car, now);
+  if (SPEED_SHOWN && track.marks) drawSpeed(plid, car);
+  if (RADAR_SHOWN) drawRadar(car, now);
+  if (FLAGS_SHOWN) drawFlag(flagFor(car, now));
+}
+
+function onCarFlag(plid, flag, raised) {
+  carOf(plid).flags[flag] = raised;
+}
+
+function onLap(plid, lapTime) {
+  if (lapTime >= NO_TIME) {
+    startLap(carOf(plid));
+    return;
+  }
+  const better = endLap(carOf(plid), lapTime);
+  if (better && NEWS_SHOWN && shown && plid === viewedCar()) showNews(`BEST LAP ${formatTime(lapTime, 2)}`);
+}
+
+// Tells when the lap began for one whose start was not seen, such as a race's first
+function onSplit(plid, split, splitTime) {
+  carOf(plid).start = Date.now() - splitTime;
+}
+
+// Out of the garage again it is the same plid, maybe with another car
+function onPlayerJoin(plid, ucid, name, car) {
+  if (cars[plid]?.model !== car) cars[plid] = newCar(car);
+  dropLap(cars[plid]);
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+}
+
+function onRaceStart() {
+  Object.values(cars).forEach(dropLap);
+}
+
+// ---- What the physics tell
+function onPhysics(data) {
+  if (!data.acceleration || !data.wheels) return; // LFS's OutSim Opts leave them out
+  const source = sources.physics;
+  // Before `due`, which sets heardAt anew. The first message after a silence is taken as it is
+  feelForce(data, Date.now() - source.heardAt);
+  if (!due(source)) return;
+  if (FORCES_SHOWN) drawForces(source.trail, source.drawnAt);
+  if (TYRES_SHOWN) drawTyres(data.wheels);
+  if (WHEEL_SHOWN && data.steer !== undefined) drawWheel(data.steer);
+}
+
+// ---- Shown and gone
+// LFS sends each of them only while there is a car to tell of: nothing old stays when it ends
+function onTimer() {
+  for (const source of Object.values(sources)) {
+    if (source.heardAt && Date.now() - source.heardAt > LOST_TIME) forget(source);
+  }
+}
+
+function onCommand(ucid, name) {
+  if (name.toLowerCase() !== "dash") return false;
+  if (ucid !== 0) return true; // handled, but the dashboard is this computer's alone
+  shown = !shown;
+  if (!shown) Object.values(sources).forEach(forget);
+  sendMessage(ucid, shown ? "The dashboard is on" : "The dashboard is off: /i dash");
+  return true;
+}
+]]>
+  </script>
+  <test>
+    <![CDATA[
+// The test of dash.lfsproj: each drawing on what feeds it, gone when that ends, on and off, and the settings.
+
+const names = () =>
+  drawings()
+    .map((d) => d.name)
+    .join();
+const drawing = (name) => drawings().find((d) => d.name === name);
+// Its shapes, those in its groups too
+const flat = (shapes) => shapes.flatMap((s) => (s.shape === "group" ? flat(s.shapes) : [s]));
+const shapesOf = (name) => flat(drawing(name)?.shapes ?? []);
+const kindOf = (name, shape) => shapesOf(name).filter((s) => s.shape === shape);
+const textsOf = (name) =>
+  kindOf(name, "text")
+    .map((s) => s.text)
+    .join();
+// The angle of the needle in degrees, 0 is up, once it is there
+function needle() {
+  wait(100);
+  return drawing("dial.needle").rotate;
+}
+const dialText = () => `${textsOf("dial.gear")},${textsOf("dial.speed")}`;
+const DIAL = "dial.face,dial.needle,dial.shift,dial.gear,dial.speed";
+
+const OTHERS_OFF = {
+  FUEL_SHOWN: false,
+  LIGHTS_SHOWN: false,
+  MAP_SHOWN: false,
+  LAPS_SHOWN: false,
+  NEWS_SHOWN: false,
+  SPEED_SHOWN: false,
+  RADAR_SHOWN: false,
+  FLAGS_SHOWN: false,
+  FORCES_SHOWN: false,
+  TYRES_SHOWN: false,
+  WHEEL_SHOWN: false,
+};
+
+fastClock();
+settings(OTHERS_OFF);
+startLfs("BL1");
+joinMe({ car: "XRG" });
+carUpdate({ plid: 1 }); // from here on its model is known
+check("nothing without gauges", names(), "");
+
+// ---- The dial
+gauges(1, { gear: 2, speed: 71.6, rpm: 3000, throttle: 1 });
+check("the dashboard comes with the gauges", names(), `${DIAL},pedals`);
+check("numbers up to the least", textsOf("dial.face"), "0,1,2,3,4,5,6,x1000 rpm");
+check("the gear and the speed", dialText(), "2,72,km/h");
+typeLine("/i run units mph");
+wait(50);
+gauges(1, { gear: 2, speed: 71.6, rpm: 3000, throttle: 1 });
+check("in miles for who wants them", dialText(), "2,44,mph");
+typeLine("/i run units km/h");
+checkNear("half way is up", needle(), 0, 0.5);
+wait(50);
+gauges(1, { gear: -1, rpm: 0 });
+check("reverse", dialText(), /^R,0/);
+checkNear("0 rpm", needle(), -135, 0.5);
+gauges(1, { gear: -1, rpm: 6000 });
+wait(30);
+check(
+  "the needle is on its way, not there yet",
+  drawing("dial.needle").rotate > -134 && drawing("dial.needle").rotate < 134,
+);
+checkNear("... and then there", needle(), 135, 0.1);
+gauges(1, { gear: 0, rpm: 6500 });
+check("a new gear pops up", drawing("dial.gear").scale, 1.5);
+wait(250);
+check("... and is as large as ever", drawing("dial.gear").scale, 1);
+check("neutral", dialText(), /^N/);
+check("the dial grows", textsOf("dial.face"), "0,1,2,3,4,5,6,7,x1000 rpm");
+gauges(1, { gear: 0, rpm: 6500 });
+const before = dialText();
+gauges(1, { gear: 3, rpm: 2000 });
+check("not drawn more often than it is seen", dialText(), before);
+
+// ---- The red part
+const redPart = () => kindOf("dial.face", "arc").find((s) => !s.dash);
+check("no red part yet", redPart(), undefined);
+check("the shift light is off", drawing("dial.shift").opacity, 0);
+wait(50);
+gauges(1, { gear: 3, rpm: 6840, lights: ["shift"] });
+// 6840 is rounded down to 6800, and the dial goes to 7000
+checkNear("the red part from LFS's shift light on", redPart()?.from, -135 + (270 * 6800) / 7000, 0.1);
+check("the gear is red in it", shapesOf("dial.gear")[0].color, "red");
+check("the shift light glows", drawing("dial.shift").opacity, 1);
+wait(50);
+gauges(1, { gear: 4, rpm: 5000 });
+check("... and white below", shapesOf("dial.gear")[0].color, "white");
+wait(100);
+check("the shift light fades", drawing("dial.shift").opacity < 1 && drawing("dial.shift").opacity > 0);
+wait(200);
+check("... until it is out", drawing("dial.shift").opacity, 0);
+
+// ---- The pedals
+const pedal = (which) => kindOf("pedals", "line")[which].points; // 1: the throttle, 2: the brake
+wait(9000); // past LOST_TIME and PEDALS_SECONDS
+gauges(1, { gear: 4, rpm: 5000, throttle: 1 });
+check("gone while no gauges come, then begun anew", kindOf("pedals", "line").length, 1);
+for (let i = 0; i < 100; i++) {
+  wait(100);
+  gauges(1, { gear: 4, rpm: 5000, throttle: i < 60 ? 1 : 0, brake: i < 60 ? 0 : 0.5 });
+}
+check("few points while a pedal stays", pedal(1).length / 2 <= 6);
+checkNear("the line ends now", pedal(1).at(-2), 90, 0.1);
+checkNear("... and begins 8 seconds before", pedal(1)[0], 0, 0.1);
+// Points are x and y in turn, y from the top: 26 is the height
+checkNear("full throttle at first", pedal(1)[1], 26 * 0.05, 0.1);
+checkNear("none at the end", pedal(1).at(-1), 26 * 0.95, 0.1);
+checkNear("half the brake", pedal(2).at(-1), 26 * 0.5, 0.1);
+
+// ---- Another car, the seat left, /i dash
+playerLeave(1);
+playerJoin(2, 0, "Me", "UF1");
+carUpdate({ plid: 2 });
+wait(50);
+gauges(2, { gear: 1, rpm: 900 });
+check("another car's dial begins anew", textsOf("dial.face"), "0,1,2,3,4,5,6,x1000 rpm");
+check("without a red part", redPart(), undefined);
+wait(3000);
+check("gone when no gauges come", names(), "");
+gauges(2, { gear: 1, rpm: 900 });
+check("back with them", names(), `${DIAL},pedals`);
+typeLine("/i dash");
+wait(50);
+gauges(2, { gear: 1, rpm: 900 });
+check("off", names(), "");
+checkSaid("... and told", /dashboard is off/);
+typeLine("/i dash");
+gauges(2, { gear: 1, rpm: 900 });
+check("on again", names(), `${DIAL},pedals`);
+
+// ---- The fuel and the lights
+settings({});
+startLfs("BL1");
+joinMe();
+const gaugesNow = (values) => {
+  wait(50);
+  gauges(1, { gear: 1, rpm: 900, ...values });
+};
+gaugesNow({ fuel: 50 });
+check("all the gauges feed", names(), new RegExp(`^${DIAL},pedals,fuel,lights.back,lights.left,.*,lights.warning$`));
+const fuelBar = () => shapesOf("fuel")[2];
+check("the fuel as a number", textsOf("fuel"), "FUEL 50%");
+check("... and as a bar", fuelBar().width, 16.5); // half of the 33 beside the icon
+check("green", fuelBar().color.colors[0], "#80f070");
+gaugesNow({ fuel: 8.2 });
+check("red when it is low", shapesOf("fuel")[0].color, "red");
+gaugesNow({ fuel: 20, lights: ["fuel"] });
+check("... or LFS says so", shapesOf("fuel")[0].color, "red");
+
+const lights = () => drawings().filter((d) => d.name.startsWith("lights.") && d.name !== "lights.back");
+function litNow() {
+  wait(20);
+  const on = lights().filter((d) => d.opacity === 1);
+  return on.map((d) => d.name.slice(7)).join();
+}
+gaugesNow({});
+check("no light is on", litNow(), "");
+gaugesNow({ lights: ["signalLeft", "handbrake", "abs"] });
+check("those that are on", litNow(), "left,handbrake,abs");
+gaugesNow({ lights: ["signalAny", "fullBeam", "battery"] });
+check("both arrows, for a car with one lamp for them", litNow(), "left,fullBeam,right,warning");
+check("those that went out fade", lights().find((d) => d.name === "lights.abs").opacity > 0.15);
+wait(300);
+check("... to a trace of them", lights().find((d) => d.name === "lights.abs").opacity, 0.15);
+const triangle = () => `${litNow()} ${shapesOf("lights.warning").at(-1).color}`;
+gaugesNow({ lights: ["engine"] });
+check("engine damage is orange", triangle(), "warning orange");
+gaugesNow({ lights: ["engine", "engineSevere"] });
+check("... red once it is severe", triangle(), "warning red");
+gaugesNow({ lights: ["engine"] });
+gaugesNow({ lights: ["engine", "oil"] });
+check("... or with the oil", triangle(), "warning red");
+gaugesNow({ lights: ["engine"] });
+gaugesNow({});
+check("it goes out in its colour", triangle(), " orange");
+check("ten in two rows", `${lights().length} ${shapesOf("lights.back")[0].height}`, "10 14");
+
+// ---- The map
+const { length, straight, radius } = ovalSize();
+carUpdate(ovalCar(1, 0, 100));
+check(
+  "the map and the laps come with the cars' places",
+  names(),
+  /lights\.warning,map\.track,map\.cars,laps,speed\.best,speed\.now,radar\.face,radar\.cars$/,
+);
+const [, road, finishLine] = shapesOf("map.track");
+const across = road.points.filter((_, i) => i % 2 === 0);
+const down = road.points.filter((_, i) => i % 2);
+checkNear("the longer side fills the map", Math.max(...down) - Math.min(...down), 44, 0.5);
+checkNear(
+  "the other in proportion",
+  Math.max(...across) - Math.min(...across),
+  // The circuit is as wide as its bends and as long as a straight with half a bend at each end
+  (44 * 2 * radius) / (straight + 2 * radius),
+  0.5,
+);
+check("closed", road.points.slice(-2).join(), road.points.slice(0, 2).join());
+checkNear("the finish line lies across the road", finishLine.points[1], finishLine.points[3], 0.1);
+playerJoin(2, -1, "Bob", "XFG");
+playerJoin(3, -1, "Eve", "XFG");
+wait(50);
+carUpdate(ovalCar(2, 100, 100, 0, 1), ovalCar(3, 250, 100, 0, 3), ovalCar(1, 0, 100, 0, 2));
+check(
+  "a dot for each car, the leader's yellow, the one viewed on top",
+  shapesOf("map.cars")
+    .map((s) => s.color)
+    .join(),
+  "yellow,white,black,orange",
+);
+const [ahead, , , own] = shapesOf("map.cars");
+check("north is up", ahead.y < own.y);
+check("my arrow points north", own.rotate, 0);
+checkNear("a dot is on the road", own.x, finishLine.points[0] / 2 + finishLine.points[2] / 2, 0.2);
+playerLeave(3);
+wait(2000);
+carUpdate(ovalCar(1, 0, 100));
+check("none for those who left or send nothing", shapesOf("map.cars").length, 2);
+
+// ---- The laps and the gap
+const [nameShown, lapsText] = [() => textsOf("laps").split(",")[0], () => textsOf("laps").split(",").slice(1).join()];
+const gapText = () => lapsText().split(",")[6];
+// A lap at an even speed, up to a part of it, and LFS's word for it at its end
+function driveLap(ms, upto = 1) {
+  driveFor(ms * upto, (gone) => ovalCar(1, (length * gone) / ms, 100));
+  if (upto === 1) lap(1, ms);
+}
+check("the driver's name over them", nameShown(), "Me");
+check("no times yet", lapsText(), "Lap,-,Last,-,Best,-");
+lap(1, 3600000);
+wait(1000);
+carUpdate(ovalCar(1, 20, 100));
+check("a lap without a time is none, the next one runs", lapsText(), "Lap,0:01.0,Last,-,Best,-");
+wait(5000);
+split(1, 1, 12300);
+carUpdate(ovalCar(1, 100, 100));
+check("a split tells when the lap began", lapsText(), "Lap,0:12.3,Last,-,Best,-");
+lap(1, 31000);
+driveLap(30000, 0.5);
+check("the last and the best", lapsText(), "Lap,0:15.0,Last,0:31.00,Best,0:31.00");
+check("no gap to a lap that was not seen whole", gapText(), undefined);
+lap(1, 31500);
+driveLap(30000);
+driveLap(29000, 0.5);
+check("the best one is new", lapsText(), /^Lap,0:14\.5,Last,0:30\.00,Best,0:30\.00/);
+// 14.5 s against 15 s of the lap in 30 s
+checkNear("half a second faster at half the lap", parseFloat(gapText()), -0.5, 0.03);
+const bar = () => shapesOf("laps").at(-3); // before the line of the middle and the number
+check("the bar is green", bar().color.colors[1], "#60ff50");
+checkNear("... to the left of the middle", bar().x + bar().width, 21, 0.1);
+checkNear("... a quarter of its side", bar().width, 17 / 4, 0.3); // half a second of MOST_GAP's two
+lap(1, 29500);
+driveLap(36000, 0.9);
+check("the best stays", lapsText(), /Last,0:29\.50,Best,0:29\.50/);
+// Nine tenths of 36 s against those of 30 s: of the lap in 29.5 s only the half was driven, so the gap does not go by
+// it
+checkNear("slower than the lap seen whole", parseFloat(gapText()), 5.4, 0.05);
+check("the bar is red", bar().color.colors[1], "#ff5040");
+check("... from the middle to its end, no further", `${bar().x} ${bar().width}`, "21 17");
+raceStart("race", 3);
+wait(50);
+carUpdate(ovalCar(1, 0, 0));
+check("a race start ends the lap, the times stay", lapsText(), "Lap,-,Last,0:29.50,Best,0:29.50");
+playerJoin(1, 0, "Me", "XRG");
+carUpdate(ovalCar(1, 0, 0));
+wait(50);
+carUpdate(ovalCar(1, 0, 0));
+check("another car has its own", lapsText(), "Lap,-,Last,-,Best,-");
+lap(1, 30000);
+setTrack("BL2");
+wait(50);
+carUpdate(ovalCar(1, 0, 0));
+check("another track too, with a map of its own", lapsText(), "Lap,-,Last,-,Best,-");
+check("... drawn anew", names(), /map\.track,map\.cars,laps,speed\.best,speed\.now,radar\.face,radar\.cars$/);
+
+// ---- The news of a best lap
+startLfs("BL1");
+joinMe();
+viewCar(1);
+wait(1000);
+const stand = (ms) => driveFor(ms, () => ovalCar(1, 0, 0)); // its place is told all the time
+stand(100);
+lap(1, 31000);
+check("a sign for a best lap", textsOf("news"), "BEST LAP 0:31.00");
+check("... from over the screen", drawing("news").y, -12);
+stand(480); // a little more than the 450 ms on its way
+check("... slides in", drawing("news").y, 24);
+stand(3700);
+check("... and out", drawing("news").opacity < 1);
+stand(500);
+check("... until it is gone", drawing("news"), undefined);
+lap(1, 32000);
+check("none for a slower one", drawing("news"), undefined);
+
+// ---- The speed along the lap
+startLfs("BL1");
+joinMe();
+viewCar(1);
+wait(1000);
+const speedLine = (part) => kindOf("speed." + part, "line")[0]?.points ?? [];
+// A lap of 30 s at a speed, up to a part of it
+const driveAt = (speed, upto) => driveFor(30000 * upto, (gone) => ovalCar(1, (length * gone) / 30000, speed));
+carUpdate(ovalCar(1, 0, 100));
+lap(1, 31000);
+driveAt(100, 1);
+lap(1, 30000);
+driveAt(160, 0.5);
+const [bestLine, ownLine] = [speedLine("best"), speedLine("now")];
+checkNear("the best lap's line is as long as the graph", bestLine.at(-2), 90, 0.1);
+// Up to a mark, which come every 1.5 of the graph's 90
+checkNear("this lap's as far as it was driven", ownLine.at(-2), 45, 1.6);
+check("the graph's top follows the speed", textsOf("speed.best"), /,200 km\/h$/);
+// 100 of 200 km/h: half of the 0.92 the line has for itself
+checkNear("the best at half of it", bestLine.at(-1), 26 * (0.97 - 0.46), 0.1);
+checkNear("this one above it", ownLine.at(-1), 26 * (0.97 - 0.92 * 0.8), 0.1);
+check("the difference in km/h", textsOf("speed.now"), "+60");
+const kept = JSON.stringify(shapesOf("speed.now"));
+wait(50);
+carUpdate(ovalCar(1, length / 2 + 0.5, 90)); // on, but not as far as the next mark
+check("drawn again at a mark only", JSON.stringify(shapesOf("speed.now")), kept);
+
+// ---- The radar
+playerJoin(2, -1, "Bob", "XFG");
+// Another car so many metres ahead and to the right of mine, which points to a heading at the start of the track
+function besideMe(ahead, right, heading = 0, turn = 0) {
+  const a = (heading * Math.PI) / 180;
+  const other = { x: right * Math.cos(a) - ahead * Math.sin(a), y: right * Math.sin(a) + ahead * Math.cos(a) };
+  wait(50);
+  carUpdate({ plid: 2, ...other, heading: heading + turn }, { plid: 1, x: 0, y: 0, heading });
+  return kindOf("radar.cars", "box");
+}
+// The middle of one
+const middle = (s) => [s.x + s.width / 2, s.y + s.height / 2];
+let seen = besideMe(10, 0);
+check("mine is orange and on top", seen.at(-1).color, "orange");
+check("another is white", seen[0].color, "white");
+// 10 of 20 metres are half the radius of 15
+checkNear("10 m ahead is up", middle(seen[0])[1], -7.5, 0.1);
+seen = besideMe(0, 3, 90);
+check("one alongside is red", seen[0].color, "red");
+checkNear("to the right, wherever we point to", middle(seen[0])[0], 2.25, 0.1); // 3 * 15 / 20
+checkNear("as wide as a car", seen[0].width, (1.9 * 15) / 20, 0.01);
+check("turned as we are", seen[0].rotate, 0);
+check("one across the road", besideMe(10, 0, 30, 90)[0].rotate, -90); // its nose to the left
+check(
+  "one at the edge is cut off there",
+  `${besideMe(19, 0).length} ${drawing("radar.cars").shapes[0].clip.radius}`,
+  "2 15",
+);
+check("none far out of its range", besideMe(30, 0).length, 1);
+
+// ---- The flags
+const NAMES = { "#4090ff": "blue", "#ffd840": "yellow" };
+const flags = () => drawings().filter((d) => d.name.startsWith("flag"));
+const upNow = (metres, mine, others, at = 100) => {
+  wait(50);
+  carUpdate({ ...ovalCar(2, metres, 50), flags: others }, { ...ovalCar(1, at, 100), flags: mine });
+  return [...new Set(flags().map((d) => NAMES[d.shapes[0].color.colors[0]]))].join();
+};
+check("no frame without a flag", upNow(200, [], []), "");
+check("blue for the car viewed", upNow(200, ["blue"], []), "blue");
+check("a bar at each edge", flags().length, 4);
+check("... which comes softly", flags()[0].opacity, 0);
+wait(250);
+check("... and is there", flags()[0].opacity, 1);
+check("not for another's", upNow(200, [], ["blue"]), "");
+check("yellow for one in danger ahead", upNow(200, [], ["yellow"]), "yellow");
+check("over the finish line too", upNow(20, [], ["yellow"], length - 100), "yellow");
+check("not for one behind", upNow(50, [], ["yellow"]), "");
+check("yellow for the car itself", upNow(50, ["yellow"], []), "yellow");
+check("gone with it", upNow(50, [], []), "");
+
+// ---- The forces and the tyres
+const evenly = [1, 1, 1, 1].map(() => ({ touching: true, load: 3000, slip: 0 }));
+// The forces for a second, as the dot is evened out
+function push(acceleration, heading, wheels = evenly, steer = 0) {
+  for (let i = 0; i < 50; i++) {
+    wait(20);
+    physics({ plid: 1, heading, acceleration, wheels, steer });
+  }
+}
+const dot = () => kindOf("forces.dot", "circle").at(-1);
+push([0, -9.81, 0], 0);
+check("they come with the physics", names(), /forces\.face,forces\.dot,tyres,wheel\.face,wheel\.rim/);
+checkNear("braking with 1 g is half way down", dot().y, 6, 0.1);
+checkNear("... not to a side", dot().x, 0, 0.1);
+check("its size", textsOf("forces.dot"), "1.0 g");
+// The acceleration is along the world's axes, so the same one is to the left for it
+push([0, -9.81, 0], 90); // the car points west, north is its right
+checkNear("the same push from the side", dot().x, -6, 0.1);
+checkNear("... not down", dot().y, 0, 0.1);
+const tail = kindOf("forces.dot", "line").at(-1).points;
+check("the tail ends at the dot", tail.slice(-2).join(), [dot().x, dot().y].join());
+check("... and is no longer than its time", tail.length / 2 <= 700 / 30 + 1);
+push([0, 39.24, 0], 0);
+checkNear("4 g stay at the edge", dot().y, -12, 0.1);
+check("... with their number", textsOf("forces.dot"), "4.0 g");
+
+// The outlines have a thickness, and the first box left is the panel behind them
+const tyres = () =>
+  shapesOf("tyres")
+    .filter((s) => s.shape === "box" && s.thickness === undefined)
+    .slice(1);
+check("a quarter of the car fills half a tyre", tyres()[0].height, 4.5);
+check("green without slip", tyres()[0].color, "#00ff33");
+push(
+  [0, 0, 0],
+  0,
+  // Rear left is off the ground
+  [0, 0.5, 1, 0].map((slip, i) => ({ touching: i > 0, load: [0, 2000, 4000, 2000][i], slip })),
+);
+check(
+  "by load, rear left first",
+  tyres()
+    .map((s) => s.height)
+    .join(),
+  "0,4.5,9,4.5",
+);
+check("yellow, then red with it", `${tyres()[1].color} ${tyres()[2].color}`, /^#f[ef]f[ef]33 #ff0033$/);
+check("the front ones are above", tyres()[2].y < tyres()[1].y);
+check("the wheel is straight", drawing("wheel.rim").rotate, 0);
+push([0, 0, 0], 0, evenly, -6);
+check("... and turned to the right", drawing("wheel.rim").rotate, 90); // 6 times WHEEL_TURN
+check("the gauges' drawings went long ago", names(), "forces.face,forces.dot,tyres,wheel.face,wheel.rim");
+wait(3000);
+check("so do these without physics", names(), "");
+
+// ---- The laps driven before a car is viewed count
+startLfs("BL1");
+joinMe();
+playerJoin(2, -1, "Bob", "XFG");
+carUpdate(ovalCar(1, 0, 100), ovalCar(2, 50, 100));
+lap(2, 31000);
+check("another car's lap is not the viewed one's", /0:31/.test(lapsText()), false);
+viewCar(2);
+wait(1000);
+carUpdate(ovalCar(1, 20, 100), ovalCar(2, 70, 100));
+check("the car viewed has its last lap", lapsText(), "Lap,0:01.0,Last,0:31.00,Best,0:31.00");
+
+// ---- Without what is switched off
+settings({ ...OTHERS_OFF, PEDALS_SHOWN: false });
+startLfs("BL1");
+joinMe();
+gauges(1, { gear: 1, rpm: 900 });
+carUpdate(ovalCar(1, 0, 100));
+physics({ plid: 1, wheels: evenly });
+check("the dial alone", names(), DIAL);
+check("no picture on it", kindOf("dial.face", "image").length, 0);
+
+// ---- A picture of one's own on the dial, and one of the whole dashboard, to look at
+settings({ DIAL_IMAGE: "mine.png" });
+startLfs("BL1");
+joinMe({ car: "XRG" });
+carUpdate(ovalCar(1, 0, 100));
+lap(1, 31000);
+gauges(1, { gear: 3, speed: 96, rpm: 4200, throttle: 0.8, fuel: 62, lights: ["dipped"] });
+physics({ plid: 1, acceleration: [3, 4, 0], wheels: evenly, steer: 2 });
+check("a picture on the dial", kindOf("dial.face", "image")[0].file, "mine.png");
+wait(500);
+check("a picture of all of it", savePicture("dash"), /dash\.png$/);
+]]>
+  </test>
+</project>

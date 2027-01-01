@@ -1,0 +1,77 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="speed" value=""/>
+  <value name="news" value=""/>
+  <screen name="Main" kind="menu" command="main">
+    <ui>
+      <element type="panel" id="0" left="30" top="40" width="140" height="60" bstyle="32">
+        <element type="text" id="1" left="34" top="44" width="132" height="14" bstyle="17" text="{title}"/>
+        <element type="text" id="2" left="34" top="60" width="60" height="8" bstyle="64" text="{speed}"/>
+        <element type="text" id="4" left="34" top="70" width="132" height="8" bstyle="64" text="^3{news}!"/>
+        <element type="text" id="5" left="94" top="60" width="40" height="8" bstyle="64" text="100 {units}"/>
+        <element type="button" id="3" left="122" top="84" width="44" height="12" bstyle="45" text="{Close}" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// For players.test.js: who the players are, texts by language, units, and the events made of LFS's others
+const LANGUAGE = "en"; // setting: Language where LFS tells none [en, de]
+
+setTexts(
+  {
+    title: { en: "Players", de: "Spieler" },
+    close: { en: "Close", de: "Zu" },
+    won: { en: "{name} won {what}", de: "{name} gewann {what}" },
+    laps: { en: ({ count }) => `${count} lap${count === 1 ? "" : "s"}`, de: ({ count }) => `${count} Runden` },
+    race: { en: "a race of {laps}", de: "ein Rennen, {laps}" },
+    said: "^3Players: ^7{what}",
+    twice: ({ what }) => `${what}, ${what}`,
+  },
+  LANGUAGE,
+);
+
+const tell = (name, ...values) => log(`${name} ${JSON.stringify(values)}`);
+function onSessionStart(ucid) {
+  tell("session", ucid, playerKey(ucid));
+}
+function onPlayerKnown(ucid, key, nameKey) {
+  tell("known", ucid, key, nameKey);
+}
+function onPlayerRename(ucid, name, oldName) {
+  tell("rename", ucid, name, playerKey(ucid));
+}
+function onPlayerJoin(plid) {
+  tell("join", plid, driverKey(plid));
+}
+function onGap(...values) {
+  tell("gap", ...values);
+}
+function onBestLap(...values) {
+  tell("bestLap", ...values);
+}
+function onBestSplit(...values) {
+  tell("bestSplit", ...values);
+}
+function onIdle(...values) {
+  tell("idle", ...values);
+}
+function onSpin(plid, angle, speed) {
+  tell("spin", plid, Math.round(angle), Math.round(speed));
+}
+// The texts given as they are: [name, given]
+function onCommand(ucid, name, params) {
+  const [, what, count] = /^(\S+) ?(.*)$/.exec(params) ?? [];
+  if (name === "news") setGlobal("news", ["won", { name: playerName(ucid), what: ["laps", { count: Number(params) }] }]);
+  else if (name === "own") setValue(ucid, "news", ["twice", { what: ["laps", { count: 2 }] }]);
+  else if (name === "said") sendMessage(255, ["said", { what: ["laps", { count: Number(params) }] }]);
+  else if (name === "read") log(`${name} [${getValue(ucid, "news")}|${getGlobal("news")}]`);
+  else if (name === "again") setTexts({ title: { en: "New title" }, close: { en: "Off" } });
+  else if (name === "list") sendMessage(ucid, ["none of the texts", 2]);
+  else return false;
+  return true;
+}
+function onPlaceholder(ucid, name) {
+  return name === "title" ? "never" : "";
+}
+]]></script>
+</project>

@@ -1,0 +1,6304 @@
+object frmMain: TfrmMain
+  Left = 315
+  Top = 133
+  AutoScroll = False
+  Caption = 'LfsUI Studio'
+  ClientHeight = 636
+  ClientWidth = 1068
+  Color = clBtnFace
+  Font.Charset = DEFAULT_CHARSET
+  Font.Color = clWindowText
+  Font.Height = -11
+  Font.Name = 'Tahoma'
+  Font.Style = []
+  Menu = MainMenu1
+  OldCreateOrder = False
+  Position = poScreenCenter
+  ShowHint = True
+  WindowState = wsMaximized
+  OnCloseQuery = FormCloseQuery
+  OnCreate = FormCreate
+  OnDestroy = FormDestroy
+  OnShow = FormShow
+  PixelsPerInch = 96
+  TextHeight = 13
+  object ToolBar1: TToolBar
+    Left = 0
+    Top = 0
+    Width = 1068
+    Height = 27
+    AutoSize = True
+    BorderWidth = 1
+    DisabledImages = ImageListDisabled
+    EdgeBorders = [ebBottom]
+    EdgeOuter = esNone
+    Flat = True
+    Images = ImageList1
+    ParentColor = False
+    ParentShowHint = False
+    ShowHint = True
+    TabOrder = 0
+    Transparent = False
+    object tbNew: TToolButton
+      Left = 0
+      Top = 0
+      Action = actNew
+    end
+    object ToolButton6: TToolButton
+      Left = 23
+      Top = 0
+      Action = actNewWithAssistant
+    end
+    object ToolButton10: TToolButton
+      Left = 46
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton10'
+      ImageIndex = 46
+      Style = tbsSeparator
+    end
+    object tbOpen: TToolButton
+      Left = 54
+      Top = 0
+      Action = actOpen
+      DropdownMenu = pmRecent
+      Style = tbsDropDown
+    end
+    object ToolButton14: TToolButton
+      Left = 92
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton14'
+      ImageIndex = 46
+      Style = tbsSeparator
+    end
+    object ToolButton7: TToolButton
+      Left = 100
+      Top = 0
+      Action = actHub
+    end
+    object ToolButton8: TToolButton
+      Left = 123
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton8'
+      ImageIndex = 32
+      Style = tbsSeparator
+    end
+    object tbSave: TToolButton
+      Left = 131
+      Top = 0
+      Action = actSave
+    end
+    object tbSep1: TToolButton
+      Left = 154
+      Top = 0
+      Width = 8
+      Style = tbsSeparator
+    end
+    object tbServer: TToolButton
+      Left = 162
+      Top = 0
+      Action = actServer
+      DropdownMenu = pmServers
+      Style = tbsDropDown
+    end
+    object ToolButton15: TToolButton
+      Left = 200
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton15'
+      ImageIndex = 46
+      Style = tbsSeparator
+    end
+    object tbUndo: TToolButton
+      Left = 208
+      Top = 0
+      Action = actUndo
+    end
+    object tbRedo: TToolButton
+      Left = 231
+      Top = 0
+      Action = actRedo
+    end
+    object tbSep4: TToolButton
+      Left = 254
+      Top = 0
+      Width = 8
+      Style = tbsSeparator
+    end
+    object tbDesigner: TToolButton
+      Left = 262
+      Top = 0
+      Action = actDesigner
+      Style = tbsCheck
+    end
+    object ToolButton2: TToolButton
+      Left = 285
+      Top = 0
+      Action = actRaceMap
+    end
+    object tbSep3: TToolButton
+      Left = 308
+      Top = 0
+      Width = 8
+      Style = tbsSeparator
+    end
+    object tbTest: TToolButton
+      Left = 316
+      Top = 0
+      Action = actTest
+    end
+    object ToolButton3: TToolButton
+      Left = 339
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton3'
+      ImageIndex = 32
+      Style = tbsSeparator
+    end
+    object tbRun: TToolButton
+      Left = 347
+      Top = 0
+      Action = actRun
+    end
+    object tbPause: TToolButton
+      Left = 370
+      Top = 0
+      Action = actPause
+    end
+    object tbStop: TToolButton
+      Left = 393
+      Top = 0
+      Action = actStop
+    end
+    object tbSep2: TToolButton
+      Left = 416
+      Top = 0
+      Width = 8
+      Style = tbsSeparator
+    end
+    object tbStepOver: TToolButton
+      Left = 424
+      Top = 0
+      Action = actStepOver
+    end
+    object tbStepInto: TToolButton
+      Left = 447
+      Top = 0
+      Action = actStepInto
+    end
+    object tbStepOut: TToolButton
+      Left = 470
+      Top = 0
+      Action = actStepOut
+    end
+    object ToolButton1: TToolButton
+      Left = 493
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton1'
+      ImageIndex = 32
+      Style = tbsSeparator
+    end
+    object tbCheck: TToolButton
+      Left = 501
+      Top = 0
+      Action = actCheck
+    end
+    object tbApply: TToolButton
+      Left = 524
+      Top = 0
+      Action = actApply
+    end
+    object ToolButton20: TToolButton
+      Left = 547
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton20'
+      ImageIndex = 47
+      Style = tbsSeparator
+    end
+    object ToolButton16: TToolButton
+      Left = 555
+      Top = 0
+      Action = actRunner
+    end
+    object ToolButton17: TToolButton
+      Left = 578
+      Top = 0
+      Action = actPlayer
+    end
+    object ToolButton18: TToolButton
+      Left = 601
+      Top = 0
+      Width = 8
+      Caption = 'ToolButton18'
+      ImageIndex = 48
+      Style = tbsSeparator
+    end
+    object ToolButton13: TToolButton
+      Left = 609
+      Top = 0
+      Action = actAssistant
+    end
+  end
+  object StatusBar1: TStatusBar
+    Left = 0
+    Top = 617
+    Width = 1068
+    Height = 19
+    Panels = <
+      item
+        Width = 150
+      end
+      item
+        Width = 459
+      end
+      item
+        Width = 50
+      end>
+    OnResize = StatusBar1Resize
+  end
+  object Panel1: TLfsSplitPanel
+    Left = 0
+    Top = 27
+    Width = 1068
+    Height = 590
+    BorderWidth = 4
+    Split = lsHorizontal
+    Align = alClient
+    TabOrder = 2
+    object pnlMain: TLfsSplitPanel
+      Left = 0
+      Top = 0
+      Width = 1060
+      Height = 464
+      Align = alClient
+      TabOrder = 0
+      object pnlAssistant: TPanel
+        Left = 0
+        Top = 0
+        Width = 1060
+        Height = 29
+        Align = alTop
+        AutoSize = True
+        BevelOuter = bvNone
+        Caption = '`'
+        ParentBackground = False
+        TabOrder = 1
+        Visible = False
+        object Bevel1: TBevel
+          Left = 0
+          Top = 25
+          Width = 1060
+          Height = 4
+          Align = alTop
+          Shape = bsSpacer
+        end
+        object pnlTakeOver: TPanel
+          Left = 0
+          Top = 0
+          Width = 1060
+          Height = 25
+          Cursor = crHandPoint
+          Align = alTop
+          BevelOuter = bvNone
+          BiDiMode = bdLeftToRight
+          BorderStyle = bsSingle
+          Caption = 
+            'The AI assistant is connected: you can look at the project, not ' +
+            'change it. Click here to take over.  '
+          Ctl3D = False
+          ParentBiDiMode = False
+          ParentBackground = False
+          ParentColor = True
+          ParentCtl3D = False
+          TabOrder = 0
+          OnClick = pnlTakeOverClick
+        end
+      end
+      object pnlViews: TPanel
+        Left = 0
+        Top = 29
+        Width = 1060
+        Height = 435
+        Align = alClient
+        BevelOuter = bvNone
+        FullRepaint = False
+        ParentBackground = False
+        TabOrder = 0
+        object pnlNoProject: TPanel
+          Left = 0
+          Top = 0
+          Width = 1060
+          Height = 435
+          Align = alClient
+          BevelOuter = bvNone
+          Color = clWindow
+          FullRepaint = False
+          ParentBackground = False
+          TabOrder = 1
+          Visible = False
+        end
+        object pnlScript: TLfsSplitPanel
+          Left = 0
+          Top = 0
+          Width = 1060
+          Height = 435
+          Align = alClient
+          TabOrder = 0
+          object pnlCode: TLfsSplitPanel
+            Left = 0
+            Top = 0
+            Width = 756
+            Height = 435
+            Align = alClient
+            TabOrder = 0
+            object pnlEditors: TPanel
+              Left = 0
+              Top = 0
+              Width = 756
+              Height = 435
+              Align = alClient
+              BevelOuter = bvNone
+              BorderStyle = bsSingle
+              Ctl3D = False
+              FullRepaint = False
+              ParentBackground = False
+              ParentCtl3D = False
+              TabOrder = 0
+              object edCode: TLfsUIScriptEdit
+                Left = 0
+                Top = 27
+                Width = 754
+                Height = 406
+                SyntaxHighlight.Comment.Style = []
+                BorderStyle = bsNone
+                Align = alClient
+                Font.Charset = ANSI_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -13
+                Font.Name = 'Consolas'
+                Font.Style = []
+                ParentFont = False
+                PopupMenu = pmEditor
+                TabOrder = 0
+                OnChange = edScriptChange
+                OnBreakpointsChange = edScriptBreakpointsChange
+                OnMembers = edScriptMembers
+                OnEvaluate = edScriptEvaluate
+              end
+              object edTest: TLfsUIScriptEdit
+                Left = 0
+                Top = 27
+                Width = 754
+                Height = 406
+                SyntaxHighlight.Comment.Style = []
+                BorderStyle = bsNone
+                Align = alClient
+                Font.Charset = ANSI_CHARSET
+                Font.Color = clWindowText
+                Font.Height = -13
+                Font.Name = 'Consolas'
+                Font.Style = []
+                ParentFont = False
+                PopupMenu = pmEditor
+                TabOrder = 1
+                Visible = False
+                OnChange = edScriptChange
+                OnBreakpointsChange = edScriptBreakpointsChange
+                OnMembers = edScriptMembers
+                OnEvaluate = edScriptEvaluate
+              end
+              object ToolBar2: TToolBar
+                Left = 0
+                Top = 0
+                Width = 754
+                Height = 27
+                AutoSize = True
+                BorderWidth = 1
+                DisabledImages = ImageListDisabled
+                EdgeBorders = [ebBottom]
+                EdgeOuter = esNone
+                Flat = True
+                Images = ImageList1
+                ParentColor = False
+                ParentShowHint = False
+                ShowHint = True
+                TabOrder = 2
+                Transparent = False
+                Wrapable = False
+                OnResize = ToolBar2Resize
+                object tbViewTest: TToolButton
+                  Left = 0
+                  Top = 0
+                  Action = actViewTest
+                  Style = tbsCheck
+                end
+                object tbSep5: TToolButton
+                  Left = 23
+                  Top = 0
+                  Width = 8
+                  Caption = 'tbSep5'
+                  ImageIndex = 46
+                  Style = tbsSeparator
+                end
+                object tbZoomIn: TToolButton
+                  Left = 31
+                  Top = 0
+                  Action = actZoomIn
+                end
+                object tbZoomOut: TToolButton
+                  Left = 54
+                  Top = 0
+                  Action = actZoomOut
+                end
+                object tbZoomReset: TToolButton
+                  Left = 77
+                  Top = 0
+                  Action = actZoomReset
+                end
+                object ToolButton5: TToolButton
+                  Left = 100
+                  Top = 0
+                  Width = 8
+                  Caption = 'ToolButton5'
+                  ImageIndex = 36
+                  Style = tbsSeparator
+                end
+                object tbFormat: TToolButton
+                  Left = 108
+                  Top = 0
+                  Action = actFormat
+                end
+                object tbComment: TToolButton
+                  Left = 131
+                  Top = 0
+                  Action = actComment
+                end
+                object tbRename: TToolButton
+                  Left = 154
+                  Top = 0
+                  Action = actRename
+                end
+                object tbReferences: TToolButton
+                  Left = 177
+                  Top = 0
+                  Action = actReferences
+                end
+                object ToolButton11: TToolButton
+                  Left = 200
+                  Top = 0
+                  Width = 8
+                  Caption = 'ToolButton11'
+                  ImageIndex = 46
+                  Style = tbsSeparator
+                end
+                object tbFind: TToolButton
+                  Left = 208
+                  Top = 0
+                  Action = actFind
+                end
+                object tbFindNext: TToolButton
+                  Left = 231
+                  Top = 0
+                  Action = actFindNext
+                end
+                object tbReplace: TToolButton
+                  Left = 254
+                  Top = 0
+                  Action = actReplace
+                end
+                object tbGotoLine: TToolButton
+                  Left = 277
+                  Top = 0
+                  Action = actGotoLine
+                end
+                object ToolButton9: TToolButton
+                  Left = 300
+                  Top = 0
+                  Width = 8
+                  Caption = 'ToolButton9'
+                  ImageIndex = 46
+                  Style = tbsSeparator
+                end
+                object tbExpandAll: TToolButton
+                  Left = 308
+                  Top = 0
+                  Action = actExpandAll
+                end
+                object tbCollapseAll: TToolButton
+                  Left = 331
+                  Top = 0
+                  Action = actCollapseAll
+                end
+                object tbSep6: TToolButton
+                  Left = 354
+                  Top = 0
+                  Width = 8
+                  Caption = 'tbSep6'
+                  ImageIndex = 46
+                  Style = tbsSeparator
+                end
+                object tbInsertEvent: TToolButton
+                  Left = 362
+                  Top = 0
+                  Action = actInsertEvent
+                end
+                object ToolButton12: TToolButton
+                  Left = 385
+                  Top = 0
+                  Width = 8
+                  Caption = 'ToolButton12'
+                  ImageIndex = 35
+                  Style = tbsSeparator
+                end
+                object cbNavigator: TComboBox
+                  Left = 393
+                  Top = 0
+                  Width = 99
+                  Height = 22
+                  Hint = 'The sections and functions of the text: choose one to go to it'
+                  Style = csOwnerDrawVariable
+                  DropDownCount = 30
+                  ItemHeight = 16
+                  TabOrder = 0
+                end
+              end
+            end
+          end
+          object pnlDebug: TLfsSplitPanel
+            Left = 760
+            Top = 0
+            Width = 300
+            Height = 435
+            Split = lsHorizontal
+            TabOrder = 1
+            object pnlStack: TLfsSplitPanel
+              Left = 0
+              Top = 0
+              Width = 300
+              Height = 110
+              TabOrder = 0
+              object lstStack: TListBox
+                Left = 0
+                Top = 0
+                Width = 300
+                Height = 110
+                Hint = 'A click shows the frame: its line and its variables'
+                Align = alClient
+                ItemHeight = 13
+                TabOrder = 0
+                OnClick = lstStackClick
+              end
+            end
+            object pnlWatches: TLfsSplitPanel
+              Left = 0
+              Top = 114
+              Width = 300
+              Height = 110
+              TabOrder = 1
+              object lvWatches: TListView
+                Left = 0
+                Top = 0
+                Width = 300
+                Height = 110
+                Hint = 
+                  'Watches: Ins adds one, Enter or a double click edits it, Del rem' +
+                  'oves it; the right button'#39's menu too'
+                Align = alClient
+                Columns = <
+                  item
+                    Caption = 'Expression'
+                    Width = 120
+                  end
+                  item
+                    Caption = 'Value'
+                    Width = 150
+                  end>
+                ColumnClick = False
+                HideSelection = False
+                ReadOnly = True
+                RowSelect = True
+                PopupMenu = pmWatches
+                TabOrder = 0
+                ViewStyle = vsReport
+                OnDblClick = actEditWatchExecute
+                OnKeyDown = lvWatchesKeyDown
+              end
+            end
+            object pnlBreakpoints: TLfsSplitPanel
+              Left = 0
+              Top = 228
+              Width = 300
+              Height = 110
+              TabOrder = 2
+              object lvBreakpoints: TListView
+                Left = 0
+                Top = 0
+                Width = 300
+                Height = 110
+                Hint = 
+                  'Breakpoints: a click shows the line, the box switches one on or ' +
+                  'off, a double click or F2 sets its condition, Del removes it'
+                Align = alClient
+                Checkboxes = True
+                Columns = <
+                  item
+                    Caption = 'Line'
+                  end
+                  item
+                    Caption = 'Code'
+                    Width = 130
+                  end
+                  item
+                    Caption = 'Condition'
+                    Width = 100
+                  end>
+                ColumnClick = False
+                HideSelection = False
+                ReadOnly = True
+                RowSelect = True
+                PopupMenu = pmBreakpoints
+                TabOrder = 0
+                ViewStyle = vsReport
+                OnChange = lvBreakpointsChange
+                OnClick = lvBreakpointsClick
+                OnDblClick = actBreakpointConditionExecute
+                OnKeyDown = lvBreakpointsKeyDown
+              end
+            end
+            object pnlVariables: TLfsSplitPanel
+              Left = 0
+              Top = 342
+              Width = 300
+              Height = 93
+              TabOrder = 3
+              object lvVariables: TListView
+                Left = 0
+                Top = 0
+                Width = 300
+                Height = 93
+                Align = alClient
+                Columns = <
+                  item
+                    Caption = 'Name'
+                    Width = 90
+                  end
+                  item
+                    Caption = 'Value'
+                    Width = 130
+                  end
+                  item
+                    Caption = 'Scope'
+                    Width = 60
+                  end>
+                ColumnClick = False
+                HideSelection = False
+                ReadOnly = True
+                RowSelect = True
+                TabOrder = 0
+                ViewStyle = vsReport
+              end
+            end
+          end
+        end
+      end
+    end
+    object pnlMessages: TLfsSplitPanel
+      Left = 0
+      Top = 468
+      Width = 1060
+      Height = 114
+      TabOrder = 1
+      object lbMessages: TLfsLogView
+        Left = 0
+        Top = 0
+        Width = 1060
+        Height = 114
+        Align = alClient
+        Color = clWindow
+        Font.Charset = ANSI_CHARSET
+        Font.Color = clWindowText
+        Font.Height = -13
+        Font.Name = 'Consolas'
+        Font.Style = []
+        PopupMenu = pmMessages
+        TabOrder = 0
+        OnDblClick = lbMessagesDblClick
+        MaxLines = 0
+      end
+    end
+  end
+  object ImageList1: TImageList
+    Left = 332
+    Top = 96
+    Bitmap = {
+      494C010143004400080010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      0000000000003600000028000000400000001001000001002000000000000010
+      0100000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000F07435FFF07435FFEC7234FB4F25
+      1154000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000F07435FF0000000025120828D567
+      2FE34F2511540000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000211D1D446A5F5BD77E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF706360E32B2624580000000000000000211D1D446A5F5BD77E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF706360E32B262458000000000000000000000000594F4BB37E70
+      6CFF7E706CFF7E706CFF7E706CFF00000000DA6930E74F251154000000002512
+      0828D5672FE34F25115400000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000625854C7B3AFAFCAF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFFC7C3C2D8706360E30000000000000000625854C7B3AFAFCAF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF07435FFF07435FFF0ECEBFFF0EC
+      EBFFF0ECEBFFC7C3C2D8706360E30000000000000000000000007E706CFF0000
+      00000000000000000000000000000000000025120828D5672FE34F2511540000
+      000025120828D5672FE34F251154000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF08A57FFF0CCBAFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFF7E706CFF00000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF07435FFF07435FFF07435FFF07435FFF07435FFF07435FFF07435FFF074
+      35FFF0ECEBFFF0ECEBFF7E706CFF0000000000000000000000007E706CFF0000
+      00007E706CFF7E706CFF00000000000000000000000025120828D5672FE34F25
+      1154381B0C3CDA6930E7D5672FE34F2511540000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF07435FFF07435FFF09466FFF0D6C9FFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFF7E706CFF00000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0CFC0FFF0ECEBFFF07435FFF07435FFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFF7E706CFF0000000000000000000000007E706CFF0000
+      000000000000000000000000000000000000000000000000000025120828D567
+      2FE3DA6930E7381B0C3C30180B34DD6A30EB0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF07435FFF07435FFF07435FFF07435FFF0A279FFF0DD
+      D5FFF0ECEBFFF0ECEBFF7E706CFF00000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF07435FFF09263FFF0CAB8FFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFF7E706CFF00000000000000000000000049413E937E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF000000002914
+      082CD5672FE3592C1360B85829C3823F1C8B0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF07435FFF07435FFF07435FFF1773AFFF0B090FFF0E4
+      DFFFF0ECEBFFF0ECEBFF7E706CFF00000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF07435FFF07435FFF07435FFF08A57FFF0C6B2FFF0EC
+      EBFFF0ECEBFFF0ECEBFF7E706CFF000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000025120828BC5B29C77B3C1B83000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF07435FFF07638FFF0A47CFFF0E1DAFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFF7E706CFF00000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF07435FFF07435FFF07435FFF09A6EFFF0D6C9FFF0EC
+      EBFFF0ECEBFFF0ECEBFF7E706CFF000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF09A6EFFF0D9CEFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFF7E706CFF00000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF07638FFF0A279FFF0D9CEFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFF7E706CFF000000000000000000000000594F4BB37E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF665A57CF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFF7E706CFF00000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0DDD5FFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFF7E706CFF0000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000007E706CFF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFF7E706CFF7E706CFFF0ECEBFF7E706CFF7E706CFFF0ECEBFF7E706CFF7E70
+      6CFFF0ECEBFFF0ECEBFF7E706CFF00000000000000007E706CFFF0ECEBFFF0EC
+      EBFF7E706CFF7E706CFFF0ECEBFF7E706CFF7E706CFFF0ECEBFF7E706CFF7E70
+      6CFFF0ECEBFFF0ECEBFF7E706CFF0000000000000000000000007E706CFF0000
+      00007E706CFF7E706CFF00000000000000000000000000000000000000000000
+      0000000000007E706CFF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000005B514EB7A19B9BC1F0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFFB1ADADC86A5F5BD700000000000000005B514EB7A19B9BC1F0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFFB1ADADC86A5F5BD70000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000007E706CFF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000001A1716345B514EB77E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF605553C3211D1D4400000000000000001A1716345B514EB77E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF605553C3211D1D4400000000000000000000000049413E937E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF574C4AAF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000C0B09183F3836806A5F5BD77C6E6AFB7E706CFF6C605CDB453D3A8B120F
+      0E24000000000000000000000000000000000000000000000000000000000000
+      0000211D1D446A5F5BD77E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF706360E32B262458000000000000000000000000000000000000
+      000008070710413A37835D524FBB766865EF786A66F3605553C3453D3A8B0E0B
+      0B1C000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000C0B0918322E2C68000000000000000000000000000000002421
+      1F4C726661E7473E3D8F181513300000000000000000120F0E24413A37837467
+      64EB312B29640000000000000000000000000000000000000000000000000000
+      0000625854C724211F4C00000000000000000000000000000000000000000000
+      00000000000018151330706360E300000000000000000000000000000000201C
+      1B40706360E34B423F97231F1D48080707100604040C201C1B40433B39877467
+      64EB28242254000000000000000000000000000000003F3836803F3836803F38
+      36803F3836800000000000000000000000000404030824211F4C3C35347C211D
+      1D440C0B0918574C4AAF0C0B0918000000000000000000000000231F1D486E61
+      5FDF18151330000000000000000000000000000000000000000000000000120F
+      0E246A5F5BD7312B296400000000000000000000000000000000000000000000
+      00007E706CFF0000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF0000000000000000000000001C1917386E61
+      5FDF201C1B400000000000000000000000000000000000000000000000001815
+      13306A5F5BD7282422540000000000000000000000003F3836803F3836803F38
+      36803F38368000000000000000000604040C554B49AB24211F4C120F0E242F2A
+      2960665B57CC0C0B091800000000000000000000000008070710726661E71A17
+      1634000000000000000000000000000000000000000000000000000000000000
+      0000120F0E24746764EB120F0E24000000000000000000000000000000000000
+      00007E706CFF0000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF00000000000000000604040C6E615FDF2421
+      1F4C000000000000000000000000594F4BB3665A57CF00000000000000000000
+      000018151330746764EB0E0B0B1C000000000000000000000000000000000000
+      0000000000000000000000000000312B29641E19183C00000000000000000000
+      00002F2A2960211D1D44000000000000000000000000342F2E6C514845A30000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000413A3783453D3A8B000000000000000000000000000000000000
+      00007E706CFF000000000000000000000000382CA4BF19134854000000000000
+      000000000000000000007E706CFF0000000000000000342F2E6C534A46A70000
+      00000000000000000000000000007E706CFF7E706CFF00000000000000000000
+      000000000000433B3987453D3A8B000000000000000000000000000000000000
+      00000000000000000000000000004D44429B0000000000000000000000000000
+      0000120F0E243C35347C0000000000000000000000005D524FBB211D1D440000
+      00000000000000000000000000000000000004040308413A3783665A57CF0000
+      000000000000120F0E246C605CDB000000000000000000000000000000000000
+      000000000000000000000000000000000000110E333C4637CDEF191348540000
+      000000000000000000007E706CFF0000000000000000514845A32F2A29600000
+      00000000000000000000000000007E706CFF7E706CFF00000000000000000000
+      000000000000201C1B40605553C300000000000000007E706CFF7E706CFF7E70
+      6CFF7E706CFF0000000000000000342F2E6C1612122C00000000000000000000
+      00002824225424211F4C000000000000000000000000706360E30E0B0B1C0000
+      0000000000000000000000000000181513306E615FDF534A46A70E0B0B1C0000
+      000000000000000000007E706CFF0000000000000000000000001E185868261E
+      6D80261E6D80261E6D80261E6D80261E6D80261E6D80352A9DB7493AD7FB130F
+      364000000000000000007E706CFF00000000000000006A5F5BD7141210280000
+      00000000000000000000000000007E706CFF7E706CFF00000000000000000000
+      0000000000000604040C786A66F3000000000000000000000000000000000000
+      00000000000000000000000000000A090814574C4AAF1612122C02020204201C
+      1B4049413E93020202040000000000000000000000006C605CDB100E0E200000
+      00000000000000000000000000003F383680473E3D8F00000000000000000000
+      000000000000000000007C6E6AFB00000000000000000000000019144A58261E
+      6D80261E6D80261E6D80261E6D80261E6D80261E6D803B2EAAC74738D0F30D0A
+      293000000000000000007E706CFF0000000000000000665A57CF181513300000
+      000000000000000000000000000049413E93574C4AAF00000000000000000000
+      00000000000008070710766865EF000000000000000000000000000000000000
+      0000000000000000000000000000000000000A090814342F2E6C4D44429B312B
+      296402020204000000000000000000000000000000005B514EB7262321500000
+      00000000000000000000000000003F3836803F38368000000000000000000000
+      000000000000181513306A5F5BD7000000000000000000000000000000000000
+      000000000000000000000000000000000000191348544637CDEF110E333C0000
+      000000000000000000007E706CFF00000000000000004D44429B322E2C680000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000231F1D485D524FBB00000000000000003F3836803F3836800000
+      0000F07435FFF07435FFF07435FF000000000000000000000000000000000000
+      000000000000000000000000000000000000000000002F2A2960574C4AAF0000
+      00000000000000000000000000003F3836803F38368000000000000000000000
+      000000000000473E3D8F3F383680000000000000000000000000000000000000
+      00007E706CFF000000000000000000000000382CA4BF110E333C000000000000
+      000000000000000000007E706CFF0000000000000000312B29645B514EB70000
+      0000000000000000000000000000594F4BB3665A57CF00000000000000000000
+      0000000000004B423F97413A378300000000000000003F3836803F3836800000
+      0000F07435FFF07435FFF07435FF000000003F3836803F3836803F3836800000
+      00000000000000000000000000000000000000000000040403086E615FDF231F
+      1D480000000000000000000000000C0B09180C0B091800000000000000000000
+      00001A171634746764EB0C0B0918000000000000000000000000000000000000
+      00007E706CFF0000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF000000000000000002020204665A57CF2F2A
+      296000000000000000000000000049413E93574C4AAF00000000000000000000
+      0000201C1B40706360E308070710000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000001A1716347063
+      60E3231F1D480000000000000000000000000000000000000000000000001E19
+      183C706360E324211F4C00000000000000000000000000000000000000000000
+      00007E706CFF0000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF000000000000000000000000141210287063
+      60E32F2A29600000000000000000000000000000000000000000000000002421
+      1F4C706360E3201C1B4000000000000000000000000000000000000000000000
+      000000000000773A1B80773A1B80773A1B80773A1B8000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000001A17
+      16346E615FDF574C4AAF26232150100E0E20100E0E20211D1D44514845A37266
+      61E7231F1D480000000000000000000000000000000000000000000000000000
+      00005B514EB7342F2E6C00000000000000000000000000000000000000000000
+      000000000000262321506A5F5BD7000000000000000000000000000000001412
+      1028665A57CF5B514EB7322E2C68181513301612122C2F2A2960534A46A76E61
+      5FDF1C191738000000000000000000000000000000007E706CFF7E706CFF7E70
+      6CFF00000000F07435FFF07435FFF07435FFF07435FF000000007E706CFF7E70
+      6CFF7E706CFF7E706CFF00000000000000000000000000000000000000000000
+      0000040403082F2A29605B514EB76C605CDB6E615FDF5D524FBB342F2E6C0807
+      0710000000000000000000000000000000000000000000000000000000000000
+      00001A1716345B514EB77E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF605553C3211D1D44000000000000000000000000000000000000
+      000002020204312B29644D44429B665A57CF685C59D3514845A3342F2E6C0604
+      040C000000000000000000000000000000000000000000000000000000000000
+      000000000000773A1B80773A1B80773A1B80773A1B8000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000D8F05FFF0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000044444444D7D7D7D7FFFF
+      FFFFFFFFFFFFFFFFFFFFE3E3E3E3585858580000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000D8F05FFF0000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000C7C7C7C782756ECA6F54
+      46FF6F5446FF6F5446FF79675ED8E3E3E3E30000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000055555559F2F1F1F6FFFF
+      FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF0000000000000000000000000000
+      0000D8F05FFF000000000000000000000000000000006C67628CF6F4F3FEFFFF
+      FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00000000FFFFFFFF6F5446FFDBD4
+      D1FFDBD4D1FF6F5446FF6F5446FFFFFFFFFF0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000594F4BB37E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF665A57CF000000000000000000000000D9D8D7E1887266FF6F54
+      46FF6F5446FF6F5446FF6F5446FF6F5446FF00000000D8F05FFFD8F05FFFD8F0
+      5FFFD8F05FFFD8F05FFFD8F05FFFD8F05FFF00000000E2DEDCF7887266FF6F54
+      46FF6F5446FF6F5446FF6F5446FF6F5446FF00000000FFFFFFFF6F5446FF6F54
+      46FF6F5446FF6F5446FF6F5446FFFFFFFFFF0000000000000000000000000000
+      00001612122C574C4AAF786A66F37E706CFF7E706CFF7E706CFF7E706CFF665A
+      57CF0000000000000000000000000000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000007E706CFF000000000000000000000000FFFFFFFF6F5446FF6F54
+      46FF6F5446FF6F5446FF6F5446FF6F5446FF0000000000000000000000000000
+      0000D8F05FFF00000000000000000000000000000000FFFFFFFF6F5446FF6F54
+      46FF6F5446FF6F5446FF6F5446FF6F5446FF00000000FFFFFFFF6F5446FF6F54
+      46FF6F5446FF6F5446FF6F5446FFFFFFFFFF000000000000000000000000120F
+      0E24766A65E8A19B9BC1E1DDDCF0F0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFF7E70
+      6CFF0000000000000000000000000000000000000000000000007E706CFF0000
+      00007E706CFF7E706CFF00000000000000000000000000000000000000000000
+      0000000000007E706CFF000000000000000000000000FFFFFFFF6F5446FF6F54
+      46FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF0000
+      0000D8F05FFF00000000FFFFFFFF0000000000000000FFFFFFFF6F5446FF6F54
+      46FF6F5446FF6F5446FF6F5446FF6F5446FF15100C30B7B7B7B7918882C16F54
+      46FF6F5446FF6F5446FF837870C8D7D7D7D70000000000000000000000005148
+      45A39B9595BFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFF7E70
+      6CFF7E706CFF7E706CFF7E706CFF5F5350BF00000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000007E706CFF000000000000000000000000FFFFFFFF6F5446FF6F54
+      46FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF0000
+      0000D8F05FFF00000000FFFFFFFF0000000000000000FFFFFFFF6F5446FF6F54
+      46FF6F5446FF6F5446FF6F5446FF6F5446FF3D2D268B34343434B7B7B7B7FFFF
+      FFFFFFFFFFFFFFFFFFFFC3C3C3C344444444594F4BB37E706CFF7E706CFF7E70
+      6CFFCEC9C9DDF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFF7E70
+      6CFF00000000000000000000000000000000000000000000000049413E937E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF574C4AAF000000000000000000000000FFFFFFFF6F5446FF6F54
+      46FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF0000
+      00000000000000000000FFFFFFFF0000000000000000FFFFFFFF6F5446FF6F54
+      46FF6F5446FF6F5446FF6F5446FF6F5446FF6D5244FB3D2D268B15100C300000
+      0000000000000000000000000000000000007E706CFFF0ECEBFFF0ECEBFF7E70
+      6CFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFF7E70
+      6CFF000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000FFFFFFFF6F5446FF6F54
+      46FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F54
+      46FF6F5446FF6F5446FFFFFFFFFF0000000000000000FFFFFFFF6F5446FF6F54
+      46FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F54
+      46FF6F5446FF6F5446FFFFFFFFFF000000007E706CFFF0ECEBFFF0ECEBFF7E70
+      6CFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFF7E70
+      6CFF000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000FFFFFFFF6F5446FF6F54
+      46FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F54
+      46FF6F5446FF6F5446FFFFFFFFFF0000000000000000FFFFFFFF6F5446FF6F54
+      46FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F54
+      46FF6F5446FF6F5446FFFFFFFFFF0000000049413E937E706CFF7E706CFF7E70
+      6CFFC7C3C2D8F0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFF7E70
+      6CFF000000000000000000000000000000000000000000000000594F4BB37E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF665A57CF000000000000000000000000FFFFFFFF6F5446FF6F54
+      46FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F54
+      46FF6F5446FF9C8A80FFDCDBDBE40000000000000000FFFFFFFF6F5446FF6F54
+      46FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F5446FF6F54
+      46FF6F5446FF9C8A80FFE6E1DFF9000000000000000000000000000000004941
+      3E93928C89C0F0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFF7E70
+      6CFF7E706CFF7E706CFF7E706CFF5F5350BF00000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000007E706CFF000000000000000000000000FFFFFFFF6F5446FF6F54
+      46FF6F5446FF6F5446FF6F5446FFAEA099FDFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+      FFFFFFFFFFFFC9C8C7D2444444440000000000000000FFFFFFFF6F5446FF6F54
+      46FF6F5446FF6F5446FF6F5446FFAE9F97FFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+      FFFFFFFFFFFFD6D1CFF158545176000000000000000000000000000000000C0B
+      09186A5F5CD4928C89C0C7C3C2D8F0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFF7E70
+      6CFF0000000000000000000000000000000000000000000000007E706CFF0000
+      00007E706CFF7E706CFF00000000000000000000000000000000000000000000
+      0000000000007E706CFF000000000000000000000000CDCCCBD7937F74FF6F54
+      46FF6F5446FF6F5446FFAC9E96FDDCDBDBE41818181800000000000000000000
+      00000000000000000000000000000000000000000000DAD5D2F3937F74FF6F54
+      46FF6F5446FF6F5446FFAE9F97FFE6E1DFF9211F1D2E00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000C0B0918473E3D8F685C59D37E706CFF7E706CFF7E706CFF7E706CFF574C
+      4AAF0000000000000000000000000000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000007E706CFF00000000000000000000000040404043E0DEDEE8FFFF
+      FFFFFFFFFFFFFFFFFFFFCCCBCAD5181818180000000000000000000000000000
+      00000000000000000000000000000000000000000000554F4C70E8E5E3FAFFFF
+      FFFFFFFFFFFFFFFFFFFFDAD5D2F3211F1D2E0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000000000000049413E937E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF574C4AAF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000A31687407234B540000000000000000000000000000
+      0000F07435FF0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000D3E85931567DBF303132A3000000000000000000000
+      0000F07435FF0000000000000000000000000000000000000000000000000000
+      00000000000000000000000000006C6C6C6C9292929200000000000000000000
+      00000000000000000000000000000000000000000000000000007E706CFF7E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000F07435FFF07435FFF07435FFF07435FF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000A2F6570145FC9DF0000000000000000000000000000
+      0000F07435FF0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000C5C5C5C5E4E4E4E400000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000773A1B80773A1B80000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000061F434C114EA5B700000000F07435FFF07435FFF074
+      35FFF07435FFF07435FFF07435FFF07435FF0000000000000000000000000000
+      0000000000000000000008080808F8F8F8F8F8F8F8F818181818000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007E706CFF7E706CFF7E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFFB77251FFB77251FF7E706CFF7E70
+      6CFF7E706CFF7E706CFF7E706CFF000000000000000000000000000000000000
+      0000000000000000000004102428135DC6DB0000000000000000000000000000
+      0000F07435FF0000000000000000000000000000000000000000000000000000
+      0000000000000000000084848484F2F2F2F2F6F6F6F6A7A7A7A7000000000000
+      00000000000000000000000000000000000000000000000000007E706CFF7E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF7E706CFF0000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0B090FFF0B090FFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFF7E706CFF000000000000000000000000000000000000
+      0000000000000000000000020404176DE6FF0000000000040B0C135ABED30000
+      0000F07435FF0000000000000000000000000000000000000000000000000000
+      00000000000040404040F4F4F4F4FFFFFFFFFFFFFFFFF2F2F2F25C5C5C5C0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0B090FFF0B090FFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFF7E706CFF000000000000000005162E34176DE6FF176D
+      E6FF176DE6FF176DE6FF176DE6FF0E4693A30000000000000000020E20240000
+      0000F07435FF0000000000000000000000000000000000000000000000001414
+      141490909090F1F1F1F1FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF2F2F2F2A7A7
+      A7A7181818180000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFB7AEABFFB7AEABFFB7AEABFFF0ECEBFFF0B090FFF0B090FFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFF7E706CFF0000000000000000000000000E4693A30E46
+      93A3000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000080808080DDDDDDDDF9F9
+      F9F9F3F3F3F3FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF6F6
+      F6F6F8F8F8F8E4E4E4E49292929200000000000000001A0C061CD5672FE30000
+      0000000000009147209B5E2D1564000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFB7AEABFFB7AEABFFB7AEABFFF0ECEBFFF0B090FFF0B090FFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFF7E706CFF000000000000000000000000010306081256
+      B7CB0B356E7C0000000000000000000000000000000000000000000000000000
+      00000A2E606C135ABED300040B0C000000000000000058585858BCBCBCBCF6F6
+      F6F6F2F2F2F2FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF2F2
+      F2F2F8F8F8F8C5C5C5C56C6C6C6C000000000000000000000000B05526BB401E
+      0D4400000000381B0C3CB85829C3000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0B090FFF0B090FFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFF7E706CFF000000000000000000000000000000000109
+      16181361CCE3061F434C0000000000000000104DA2B3176DE6FF176DE6FF176D
+      E6FF176DE6FF176DE6FF07244F58000000000000000000000000000000000404
+      04046E6E6E6EF2F2F2F2FCFCFCFCFFFFFFFFFFFFFFFFFFFFFFFFF4F4F4F48484
+      84840404040400000000000000000000000000000000000000005529135C9A4A
+      21A30000000000000000CE632EDB220F072400000000201C1B403F3836803F38
+      36803F3836803F3836803F38368000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0B090FFF0B090FFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFF7E706CFF000000000000000000000000000000000000
+      0000051732381564D3EB0410242800000000145FC9DF020E2024000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000028282828F2F2F2F2FFFFFFFFFFFFFFFFF1F1F1F1404040400000
+      000000000000000000000000000000000000000000000000000008040208DD6A
+      30EB0B04010C000000007437197C7B3C1B8300000000201C1B403F3836803F38
+      36803F3836803F3836803F38368000000000000000007E706CFF7E706CFF7E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFFB77251FFB77251FF7E706CFF7E70
+      6CFF7E706CFF7E706CFF7E706CFF000000000000000000000000000000000000
+      00000000000009295560135DC6DB01070D10114EA5B7051F4048000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000006E6E6E6EF2F2F2F2F3F3F3F390909090000000000000
+      0000000000008080808000000000000000000000000000000000000000009147
+      209B5E2D1564000000001A0C061CD5672FE30000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000773A1B80773A1B80000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000C3D808F104FA8BB0E4188970A2E606C000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000004040404F6F6F6F6F9F9F9F910101010000000000000
+      000044444444FFFFFFFF6C6C6C6C00000000000000000000000000000000381B
+      0C3CB85829C30000000000000000B05526BB401E0D4400000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000F07435FFF07435FFF07435FFF07435FF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000020404104FA8BB1564D3EB0C3D808F000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000BCBCBCBCDDDDDDDD00000000000000006868
+      6868F7F7F7F7FFFFFFFFFBFBFBFB808080800000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000001070D10135DC6DB104DA2B3000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000585858587B7B7B7B00000000000000000000
+      000020202020F7F7F7F744444444000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000312282C0A2F6570000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000006464646400000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000160C06184927
+      144C1E1009200000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000804
+      0208000000000000000000000000000000005D524FBB26232150000000000000
+      000000000000706360E314121028000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000C06030CB85F33BBFA8246FFFA82
+      46FFFA8246FFCA6A38CF160C0618000000000000000000000000000000000000
+      000000000000000000000000000000000000000000000000000068321670CB61
+      2CD70E0703100000000000000000000000002D28265C5D524FBB201C1B40201C
+      1B40322E2C68625854C700000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000001E19183C6C60
+      5CDB7E706CFF7E706CFF7E706CFF00000000B45D32B7FA8246FFFA8246FFFCB9
+      97FFFA8246FFFA8246FFD26D3BD7000000000000000000000000000000000E0B
+      0B1C625854C77E706CFF00000000000000000000000068321670EC7234FBD166
+      2EDFB85829C30B04010C00000000000000000604040C786A66F3534A46A74F45
+      439F706360E3322E2C6800000000000000000000000000000000000000000000
+      00001E19183C5D524FBB00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000665A57CF2421
+      1F4C00000000000000000000000010080410FA8246FFFA8246FFFA8246FFFB92
+      5DFFFA8246FFFA8246FFFA8246FF2F180C300000000000000000000000005B51
+      4EB7473E3D8F040403080000000000000000592C1360EC7234FB4F251154160B
+      0418CB612CD7B85829C3040201040000000000000000514845A3262321500202
+      0204706360E30807071000000000000000000000000000000000000000001E19
+      183C726661E71E19183C00000000000000000000000000000000000000000000
+      000000000000000000007E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF7E706CFF000000000000000000000000000000007E706CFF0000
+      00000000000000000000000000003E201240FA8246FFFA8246FFFA8246FFFDC4
+      A8FFFB9A69FFFA8246FFFA8246FF592E185C000000000000000000000000786A
+      66F308070710000000000000000000000000160B04184621104C000000000000
+      00001D0F0720DA6930E7A04D24AB0402010400000000211D1D44574C4AAF2623
+      2150534A46A7211D1D447E706CFF7A6D68F7625854C72B2624581E19183C7266
+      61E71E19183C0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000007E706CFF0000
+      0000000000005F5350BF000000000C06030CF67F44FBFA8246FFFB9663FFFA84
+      49FFFDD4BFFFFA8246FFFA8246FF27140A280000000000000000000000007E70
+      6CFF000000000000000000000000000000000000000000000000000000000000
+      00000000000025120828DD6A30EB9A4A21A300000000000000006C605CDB574C
+      4AAF231F1D48100E0E20080707100604040C211D1D44685C59D37E706CFF1E19
+      183C000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000009F532CA3FA8246FFFB9866FFFDC4
+      A8FFFCAF89FFFA8246FFBF6436C3000000000000000000000000040403087C6E
+      6AFB000000000000000000000000000000000000000000000000000000000000
+      0000746764EB00000000381B0C3C4F2511540000000000000000433B39877063
+      60E302020204000000000000000000000000000000000604040C685C59D32B26
+      24580000000000000000000000000000000000000000000000000B04010C0000
+      000000000000000000007E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF7E706CFF000000000000000000000000000000007E706CFF0000
+      0000000000005F5350BF7E706CFF0000000004020104974F2B9BEE7B42F3FA82
+      46FFF27D43F7AC5930AF0C06030C000000000000000000000000625854C7473E
+      3D8F000000000000000000000000000000000000000000000000000000000000
+      00003A3532780000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000211D1D446258
+      54C70000000000000000000000000000000000000000000000007437197C4F25
+      1154000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000040201042A16
+      0C2C080402080000000000000000000000000000000000000000554B49AB554B
+      49AB000000000000000000000000000000000000000000000000000000000000
+      0000473E3D8F5D524FBB00000000000000000000000000000000706360E30E0B
+      0B1C0000000000000000000000000000000000000000000000000604040C7A6D
+      68F700000000000000000000000000000000773A1B80773A1B80B35627BFEC72
+      34FB4F2511540000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000007E706CFF0000
+      0000000000005F5350BF7E706CFF7E706CFF5F5350BF00000000000000007E70
+      6CFF000000007E706CFF00000000000000000000000000000000020202047E70
+      6CFF000000000000000000000000000000000000000000000000000000000000
+      0000786A66F30807071000000000000000000000000000000000685C59D31612
+      122C00000000000000000000000000000000000000000000000008070710786A
+      66F300000000000000000000000000000000F07435FFF07435FFF07435FFF074
+      35FFE06C31EF0E0703107E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF7E706CFF000000000000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000007E70
+      6CFF000000007E706CFF00000000000000000000000000000000000000007E70
+      6CFF000000000000000000000000000000000000000000000000000000000000
+      00007E706CFF0000000000000000000000000000000000000000514845A3342F
+      2E6C000000000000000000000000000000000000000000000000262321506055
+      53C300000000000000000000000000000000773A1B80773A1B80B35627BFE46E
+      33F3381B0C3C0000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000005B514EB7342F
+      2E6C000000000000000000000000000000000000000000000000262321506A5F
+      5BD7000000007E706CFF00000000000000000000000000000000000000007668
+      65EF0C0B09180000000000000000000000000000000000000000000000000404
+      03087E706CFF0000000000000000000000000000000000000000141210287266
+      61E714121028000000000000000000000000000000000C0B0918706360E3201C
+      1B400000000000000000000000000000000000000000000000006D351874381B
+      0C3C000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000001A1716345B51
+      4EB77E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF605553C3211D
+      1D4414121028766865EF0000000000000000000000000000000000000000534A
+      46A7534A46A70C0B0918000000000000000000000000000000000A090814473E
+      3D8F605553C30000000000000000000000000000000000000000000000002B26
+      2458726661E7342F2E6C1612122C1612122C312B2964706360E33C35347C0000
+      0000000000000000000000000000000000000000000000000000040201040000
+      000000000000000000007E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF7E706CFF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000001E19
+      183C5D524FBB453D3A8B00000000000000000000000000000000000000000807
+      0710534A46A7766865EF00000000000000000000000000000000766865EF594F
+      4BB30C0B09180000000000000000000000000000000000000000000000000000
+      000014121028514845A3685C59D36A5F5BD7554B49AB1C191738000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000005F5350BF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF685C
+      59D33F3836800202020400000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000804
+      0208000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000F07435FF0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000002244
+      1579264F188A0A17062C0000000000000000000000000000000068321670CB61
+      2CD70E0703100000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000342F2E6C4C44419200000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000F07435FF0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000000000000011290A4C5D99
+      48F29AC48CFD418B28F72C591A9F000000000000000068321670EC7234FBD166
+      2EDFB85829C30B04010C00000000000000000000000000000000000000000000
+      0000000000000000000000000000685C59C5766B65E400000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000008070710000000000000000000000000000000000000
+      0000F07435FF0000000000000000000000000000000024211F4C726661E77E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF766865EF312B29640000000000000000000000001E44108097C3
+      89FFF3FCF2FFE8F5E5FF84B372F800000000592C1360EC7234FB4F251154160B
+      0418CB612CD7B85829C304020104000000000000000000000000000000000000
+      00000000000000000000040403087D6F6BF87E706CF80C0B0918000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000776B66EC0807071000000000F07435FFF07435FFF074
+      35FFF07435FFF07435FFF07435FFF07435FF00000000685C59D3181513300000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000100E0E20746764EB0000000000000000000000001E44108097C3
+      89FFF3FCF2FFF3FCF2FFF3FCF2FF00000000160B04184621104C000000000000
+      00001D0F0720DA6930E7A04D24AB040201040000000000000000000000000000
+      00000000000000000000423B3884968A87F2A79F9CF6554D4BA7000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000001C1917387E726EFD2B2624580000000000000000000000000000
+      0000F07435FF000000000000000000000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF0000000000000000000000001E44108097C3
+      89FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FF000000000000000000000000346C
+      21C10000000025120828DD6A30EB9A4A21A30000000000000000000000000000
+      000000000000201C1B407E716EF4E7E2E1FFECE9E7FF827773F22D28265C0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000625855B8BAB2AFFF726663D30000000000000000000000000000
+      0000F07435FF000000000000000000000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF0000000000000000000000001E44108097C3
+      89FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF0FAEFFF9AC4
+      8CFD408927F600000000381B0C3C4F2511540000000000000000000000000A09
+      081449423F907E7370F1D6CECDFFF0ECEBFFF0ECEBFFDDD6D5FF827773F2554D
+      4BA70C0B09180000000000000000000000000000000000000000000000000000
+      0000332D2D65928785EDF0ECEBFFA69C99F2463F3C8600000000000000000000
+      0000F07435FF000000000000000000000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF0000000000000000000000001E44108097C3
+      89FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FC
+      F2FFE2F1DEFF00000000000000000000000000000000423D3B80736763DD7D71
+      6DF99D928EF3E9E4E3FFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFECE9E7FFA79F
+      9CF67E706CF8766B65E44C44419200000000000000000604040C24211F4C6A61
+      5EC89B908FF0EBE6E5FFF0ECEBFFEEEAE9FFA69C99F2726663D32B2624580000
+      000000000000000000000000000000000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF0000000000000000000000001E44108097C3
+      89FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FC
+      F2FFD3E9CEFF52913AF10E20083C00000000000000002B262458625956BC7C6E
+      6BF68C817EF2E2DCDCFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFE7E2E1FF968A
+      87F27D6F6BF8685C59C5342F2E6C00000000020202046F635EDA7F716DFCAEA4
+      A1FDF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFB8AFADFF7E726EFD776B
+      66EC08070710000000000000000000000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF0000000000000000000000001E44108097C3
+      89FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFE8F5E5FF81B1
+      6FF83E8726F31A3A0E6A00000000000000000000000000000000000000000202
+      020437312F6E7C6F6CF2C6C0BDFCF0ECEBFFF0ECEBFFD4CDCBFF7E716EF4423B
+      38840202020400000000000000000000000000000000000000001612122C564F
+      4BA4887C7AEAE5E1DFFFF0ECEBFFEBE6E5FF928785ED605854B41C1917380000
+      000000000000000000000000000000000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF0000000000000000000000001E44108097C3
+      89FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF0FAEFFFA2C996FD418928F72A59
+      189E040802100000000000000000000000000000000000000000000000000000
+      000000000000141210287C6F6CF2E2DCDCFFE9E4E3FF7E7370F1201C1B400000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000211D1D44887C7AEAF0ECEBFF9B908FF0312C2A6100000000000000000000
+      000000000000000000000000000000000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000262321506A5F5BD70000000000000000000000001E44108097C3
+      89FFF3FCF2FFF3FCF2FFF3FCF2FFC2DEBAFF4F9136F4367023C70A17062C0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000037312F6E8C817EF29D928EF349423F90000000000000
+      000000000000773A1B8000000000000000000000000000000000000000000000
+      000000000000564F4BA4ACA29FFD695F5BC5000000000000000000000000773A
+      1B8000000000000000000000000000000000000000007E706CFF000000000000
+      000000000000000000000000000036312E707E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF605553C3211D1D440000000000000000000000001E44108097C3
+      89FFF3FCF2FFD9EBD5FF68A155F43E8125E6132A0A5000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000020202047C6E6BF67D716DF908070710000000000000
+      0000401E0D44F07435FF6431166C000000000000000000000000000000000000
+      0000000000001612122C7D6F6BFE24211F4C0000000000000000401E0D44F074
+      35FF6431166C00000000000000000000000000000000625854C7231F1D480000
+      0000000000000000000036312E706A5F5BD70C0B091800000000000000000000
+      00000000000000000000000000000000000000000000000000000E20083C5594
+      40F086B575F8408727F42045127C020401080000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000625956BC736763DD0000000000000000612E
+      1668E97033F7F07435FFEC7234FB773A1B800000000000000000000000000000
+      000000000000000000006D625FD90604040C00000000612E1668E97033F7F074
+      35FFEC7234FB773A1B800000000000000000000000001C191738665A57CF7E70
+      6CFF7E706CFF7E706CFF5F5350BF0C0B09180000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000001837
+      0D681C400F78060C031800000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000002B2624583F38367B00000000000000000000
+      00001D0F0720E97033F7401E0D44000000000000000000000000000000000000
+      00000000000000000000020202040000000000000000000000001D0F0720E970
+      33F7401E0D440000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000005E2D156400000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000005E2D
+      1564000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000000000000000000000322E
+      2C68000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000080707100E0B0B1C000000000000
+      0000000000000A09081408070710000000000000000000000000000000000000
+      00000C0B09183F3836806A5F5BD77C6E6AFB7E706CFF6C605CDB453D3A8B120F
+      0E24000000000000000000000000000000000000000000000000000000000000
+      00005F5350BF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF5F53
+      50BF0000000000000000000000000000000000000000211D1D446A5F5BD77E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF000000003F38
+      368000000000706360E32B262458000000000000000024211F4C726661E77E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF0604040C554B49AB141210280000
+      00000C0B0918574C4AAF0A090814000000000000000000000000000000002421
+      1F4C726661E7473E3D8F181513300000000000000000120F0E24413A37837467
+      64EB312B29640000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000625854C724211F4C0000
+      0000000000000000000000000000000000000000000000000000000000003F38
+      36800000000000000000000000000000000000000000685C59D3181513300000
+      000000000000000000000000000000000000000000000604040C554B49AB201C
+      1B40574C4AAF0C0B091800000000000000000000000000000000231F1D486E61
+      5FDF18151330000000000000000000000000000000000000000000000000120F
+      0E246A5F5BD7312B296400000000000000000000000000000000211D1D446A5F
+      5BD77E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF706360E32B2624580000000000000000000000007E706CFF000000000000
+      0000000000000000000000000000100E0E203F3836803F3836803F3836805F53
+      50BF3F3836803F383680322E2C6800000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000120F0E247A6D
+      68F7201C1B40000000007E706CFF000000000000000008070710726661E71A17
+      16340000000000000000000000001612122C1C19173800000000000000000000
+      0000120F0E24746764EB120F0E24000000000000000000000000625854C7B3AF
+      AFCAF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFC7C3C2D8706360E30000000000000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000003F38
+      368000000000000000000000000000000000000000007E706CFF000000000000
+      000000000000000000000000000000000000000000000C0B0918574C4AAF120F
+      0E24554B49AB14121028000000000000000000000000342F2E6C514845A30000
+      00000000000000000000000000003A353278453D3A8B00000000000000000000
+      000000000000413A3783453D3A8B0000000000000000000000007E706CFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFF7E706CFF0000000000000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000003F38
+      368000000000000000007E706CFF00000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000A090814574C4AAF0C0B09180000
+      00000604040C554B49AB0E0B0B1C00000000000000005D524FBB211D1D440000
+      0000000000000000000000000000120F0E24120F0E2400000000000000000000
+      000000000000120F0E246C605CDB0000000000000000000000007E706CFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFF7E706CFF0000000000000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000003F38
+      368000000000000000007E706CFF00000000000000007E706CFF000000000000
+      000000000000000000000000000000000000080707100A090814000000000000
+      0000000000000604040C080707100000000000000000706360E30E0B0B1C0000
+      0000000000000000000000000000231F1D486C605CDB0C0B0918000000000000
+      000000000000000000007E706CFF0000000000000000000000007E706CFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFF7E706CFF0000000000000000000000007E706CFF000000000000
+      000000000000000000000000000000000000000000000000000000000000100E
+      0E2000000000000000007E706CFF00000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF00000000000000006C605CDB100E0E200000
+      00000000000000000000000000000000000036312E706A5F5BD7040403080000
+      000000000000000000007C6E6AFB0000000000000000000000007E706CFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFF7E706CFF0000000000000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF00000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF00000000000000005B514EB7262321500000
+      00000000000004040308120F0E240000000000000000645955CB262321500000
+      000000000000181513306A5F5BD70000000000000000000000007E706CFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFF7E706CFF0000000000000000000000007E706CFF7E706CFF7E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF7E706CFF7E706CFF00000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000262321506A5F5BD700000000000000002F2A2960574C4AAF0000
+      0000000000000A090814766865EF1A171634100E0E20746764EB1C1917380000
+      000000000000473E3D8F3F3836800000000000000000000000007E706CFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFF7E706CFF0000000000000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF00000000000000007E706CFF000000000000
+      000000000000000000000000000036312E707E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF605553C3211D1D440000000000000000040403086E615FDF231F
+      1D48000000000000000028242254665A57CF6A5F5BD73F383680000000000000
+      00001A171634746764EB0C0B09180000000000000000000000005B514EB7A19B
+      9BC1F0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFB1ADADC86A5F5BD70000000000000000000000005B514EB7342F2E6C0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000262321506A5F5BD70000000000000000625854C7231F1D480000
+      0000000000000000000036312E706A5F5BD70C0B091800000000000000000000
+      00000000000000000000000000000000000000000000000000001A1716347063
+      60E3231F1D480000000000000000000000000000000000000000000000001E19
+      183C706360E324211F4C000000000000000000000000000000001A1716345B51
+      4EB77E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF605553C3211D1D440000000000000000000000001A1716345B514EB77E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF605553C3211D1D4400000000000000001C191738665A57CF7E70
+      6CFF7E706CFF7E706CFF5F5350BF0C0B09180000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000001A17
+      16346E615FDF574C4AAF26232150100E0E20100E0E20211D1D44514845A37266
+      61E7231F1D480000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000040403082F2A29605B514EB76C605CDB6E615FDF5D524FBB342F2E6C0807
+      0710000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000211D1D446A5F
+      5BD77E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF706360E32B2624580000000000000000000000007E706CFF000000000000
+      0000000000007E706CFF0000000000000000000000007E706CFF000000000000
+      0000000000007E706CFF00000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000F07435FFF07435FFF074
+      35FFF07435FF00000000000000000000000000000000000000005F5350BF7E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF5F5350BF00000000000000000000000000000000625854C72421
+      1F4C000000000000000000000000000000000000000000000000000000000000
+      000018151330706360E300000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000F07435FFFDEFE7FFFDEF
+      E7FFF07435FF0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000007E706CFF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000000000000000000000F074
+      35FFF07435FFF07435FFF07435FF0000000000000000F07435FFFDEFE7FFFDEF
+      E7FFF07435FF0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000007E706CFF0000
+      00000000000028242254413A37830000000028242254413A3783000000000000
+      0000000000007E706CFF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000000000000000000000F074
+      35FFFDEFE7FFFDEFE7FFF07435FF0000000000000000F07435FFFDEFE7FFFDEF
+      E7FFF07435FF0000000000000000000000000000000000000000E3753FE7753D
+      207800000000000000005F5350BF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF5F5350BF000000000000000000000000000000007E706CFF0000
+      0000201C1B407E706CFF7E706CFF7E706CFF7E706CFF7E706CFF5F5350BF0000
+      0000000000007E706CFF0000000000000000000000007E706CFF000000000000
+      000000000000F07435FFF07435FFF07435FFF07435FFF07435FFF07435FFF074
+      35FFF07435FFF07435FF0000000000000000000000000000000000000000F074
+      35FFFDEFE7FFFDEFE7FFF07435FF0000000000000000F07435FFFDEFE7FFFDEF
+      E7FFF07435FF0000000000000000000000000000000000000000FA8246FFFA82
+      46FFB05B31B30000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000007E706CFF0000
+      000000000000080707107A6D68F702020204080707107A6D68F7020202040000
+      0000000000007E706CFF00000000000000000000000000000000000000000000
+      000000000000F07435FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEF
+      E7FFFDEFE7FFF07435FF0000000000000000000000000000000000000000F074
+      35FFFDEFE7FFFDEFE7FFF07435FF0000000000000000F07435FFFDEFE7FFFDEF
+      E7FFF07435FF0000000000000000000000000000000000000000FA8246FFFA82
+      46FF914A27930000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000007E706CFF0000
+      000000000000000000006C605CDB18151330000000006C605CDB181513300000
+      0000000000007E706CFF00000000000000000000000000000000000000000000
+      000000000000F07435FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEF
+      E7FFFDEFE7FFF07435FF0000000000000000000000007E706CFF7E706CFFF074
+      35FFFDEFE7FFFDEFE7FFF07435FF7E706CFF7E706CFFF07435FFFDEFE7FFFDEF
+      E7FFF07435FF7E706CFF7E706CFF000000000000000000000000C36636C7552C
+      185800000000000000005F5350BF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF5F5350BF000000000000000000000000000000007E706CFF0000
+      0000000000005F5350BF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF201C
+      1B40000000007E706CFF00000000000000000000000000000000000000000000
+      000000000000F07435FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEF
+      E7FFFDEFE7FFF07435FF0000000000000000000000000000000000000000F074
+      35FFFDEFE7FFFDEFE7FFF07435FF0000000000000000F07435FFFDEFE7FFFDEF
+      E7FFF07435FF0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000007E706CFF0000
+      000000000000000000002B2624582F2A2960000000002B2624582F2A29600000
+      0000000000007E706CFF0000000000000000000000007E706CFF000000000000
+      000000000000F07435FFF07435FFF07435FFF07435FFF07435FFF07435FFF074
+      35FFF07435FFF07435FF0000000000000000000000000000000000000000F074
+      35FFFDEFE7FFFDEFE7FFF07435FF0000000000000000F07435FFFDEFE7FFFDEF
+      E7FFF07435FF0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000007E706CFF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000000000000000000000F074
+      35FFFDEFE7FFFDEFE7FFF07435FF0000000000000000F07435FFFDEFE7FFFDEF
+      E7FFF07435FF00000000000000000000000000000000000000005F5350BF7E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF5F5350BF000000000000000000000000000000005B514EB7342F
+      2E6C000000000000000000000000000000000000000000000000000000000000
+      0000262321506A5F5BD700000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000000000000000000000F074
+      35FFF07435FFF07435FFF07435FF0000000000000000F07435FFFDEFE7FFFDEF
+      E7FFF07435FF0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000001A1716345B51
+      4EB77E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF605553C3211D1D4400000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000F07435FFFDEFE7FFFDEF
+      E7FFF07435FF0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007E706CFF000000000000
+      0000000000007E706CFF0000000000000000000000007E706CFF000000000000
+      0000000000007E706CFF00000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000F07435FFF07435FFF074
+      35FFF07435FF0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000B05526BB4F25115400000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000025120828D5672FE34F251154000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000001E19183C1E19183C00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00001E19183C5D524FBB00000000000000000000000000000000000000000000
+      00000000000025120828D5672FE34F2511540000000000000000000000000000
+      00001E19183C5D524FBB00000000000000000000000000000000000000000000
+      00005F5350BF2824225400000000000000000000000000000000282422545F53
+      50BF000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000028242254766865EF766865EF28242254000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000001E19
+      183C726661E71E19183C0000000000000000B35627BFF07435FFF07435FFF074
+      35FFF07435FFF07435FFF07435FFCE632EDB0000000000000000000000001E19
+      183C726661E71E19183C00000000000000000000000000000000000000000000
+      00001E19183C766865EF28242254000000000000000028242254766865EF1E19
+      183C000000000000000000000000000000000000000000000000000000000000
+      00000000000028242254766865EF1E19183C1E19183C766865EF282422540000
+      0000000000000000000000000000000000000000000000000000000000000202
+      0204383231745B514EB7786A66F36E615FDF4F45439F211D1D441E19183C7266
+      61E71E19183C0000000000000000000000000000000000000000000000000000
+      000000000000381B0C3CDA6930E7381B0C3C342F2E6C312B29641E19183C7266
+      61E71E19183C0000000000000000000000000000000000000000000000000000
+      0000000000001E19183C766865EF2824225428242254766865EF1E19183C0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000028242254766865EF1E19183C00000000000000001E19183C766865EF2824
+      225400000000000000000000000000000000000000000000000002020204554B
+      49AB594F4BB3231F1D480604040C100E0E202F2A2960716460E5766865EF1E19
+      183C000000000000000000000000000000000000000000000000000000000000
+      0000381B0C3CDA6930E7381B0C3C00000000201C1B40625854C77E706CFF1E19
+      183C000000000000000000000000000000000000000000000000000000000000
+      000000000000000000001E19183C766865EF766865EF1E19183C000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00005F5350BF1E19183C000000000000000000000000000000001E19183C5F53
+      50BF0000000000000000000000000000000000000000000000004F45439F554B
+      49AB02020204000000000000000000000000000000001514132B716460E5211D
+      1D44000000000000000000000000000000000000000000000000080707100000
+      0000B35627BF381B0C3C00000000000000000000000002020204605553C32B26
+      2458000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000181513301815133000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000004040308766865EF0404
+      03080000000000000000000000000000000000000000000000002F2A29604F45
+      439F0000000000000000000000000000000000000000000000004B423F971E19
+      183C000000000000000000000000000000000000000000000000211D1D446258
+      54C7000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000201C1B405F5350BF0000
+      0000000000000000000000000000000000000000000000000000100E0E206E61
+      5FDF0000000000000000000000000000000000000000000000006A5F5BD7120F
+      0E24000000000000000000000000000000000000000000000000040403087A6D
+      68F7000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000002B262458534A46A70000
+      00000000000000000000000000000000000000000000000000000604040C786A
+      66F3000000000000000000000000000000000000000000000000685C59D31612
+      122C00000000000000000000000000000000000000000000000008070710786A
+      66F3000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000001E19183C1E19183C00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000000C0B0918726661E70000
+      0000000000000000000000000000000000000000000000000000231F1D485B51
+      4EB7000000000000000000000000000000000000000000000000514845A3342F
+      2E6C000000000000000000000000000000000000000000000000262321506055
+      53C3000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000028242254766865EF766865EF28242254000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00005F5350BF2824225400000000000000000000000000000000282422545F53
+      50BF000000000000000000000000000000000000000000000000685C59D32B26
+      2458000000000000000000000000000000000000000002020204594F4BB33832
+      3174000000000000000000000000000000000000000000000000141210287266
+      61E714121028000000000000000000000000000000000C0B0918706360E3201C
+      1B40000000000000000000000000000000000000000000000000000000000000
+      00000000000028242254766865EF1E19183C1E19183C766865EF282422540000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00001E19183C766865EF28242254000000000000000028242254766865EF1E19
+      183C000000000000000000000000000000000000000000000000141210287063
+      60E32B26245800000000000000000000000004040308554B49AB554B49AB0202
+      0204000000000000000000000000000000000000000000000000000000002B26
+      2458726661E7342F2E6C1612122C1612122C312B2964706360E33C35347C0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000028242254766865EF1E19183C00000000000000001E19183C766865EF2824
+      2254000000000000000000000000000000000000000000000000000000000000
+      0000000000001E19183C766865EF2824225428242254766865EF1E19183C0000
+      0000000000000000000000000000000000000000000000000000000000001412
+      1028685C59D3726661E7554B49AB5F5350BF766865EF4F45439F020202040000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000014121028514845A3685C59D36A5F5BD7554B49AB1C191738000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00005F5350BF1E19183C000000000000000000000000000000001E19183C5F53
+      50BF000000000000000000000000000000000000000000000000000000000000
+      000000000000000000001E19183C766865EF766865EF1E19183C000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000C0B091828242254201C1B400404030800000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000181513301815133000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000005E301960DA71
+      3DDFFA8246FFDF733EE369371E6C0000000000000000F07435FFF07435FFF074
+      35FF000000000000000000000000000000000000000000000000000000000000
+      0000F07435FFF07435FFF07435FF000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000522B1754FA8246FFFA82
+      46FFFA8246FFD66F3CDBEA7941EF69371E6C00000000F07435FFF07435FFF074
+      35FFF07435FFF07435FFF07435FFF07435FFF07435FFF07435FFF07435FFF074
+      35FFF07435FFF07435FFF07435FF000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000040403082F2A2960665A57CF7A6D68F714121028C36636C7FA8246FFFA82
+      46FFBF6436C3160C0618D66F3CDBDF733EE300000000F07435FFF07435FFF074
+      35FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEF
+      E7FFF07435FFF07435FFF07435FF000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000C0B
+      0918020202040000000000000000000000000000000000000000000000000000
+      0000000000001A31125423411870000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000018151330534A46A71C1917380202020400000000DF733EE3FA8246FFFA82
+      46FF0C06030CBF6436C3FA8246FFFA8246FF0000000000000000F07435FFFDEF
+      E7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEF
+      E7FFFDEFE7FFF07435FF00000000000000000A0908147C6E6AFB262321500000
+      000000000000000000000A0908147C6E6AFB2D28265C08070710685C59D37467
+      64EB726661E74D44429B5F5350BF000000000000000000000000000000000000
+      00001A3112544E9335FB509636FF234118700000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000BC6235BFFA8246FFFA82
+      46FF00000000FA8246FFFA8246FFD66F3CDB0000000000000000F07435FFFDEF
+      E7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEF
+      E7FFFDEFE7FFF07435FF000000000000000000000000574C4AAF574C4AAF0000
+      00000000000000000000312B2964786A66F3040403083C35347C625854C70000
+      00000604040C645955CB5F5350BF000000000000000000000000000000001A31
+      12544E9335FB366524AB366524AB509636FF2341187000000000000000000000
+      0000000000000000000000000000000000000000000000000000080707100000
+      000000000000000000000000000000000000000000003E201240FA8246FFFA82
+      46FF4E291550FA8246FFFA8246FF522B17540000000000000000F07435FFFDEF
+      E7FFFDEFE7FF7E706CFF7E706CFF7E706CFF7E706CFFFDEFE7FFFDEFE7FFFDEF
+      E7FFFDEFE7FFF07435FF0000000000000000000000002B2624587A6D68F75F53
+      50BF5F5350BF5F5350BF726661E74F45439F00000000312B2964786A66F32D28
+      265C0E0B0B1C3F3836805F5350BF0000000000000000000000001A3112544E93
+      35FB366524AB0102010401020104366524AB509636FF23411870000000000000
+      000000000000000000000000000000000000000000001E19183C766865EF2824
+      22540000000000000000000000000000000000000000000000003E201240BC62
+      35BFDA713DDFBF6436C34927144C000000000000000000000000F07435FFFDEF
+      E7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEF
+      E7FFFDEFE7FFF07435FF00000000000000000000000004040308786A66F35148
+      45A32F2A29603C35347C7E706CFF211D1D440000000000000000282422544F45
+      439F685C59D37A6D68F75F5350BF0000000000000000080E04184E9335FB3665
+      24AB01020104000000000000000001020104366524AB509636FF234118700000
+      0000000000000000000000000000000000001E19183C726661E77E706CFF7063
+      60E3282422540000000000000000000000000000000000000000000000001612
+      122C08070710181513301E19183C665A57CF0000000000000000F07435FFFDEF
+      E7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEF
+      E7FFFDEFE7FFF07435FF000000000000000000000000000000004F45439F5B51
+      4EB70000000036312E70706360E300000000000000000807071024211F4C0000
+      00000000000049413E935D524FBB000000000000000000000000192F10500102
+      01040000000000000000000000000000000001020104366524AB509636FF2341
+      1870000000000000000000000000000000005F5350BF1E19183C665A57CF2824
+      22545D524FBB0000000000000000000000000000000000000000000000001412
+      1028706360E37E706CFF726661E71E19183C0000000000000000F07435FFFDEF
+      E7FFFDEFE7FF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFFFDEF
+      E7FFFDEFE7FFF07435FF00000000000000000000000000000000211D1D447C6E
+      6AFB0A090814605553C3433B398700000000000000000604040C685C59D35B51
+      4EB7453D3A8B746764EB38323174000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000001020104366524AB5096
+      36FF2341187000000000000000000000000000000000000000004B423F972D28
+      265C000000000000000000000000000000000000000000000000000000000000
+      0000141210286C605CDB1E19183C000000000000000000000000F07435FFFDEF
+      E7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEF
+      E7FFFDEFE7FFF07435FF00000000000000000000000000000000020202047063
+      60E3453D3A8B7E706CFF1612122C0000000000000000000000000C0B09182F2A
+      29603A353278201C1B4000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000010201043665
+      24AB509636FF2341187000000000000000000000000000000000231F1D486A5F
+      5BD70604040C0000000000000000000000000000000000000000000000000000
+      0000000000000202020400000000000000000000000000000000F07435FFFDEF
+      E7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEF
+      E7FFFDEFE7FFF07435FF0000000000000000000000000000000000000000473E
+      3D8F7E706CFF665A57CF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000102
+      0104366524AB509636FF0B150824000000000000000000000000000000004F45
+      439F534A46A70604040C00000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000F07435FFF07435FFF074
+      35FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEF
+      E7FFF07435FFF07435FFF07435FF000000000000000000000000000000001612
+      122C5F5350BF2D28265C00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000001020104192F105001020104000000000000000000000000000000000807
+      07104F45439F6A5F5BD72D28265C1612122C141210282B2624585D524FBB2623
+      21500000000000000000000000000000000000000000F07435FFF07435FFF074
+      35FFF07435FFF07435FFF07435FFF07435FFF07435FFF07435FFF07435FFF074
+      35FFF07435FFF07435FFF07435FF000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000231F1D484B423F97665A57CF6C605CDB5B514EB7262321500000
+      00000000000000000000000000000000000000000000F07435FFF07435FFF074
+      35FF000000000000000000000000000000000000000000000000000000000000
+      0000F07435FFF07435FFF07435FF000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000005F5350BF7E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF5F5350BF000000000000000000000000000000005F5350BF7E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF5F5350BF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000000000000000000000473E
+      3D8F7E706CFF7E706CFF473E3D8F0000000000000000473E3D8F7E706CFF7E70
+      6CFF473E3D8F000000000000000000000000000000000000000014103A444C3E
+      C5E44B3BDBFF4B3BDBFF4B3BDBFF4B3BDBFF4B3BDBFF4B3BDBFF4B3BDBFF4B3B
+      DBFF4C3FCEEE1C164E5B00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000007E70
+      6CFF00000000000000007E706CFF00000000000000007E706CFF000000000000
+      00007E706CFF0000000000000000000000000000000000000000493BBAD6C3BF
+      F4FFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7
+      FFFFD7D4F8FF4C3FCEEE00000000000000000000000000000000000000000000
+      0000000000000000000000000000473E3D8F473E3D8F00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000322E2C68322E2C6800000000000000000000
+      0000000000000000000000000000000000000000000000000000000000007E70
+      6CFF00000000000000007E706CFF00000000000000007E706CFF000000000000
+      00007E706CFF00000000000000000000000000000000000000004B3BDBFFF7F7
+      FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7
+      FFFFF7F7FFFF4B3BDBFF00000000000000000000000000000000000000000000
+      00000000000000000000473E3D8F7E706CFF7C6E6AFB473E3D8F000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000003F3836803F38368000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000007E70
+      6CFF00000000000000007E706CFF00000000000000007E706CFF000000000000
+      00007E706CFF00000000000000000000000000000000000000004B3BDBFFF7F7
+      FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7
+      FFFFF7F7FFFF4B3BDBFF00000000000000000000000000000000000000000000
+      000000000000473E3D8F6A5F5BD74B423F97453D3A8B605553C3473E3D8F0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000003F3836803F38368000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000007E70
+      6CFF00000000000000007E706CFF00000000000000007E706CFF000000000000
+      00007E706CFF00000000000000000000000000000000000000004B3BDBFFF7F7
+      FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7
+      FFFFF7F7FFFF4B3BDBFF00000000000000000000000000000000000000000000
+      0000473E3D8F6A5F5BD70C0B09183F3836803F3836800604040C605553C3473E
+      3D8F000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000003F3836803F38368000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000007E70
+      6CFF00000000000000007E706CFF00000000000000007E706CFF000000000000
+      00007E706CFF00000000000000000000000000000000000000004B3BDBFFF7F7
+      FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7
+      FFFFF7F7FFFF4B3BDBFF00000000000000000000000000000000000000002824
+      22546A5F5BD70C0B0918000000003F3836803F383680000000000604040C6055
+      53C3282422540000000000000000000000000000000000000000000000000000
+      00000000000000000000000000003F3836803F38368000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000007E70
+      6CFF00000000000000007E706CFF00000000000000007E706CFF000000000000
+      00007E706CFF00000000000000000000000000000000000000004B3BDBFFF7F7
+      FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7
+      FFFFF7F7FFFF4B3BDBFF00000000000000000000000000000000000000000000
+      00000000000000000000000000003F3836803F38368000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000001E19
+      183C3A35327800000000000000003F3836803F3836800000000000000000312B
+      29641E19183C0000000000000000000000000000000000000000000000007E70
+      6CFF00000000000000007E706CFF00000000000000007E706CFF000000000000
+      00007E706CFF00000000000000000000000000000000000000004B3BDBFFF7F7
+      FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7
+      FFFFF7F7FFFF4B3BDBFF00000000000000000000000000000000000000000000
+      00000000000000000000000000003F3836803F38368000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000C0B
+      09186A5F5BD7473E3D8F000000003F3836803F3836800000000036312E706A5F
+      5BD70C0B09180000000000000000000000000000000000000000000000007E70
+      6CFF00000000000000007E706CFF00000000000000007E706CFF000000000000
+      00007E706CFF00000000000000000000000000000000000000004B3BDBFFF7F7
+      FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7
+      FFFFF7F7FFFF4B3BDBFF00000000000000000000000000000000000000000000
+      00000000000000000000000000003F3836803F38368000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000C0B09186A5F5BD7473E3D8F3F3836803F38368036312E706A5F5BD70C0B
+      0918000000000000000000000000000000000000000000000000000000007E70
+      6CFF00000000000000007E706CFF00000000000000007E706CFF000000000000
+      00007E706CFF00000000000000000000000000000000000000004B3BDBFFF7F7
+      FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7
+      FFFFF7F7FFFF4B3BDBFF00000000000000000000000000000000000000000000
+      00000000000000000000000000003F3836803F38368000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000C0B09186A5F5BD7726661E76A5F5BD76A5F5BD70C0B09180000
+      0000000000000000000000000000000000000000000000000000000000007E70
+      6CFF00000000000000007E706CFF00000000000000007E706CFF000000000000
+      00007E706CFF00000000000000000000000000000000000000004437ACC6AEA7
+      EFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7FFFFF7F7
+      FFFFC1BCF3FF4C3EC5E400000000000000000000000000000000000000000000
+      00000000000000000000000000003F3836803F38368000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000C0B09186A5F5BD76A5F5BD70C0B0918000000000000
+      0000000000000000000000000000000000000000000000000000000000003631
+      2E707E706CFF7E706CFF36312E70000000000000000036312E707E706CFF7E70
+      6CFF36312E7000000000000000000000000000000000000000000F0C2C344437
+      ACC64B3BDBFF4B3BDBFF4B3BDBFF4B3BDBFF4B3BDBFF4B3BDBFF4B3BDBFF4B3B
+      DBFF473CB6D214103A4400000000000000000000000000000000000000000000
+      00000000000000000000000000000C0B09180C0B091800000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000C0B09180C0B091800000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000C0B09183F3836806A5F5BD77C6E6AFB7E706CFF6C605CDB453D3A8B120F
+      0E24000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000005F5350BF7E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF5F5350BF00000000000000000000000000000000000000002421
+      1F4C726661E7473E3D8F181513300000000000000000120F0E24413A37837467
+      64EB312B29640000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000335E22A13C8A20FF3C8A
+      20FF335E22A10000000000000000234C158B3C8A20FF326821B70306010C0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000231F1D486E61
+      5FDF18151330000000000000000000000000000000000000000000000000120F
+      0E246A5F5BD7312B29640000000000000000000000000000000000000000201C
+      1B40605553C3786A66F37E706CFF7E706CFF7E706CFF7E706CFF7A6D68F76459
+      55CB2F2A2960000000000000000000000000000000003C8A20FFF3FCF2FFF3FC
+      F2FF3C8A20FF00000000000000003E8923F8E5F3E2FF7DB06DF93C7D26DE060C
+      0318000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000008070710726661E71A17
+      1634000000000000000000000000000000000000000000000000000000000000
+      0000120F0E24746764EB120F0E240000000000000000000000003C35347C7063
+      60E324211F4C0604040C000000000000000000000000000000000604040C211D
+      1D44685C59D3514845A30000000000000000000000003C8A20FFF3FCF2FFF3FC
+      F2FF3C8A20FF00000000000000003C8A20FFF3FCF2FFF3FCF2FF9AC48CFD3E85
+      24F00A1906300000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000342F2E6C514845A30000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000413A3783453D3A8B00000000000000001C191738706360E30C0B
+      0918000000000000000000000000000000000000000000000000000000000000
+      00000604040C685C59D32F2A296000000000000000003C8A20FFF3FCF2FFF3FC
+      F2FF3C8A20FF00000000000000003C8A20FFF3FCF2FFF3FCF2FFF3FCF2FFB4D4
+      A9FF418927F51026094800000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000005D524FBB211D1D440000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000120F0E246C605CDB0000000000000000554B49AB2F2A29600000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000211D1D44645955CB00000000000000003C8A20FFF3FCF2FFF3FC
+      F2FF3C8A20FF00000000000000003C8A20FFF3FCF2FFF3FCF2FFF3FCF2FFF3FC
+      F2FFC8E1C1FF438B2BF618380E66000000000000000000000000282422540604
+      040C00000000000000000000000008070710766865EF7E706CFF7E706CFF7E70
+      6CFF7E706CFF7E706CFF000000000000000000000000706360E30E0B0B1C0000
+      0000322E2C683F3836803F3836803F3836803F3836803F3836803F383680322E
+      2C6800000000000000007E706CFF00000000000000006C605CDB120F0E240000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000604040C7A6D68F700000000000000003C8A20FFF3FCF2FFF3FC
+      F2FF3C8A20FF00000000000000003C8A20FFF3FCF2FFF3FCF2FFF3FCF2FFF3FC
+      F2FFF3FCF2FFD6EAD1FF428929F4060C03180000000000000000514845A36055
+      53C30604040C0000000000000000000000000000000000000000000000002824
+      2254766865EF7E706CFF0000000000000000000000006C605CDB100E0E200000
+      00002B2624583F3836803F3836803F3836803F3836803F3836803F3836802B26
+      245800000000000000007C6E6AFB0000000000000000685C59D31612122C0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000008070710786A66F300000000000000003C8A20FFF3FCF2FFF3FC
+      F2FF3C8A20FF00000000000000003C8A20FFF3FCF2FFF3FCF2FFF3FCF2FFF3FC
+      F2FFF3FCF2FFC8E1C1FF408727F204080210000000000000000002020204554B
+      49AB605553C30604040C0000000000000000000000000000000036312E707063
+      60E3181513307E706CFF0000000000000000000000005B514EB7262321500000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000181513306A5F5BD70000000000000000514845A3342F2E6C0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000605553C300000000000000003C8A20FFF3FCF2FFF3FC
+      F2FF3C8A20FF00000000000000003C8A20FFF3FCF2FFF3FCF2FFF3FCF2FFF3FC
+      F2FFB7D6ADFF418927F511290A4C000000000000000000000000000000000202
+      0204554B49AB605553C30604040C0000000000000000413A37836A5F5BD7120F
+      0E24000000007E706CFF0000000000000000000000002F2A2960574C4AAF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000473E3D8F3F383680000000000000000014121028726661E71412
+      102800000000000000000000000000000000000000006431166CE06C31EFE06C
+      31EF7B3C1B83000000000000000000000000000000003C8A20FFF3FCF2FFF3FC
+      F2FF3C8A20FF00000000000000003C8A20FFF3FCF2FFF3FCF2FFF3FCF2FF9AC4
+      8CFD3F8525F00A19063000000000000000000000000000000000000000000000
+      000002020204554B49AB605553C3080707104B423F97625854C70C0B09180000
+      0000000000007E706CFF000000000000000000000000040403086E615FDF231F
+      1D48000000000000000000000000000000000000000000000000000000000000
+      00001A171634746764EB0C0B09180000000000000000000000002B2624587266
+      61E7342F2E6C1612122C000000000000000030180B34F07435FFF07435FFF074
+      35FFF07435FF4621104C0000000000000000000000003C8A20FFF3FCF2FFF3FC
+      F2FF3C8A20FF00000000000000003C8A20FFF3FCF2FFF0FAEFFF83B470FA3C7D
+      26DE070F031C0000000000000000000000000000000000000000000000000000
+      00000000000002020204554B49AB766865EF5D524FBB0604040C000000000000
+      000000000000726661E7000000000000000000000000000000001A1716347063
+      60E3231F1D480000000000000000000000000000000000000000000000001E19
+      183C706360E324211F4C00000000000000000000000000000000000000001412
+      1028514845A3685C59D37E706CFF000000005E2D1564F07435FFF07435FFF074
+      35FFF07435FF7437197C0000000000000000000000003C8A20FFF3FCF2FFF3FC
+      F2FF3C8A20FF00000000000000003D8625F3CDE5C8FF67A152F6366F22C60306
+      010C000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000002020204322E2C680202020400000000000000000000
+      0000000000000404030800000000000000000000000000000000000000001A17
+      16346E615FDF574C4AAF26232150100E0E20100E0E20211D1D44514845A37266
+      61E7231F1D480000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000025120828EC7234FBF07435FFF074
+      35FFF07435FF3B1D0D4000000000000000000000000027491A7D3C8A20FF3C8A
+      20FF27491A7D0000000000000000183A0D6C3F8326EB29541B94010201040000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000040403082F2A29605B514EB76C605CDB6E615FDF5D524FBB342F2E6C0807
+      0710000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000004A241050B85829C3BF5C
+      2ACB592C13600000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000002244
+      1579264F188A0A17062C00000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000C0B09183F3836806A5F5BD77C6E6AFB7E706CFF6C605CDB453D3A8B120F
+      0E2400000000000000000000000000000000000000000000000011290A4C5D99
+      48F29AC48CFD418B28F72C591A9F050A02140000000000000000000000000000
+      000000000000000000000000000000000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000211D1D446A5F5BD77E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF706360E32B262458000000000000000000000000000000002421
+      1F4C726661E7473E3D8F181513300000000000000000120F0E24413A37837467
+      64EB312B296400000000000000000000000000000000000000001E44108097C3
+      89FFF3FCF2FFE8F5E5FF84B372F83E8726F31C3E107201020104000000000000
+      000000000000000000000000000000000000000000007E706CFF00000000F074
+      35FFF07435FFF07435FFF07435FFF07435FFF07435FFF07435FFF07435FFF074
+      35FFF07435FFF07435FFF07435FF0000000000000000625854C724211F4C0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000018151330706360E3000000000000000000000000231F1D486E61
+      5FDF18151330000000000000000000000000000000000000000000000000120F
+      0E246A5F5BD7312B2964000000000000000000000000000000001E44108097C3
+      89FFF3FCF2FFF3FCF2FFF3FCF2FFD6EAD1FF629D4EF43E7E26E2102609480000
+      000000000000000000000000000000000000000000007E706CFF00000000F074
+      35FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEF
+      E7FFFDEFE7FFFDEFE7FFF07435FF00000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF000000000000000008070710726661E71A17
+      1634000000000000000000000000322E2C68322E2C6800000000000000000000
+      0000120F0E24746764EB120F0E240000000000000000000000001E44108097C3
+      89FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFBDDAB4FF4B8F33F4346C
+      21C108130424000000000000000000000000000000007E706CFF00000000F074
+      35FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEF
+      E7FFFDEFE7FFFDEFE7FFF07435FF00000000000000007E706CFF000000000000
+      0000000000000000000000000000000000005F5350BF7E706CFF7E706CFF796A
+      66F300000000000000007E706CFF0000000000000000342F2E6C514845A30000
+      00000000000000000000000000003F3836803F38368000000000000000000000
+      000000000000413A3783453D3A8B0000000000000000000000001E44108097C3
+      89FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF0FAEFFF9AC4
+      8CFD408927F62750188F0000000000000000000000007E706CFF00000000F074
+      35FFF07435FFF07435FFF07435FFF07435FFF07435FFF07435FFF07435FFF074
+      35FFF07435FFF07435FFF07435FF00000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000007E70
+      6CFF00000000000000007E706CFF00000000000000005D524FBB211D1D440000
+      00000000000000000000000000003F3836803F38368000000000000000000000
+      000000000000120F0E246C605CDB0000000000000000000000001E44108097C3
+      89FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FC
+      F2FFE2F1DEFF5D9948F211290A4C00000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007E706CFF000000000000
+      0000665A57CF0000000000000000000000000000000000000000000000007E70
+      6CFF00000000000000007E706CFF0000000000000000706360E30E0B0B1C0000
+      0000322E2C683F3836803F3836805E5451C05E5451C03F3836803F383680322E
+      2C6800000000000000007E706CFF0000000000000000000000001E44108097C3
+      89FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FC
+      F2FFD3E9CEFF52913AF10E20083C00000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007E706CFF000000000000
+      00007E706CFF000000000000000000000000000000000000000000000000574C
+      4AAF00000000000000007E706CFF00000000000000006C605CDB100E0E200000
+      00002B2624583F3836803F3836805E5451C05E5451C03F3836803F3836802B26
+      245800000000000000007C6E6AFB0000000000000000000000001E44108097C3
+      89FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFE8F5E5FF81B1
+      6FF83E8726F31A3A0E6A0000000000000000000000007E706CFF00000000F074
+      35FFF07435FFF07435FFF07435FFF07435FFF07435FFF07435FFF07435FFF074
+      35FF00000000000000000000000000000000000000007E706CFF000000000000
+      00007E706CFF0000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF00000000000000005B514EB7262321500000
+      00000000000000000000000000003F3836803F38368000000000000000000000
+      000000000000181513306A5F5BD70000000000000000000000001E44108097C3
+      89FFF3FCF2FFF3FCF2FFF3FCF2FFF3FCF2FFF0FAEFFFA2C996FD418928F72A59
+      189E04080210000000000000000000000000000000007E706CFF00000000F074
+      35FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFF074
+      35FF00000000000000000000000000000000000000007E706CFF000000000000
+      0000756764EB7E706CFF7E706CFF5F5350BF0000000000000000000000000000
+      000000000000000000007E706CFF00000000000000002F2A2960574C4AAF0000
+      00000000000000000000000000003F3836803F38368000000000000000000000
+      000000000000473E3D8F3F3836800000000000000000000000001E44108097C3
+      89FFF3FCF2FFF3FCF2FFF3FCF2FFC2DEBAFF4F9136F4367023C70A17062C0000
+      000000000000000000000000000000000000000000007E706CFF00000000F074
+      35FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFFDEFE7FFF074
+      35FF00000000000000000000000000000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF0000000000000000040403086E615FDF231F
+      1D480000000000000000000000002B2624582B26245800000000000000000000
+      00001A171634746764EB0C0B09180000000000000000000000001E44108097C3
+      89FFF3FCF2FFD9EBD5FF68A155F43E8125E6132A0A5000000000000000000000
+      000000000000000000000000000000000000000000007E706CFF00000000F074
+      35FFF07435FFF07435FFF07435FFF07435FFF07435FFF07435FFF07435FFF074
+      35FF00000000000000000000000000000000000000005B514EB7342F2E6C0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000262321506A5F5BD70000000000000000000000001A1716347063
+      60E3231F1D480000000000000000000000000000000000000000000000001E19
+      183C706360E324211F4C000000000000000000000000000000000E20083C5594
+      40F086B575F8408727F42045127C020401080000000000000000000000000000
+      000000000000000000000000000000000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000001A1716345B514EB77E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF605553C3211D1D44000000000000000000000000000000001A17
+      16346E615FDF574C4AAF26232150100E0E20100E0E20211D1D44514845A37266
+      61E7231F1D480000000000000000000000000000000000000000000000001837
+      0D681C400F78060C031800000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000040403082F2A29605B514EB76C605CDB6E615FDF5D524FBB342F2E6C0807
+      0710000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000211D1D446A5F
+      5BD77E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF706360E32B26245800000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000000000000000000000211D
+      1D446A5F5BD77E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7063
+      60E32B2624580000000000000000000000000000000000000000625854C72421
+      1F4C000000000000000000000000000000000000000000000000000000000000
+      000018151330706360E300000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000006258
+      54C724211F4C0000000000000000000000000000000000000000000000001815
+      1330706360E300000000000000000000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000007E706CFF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000007E70
+      6CFF000000000000000000000000000000000000000000000000000000000000
+      00007E706CFF00000000000000000000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000007E706CFF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000007E70
+      6CFF0000000000000000665A57CF0000000000000000665A57CF000000000000
+      00007E706CFF00000000000000000000000000000000000000007E706CFF0000
+      0000000000005F5350BF7E706CFF7E706CFF7E706CFF7E706CFF5F5350BF0000
+      0000000000007E706CFF0000000000000000000000007E706CFF7E706CFF7E70
+      6CFF5F5350BF0000000000000000000000000000000000000000000000000000
+      00000000000000000000665A57CF0000000000000000625854C70604040C0000
+      0000000000000000000000000000000000000000000000000000000000005F53
+      50BF7E706CFF7E706CFF7E706CFF000000000000000000000000000000007E70
+      6CFF00000000000000007E706CFF00000000000000007E706CFF000000000000
+      00007E706CFF00000000000000000000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000007E706CFF0000000000000000000000007E706CFF766865EF2623
+      2150000000000000000000000000000000000000000000000000000000000000
+      0000000000000E0B0B1C746764EB0000000000000000645955CB1E19183C0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00001E19183C726661E77E706CFF000000000000000000000000000000007E70
+      6CFF00000000000000007E706CFF00000000000000007E706CFF000000000000
+      00007E706CFF00000000000000000000000000000000000000007E706CFF0000
+      0000000000005F5350BF7E706CFF7E706CFF7E706CFF7E706CFF5F5350BF0000
+      0000000000007E706CFF0000000000000000000000007E706CFF141210286C60
+      5CDB383231740000000000000000000000000000000000000000000000000000
+      0000000000003A3532784D44429B00000000000000003C35347C4B423F970000
+      0000000000000000000000000000000000000000000000000000000000002D28
+      265C726661E71E19183C7E706CFF000000000000000000000000000000007E70
+      6CFF00000000000000007E706CFF00000000000000007E706CFF000000000000
+      00007E706CFF00000000000000000000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000007E706CFF000000000000000000000000574C4AAF000000000C0B
+      0918605553C35F5350BF100E0E20000000000000000000000000000000000000
+      00001C191738746764EB120F0E2400000000000000000A090814706360E32623
+      215000000000000000000000000000000000000000000A090814554B49AB665A
+      57CF1412102800000000574C4AAF000000000000000000000000000000007E70
+      6CFF0000000000000000574C4AAF0000000000000000574C4AAF000000000000
+      00007E706CFF00000000000000000000000000000000000000007E706CFF0000
+      0000000000005F5350BF7E706CFF7E706CFF7E706CFF7E706CFF5F5350BF0000
+      0000000000007E706CFF00000000000000000000000000000000000000000000
+      000000000000342F2E6C726661E74B423F972B262458120F0E24181513303631
+      2E70726661E7201C1B4000000000000000000000000000000000141210287266
+      61E73F38368018151330100E0E2026232150473E3D8F726661E73F3836800202
+      0204000000000000000000000000000000000000000000000000000000007E70
+      6CFF000000000000000000000000000000000000000000000000000000000000
+      00007E706CFF00000000000000000000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000007E706CFF00000000000000000000000000000000000000000000
+      000000000000000000000E0B0B1C3F383680645955CB6E615FDF665A57CF4D44
+      429B18151330000000000000000000000000000000000000000000000000100E
+      0E20473E3D8F645955CB6E615FDF665A57CF453D3A8B120F0E24000000000000
+      00000000000000000000000000000000000000000000000000007E706CFF7E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF7E706CFF000000000000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000007E706CFF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000007E706CFF000000000000000000000000000000005B514EB7342F
+      2E6C000000003C35347C7A6D68F77E706CFF7E706CFF7C6E6AFB4B423F970000
+      0000262321506A5F5BD700000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000000000000049413E937E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF574C4AAF000000000000000000000000000000001A1716345B51
+      4EB77E706CFF7E706CFF201C1B400000000000000000201C1B407E706CFF7E70
+      6CFF605553C3211D1D4400000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000005B514EB7342F2E6C0000000000000000262321506A5F5BD70000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000002F2A2960726661E77E706CFF7E706CFF746764EB3A3532780000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000001A1716345B514EB77E706CFF7E706CFF605553C3211D1D440000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000001E19183C5D52
+      4FBB000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000726661E77E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF726661E700000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000001E19183C726661E71E19
+      183C0000000000000000000000000000000000000000000000000E0B0B1C6258
+      54C77E706CFF685C59D314121028000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000211D1D446A5F
+      5BD77E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF706360E32B26
+      24580000000000000000000000000000000000000000000000007E706CFF0000
+      00007E706CFF0000000000000000000000000000000000000000000000007E70
+      6CFF000000007E706CFF00000000000000000000000000000000020202043F38
+      3680685C59D37E706CFF726661E7453D3A8B24211F4C726661E71E19183C0000
+      00000000000000000000000000000000000000000000000000005B514EB7473E
+      3D8F0604040C38323174685C59D3000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000625854C72421
+      1F4C000000000000000000000000000000000000000000000000181513307063
+      60E30000000000000000000000000000000000000000000000007E706CFF0000
+      00007E706CFF0000000000000000000000000000000000000000000000007E70
+      6CFF000000007E706CFF000000000000000000000000020202045F5350BF4F45
+      439F100E0E20000000000E0B0B1C49413E937E706CFF24211F4C000000000000
+      00000000000000000000000000000000000000000000000000006E615FDF1412
+      1028000000000604040C7C6E6AFB000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000007E70
+      6CFF000000001A171634000000000000000000000000000000007E706CFF0000
+      00007E706CFF0000000000000000000000000000000000000000000000007E70
+      6CFF000000007E706CFF00000000000000000000000036312E70554B49AB0000
+      00000000000000000000000000000000000049413E93453D3A8B262321507E70
+      6CFF7E706CFF706360E32B262458000000000000000000000000514845A3534A
+      46A71612122C473E3D8F5F5350BF000000000000000000000000000000001C19
+      1738514845A3605553C3000000000000000000000000000000007E706CFF0000
+      0000000000005F5350BF7E706CFF7E706CFF5F5350BF00000000000000007E70
+      6CFF000000006C605CDB000000000000000000000000000000007E706CFF0000
+      00006A5F5BD77E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF6A5F
+      5BD7000000007E706CFF0000000000000000000000005D524FBB1C1917380000
+      0000000000000000000000000000000000000E0B0B1C726661E7000000000000
+      00000000000018151330706360E30000000000000000000000000604040C5148
+      45A37C6E6AFB7C6E6AFB1A1716340000000004040308312B2964645955CB685C
+      59D3322E2C6804040308000000000000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000007E70
+      6CFF000000007E706CFF000000000000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000007E706CFF000000000000000000000000706360E30E0B0B1C0000
+      000000000000000000000000000000000000000000007E706CFF000000000000
+      000000000000000000007E706CFF000000000000000000000000000000000000
+      0000100E0E20453D3A8B746764EB5D524FBB746764EB574C4AAF211D1D440000
+      00000000000000000000000000000000000000000000000000007E706CFF0000
+      0000000000005F5350BF7E706CFF7E706CFF5F5350BF00000000000000007E70
+      6CFF000000007E706CFF000000000000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000007E706CFF000000000000000000000000594F4BB3201C1B400000
+      000000000000000000000000000000000000120F0E24685C59D30604040C7E70
+      6CFF5F5350BF000000007E706CFF000000000000000000000000000000000000
+      0000201C1B40554B49AB746764EB4D44429B6A5F5BD7665A57CF312B29640404
+      03080000000000000000000000000000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000007E70
+      6CFF000000007E706CFF000000000000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000007E706CFF0000000000000000000000002F2A29605F5350BF0000
+      000000000000000000000000000000000000554B49AB3C35347C000000000000
+      000000000000000000007E706CFF0000000000000000000000000A0908145D52
+      4FBB7E706CFF7C6E6AFB181513300000000000000000211D1D44554B49AB7266
+      61E7433B39870E0B0B1C000000000000000000000000000000007E706CFF0000
+      0000000000005F5350BF7E706CFF7E706CFF5F5350BF00000000000000007E70
+      6CFF000000007E706CFF000000000000000000000000000000007E706CFF0000
+      000000000000726661E77E706CFF7E706CFF7E706CFF7E706CFF726661E70000
+      0000000000007E706CFF00000000000000000000000000000000514845A35F53
+      50BF201C1B40100E0E201E19183C594F4BB35F5350BF02020204000000000000
+      000000000000000000007E706CFF0000000000000000000000004D44429B3F38
+      36800202020438323174685C59D3000000000000000000000000000000000E0B
+      0B1C413A3783574C4AAF000000000000000000000000000000007E706CFF0000
+      0000000000000000000000000000000000000000000000000000000000007E70
+      6CFF000000007E706CFF000000000000000000000000000000007E706CFF0000
+      0000000000007E706CFF000000000000000000000000000000007E706CFF0000
+      000028242254786A66F300000000000000000000000000000000000000002F2A
+      2960594F4BB36E615FDF5D524FBB342F2E6C08070710605553C37E706CFF7E70
+      6CFF5F5350BF000000007E706CFF0000000000000000000000006E615FDF120F
+      0E24000000000604040C7E706CFF000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000005B514EB7342F
+      2E6C000000000000000000000000000000000000000000000000262321506A5F
+      5BD7000000007E706CFF000000000000000000000000000000007E706CFF0000
+      0000000000007E706CFF000000000000000000000000000000007E706CFF2824
+      2254766865EF1E19183C00000000000000000000000000000000000000000000
+      0000000000000000000014121028000000000000000000000000000000000000
+      000000000000000000007E706CFF000000000000000000000000534A46A7534A
+      46A71612122C473E3D8F605553C3000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000001A1716345B51
+      4EB77E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF605553C3211D
+      1D44020202047E706CFF000000000000000000000000000000006A5F5BD77E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7467
+      64EB1E19183C0000000000000000000000000000000000000000000000000000
+      000000000000000000005B514EB7342F2E6C0000000000000000000000000000
+      000000000000262321506A5F5BD700000000000000000000000008070710534A
+      46A76E615FDF594F4BB30C0B0918000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000604
+      040C413A3783665A57CF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000001A1716345B514EB77E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF605553C3211D1D44000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000C0B0918554B49AB786A66F37E706CFF7E706CFF7E706CFF7E706CFF786A
+      66F35D524FBB1412102800000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000F07435FF0000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000211D1D446A5F5BD77E70
+      6CFF7E706CFF7E706CFF706360E32B2624580000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000F07435FF0000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000625854C79C9594CAF0EC
+      EBFFF0ECEBFFF0ECEBFFB6B1AFD8706360E30000000000000000211D1D44766B
+      66E47E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7A6E6AEE2E2A275B000000000000000000000000473E3D8F7E706CFF7E70
+      6CFF7E706CFF7E706CFF473E3D8F00000000473E3D8F7E706CFF7E706CFF7E70
+      6CFF7E706CFF473E3D8F0000000000000000000000002E2928597D6E6BF67E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF0000000000000000000000000000
+      0000F07435FF000000000000000000000000000000005D58568C847672FE7E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF000000007E706CFFF0ECEBFF9B8F
+      8CFF9B8F8CFFF0ECEBFFF0ECEBFF7E706CFF00000000000000006F6662D6CDC7
+      C5FFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFDBD5D3FF7A6E6AEE0000000000000000000000007E706CFF000000000000
+      000000000000000000007E706CFF000000007E706CFF00000000000000000000
+      0000000000007E706CFF000000000000000000000000766966E1DDD6D5FFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFF00000000F07435FFF07435FFF074
+      35FFF07435FFF07435FFF07435FFF07435FF00000000897E7BF7DDD6D5FFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFF000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFF7E706CFF00000000000000007E706CFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFD4CDCBFFD4CDCBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFF7E706CFF0000000000000000000000007E706CFF000000000000
+      000000000000000000007E706CFF000000007E706CFF00000000000000000000
+      0000000000007E706CFF0000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFF0000000000000000000000000000
+      0000F07435FF000000000000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFF000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFF7E706CFF00000000000000007E706CFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFB7AEABFFB7AEABFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFF7E706CFF0000000000000000000000007E706CFF000000000000
+      000000000000000000007E706CFF000000007E706CFF00000000000000000000
+      0000000000007E706CFF0000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFF0000
+      0000F07435FF000000007E706CFF00000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFF2C2C2C305B514EB7857C7CC1F0EC
+      EBFFF0ECEBFFF0ECEBFF989191C86A5F5BD700000000000000007E706CFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFB7AEABFFB7AEABFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFF7E706CFF0000000000000000000000007E706CFF000000000000
+      000000000000000000007E706CFF000000007E706CFF00000000000000000000
+      0000000000007E706CFF0000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFF0000
+      0000F07435FF000000007E706CFF00000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFF8281818B1A1716345B514EB77E70
+      6CFF7E706CFF7E706CFF605553C3211D1D4400000000000000007E706CFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFB7AEABFFB7AEABFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFF7E706CFF00000000000000000000000036312E707E706CFF7E70
+      6CFF7E706CFF7E706CFF36312E700000000036312E707E706CFF7E706CFF7E70
+      6CFF7E706CFF36312E700000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFF0000
+      000000000000000000007E706CFF00000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFECE8E7FB8281818B2C2C2C300000
+      00000000000000000000000000000000000000000000000000007E706CFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFB7AEABFFB7AEABFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFF7E706CFF00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFF7E706CFF00000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFF7E706CFF0000000000000000000000007E706CFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFB7AEABFFB7AEABFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFF7E706CFF000000000000000000000000473E3D8F7E706CFF7E70
+      6CFF7E706CFF7E706CFF473E3D8F00000000473E3D8F7E706CFF7E706CFF7E70
+      6CFF7E706CFF473E3D8F0000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFF7E706CFF00000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFF7E706CFF0000000000000000000000007E706CFFF0EC
+      EBFFF0ECEBFFB7AEABFFB7AEABFF9B8F8CFF9B8F8CFFB7AEABFFB7AEABFFF0EC
+      EBFFF0ECEBFF7E706CFF0000000000000000000000007E706CFF000000000000
+      000000000000000000007E706CFF000000007E706CFF00000000000000000000
+      0000000000007E706CFF0000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFFCCC5C3FF766B66E400000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFFCCC5C3FF897D7AF90000000000000000000000007E706CFFF0EC
+      EBFFF0ECEBFFB7AEABFFB7AEABFFB7AEABFFB7AEABFFB7AEABFFB7AEABFFF0EC
+      EBFFF0ECEBFF7E706CFF0000000000000000000000007E706CFF000000000000
+      000000000000000000007E706CFF000000007E706CFF00000000000000000000
+      0000000000007E706CFF0000000000000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFB9B0AEFD7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF6E6361D2211D1D4400000000000000007E706CFFF0ECEBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFBEB5B3FF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF8A807CF1504B4A76000000000000000000000000685E5BC6BFB7
+      B5FFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFCCC5C3FF766B66E40000000000000000000000007E706CFF000000000000
+      000000000000000000007E706CFF000000007E706CFF00000000000000000000
+      0000000000007E706CFF000000000000000000000000706661D7D4CDCBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFBAB2B0FD766B66E40C0B091800000000000000000000
+      000000000000000000000000000000000000000000008B7F7BF3D4CDCBFFF0EC
+      EBFFF0ECEBFFF0ECEBFFBEB5B3FF897D7AF9211F1D2E00000000000000000000
+      00000000000000000000000000000000000000000000000000001A171634685E
+      5BC67E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF6E6361D2211D1D440000000000000000000000007E706CFF000000000000
+      000000000000000000007E706CFF000000007E706CFF00000000000000000000
+      0000000000007E706CFF000000000000000000000000221F1D43786C68E87E70
+      6CFF7E706CFF7E706CFF6F6560D50C0B09180000000000000000000000000000
+      000000000000000000000000000000000000000000004C484770897D79FA7E70
+      6CFF7E706CFF7E706CFF8B7F7BF3211F1D2E0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000036312E707E706CFF7E70
+      6CFF7E706CFF7E706CFF36312E700000000036312E707E706CFF7E706CFF7E70
+      6CFF7E706CFF36312E7000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000001A171634584D4BA8201C1B400000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000211D1D446A5F5BD77E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF706360E32B262458000000000000000000000000000000000000
+      000000000000000000000000000000000000655B58C2A49A97FE7E706CF82623
+      2150000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000625854C724211F4C0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000018151330706360E3000000000000000000000000000000000000
+      0000746965E939323172000000001612122C7E736FF5E5E1DFFF7D716DF90C0B
+      09180000000000000000000000000000000000000000000000007E706CFF7E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF7E706CFF00000000000000000000000000000000592C1360D166
+      2EDFF07435FFF07435FFF07435FFF07435FFF07435FFF07435FFF07435FFF074
+      35FFD5672FE36431166C0000000000000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF000000000000000000000000000000000000
+      00007E706CFF807571F739323172564D4BA4B2A9A7FBB6AEACFB584D4BA80000
+      00000000000000000000000000000000000000000000000000007E706CFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFF7E706CFF0000000000000000000000004F251154D5672FE33419
+      0C38000000000000000000000000000000000000000000000000000000000000
+      00002914082CCB612CD76431166C00000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF000000000000000000000000000000000000
+      00007E706CFFDED9D7FF827773F27D716DFBE4DEDDFF80736FF41612122C0000
+      00000000000000000000000000000000000000000000000000007E706CFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFF7E706CFF000000000000000000000000BC5B29C744210E480000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000002914082CD5672FE300000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF000000000000000000000000000000000000
+      00007E706CFFF0ECEBFFE5E1DFFFD4CDCBFFD4CDCBFF7D706CFB6E635FCF6E63
+      5FCF5F5552B800000000000000000000000000000000000000007E706CFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFF7E706CFF000000000000000000000000E46E33F30B04010C0000
+      000000000000F07435FFF07435FFF07435FFF07435FFF07435FFF07435FF0000
+      00000000000000000000F07435FF00000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF000000000000000000000000000000000000
+      00007E706CFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFD4CDCBFFC6BFBDFF8173
+      6EFC4C43429400000000000000000000000000000000000000007E706CFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFF7E706CFF000000000000000000000000F07435FF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000F07435FF00000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF000000000000000000000000000000000000
+      00007E706CFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFDED9D7FF807571F7453E
+      3D890000000000000000000000000000000000000000000000007E706CFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFF7E706CFF000000000000000000000000F07435FF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000F07435FF00000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF000000000000000000000000000000000000
+      00007E706CFFF0ECEBFFF0ECEBFFF0ECEBFFDED9D7FF807571F7393231720000
+      00000000000000000000000000000000000000000000000000007E706CFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFF7E706CFF000000000000000000000000E06C31EF0E0703100000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000F07435FF00000000000000007E706CFF7E706CFF7E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF7E706CFF7E706CFF000000000000000000000000000000000000
+      00007E706CFFF0ECEBFFF0ECEBFFDED9D7FF807571F739323172000000000000
+      00000000000000000000000000000000000000000000000000007E706CFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFF7E706CFF000000000000000000000000B35627BF532811580000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000381B0C3CCE632EDB00000000000000007E706CFF000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000007E706CFF000000000000000000000000000000000000
+      00007E706CFFF0ECEBFFD6CECDFF7F716DF837312F6E00000000000000000000
+      00000000000000000000000000000000000000000000000000007E706CFFF0EC
+      EBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0ECEBFFF0EC
+      EBFFF0ECEBFF7E706CFF0000000000000000000000003B1D0D40E06C31EF5328
+      11580E0703100000000000000000000000000000000000000000000000000E07
+      03104621104CDA6930E74F25115400000000000000005B514EB7342F2E6C0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000262321506A5F5BD7000000000000000000000000000000000000
+      00007E706CFFD6CECDFF7E706CF8282422540000000000000000000000000000
+      00000000000000000000000000000000000000000000000000007E706CFF7E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF7E706CFF000000000000000000000000000000003B1D0D40B356
+      27BFE06C31EFF07435FFF07435FFF07435FFF07435FFF07435FFF07435FFE06C
+      31EFB85829C34621104C0000000000000000000000001A1716345B514EB77E70
+      6CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E706CFF7E70
+      6CFF7E706CFF605553C3211D1D44000000000000000000000000000000000000
+      00007E706CFF7E706CF828242254000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000685D5ACB2824225400000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000424D3E000000000000003E000000
+      2800000040000000100100000100010000000000800800000000000000000000
+      000000000000000000000000FFFFFF00FFFFFFFFFF0F0000FFFFFFFFFF470000
+      80018001C123000080018001DF11000080018001D380000080018001DFC00000
+      80018001C020000080018001FFF1000080018001FFFF000080018001C0030000
+      80018001DFFB000080018001D3FB000080018001DFFB000080018001C0030000
+      FFFFFFFFFFFF0000FFFFFFFFFFFF0000FFFFFFFFFFFFFFFFF00FF001F00FFFF9
+      E187F3F9E0078701C7E3F7FDC7E386038FF1F7FD8E71FE739FF9F73D9E79FEF3
+      9F19FF1D9E7986739E1DC00D9E79FE039E7DC00D9E79FF079E79FF1D9FF991FF
+      9E79F73D9E79911F8E71F7FD8E71FFFFC7E3F7FDC7E3F87FE007F3F9E0078843
+      F00FF001F00FF87FFFFFFFFFFFFFFFFFFFF7FF80FFFFFFFFFFF7FF80FFFFFFFF
+      80F78080FFFFC00380808080F00FDFFB80F78080E00FD3FB80158000E000DFFB
+      80158000000FC003801D801F000FFFFF80018001000FFFFF80018001000FC003
+      80018001E000DFFB80018001E00FD3FB807F807FF00FDFFB80FF80FFFFFFC003
+      FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFCF7FFFFFFFFFFFFFC77FE7F
+      C03FFE1FFCF7FE7FFFFFFF3FFC80FC3FFFFF8001FCF7FC3FC0038001FC97F81F
+      FFFF800180D7E007FFFF8001CFFF800199FF8001C7F18001C9FF8001E301E007
+      CC818001F13FF81FC4818001F83FFC3BE4FFFF3FFC3FFC31E67FFE1FFC3FFE60
+      FFFFFFFFFE3FFE71FFFFFFFFFF3FFFFBFFC7FFEF39FFFFFFFF01FFC703FFFFFF
+      C101E38303F3FFFFCE00E30183E3FC03DE00E7308007FFFFDA00EFF8C00FFFFF
+      DF01CFF4C78FDC03D901CFF7FFCFCFFFDFC7CFF3CFCF07FFD86BCFF3CFCF0003
+      DFEBEFF7CFCF07FFCFCBE7E7C78FCFFFC003E3C7E01FDC03FFE3E3C7F03FFFFF
+      F803FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFFFF7FFFFE3C7FE7FFFF7FFFF
+      C183FE7FFDF78001C101FC3FFC809FF9C130FC3FF8F7BFFDC0E8F81FF8F7BFFD
+      C004E007F077BFFDC0078001801FBFFDC00180010007BFFDC003E007C01FBFFD
+      C007F81FF07FBFF9C01FFC3BF8EFBE01C07FFC31F8C79C7FC0FFFE60FC8380FF
+      E3FFFE71FDC7FFFFFFFFFFFBFFEFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFF39F00F
+      F00F80298011E187FFFF9FEF9F83C7E3C003BE01BFC58E71C003BFEFBF839E79
+      C003BFEDBF119E79C003BFEDBF399E3DC003BFEDBFFD9F1DC003BFFDBFFD9999
+      C0038001BFF99819C003BFFDBE018C31C0039FF99C7FC7E3C003800180FFE007
+      FFFFFFFFFFFFF00FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+      FFFFC003BBBBFF87C003CFF3FFFFFF87FFFFDFFBFFFFE187FFFFD93BFFFFE187
+      CC03D01BB803E187C7FFD81BF803E187C7FFDC9BF8038001CC03D80BF803E187
+      FFFFDC9BB803E187FFFFDFFBFFFFE187C003CFF3FFFFE187FFFFC003FFFFFF87
+      FFFFFFFFBBBBFF87FFFFFFFFFFFFFFFFFFFFF3FFFFFFFFFFFFFFF1FFFFFFFE7F
+      FFF3F8F3F3CFFC3FFFE300E3F18FF81FE007F807F81FF18FC00FF10FFC3FF3CF
+      C78FD38FFE7FFFFF8FCFCFCFFFFFFFFF9FCFCFCFFFFFFFFF9FCFCFCFFE7FFFFF
+      9FCFCFCFFC3FF3CFCF8FC78FF81FF18FC70FE01FF18FF81FE01FF03FF3CFFC3F
+      F87FFFFFFFFFFE7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFC18FF1FFFFFFFFFF80
+      8001FFFFFFFFF0008001FFE7F9FFF080C0031C01F0FFFF88C0039C11E07FDF80
+      C0038081C03F8FC1C00380C1861F07E0C003C999CF0F07E0C003C181FF87CFF1
+      C003C1C3FFC3C7FBC003E3FFFFE1E3FF8001E3FFFFF1E00F8001FFFFFFFFF81F
+      8FF1FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFC003C003FFFFFFFF
+      FFFFFFFFE187C003FFFFFFFFEDB7C003FE7FFE7FEDB7C003FC3FFE7FEDB7C003
+      F81FFE7FEDB7C003F00FFE7FEDB7C003E247FE7FEDB7C003FE7FE667EDB7C003
+      FE7FE247EDB7C003FE7FF00FEDB7C003FE7FF81FEDB7C003FE7FFC3FE187C003
+      FE7FFE7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00FFFFFFFFFC003
+      E187FFFF861FFFFFC7E3E007860FFFFF8FF1C3C38607FFFF9FF98FF18603FFFF
+      9FF99FF98601CE03900D9FF98600C7E3900D9FF98600C3C39FF99FFD8601E18B
+      9FF98F878603F01B8FF1C3038607F83BC7E3E103860FFC7BE007FF03861FFFFF
+      F00FFF87FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFE3FFBFFFFFFFF00F
+      C0FFBFFF8001E187C03FA0019FF9C7E3C01FA001BFFD8E71C007A001BF0D9E79
+      C003A001BFED9E79C001BFFFB7ED900DC001BFFFB7ED900DC003A00FB7FD9E79
+      C007A00FB0FD9E79C01FA00FBFFD8E71C07FA00F9FF9C7E3C0FFBFFF8001E007
+      E3FFBFFFFFFFF00FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFC003FFFFFFFFE007
+      CFF3FFFFFFFFE7E7DFFBFFFFFFFFEFF7DFFBFFFFFFFFEDB7D81B87FD9FE1EDB7
+      DFFB8FF99FF1EDB7D81B87F99FE1EDB7DFFBA1F18F85EDB7D81BF803C00FEFF7
+      DFFBFC07E03FC003DFFBFFFFFFFFDFFBC813FFFFFFFFC003C183FFFFFFFFF99F
+      F81FFFFFFFFFF81FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFCFFFFFFFFF
+      C003FF8FC1FFC00FD7EBC01FC1FFCFCFD7EB843FC9FFDFEBD7EB9F01C1E3D86B
+      D00B9F39C103DFEBDFFB9FBDF01FD86BDFFB9F05F00FDFEBDFFB9F3DC183D86B
+      D81BC03DC1E3DFEBDBD3E005C9FFCFCBDBC3FDFDC1FFC003C007FCF9C1FFFFE3
+      FFFFFC01FFFFF003FFFFFFFFFFFFFFFFFFFFFFFFFFF7FF80FFFFFFFFFFF7FF80
+      C003810380F78080C003BD7B80808080C003BD7B80F78080C003BD7B80158000
+      C003BD7B80158000C0038103801D801FC003FFFF80018001C003810380018001
+      C003BD7B80018001C003BD7B80018001C003BD7B807F807FC003BD7B80FF80FF
+      FFFF8103FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF1FFFFFFFFF
+      8001FF0FFFFFFFFF9FF9F20FC003C003BFFDF01FC0038FF1BFFDF01FC0039FF9
+      BFFDF007C003981DBFFDF007C003BFFDBFFDF00FC003BFFDBFFDF01FC0039FFD
+      8001F03FC0039FF9BFFDF07FC00387E19FF9F0FFC003C0038001F1FFFFFFFFFF
+      FFFFF3FFFFFFFFFFFFFFFFFFFFFFFFFF00000000000000000000000000000000
+      000000000000}
+  end
+  object ImageListDisabled: TImageList
+    Left = 364
+    Top = 96
+    Bitmap = {
+      494C010143004400080010001000FFFFFFFF2110FFFFFFFFFFFFFFFF424D3600
+      0000000000003600000028000000400000001001000001002000000000000010
+      0100000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000037373780373737803636367E1111
+      112A000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000003737378000000000080808143131
+      31721111112A0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000000E0E0E222F2F2F6C3737
+      3780373737803737378037373780373737803737378037373780373737803737
+      378037373780313131721313132C00000000000000000E0E0E222F2F2F6C3737
+      3780373737803737378037373780373737803737378037373780373737803737
+      378037373780313131721313132C0000000000000000000000002727275A3737
+      378037373780373737803737378000000000323232741111112A000000000808
+      0814313131721111112A00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000002B2B2B64575757657575
+      7580757575807575758075757580757575807575758075757580757575807575
+      7580757575806161616C3131317200000000000000002B2B2B64575757657575
+      7580757575807575758075757580757575803737378037373780757575807575
+      7580757575806161616C31313172000000000000000000000000373737800000
+      00000000000000000000000000000000000008080814313131721111112A0000
+      000008080814313131721111112A000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780757575807575
+      7580757575807575758042424280646464807575758075757580757575807575
+      7580757575807575758037373780000000000000000037373780757575807575
+      7580373737803737378037373780373737803737378037373780373737803737
+      3780757575807575758037373780000000000000000000000000373737800000
+      0000373737803737378000000000000000000000000008080814313131721111
+      112A0C0C0C1E32323274313131721111112A0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780757575807575
+      758075757580757575803737378037373780474747806A6A6A80757575807575
+      7580757575807575758037373780000000000000000037373780757575807575
+      7580757575807575758066666680757575803737378037373780757575807575
+      7580757575807575758037373780000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000080808143131
+      3172323232740C0C0C1E0B0B0B1A323232760000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780757575807575
+      75807575758075757580373737803737378037373780373737804E4E4E806D6D
+      6D80757575807575758037373780000000000000000037373780757575807575
+      7580757575807575758037373780464646806363638075757580757575807575
+      75807575758075757580373737800000000000000000000000002020204A3737
+      3780373737803737378037373780373737803737378037373780000000000909
+      091631313172141414302A2A2A621E1E1E460000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780757575807575
+      7580757575807575758037373780373737803737378038383880565656807171
+      7180757575807575758037373780000000000000000037373780757575807575
+      7580757575807575758037373780373737803737378042424280616161807575
+      7580757575807575758037373780000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000080808142B2B2B641C1C1C42000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780757575807575
+      7580757575807575758037373780383838804F4F4F806F6F6F80757575807575
+      7580757575807575758037373780000000000000000037373780757575807575
+      758075757580757575803737378037373780373737804A4A4A806A6A6A807575
+      7580757575807575758037373780000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780757575807575
+      758075757580757575804A4A4A806B6B6B807575758075757580757575807575
+      7580757575807575758037373780000000000000000037373780757575807575
+      75807575758075757580383838804E4E4E806B6B6B8075757580757575807575
+      75807575758075757580373737800000000000000000000000002727275A3737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737802D2D2D6800000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780757575807575
+      7580757575807575758075757580757575807575758075757580757575807575
+      7580757575807575758037373780000000000000000037373780757575807575
+      758075757580757575806D6D6D80757575807575758075757580757575807575
+      7580757575807575758037373780000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000003737378000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780757575807575
+      7580373737803737378075757580373737803737378075757580373737803737
+      3780757575807575758037373780000000000000000037373780757575807575
+      7580373737803737378075757580373737803737378075757580373737803737
+      3780757575807575758037373780000000000000000000000000373737800000
+      0000373737803737378000000000000000000000000000000000000000000000
+      0000000000003737378000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000002828285C4D4D4D607575
+      7580757575807575758075757580757575807575758075757580757575807575
+      758075757580565656642F2F2F6C00000000000000002828285C4D4D4D607575
+      7580757575807575758075757580757575807575758075757580757575807575
+      758075757580565656642F2F2F6C000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000003737378000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000000B0B0B1A2828285C3737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737802B2B2B620E0E0E2200000000000000000B0B0B1A2828285C3737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737802B2B2B620E0E0E220000000000000000000000002020204A3737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737802626265800000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000505050C1B1B1B402F2F2F6C3636367E373737802F2F2F6E1E1E1E460707
+      0712000000000000000000000000000000000000000000000000000000000000
+      00000E0E0E222F2F2F6C37373780373737803737378037373780373737803737
+      378037373780313131721313132C000000000000000000000000000000000000
+      0000030303081C1C1C422929295E343434783535357A2B2B2B621E1E1E460606
+      060E000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000505050C16161634000000000000000000000000000000001010
+      1026323232741F1F1F480A0A0A180000000000000000070707121C1C1C423333
+      3376151515320000000000000000000000000000000000000000000000000000
+      00002B2B2B641010102600000000000000000000000000000000000000000000
+      0000000000000A0A0A1831313172000000000000000000000000000000000E0E
+      0E20313131722121214C0F0F0F2403030308020202060E0E0E201D1D1D443333
+      33761212122A000000000000000000000000000000001B1B1B401B1B1B401B1B
+      1B401B1B1B4000000000000000000000000001010104101010261A1A1A3E0E0E
+      0E220505050C262626580505050C0000000000000000000000000F0F0F243131
+      31700A0A0A180000000000000000000000000000000000000000000000000707
+      07122F2F2F6C1515153200000000000000000000000000000000000000000000
+      0000373737800000000000000000000000000000000000000000000000000000
+      00000000000000000000373737800000000000000000000000000C0C0C1C3131
+      31700E0E0E200000000000000000000000000000000000000000000000000A0A
+      0A182F2F2F6C1212122A0000000000000000000000001B1B1B401B1B1B401B1B
+      1B401B1B1B400000000000000000020202062525255610101026070707121515
+      15302D2D2D660505050C00000000000000000000000003030308323232740B0B
+      0B1A000000000000000000000000000000000000000000000000000000000000
+      0000070707123333337607070712000000000000000000000000000000000000
+      0000373737800000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000002020206313131701010
+      10260000000000000000000000002727275A2D2D2D6800000000000000000000
+      00000A0A0A18333333760606060E000000000000000000000000000000000000
+      0000000000000000000000000000151515320C0C0C1E00000000000000000000
+      0000151515300E0E0E2200000000000000000000000017171736242424520000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000001C1C1C421E1E1E46000000000000000000000000000000000000
+      000037373780000000000000000000000000282828601111112A000000000000
+      0000000000000000000037373780000000000000000017171736242424540000
+      0000000000000000000000000000373737803737378000000000000000000000
+      0000000000001D1D1D441E1E1E46000000000000000000000000000000000000
+      00000000000000000000000000002222224E0000000000000000000000000000
+      0000070707121A1A1A3E0000000000000000000000002929295E0E0E0E220000
+      000000000000000000000000000000000000010101041C1C1C422D2D2D680000
+      000000000000070707122F2F2F6E000000000000000000000000000000000000
+      0000000000000000000000000000000000000C0C0C1E323232781111112A0000
+      0000000000000000000037373780000000000000000024242452151515300000
+      0000000000000000000000000000373737803737378000000000000000000000
+      0000000000000E0E0E202B2B2B62000000000000000037373780373737803737
+      3780373737800000000000000000171717360909091600000000000000000000
+      00001212122A10101026000000000000000000000000313131720606060E0000
+      00000000000000000000000000000A0A0A1831313170242424540606060E0000
+      0000000000000000000037373780000000000000000000000000151515341B1B
+      1B401B1B1B401B1B1B401B1B1B401B1B1B401B1B1B402626265C3535357E0D0D
+      0D2000000000000000003737378000000000000000002F2F2F6C080808140000
+      0000000000000000000000000000373737803737378000000000000000000000
+      000000000000020202063535357A000000000000000000000000000000000000
+      00000000000000000000000000000404040A2626265809090916000000020E0E
+      0E202020204A000000020000000000000000000000002F2F2F6E070707100000
+      00000000000000000000000000001B1B1B401F1F1F4800000000000000000000
+      000000000000000000003636367E0000000000000000000000001212122C1B1B
+      1B401B1B1B401B1B1B401B1B1B401B1B1B401B1B1B402A2A2A643333337A0A0A
+      0A1800000000000000003737378000000000000000002D2D2D680A0A0A180000
+      00000000000000000000000000002020204A2626265800000000000000000000
+      0000000000000303030834343478000000000000000000000000000000000000
+      0000000000000000000000000000000000000404040A171717362222224E1515
+      153200000002000000000000000000000000000000002828285C111111280000
+      00000000000000000000000000001B1B1B401B1B1B4000000000000000000000
+      0000000000000A0A0A182F2F2F6C000000000000000000000000000000000000
+      0000000000000000000000000000000000001111112A323232780C0C0C1E0000
+      000000000000000000003737378000000000000000002222224E161616340000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000F0F0F242929295E00000000000000001B1B1B401B1B1B400000
+      0000373737803737378037373780000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000015151530262626580000
+      00000000000000000000000000001B1B1B401B1B1B4000000000000000000000
+      0000000000001F1F1F481B1B1B40000000000000000000000000000000000000
+      000037373780000000000000000000000000282828600C0C0C1E000000000000
+      00000000000000000000373737800000000000000000151515322828285C0000
+      00000000000000000000000000002727275A2D2D2D6800000000000000000000
+      0000000000002121214C1C1C1C4200000000000000001B1B1B401B1B1B400000
+      0000373737803737378037373780000000001B1B1B401B1B1B401B1B1B400000
+      0000000000000000000000000000000000000000000001010104313131700F0F
+      0F240000000000000000000000000505050C0505050C00000000000000000000
+      00000B0B0B1A333333760505050C000000000000000000000000000000000000
+      0000373737800000000000000000000000000000000000000000000000000000
+      00000000000000000000373737800000000000000000000000022D2D2D681515
+      15300000000000000000000000002020204A2626265800000000000000000000
+      00000E0E0E203131317203030308000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000000B0B0B1A3131
+      31720F0F0F240000000000000000000000000000000000000000000000000C0C
+      0C1E313131721010102600000000000000000000000000000000000000000000
+      0000373737800000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000000000000080808143131
+      3172151515300000000000000000000000000000000000000000000000001010
+      1026313131720E0E0E2000000000000000000000000000000000000000000000
+      0000000000001B1B1B401B1B1B401B1B1B401B1B1B4000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000B0B
+      0B1A31313170262626581111112807070710070707100E0E0E22242424523232
+      32740F0F0F240000000000000000000000000000000000000000000000000000
+      00002828285C1717173600000000000000000000000000000000000000000000
+      000000000000111111282F2F2F6C000000000000000000000000000000000808
+      08142D2D2D682828285C161616340A0A0A180909091615151530242424543131
+      31700C0C0C1C0000000000000000000000000000000037373780373737803737
+      3780000000003737378037373780373737803737378000000000373737803737
+      3780373737803737378000000000000000000000000000000000000000000000
+      000001010104151515302828285C2F2F2F6E313131702929295E171717360303
+      0308000000000000000000000000000000000000000000000000000000000000
+      00000B0B0B1A2828285C37373780373737803737378037373780373737803737
+      3780373737802B2B2B620E0E0E22000000000000000000000000000000000000
+      000000000002151515322222224E2D2D2D682E2E2E6A24242452171717360202
+      0206000000000000000000000000000000000000000000000000000000000000
+      0000000000001B1B1B401B1B1B401B1B1B401B1B1B4000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000606060800000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000212121226B6B6B6C7F7F
+      7F807F7F7F807F7F7F80717171722B2B2B2C0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000606060800000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000063636364393939652929
+      298029292980292929803232326C717171720000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000002A2A2A2C7878787B7F7F
+      7F807F7F7F807F7F7F807F7F7F807F7F7F800000000000000000000000000000
+      00006060608000000000000000000000000000000000323232467979797F7F7F
+      7F807F7F7F807F7F7F807F7F7F807F7F7F80000000007F7F7F80292929806969
+      69806969698029292980292929807F7F7F800000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000002727275A3737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737802D2D2D680000000000000000000000006A6A6A70383838802929
+      2980292929802929298029292980292929800000000060606080606060806060
+      608060606080606060806060608060606080000000006E6E6E7C383838802929
+      298029292980292929802929298029292980000000007F7F7F80292929802929
+      29802929298029292980292929807F7F7F800000000000000000000000000000
+      000009090916262626583535357A373737803737378037373780373737802D2D
+      2D68000000000000000000000000000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000373737800000000000000000000000007F7F7F80292929802929
+      2980292929802929298029292980292929800000000000000000000000000000
+      000060606080000000000000000000000000000000007F7F7F80292929802929
+      298029292980292929802929298029292980000000007F7F7F80292929802929
+      29802929298029292980292929807F7F7F800000000000000000000000000707
+      0712343434744D4D4D606E6E6E78757575807575758075757580757575803737
+      3780000000000000000000000000000000000000000000000000373737800000
+      0000373737803737378000000000000000000000000000000000000000000000
+      000000000000373737800000000000000000000000007F7F7F80292929802929
+      2980292929802929298029292980292929802929298029292980292929800000
+      000060606080000000007F7F7F8000000000000000007F7F7F80292929802929
+      298029292980292929802929298029292980070707185B5B5B5C434343602929
+      298029292980292929803B3B3B646B6B6B6C0000000000000000000000002424
+      24524A4A4A607575758075757580757575807575758075757580757575803737
+      37803737378037373780373737802A2A2A600000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000373737800000000000000000000000007F7F7F80292929802929
+      2980292929802929298029292980292929802929298029292980292929800000
+      000060606080000000007F7F7F8000000000000000007F7F7F80292929802929
+      298029292980292929802929298029292980161616461919191A5B5B5B5C7F7F
+      7F807F7F7F807F7F7F8061616162212121222727275A37373780373737803737
+      37806464646E7575758075757580757575807575758075757580757575803737
+      37800000000000000000000000000000000000000000000000002020204A3737
+      3780373737803737378037373780373737803737378037373780373737803737
+      378037373780262626580000000000000000000000007F7F7F80292929802929
+      2980292929802929298029292980292929802929298029292980292929800000
+      000000000000000000007F7F7F8000000000000000007F7F7F80292929802929
+      2980292929802929298029292980292929802828287E16161646070707180000
+      0000000000000000000000000000000000003737378075757580757575803737
+      3780757575807575758075757580757575807575758075757580757575803737
+      3780000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007F7F7F80292929802929
+      2980292929802929298029292980292929802929298029292980292929802929
+      298029292980292929807F7F7F8000000000000000007F7F7F80292929802929
+      2980292929802929298029292980292929802929298029292980292929802929
+      298029292980292929807F7F7F80000000003737378075757580757575803737
+      3780757575807575758075757580757575807575758075757580757575803737
+      3780000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000007F7F7F80292929802929
+      2980292929802929298029292980292929802929298029292980292929802929
+      298029292980292929807F7F7F8000000000000000007F7F7F80292929802929
+      2980292929802929298029292980292929802929298029292980292929802929
+      298029292980292929807F7F7F80000000002020204A37373780373737803737
+      37806161616C7575758075757580757575807575758075757580757575803737
+      37800000000000000000000000000000000000000000000000002727275A3737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737802D2D2D680000000000000000000000007F7F7F80292929802929
+      2980292929802929298029292980292929802929298029292980292929802929
+      298029292980444444806D6D6D7200000000000000007F7F7F80292929802929
+      2980292929802929298029292980292929802929298029292980292929802929
+      298029292980444444806F6F6F7C000000000000000000000000000000002020
+      204A454545607575758075757580757575807575758075757580757575803737
+      37803737378037373780373737802A2A2A600000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000373737800000000000000000000000007F7F7F80292929802929
+      29802929298029292980292929804F4F4F7E7F7F7F807F7F7F807F7F7F807F7F
+      7F807F7F7F80636363692121212200000000000000007F7F7F80292929802929
+      29802929298029292980292929804E4E4E807F7F7F807F7F7F807F7F7F807F7F
+      7F807F7F7F80686868782929293B000000000000000000000000000000000505
+      050C2F2F2F6A454545606161616C757575807575758075757580757575803737
+      3780000000000000000000000000000000000000000000000000373737800000
+      0000373737803737378000000000000000000000000000000000000000000000
+      000000000000373737800000000000000000000000006565656C3E3E3E802929
+      298029292980292929804E4E4E7E6D6D6D720B0B0B0C00000000000000000000
+      000000000000000000000000000000000000000000006A6A6A7A3E3E3E802929
+      298029292980292929804E4E4E806F6F6F7C0F0F0F1700000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000505050C1F1F1F482E2E2E6A373737803737378037373780373737802626
+      2658000000000000000000000000000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000037373780000000000000000000000000202020226E6E6E747F7F
+      7F807F7F7F807F7F7F806464646A0B0B0B0C0000000000000000000000000000
+      00000000000000000000000000000000000000000000272727387171717D7F7F
+      7F807F7F7F807F7F7F806A6A6A7A0F0F0F170000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000002020204A3737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737802626265800000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000001E1E1E3A1616162A0000000000000000000000000000
+      0000373737800000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000002727274A4040407A0C0C0C1800000000000000000000
+      0000373737800000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000353535364848484900000000000000000000
+      0000000000000000000000000000000000000000000000000000373737803737
+      3780373737803737378037373780373737803737378037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000373737803737378037373780373737800000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000001D1D1D383B3B3B700000000000000000000000000000
+      0000373737800000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000616161627171717200000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000001B1B1B401B1B1B40000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000131313263030305C0000000037373780373737803737
+      3780373737803737378037373780373737800000000000000000000000000000
+      00000000000000000000030303047B7B7B7C7B7B7B7C0B0B0B0C000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780373737803737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737803737378037373780000000000000000000000000000000000000
+      000000000000000000000A0A0A143A3A3A6E0000000000000000000000000000
+      0000373737800000000000000000000000000000000000000000000000000000
+      0000000000000000000041414142787878797A7A7A7B53535354000000000000
+      0000000000000000000000000000000000000000000000000000373737803737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737803737378000000000000000000000000037373780757575807575
+      7580757575807575758075757580757575805656568056565680757575807575
+      7580757575807575758037373780000000000000000000000000000000000000
+      00000000000000000000010101024343438000000000030303063838386A0000
+      0000373737800000000000000000000000000000000000000000000000000000
+      0000000000001F1F1F207979797A7F7F7F807F7F7F80787878792D2D2D2E0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780757575807575
+      7580757575807575758075757580757575805656568056565680757575807575
+      758075757580757575803737378000000000000000000D0D0D1A434343804343
+      43804343438043434380434343802B2B2B520000000000000000090909120000
+      0000373737800000000000000000000000000000000000000000000000000909
+      090A47474748777777787F7F7F807F7F7F807F7F7F807F7F7F80787878795353
+      53540B0B0B0C0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780757575807575
+      7580565656805656568056565680757575805656568056565680757575807575
+      75807575758075757580373737800000000000000000000000002B2B2B522B2B
+      2B52000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000003F3F3F406D6D6D6E7B7B
+      7B7C7979797A7F7F7F807F7F7F807F7F7F807F7F7F807F7F7F807F7F7F807A7A
+      7A7B7B7B7B7C717171724848484900000000000000000606060E313131720000
+      0000000000002121214E15151532000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780757575807575
+      7580565656805656568056565680757575805656568056565680757575807575
+      7580757575807575758037373780000000000000000000000000010101043636
+      36662020203E0000000000000000000000000000000000000000000000000000
+      00001C1C1C363838386A0303030600000000000000002B2B2B2C5D5D5D5E7A7A
+      7A7B787878797F7F7F807F7F7F807F7F7F807F7F7F807F7F7F807F7F7F807878
+      78797B7B7B7C61616162353535360000000000000000000000002828285E0E0E
+      0E22000000000C0C0C1E2A2A2A62000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780757575807575
+      7580757575807575758075757580757575805656568056565680757575807575
+      7580757575807575758037373780000000000000000000000000000000000606
+      060C3C3C3C721313132600000000000000003030305A43434380434343804343
+      438043434380434343801616162C000000000000000000000000000000000101
+      010236363637787878797D7D7D7E7F7F7F807F7F7F807F7F7F807979797A4141
+      41420101010200000000000000000000000000000000000000001313132E2323
+      235200000000000000002F2F2F6E07070712000000000E0E0E201B1B1B401B1B
+      1B401B1B1B401B1B1B401B1B1B40000000000000000037373780757575807575
+      7580757575807575758075757580757575805656568056565680757575807575
+      7580757575807575758037373780000000000000000000000000000000000000
+      00000E0E0E1C3E3E3E760A0A0A14000000003B3B3B7009090912000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000013131314787878797F7F7F807F7F7F80777777781F1F1F200000
+      0000000000000000000000000000000000000000000000000000010101043232
+      327602020206000000001A1A1A3E1C1C1C42000000000E0E0E201B1B1B401B1B
+      1B401B1B1B401B1B1B401B1B1B40000000000000000037373780373737803737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737803737378037373780000000000000000000000000000000000000
+      000000000000191919303A3A3A6E040404083030305C13131324000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000036363637787878797979797A47474748000000000000
+      0000000000003F3F3F4000000000000000000000000000000000000000002121
+      214E15151532000000000606060E313131720000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000001B1B1B401B1B1B40000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000262626483131315E2828284C1C1C1C36000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000010101027A7A7A7B7B7B7B7C07070708000000000000
+      0000212121227F7F7F8035353536000000000000000000000000000000000C0C
+      0C1E2A2A2A6200000000000000002828285E0E0E0E2200000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000373737803737378037373780373737800000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000010101023131315E3E3E3E7626262648000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000005D5D5D5E6D6D6D6E00000000000000003333
+      33347B7B7B7C7F7F7F807D7D7D7E3F3F3F400000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000040404083A3A3A6E3030305A000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000002B2B2B2C3D3D3D3E00000000000000000000
+      00000F0F0F107B7B7B7C21212122000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000B0B0B161D1D1D38000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000003131313200000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000000505050C1212
+      1226070707100000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000101
+      0104000000000000000000000000000000002929295E11111128000000000000
+      0000000000003131317208080814000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000020202062D2D2D5E3E3E3E803E3E
+      3E803E3E3E80323232680505050C000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000171717382E2E
+      2E6C030303080000000000000000000000001414142E2929295E0E0E0E200E0E
+      0E20161616342B2B2B6400000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000000C0C0C1E2F2F
+      2F6E373737803737378037373780000000002C2C2C5C3E3E3E803E3E3E805A5A
+      5A803E3E3E803E3E3E803434346C000000000000000000000000000000000606
+      060E2B2B2B6437373780000000000000000000000000171717383636367E3030
+      30702A2A2A62020202060000000000000000020202063535357A242424542323
+      2350313131721616163400000000000000000000000000000000000000000000
+      00000C0C0C1E2929295E00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000002D2D2D681010
+      1026000000000000000000000000030303083E3E3E803E3E3E803E3E3E804646
+      46803E3E3E803E3E3E803E3E3E800B0B0B180000000000000000000000002828
+      285C1F1F1F48010101040000000000000000141414303636367E1111112A0505
+      050C2E2E2E6C2A2A2A6200000002000000000000000024242452111111280000
+      0002313131720303030800000000000000000000000000000000000000000C0C
+      0C1E323232740C0C0C1E00000000000000000000000000000000000000000000
+      0000000000000000000037373780373737803737378037373780373737803737
+      3780373737803737378000000000000000000000000000000000373737800000
+      00000000000000000000000000000F0F0F203E3E3E803E3E3E803E3E3E806060
+      60804A4A4A803E3E3E803E3E3E801616162E0000000000000000000000003535
+      357A030303080000000000000000000000000505050C10101026000000000000
+      000007070710323232742525255600000002000000000E0E0E22262626581111
+      1128242424540E0E0E22373737803636367C2B2B2B641313132C0C0C0C1E3232
+      32740C0C0C1E0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000373737800000
+      0000000000002A2A2A6000000000020202063D3D3D7E3E3E3E80484848803F3F
+      3F80686868803E3E3E803E3E3E80090909140000000000000000000000003737
+      3780000000000000000000000000000000000000000000000000000000000000
+      00000000000008080814323232762323235200000000000000002F2F2F6E2626
+      26580F0F0F240707071003030308020202060E0E0E222E2E2E6A373737800C0C
+      0C1E000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000373737800000
+      000000000000000000000000000000000000272727523E3E3E80494949806060
+      6080555555803E3E3E8030303062000000000000000000000000010101043636
+      367E000000000000000000000000000000000000000000000000000000000000
+      000033333376000000000C0C0C1E1111112A00000000000000001D1D1D443131
+      31720000000200000000000000000000000000000000020202062E2E2E6A1313
+      132C000000000000000000000000000000000000000000000000020202060000
+      0000000000000000000037373780373737803737378037373780373737803737
+      3780373737803737378000000000000000000000000000000000373737800000
+      0000000000002A2A2A603737378000000000000000022626264E3B3B3B7A3E3E
+      3E803C3C3C7C2A2A2A58020202060000000000000000000000002B2B2B641F1F
+      1F48000000000000000000000000000000000000000000000000000000000000
+      00001A1A1A3C0000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000000E0E0E222B2B
+      2B640000000000000000000000000000000000000000000000001A1A1A3E1111
+      112A000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000020A0A
+      0A16010101040000000000000000000000000000000000000000252525562525
+      2556000000000000000000000000000000000000000000000000000000000000
+      00001F1F1F482929295E00000000000000000000000000000000313131720606
+      060E000000000000000000000000000000000000000000000000020202063636
+      367C000000000000000000000000000000001B1B1B401B1B1B40292929603636
+      367E1111112A0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000373737800000
+      0000000000002A2A2A6037373780373737802A2A2A6000000000000000003737
+      3780000000003737378000000000000000000000000000000000000000023737
+      3780000000000000000000000000000000000000000000000000000000000000
+      00003535357A03030308000000000000000000000000000000002E2E2E6A0909
+      0916000000000000000000000000000000000000000000000000030303083535
+      357A000000000000000000000000000000003737378037373780373737803737
+      3780333333780303030837373780373737803737378037373780373737803737
+      3780373737803737378000000000000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000003737
+      3780000000003737378000000000000000000000000000000000000000003737
+      3780000000000000000000000000000000000000000000000000000000000000
+      0000373737800000000000000000000000000000000000000000242424521717
+      1736000000000000000000000000000000000000000000000000111111282B2B
+      2B62000000000000000000000000000000001B1B1B401B1B1B40292929603434
+      347A0C0C0C1E0000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000002828285C1717
+      1736000000000000000000000000000000000000000000000000111111282F2F
+      2F6C000000003737378000000000000000000000000000000000000000003434
+      34780505050C0000000000000000000000000000000000000000000000000101
+      0104373737800000000000000000000000000000000000000000080808143232
+      327408080814000000000000000000000000000000000505050C313131720E0E
+      0E200000000000000000000000000000000000000000000000001919193A0C0C
+      0C1E000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000000B0B0B1A2828
+      285C3737378037373780373737803737378037373780373737802B2B2B620E0E
+      0E22080808143434347800000000000000000000000000000000000000002424
+      2454242424540505050C000000000000000000000000000000000404040A1F1F
+      1F482B2B2B620000000000000000000000000000000000000000000000001313
+      132C3232327417171736090909160909091615151532313131721A1A1A3E0000
+      0000000000000000000000000000000000000000000000000000000000020000
+      0000000000000000000037373780373737803737378037373780373737803737
+      3780373737803737378000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000C0C
+      0C1E2929295E1E1E1E4600000000000000000000000000000000000000000303
+      0308242424543434347800000000000000000000000000000000343434782727
+      275A0505050C0000000000000000000000000000000000000000000000000000
+      000008080814242424522E2E2E6A2F2F2F6C252525560C0C0C1C000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000002A2A2A6037373780373737803737378037373780373737802E2E
+      2E6A1B1B1B400000000200000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000101
+      0104000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000373737800000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000001818
+      183C1C1C1C450808081600000000000000000000000000000000171717382E2E
+      2E6C030303080000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000171717362121214900000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000373737800000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000000E0E0E263C3C
+      3C795656567E3232327C202020500000000000000000171717383636367E3030
+      30702A2A2A620202020600000000000000000000000000000000000000000000
+      00000000000000000000000000002D2D2D623535357200000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000003030308000000000000000000000000000000000000
+      0000373737800000000000000000000000000000000010101026323232743737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737803434347815151532000000000000000000000000181818405656
+      56807B7B7B80767676804C4C4C7C00000000141414303636367E1111112A0505
+      050C2E2E2E6C2A2A2A6200000002000000000000000000000000000000000000
+      00000000000000000000010101043737377C3737377C0505050C000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000035353576030303080000000037373780373737803737
+      378037373780373737803737378037373780000000002E2E2E6A0A0A0A180000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000707071033333376000000000000000000000000181818405656
+      56807B7B7B807B7B7B807B7B7B80000000000505050C10101026000000000000
+      0000070707103232327425252556000000020000000000000000000000000000
+      000000000000000000001D1D1D42444444794F4F4F7B26262654000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000C0C0C1C3838387E1313132C0000000000000000000000000000
+      0000373737800000000000000000000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000000000000181818405656
+      56807B7B7B807B7B7B807B7B7B807B7B7B800000000000000000000000002727
+      2760000000000808081432323276232323520000000000000000000000000000
+      0000000000000E0E0E203838387A70707080737373803B3B3B791414142E0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000002C2C2C5C585858803333336A0000000000000000000000000000
+      0000373737800000000000000000000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000000000000181818405656
+      56807B7B7B807B7B7B807B7B7B807B7B7B807B7B7B807B7B7B807A7A7A805656
+      567E3131317B000000000C0C0C1E1111112A0000000000000000000000000404
+      040A20202048383838786666668075757580757575806A6A6A803B3B3B792626
+      26540505050C0000000000000000000000000000000000000000000000000000
+      00001616163243434376757575804D4D4D791F1F1F4300000000000000000000
+      0000373737800000000000000000000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000000000000181818405656
+      56807B7B7B807B7B7B807B7B7B807B7B7B807B7B7B807B7B7B807B7B7B807B7B
+      7B8074747480000000000000000000000000000000001E1E1E403232326E3737
+      377C4949497A7171718075757580757575807575758075757580737373804F4F
+      4F7B3737377C3535357221212149000000000000000002020206101010263030
+      3064484848787272728075757580747474804D4D4D793333336A1313132C0000
+      0000000000000000000000000000000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000000000000181818405656
+      56807B7B7B807B7B7B807B7B7B807B7B7B807B7B7B807B7B7B807B7B7B807B7B
+      7B806E6E6E80373737780B0B0B1E00000000000000001313132C2C2C2C5E3636
+      367B404040796D6D6D8075757580757575807575758075757580707070804444
+      44793737377C2D2D2D621717173600000000000000023131316D3838387E5151
+      517E7575758075757580757575807575758075757580575757803838387E3535
+      3576030303080000000000000000000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000000000000181818405656
+      56807B7B7B807B7B7B807B7B7B807B7B7B807B7B7B807B7B7B80767676804B4B
+      4B7C3030307A1414143500000000000000000000000000000000000000000000
+      000218181837373737795F5F5F7E7575758075757580666666803838387A1D1D
+      1D42000000020000000000000000000000000000000000000000090909162727
+      27523D3D3D756F6F6F807575758072727280434343762B2B2B5A0C0C0C1C0000
+      0000000000000000000000000000000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000000000000181818405656
+      56807B7B7B807B7B7B807B7B7B807B7B7B807A7A7A805959597E3232327C2020
+      204F030303080000000000000000000000000000000000000000000000000000
+      00000000000008080814373737796D6D6D8071717180383838780E0E0E200000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000E0E0E223D3D3D7575757580484848781515153000000000000000000000
+      0000000000000000000000000000000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000111111282F2F2F6C000000000000000000000000181818405656
+      56807B7B7B807B7B7B807B7B7B80676767803737377A29292964080808160000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000018181837404040794949497A20202048000000000000
+      0000000000001B1B1B4000000000000000000000000000000000000000000000
+      000000000000272727525050507E2E2E2E620000000000000000000000001B1B
+      1B40000000000000000000000000000000000000000037373780000000000000
+      0000000000000000000000000000181818383737378037373780373737803737
+      3780373737802B2B2B620E0E0E22000000000000000000000000181818405656
+      56807B7B7B80707070804141417A2E2E2E730F0F0F2800000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000023636367B3737377C03030308000000000000
+      00000E0E0E223737378017171736000000000000000000000000000000000000
+      000000000000090909163737377F1010102600000000000000000E0E0E223737
+      378017171736000000000000000000000000000000002B2B2B640F0F0F240000
+      00000000000000000000181818382F2F2F6C0505050C00000000000000000000
+      00000000000000000000000000000000000000000000000000000B0B0B1E3939
+      39784E4E4E7C3131317A1818183E010101040000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000002C2C2C5E3232326E00000000000000001616
+      16343535357C373737803636367E1B1B1B400000000000000000000000000000
+      000000000000000000003030306C0202020600000000161616343535357C3737
+      37803636367E1B1B1B400000000000000000000000000C0C0C1C2D2D2D683737
+      378037373780373737802A2A2A600505050C0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000001313
+      13341616163C0404040C00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000001313132C1C1C1C3E00000000000000000000
+      0000070707103535357C0E0E0E22000000000000000000000000000000000000
+      0000000000000000000000000002000000000000000000000000070707103535
+      357C0E0E0E220000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000001515153200000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000001515
+      1532000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000001616
+      1634000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000030303080606060E000000000000
+      0000000000000404040A03030308000000000000000000000000000000000000
+      00000505050C1B1B1B402F2F2F6C3636367E373737802F2F2F6E1E1E1E460707
+      0712000000000000000000000000000000000000000000000000000000000000
+      00002A2A2A603737378037373780373737803737378037373780373737802A2A
+      2A6000000000000000000000000000000000000000000E0E0E222F2F2F6C3737
+      3780373737803737378037373780373737803737378037373780000000001B1B
+      1B4000000000313131721313132C000000000000000010101026323232743737
+      3780373737803737378037373780373737800202020625252556080808140000
+      00000505050C262626580404040A000000000000000000000000000000001010
+      1026323232741F1F1F480A0A0A180000000000000000070707121C1C1C423333
+      3376151515320000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000002B2B2B64101010260000
+      0000000000000000000000000000000000000000000000000000000000001B1B
+      1B4000000000000000000000000000000000000000002E2E2E6A0A0A0A180000
+      0000000000000000000000000000000000000000000002020206252525560E0E
+      0E20262626580505050C000000000000000000000000000000000F0F0F243131
+      31700A0A0A180000000000000000000000000000000000000000000000000707
+      07122F2F2F6C15151532000000000000000000000000000000000E0E0E222F2F
+      2F6C373737803737378037373780373737803737378037373780373737803737
+      3780313131721313132C00000000000000000000000037373780000000000000
+      0000000000000000000000000000070707101B1B1B401B1B1B401B1B1B402A2A
+      2A601B1B1B401B1B1B4016161634000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000070707123636
+      367C0E0E0E200000000037373780000000000000000003030308323232740B0B
+      0B1A000000000000000000000000090909160C0C0C1C00000000000000000000
+      00000707071233333376070707120000000000000000000000002B2B2B645757
+      5765757575807575758075757580757575807575758075757580757575807575
+      75806161616C3131317200000000000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000001B1B
+      1B40000000000000000000000000000000000000000037373780000000000000
+      000000000000000000000000000000000000000000000505050C262626580707
+      0712252525560808081400000000000000000000000017171736242424520000
+      00000000000000000000000000001A1A1A3C1E1E1E4600000000000000000000
+      0000000000001C1C1C421E1E1E46000000000000000000000000373737807575
+      7580757575807575758075757580757575807575758075757580757575807575
+      7580757575803737378000000000000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000001B1B
+      1B40000000000000000037373780000000000000000037373780000000000000
+      0000000000000000000000000000000000000404040A262626580505050C0000
+      000002020206252525560606060E00000000000000002929295E0E0E0E220000
+      0000000000000000000000000000070707120707071200000000000000000000
+      000000000000070707122F2F2F6E000000000000000000000000373737807575
+      7580757575807575758075757580757575807575758075757580757575807575
+      7580757575803737378000000000000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000001B1B
+      1B40000000000000000037373780000000000000000037373780000000000000
+      000000000000000000000000000000000000030303080404040A000000000000
+      00000000000002020206030303080000000000000000313131720606060E0000
+      00000000000000000000000000000F0F0F242F2F2F6E0505050C000000000000
+      0000000000000000000037373780000000000000000000000000373737807575
+      7580757575807575758075757580757575807575758075757580757575807575
+      7580757575803737378000000000000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000707
+      0710000000000000000037373780000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000003737378000000000000000002F2F2F6E070707100000
+      000000000000000000000000000000000000181818382F2F2F6C010101040000
+      000000000000000000003636367E000000000000000000000000373737807575
+      7580757575807575758075757580757575807575758075757580757575807575
+      7580757575803737378000000000000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000003737378000000000000000002828285C111111280000
+      000000000000010101040707071200000000000000002C2C2C66111111280000
+      0000000000000A0A0A182F2F2F6C000000000000000000000000373737807575
+      7580757575807575758075757580757575807575758075757580757575807575
+      7580757575803737378000000000000000000000000037373780373737803737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737803737378037373780000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000111111282F2F2F6C000000000000000015151530262626580000
+      0000000000000404040A343434780B0B0B1A07070710333333760C0C0C1C0000
+      0000000000001F1F1F481B1B1B40000000000000000000000000373737807575
+      7580757575807575758075757580757575807575758075757580757575807575
+      7580757575803737378000000000000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000037373780000000000000
+      0000000000000000000000000000181818383737378037373780373737803737
+      3780373737802B2B2B620E0E0E22000000000000000001010104313131700F0F
+      0F2400000000000000001212122A2D2D2D682F2F2F6C1B1B1B40000000000000
+      00000B0B0B1A333333760505050C0000000000000000000000002828285C4D4D
+      4D60757575807575758075757580757575807575758075757580757575807575
+      7580565656642F2F2F6C0000000000000000000000002828285C171717360000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000111111282F2F2F6C00000000000000002B2B2B640F0F0F240000
+      00000000000000000000181818382F2F2F6C0505050C00000000000000000000
+      00000000000000000000000000000000000000000000000000000B0B0B1A3131
+      31720F0F0F240000000000000000000000000000000000000000000000000C0C
+      0C1E3131317210101026000000000000000000000000000000000B0B0B1A2828
+      285C373737803737378037373780373737803737378037373780373737803737
+      37802B2B2B620E0E0E220000000000000000000000000B0B0B1A2828285C3737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737802B2B2B620E0E0E2200000000000000000C0C0C1C2D2D2D683737
+      378037373780373737802A2A2A600505050C0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000B0B
+      0B1A31313170262626581111112807070710070707100E0E0E22242424523232
+      32740F0F0F240000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000001010104151515302828285C2F2F2F6E313131702929295E171717360303
+      0308000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000000E0E0E222F2F
+      2F6C373737803737378037373780373737803737378037373780373737803737
+      3780313131721313132C00000000000000000000000037373780000000000000
+      0000000000003737378000000000000000000000000037373780000000000000
+      0000000000003737378000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780373737803737
+      37803737378000000000000000000000000000000000000000002A2A2A603737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737802A2A2A60000000000000000000000000000000002B2B2B641010
+      1026000000000000000000000000000000000000000000000000000000000000
+      00000A0A0A183131317200000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780767676807676
+      7680373737800000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000003737378000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000003737
+      3780373737803737378037373780000000000000000037373780767676807676
+      7680373737800000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000373737800000
+      0000000000001212122A1C1C1C42000000001212122A1C1C1C42000000000000
+      0000000000003737378000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000003737
+      3780767676807676768037373780000000000000000037373780767676807676
+      7680373737800000000000000000000000000000000000000000383838741D1D
+      1D3C00000000000000002A2A2A60373737803737378037373780373737803737
+      3780373737802A2A2A6000000000000000000000000000000000373737800000
+      00000E0E0E2037373780373737803737378037373780373737802A2A2A600000
+      0000000000003737378000000000000000000000000037373780000000000000
+      0000000000003737378037373780373737803737378037373780373737803737
+      3780373737803737378000000000000000000000000000000000000000003737
+      3780767676807676768037373780000000000000000037373780767676807676
+      76803737378000000000000000000000000000000000000000003E3E3E803E3E
+      3E802B2B2B5A0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000373737800000
+      000000000000030303083636367C00000002030303083636367C000000020000
+      0000000000003737378000000000000000000000000000000000000000000000
+      0000000000003737378076767680767676807676768076767680767676807676
+      7680767676803737378000000000000000000000000000000000000000003737
+      3780767676807676768037373780000000000000000037373780767676807676
+      76803737378000000000000000000000000000000000000000003E3E3E803E3E
+      3E802323234A0000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000373737800000
+      000000000000000000002F2F2F6E0A0A0A18000000002F2F2F6E0A0A0A180000
+      0000000000003737378000000000000000000000000000000000000000000000
+      0000000000003737378076767680767676807676768076767680767676807676
+      7680767676803737378000000000000000000000000037373780373737803737
+      3780767676807676768037373780373737803737378037373780767676807676
+      7680373737803737378037373780000000000000000000000000313131641515
+      152C00000000000000002A2A2A60373737803737378037373780373737803737
+      3780373737802A2A2A6000000000000000000000000000000000373737800000
+      0000000000002A2A2A6037373780373737803737378037373780373737800E0E
+      0E20000000003737378000000000000000000000000000000000000000000000
+      0000000000003737378076767680767676807676768076767680767676807676
+      7680767676803737378000000000000000000000000000000000000000003737
+      3780767676807676768037373780000000000000000037373780767676807676
+      7680373737800000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000373737800000
+      000000000000000000001313132C15151530000000001313132C151515300000
+      0000000000003737378000000000000000000000000037373780000000000000
+      0000000000003737378037373780373737803737378037373780373737803737
+      3780373737803737378000000000000000000000000000000000000000003737
+      3780767676807676768037373780000000000000000037373780767676807676
+      7680373737800000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000003737378000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000003737
+      3780767676807676768037373780000000000000000037373780767676807676
+      76803737378000000000000000000000000000000000000000002A2A2A603737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737802A2A2A60000000000000000000000000000000002828285C1717
+      1736000000000000000000000000000000000000000000000000000000000000
+      0000111111282F2F2F6C00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000003737
+      3780373737803737378037373780000000000000000037373780767676807676
+      7680373737800000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000000B0B0B1A2828
+      285C373737803737378037373780373737803737378037373780373737803737
+      37802B2B2B620E0E0E2200000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780767676807676
+      7680373737800000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780000000000000
+      0000000000003737378000000000000000000000000037373780000000000000
+      0000000000003737378000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780373737803737
+      3780373737800000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00002828285E1111112A00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000008080814313131721111112A000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000C0C0C1E0C0C0C1E00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000C0C0C1E2929295E00000000000000000000000000000000000000000000
+      00000000000008080814313131721111112A0000000000000000000000000000
+      00000C0C0C1E2929295E00000000000000000000000000000000000000000000
+      00002A2A2A601212122A000000000000000000000000000000001212122A2A2A
+      2A60000000000000000000000000000000000000000000000000000000000000
+      000000000000000000001212122A34343478343434781212122A000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000C0C
+      0C1E323232740C0C0C1E00000000000000002929296037373780373737803737
+      37803737378037373780373737802F2F2F6E0000000000000000000000000C0C
+      0C1E323232740C0C0C1E00000000000000000000000000000000000000000000
+      00000C0C0C1E343434781212122A00000000000000001212122A343434780C0C
+      0C1E000000000000000000000000000000000000000000000000000000000000
+      0000000000001212122A343434780C0C0C1E0C0C0C1E343434781212122A0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00021919193A2828285C3535357A31313170232323500E0E0E220C0C0C1E3232
+      32740C0C0C1E0000000000000000000000000000000000000000000000000000
+      0000000000000C0C0C1E323232740C0C0C1E17171736151515320C0C0C1E3232
+      32740C0C0C1E0000000000000000000000000000000000000000000000000000
+      0000000000000C0C0C1E343434781212122A1212122A343434780C0C0C1E0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00001212122A343434780C0C0C1E00000000000000000C0C0C1E343434781212
+      122A000000000000000000000000000000000000000000000000000000022525
+      25562727275A0F0F0F2402020206070707101515153031313172343434780C0C
+      0C1E000000000000000000000000000000000000000000000000000000000000
+      00000C0C0C1E323232740C0C0C1E000000000E0E0E202B2B2B64373737800C0C
+      0C1E000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000C0C0C1E34343478343434780C0C0C1E000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00002A2A2A600C0C0C1E000000000000000000000000000000000C0C0C1E2A2A
+      2A60000000000000000000000000000000000000000000000000232323502525
+      255600000002000000000000000000000000000000000A0A0A16313131720E0E
+      0E22000000000000000000000000000000000000000000000000030303080000
+      0000292929600C0C0C1E000000000000000000000000000000022B2B2B621313
+      132C000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000A0A0A180A0A0A1800000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000001010104343434780101
+      0104000000000000000000000000000000000000000000000000151515302323
+      23500000000000000000000000000000000000000000000000002121214C0C0C
+      0C1E0000000000000000000000000000000000000000000000000E0E0E222B2B
+      2B64000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000000E0E0E202A2A2A600000
+      0000000000000000000000000000000000000000000000000000070707103131
+      31700000000000000000000000000000000000000000000000002F2F2F6C0707
+      0712000000000000000000000000000000000000000000000000010101043636
+      367C000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000001313132C242424540000
+      0000000000000000000000000000000000000000000000000000020202063535
+      357A0000000000000000000000000000000000000000000000002E2E2E6A0909
+      0916000000000000000000000000000000000000000000000000030303083535
+      357A000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000C0C0C1E0C0C0C1E00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000000505050C323232740000
+      00000000000000000000000000000000000000000000000000000F0F0F242828
+      285C000000000000000000000000000000000000000000000000242424521717
+      1736000000000000000000000000000000000000000000000000111111282B2B
+      2B62000000000000000000000000000000000000000000000000000000000000
+      000000000000000000001212122A34343478343434781212122A000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00002A2A2A601212122A000000000000000000000000000000001212122A2A2A
+      2A600000000000000000000000000000000000000000000000002E2E2E6A1313
+      132C0000000000000000000000000000000000000000000000022727275A1919
+      193A000000000000000000000000000000000000000000000000080808143232
+      327408080814000000000000000000000000000000000505050C313131720E0E
+      0E20000000000000000000000000000000000000000000000000000000000000
+      0000000000001212122A343434780C0C0C1E0C0C0C1E343434781212122A0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000C0C0C1E343434781212122A00000000000000001212122A343434780C0C
+      0C1E000000000000000000000000000000000000000000000000080808143131
+      31721313132C0000000000000000000000000101010425252556252525560000
+      0002000000000000000000000000000000000000000000000000000000001313
+      132C3232327417171736090909160909091615151532313131721A1A1A3E0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00001212122A343434780C0C0C1E00000000000000000C0C0C1E343434781212
+      122A000000000000000000000000000000000000000000000000000000000000
+      0000000000000C0C0C1E343434781212122A1212122A343434780C0C0C1E0000
+      0000000000000000000000000000000000000000000000000000000000000808
+      08142E2E2E6A32323274252525562A2A2A603434347823232350000000020000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000008080814242424522E2E2E6A2F2F2F6C252525560C0C0C1C000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00002A2A2A600C0C0C1E000000000000000000000000000000000C0C0C1E2A2A
+      2A60000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000C0C0C1E34343478343434780C0C0C1E000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000505050C1212122A0E0E0E200101010400000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000A0A0A180A0A0A1800000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000171717303636
+      36703E3E3E80373737721A1A1A36000000000000000037373780373737803737
+      3780000000000000000000000000000000000000000000000000000000000000
+      0000373737803737378037373780000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000001414142A3E3E3E803E3E
+      3E803E3E3E803535356E3A3A3A781A1A1A360000000037373780373737803737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737803737378037373780000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000001010104151515302D2D2D683636367C08080814313131643E3E3E803E3E
+      3E80303030620505050C3535356E373737720000000037373780373737803737
+      3780767676807676768076767680767676807676768076767680767676807676
+      7680373737803737378037373780000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000505
+      050C000000020000000000000000000000000000000000000000000000000000
+      0000000000001212122A18181838000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000A0A0A18242424540C0C0C1C0000000200000000373737723E3E3E803E3E
+      3E8002020206303030623E3E3E803E3E3E800000000000000000373737807676
+      7680767676807676768076767680767676807676768076767680767676807676
+      7680767676803737378000000000000000000404040A3636367E111111280000
+      000000000000000000000404040A3636367E1414142E030303082E2E2E6A3333
+      3376323232742222224E2A2A2A60000000000000000000000000000000000000
+      00001212122A3737377E38383880181818380000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000002F2F2F603E3E3E803E3E
+      3E80000000003E3E3E803E3E3E803535356E0000000000000000373737807676
+      7680767676807676768076767680767676807676768076767680767676807676
+      7680767676803737378000000000000000000000000026262658262626580000
+      00000000000000000000151515323535357A010101041A1A1A3E2B2B2B640000
+      0000020202062C2C2C662A2A2A60000000000000000000000000000000001212
+      122A3737377E2626265626262656383838801818183800000000000000000000
+      0000000000000000000000000000000000000000000000000000030303080000
+      000000000000000000000000000000000000000000000F0F0F203E3E3E803E3E
+      3E80131313283E3E3E803E3E3E801414142A0000000000000000373737807676
+      7680767676803737378037373780373737803737378076767680767676807676
+      768076767680373737800000000000000000000000001313132C3636367C2A2A
+      2A602A2A2A602A2A2A60323232742323235000000000151515323535357A1414
+      142E0606060E1B1B1B402A2A2A600000000000000000000000001212122A3737
+      377E262626560000000200000002262626563838388018181838000000000000
+      000000000000000000000000000000000000000000000C0C0C1E343434781212
+      122A0000000000000000000000000000000000000000000000000F0F0F202F2F
+      2F60363636703030306212121226000000000000000000000000373737807676
+      7680767676807676768076767680767676807676768076767680767676807676
+      76807676768037373780000000000000000000000000010101043535357A2424
+      2452151515301A1A1A3E373737800E0E0E2200000000000000001212122A2323
+      23502E2E2E6A3636367C2A2A2A6000000000000000000505050C3737377E2626
+      2656000000020000000000000000000000022626265638383880181818380000
+      0000000000000000000000000000000000000C0C0C1E32323274373737803131
+      31721212122A0000000000000000000000000000000000000000000000000909
+      0916030303080A0A0A180C0C0C1E2D2D2D680000000000000000373737807676
+      7680767676807676768076767680767676807676768076767680767676807676
+      7680767676803737378000000000000000000000000000000000232323502828
+      285C000000001818183831313172000000000000000003030308101010260000
+      0000000000002020204A2929295E000000000000000000000000111111280000
+      0002000000000000000000000000000000000000000226262656383838801818
+      1838000000000000000000000000000000002A2A2A600C0C0C1E2D2D2D681212
+      122A2929295E0000000000000000000000000000000000000000000000000808
+      08143131317237373780323232740C0C0C1E0000000000000000373737807676
+      7680767676803737378037373780373737803737378037373780373737807676
+      76807676768037373780000000000000000000000000000000000E0E0E223636
+      367E0404040A2B2B2B621D1D1D440000000000000000020202062E2E2E6A2828
+      285C1E1E1E46333333761919193A000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000002262626563838
+      38801818183800000000000000000000000000000000000000002121214C1414
+      142E000000000000000000000000000000000000000000000000000000000000
+      0000080808142F2F2F6E0C0C0C1E000000000000000000000000373737807676
+      7680767676807676768076767680767676807676768076767680767676807676
+      7680767676803737378000000000000000000000000000000000000000023131
+      31721E1E1E4637373780090909160000000000000000000000000505050C1515
+      15301A1A1A3C0E0E0E2000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000022626
+      26563838388018181838000000000000000000000000000000000F0F0F242F2F
+      2F6C020202060000000000000000000000000000000000000000000000000000
+      0000000000000000000200000000000000000000000000000000373737807676
+      7680767676807676768076767680767676807676768076767680767676807676
+      7680767676803737378000000000000000000000000000000000000000001F1F
+      1F48373737802D2D2D6800000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0002262626563838388007070712000000000000000000000000000000002323
+      2350242424540202020600000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780373737803737
+      3780767676807676768076767680767676807676768076767680767676807676
+      7680373737803737378037373780000000000000000000000000000000000909
+      09162A2A2A601414142E00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000021111112800000002000000000000000000000000000000000303
+      0308232323502F2F2F6C1414142E09090916080808141313132C2929295E1111
+      1128000000000000000000000000000000000000000037373780373737803737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737803737378037373780000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000F0F0F242121214C2D2D2D682F2F2F6E2828285C111111280000
+      0000000000000000000000000000000000000000000037373780373737803737
+      3780000000000000000000000000000000000000000000000000000000000000
+      0000373737803737378037373780000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000002A2A2A603737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737802A2A2A60000000000000000000000000000000002A2A2A603737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737802A2A2A6000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000001F1F
+      1F4837373780373737801F1F1F4800000000000000001F1F1F48373737803737
+      37801F1F1F4800000000000000000000000000000000000000000E0E0E223333
+      3372363636803636368036363680363636803636368036363680363636803636
+      3680353535771414142E00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000003737
+      3780000000000000000037373780000000000000000037373780000000000000
+      00003737378000000000000000000000000000000000000000003131316B6767
+      67807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C
+      7C806F6F6F803535357700000000000000000000000000000000000000000000
+      00000000000000000000000000001F1F1F481F1F1F4800000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000161616341616163400000000000000000000
+      0000000000000000000000000000000000000000000000000000000000003737
+      3780000000000000000037373780000000000000000037373780000000000000
+      0000373737800000000000000000000000000000000000000000363636807C7C
+      7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C
+      7C807C7C7C803636368000000000000000000000000000000000000000000000
+      000000000000000000001F1F1F48373737803636367E1F1F1F48000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000001B1B1B401B1B1B4000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000003737
+      3780000000000000000037373780000000000000000037373780000000000000
+      0000373737800000000000000000000000000000000000000000363636807C7C
+      7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C
+      7C807C7C7C803636368000000000000000000000000000000000000000000000
+      0000000000001F1F1F482F2F2F6C2121214C1E1E1E462B2B2B621F1F1F480000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000001B1B1B401B1B1B4000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000003737
+      3780000000000000000037373780000000000000000037373780000000000000
+      0000373737800000000000000000000000000000000000000000363636807C7C
+      7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C
+      7C807C7C7C803636368000000000000000000000000000000000000000000000
+      00001F1F1F482F2F2F6C0505050C1B1B1B401B1B1B40020202062B2B2B621F1F
+      1F48000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000001B1B1B401B1B1B4000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000003737
+      3780000000000000000037373780000000000000000037373780000000000000
+      0000373737800000000000000000000000000000000000000000363636807C7C
+      7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C
+      7C807C7C7C803636368000000000000000000000000000000000000000001212
+      122A2F2F2F6C0505050C000000001B1B1B401B1B1B4000000000020202062B2B
+      2B621212122A0000000000000000000000000000000000000000000000000000
+      00000000000000000000000000001B1B1B401B1B1B4000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000003737
+      3780000000000000000037373780000000000000000037373780000000000000
+      0000373737800000000000000000000000000000000000000000363636807C7C
+      7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C
+      7C807C7C7C803636368000000000000000000000000000000000000000000000
+      00000000000000000000000000001B1B1B401B1B1B4000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000C0C
+      0C1E1A1A1A3C00000000000000001B1B1B401B1B1B4000000000000000001515
+      15320C0C0C1E0000000000000000000000000000000000000000000000003737
+      3780000000000000000037373780000000000000000037373780000000000000
+      0000373737800000000000000000000000000000000000000000363636807C7C
+      7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C
+      7C807C7C7C803636368000000000000000000000000000000000000000000000
+      00000000000000000000000000001B1B1B401B1B1B4000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000505
+      050C2F2F2F6C1F1F1F48000000001B1B1B401B1B1B4000000000181818382F2F
+      2F6C0505050C0000000000000000000000000000000000000000000000003737
+      3780000000000000000037373780000000000000000037373780000000000000
+      0000373737800000000000000000000000000000000000000000363636807C7C
+      7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C
+      7C807C7C7C803636368000000000000000000000000000000000000000000000
+      00000000000000000000000000001B1B1B401B1B1B4000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000505050C2F2F2F6C1F1F1F481B1B1B401B1B1B40181818382F2F2F6C0505
+      050C000000000000000000000000000000000000000000000000000000003737
+      3780000000000000000037373780000000000000000037373780000000000000
+      0000373737800000000000000000000000000000000000000000363636807C7C
+      7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C
+      7C807C7C7C803636368000000000000000000000000000000000000000000000
+      00000000000000000000000000001B1B1B401B1B1B4000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000505050C2F2F2F6C323232742F2F2F6C2F2F2F6C0505050C0000
+      0000000000000000000000000000000000000000000000000000000000003737
+      3780000000000000000037373780000000000000000037373780000000000000
+      00003737378000000000000000000000000000000000000000002D2D2D635E5E
+      5E807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C7C807C7C
+      7C80666666803333337200000000000000000000000000000000000000000000
+      00000000000000000000000000001B1B1B401B1B1B4000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000505050C2F2F2F6C2F2F2F6C0505050C000000000000
+      0000000000000000000000000000000000000000000000000000000000001818
+      1838373737803737378018181838000000000000000018181838373737803737
+      37801818183800000000000000000000000000000000000000000A0A0A1A2D2D
+      2D63363636803636368036363680363636803636368036363680363636803636
+      3680303030690E0E0E2200000000000000000000000000000000000000000000
+      00000000000000000000000000000505050C0505050C00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000505050C0505050C00000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000505050C1B1B1B402F2F2F6C3636367E373737802F2F2F6E1E1E1E460707
+      0712000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000002A2A2A603737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737802A2A2A6000000000000000000000000000000000000000001010
+      1026323232741F1F1F480A0A0A180000000000000000070707121C1C1C423333
+      3376151515320000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000023232350303030803030
+      30802323235000000000000000001B1B1B46303030802626265C020202060000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000000F0F0F243131
+      31700A0A0A180000000000000000000000000000000000000000000000000707
+      07122F2F2F6C1515153200000000000000000000000000000000000000000E0E
+      0E202B2B2B623535357A373737803737378037373780373737803636367C2C2C
+      2C661515153000000000000000000000000000000000303030807B7B7B807B7B
+      7B803030308000000000000000003030307C757575804A4A4A7C2D2D2D6F0404
+      040C000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000003030308323232740B0B
+      0B1A000000000000000000000000000000000000000000000000000000000000
+      00000707071233333376070707120000000000000000000000001A1A1A3E3131
+      3172101010260202020600000000000000000000000000000000020202060E0E
+      0E222E2E2E6A24242452000000000000000000000000303030807B7B7B807B7B
+      7B80303030800000000000000000303030807B7B7B807B7B7B805656567E3030
+      3078090909180000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000017171736242424520000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000001C1C1C421E1E1E4600000000000000000C0C0C1C313131720505
+      050C000000000000000000000000000000000000000000000000000000000000
+      0000020202062E2E2E6A151515300000000000000000303030807B7B7B807B7B
+      7B80303030800000000000000000303030807B7B7B807B7B7B807B7B7B806161
+      61803131317A0D0D0D2400000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000002929295E0E0E0E220000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000070707122F2F2F6E000000000000000025252556151515300000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000E0E0E222C2C2C660000000000000000303030807B7B7B807B7B
+      7B80303030800000000000000000303030807B7B7B807B7B7B807B7B7B807B7B
+      7B80696969803333337B141414330000000000000000000000001212122A0202
+      0206000000000000000000000000030303083434347837373780373737803737
+      37803737378037373780000000000000000000000000313131720606060E0000
+      0000161616341B1B1B401B1B1B401B1B1B401B1B1B401B1B1B401B1B1B401616
+      163400000000000000003737378000000000000000002F2F2F6E070707120000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000020202063636367C0000000000000000303030807B7B7B807B7B
+      7B80303030800000000000000000303030807B7B7B807B7B7B807B7B7B807B7B
+      7B807B7B7B806F6F6F803232327A0404040C0000000000000000242424522B2B
+      2B62020202060000000000000000000000000000000000000000000000001212
+      122A34343478373737800000000000000000000000002F2F2F6E070707100000
+      00001313132C1B1B1B401B1B1B401B1B1B401B1B1B401B1B1B401B1B1B401313
+      132C00000000000000003636367E00000000000000002E2E2E6A090909160000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000030303083535357A0000000000000000303030807B7B7B807B7B
+      7B80303030800000000000000000303030807B7B7B807B7B7B807B7B7B807B7B
+      7B807B7B7B806969698031313179030303080000000000000000000000022525
+      25562B2B2B620202020600000000000000000000000000000000181818383131
+      31720A0A0A18373737800000000000000000000000002828285C111111280000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000A0A0A182F2F2F6C000000000000000024242452171717360000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000002B2B2B620000000000000000303030807B7B7B807B7B
+      7B80303030800000000000000000303030807B7B7B807B7B7B807B7B7B807B7B
+      7B80626262803131317A0E0E0E26000000000000000000000000000000000000
+      0002252525562B2B2B620202020600000000000000001C1C1C422F2F2F6C0707
+      0712000000003737378000000000000000000000000015151530262626580000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000001F1F1F481B1B1B40000000000000000008080814323232740808
+      0814000000000000000000000000000000000000000017171736333333783333
+      33781C1C1C4200000000000000000000000000000000303030807B7B7B807B7B
+      7B80303030800000000000000000303030807B7B7B807B7B7B807B7B7B805656
+      567E303030780909091800000000000000000000000000000000000000000000
+      000000000002252525562B2B2B62030303082121214C2B2B2B640505050C0000
+      0000000000003737378000000000000000000000000001010104313131700F0F
+      0F24000000000000000000000000000000000000000000000000000000000000
+      00000B0B0B1A333333760505050C0000000000000000000000001313132C3232
+      3274171717360909091600000000000000000B0B0B1A37373780373737803737
+      37803737378010101026000000000000000000000000303030807B7B7B807B7B
+      7B80303030800000000000000000303030807B7B7B807A7A7A804C4C4C7D2D2D
+      2D6F0505050E0000000000000000000000000000000000000000000000000000
+      0000000000000000000225252556343434782929295E02020206000000000000
+      00000000000032323274000000000000000000000000000000000B0B0B1A3131
+      31720F0F0F240000000000000000000000000000000000000000000000000C0C
+      0C1E313131721010102600000000000000000000000000000000000000000808
+      0814242424522E2E2E6A37373780000000001515153237373780373737803737
+      3780373737801A1A1A3E000000000000000000000000303030807B7B7B807B7B
+      7B803030308000000000000000003030307A6C6C6C804141417B282828630202
+      0206000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000002161616340000000200000000000000000000
+      0000000000000101010400000000000000000000000000000000000000000B0B
+      0B1A31313170262626581111112807070710070707100E0E0E22242424523232
+      32740F0F0F240000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000080808143636367E373737803737
+      3780373737800D0D0D200000000000000000000000001B1B1B3E303030803030
+      30801B1B1B3E000000000000000014141436303030761F1F1F4A000000020000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000001010104151515302828285C2F2F2F6E313131702929295E171717360303
+      0308000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000111111282A2A2A622C2C
+      2C66141414300000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000001818
+      183C1C1C1C450808081600000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000505050C1B1B1B402F2F2F6C3636367E373737802F2F2F6E1E1E1E460707
+      07120000000000000000000000000000000000000000000000000E0E0E263C3C
+      3C795656567E3232327C202020500303030A0000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000000E0E0E222F2F2F6C3737
+      3780373737803737378037373780373737803737378037373780373737803737
+      378037373780313131721313132C000000000000000000000000000000001010
+      1026323232741F1F1F480A0A0A180000000000000000070707121C1C1C423333
+      3376151515320000000000000000000000000000000000000000181818405656
+      56807B7B7B80767676804C4C4C7C3030307A1616163900000002000000000000
+      0000000000000000000000000000000000000000000037373780000000003737
+      3780373737803737378037373780373737803737378037373780373737803737
+      378037373780373737803737378000000000000000002B2B2B64101010260000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000A0A0A18313131720000000000000000000000000F0F0F243131
+      31700A0A0A180000000000000000000000000000000000000000000000000707
+      07122F2F2F6C1515153200000000000000000000000000000000181818405656
+      56807B7B7B807B7B7B807B7B7B806F6F6F803F3F3F7A2E2E2E710D0D0D240000
+      0000000000000000000000000000000000000000000037373780000000003737
+      3780767676807676768076767680767676807676768076767680767676807676
+      7680767676807676768037373780000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000003030308323232740B0B
+      0B1A000000000000000000000000161616341616163400000000000000000000
+      0000070707123333337607070712000000000000000000000000181818405656
+      56807B7B7B807B7B7B807B7B7B807B7B7B807B7B7B80656565803535357A2727
+      2760060606120000000000000000000000000000000037373780000000003737
+      3780767676807676768076767680767676807676768076767680767676807676
+      7680767676807676768037373780000000000000000037373780000000000000
+      0000000000000000000000000000000000002A2A2A6037373780373737803535
+      357A000000000000000037373780000000000000000017171736242424520000
+      00000000000000000000000000001B1B1B401B1B1B4000000000000000000000
+      0000000000001C1C1C421E1E1E46000000000000000000000000181818405656
+      56807B7B7B807B7B7B807B7B7B807B7B7B807B7B7B807B7B7B807A7A7A805656
+      567E3131317B1D1D1D4800000000000000000000000037373780000000003737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737803737378037373780000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000003737
+      378000000000000000003737378000000000000000002929295E0E0E0E220000
+      00000000000000000000000000001B1B1B401B1B1B4000000000000000000000
+      000000000000070707122F2F2F6E000000000000000000000000181818405656
+      56807B7B7B807B7B7B807B7B7B807B7B7B807B7B7B807B7B7B807B7B7B807B7B
+      7B80747474803C3C3C790E0E0E26000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780000000000000
+      00002D2D2D680000000000000000000000000000000000000000000000003737
+      37800000000000000000373737800000000000000000313131720606060E0000
+      0000161616341B1B1B401B1B1B4029292960292929601B1B1B401B1B1B401616
+      1634000000000000000037373780000000000000000000000000181818405656
+      56807B7B7B807B7B7B807B7B7B807B7B7B807B7B7B807B7B7B807B7B7B807B7B
+      7B806E6E6E80373737780B0B0B1E000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780000000000000
+      0000373737800000000000000000000000000000000000000000000000002626
+      265800000000000000003737378000000000000000002F2F2F6E070707100000
+      00001313132C1B1B1B401B1B1B4029292960292929601B1B1B401B1B1B401313
+      132C00000000000000003636367E000000000000000000000000181818405656
+      56807B7B7B807B7B7B807B7B7B807B7B7B807B7B7B807B7B7B80767676804B4B
+      4B7C3030307A1414143500000000000000000000000037373780000000003737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780000000000000000000000000000000000000000037373780000000000000
+      0000373737800000000000000000000000000000000000000000000000000000
+      000000000000000000003737378000000000000000002828285C111111280000
+      00000000000000000000000000001B1B1B401B1B1B4000000000000000000000
+      0000000000000A0A0A182F2F2F6C000000000000000000000000181818405656
+      56807B7B7B807B7B7B807B7B7B807B7B7B807A7A7A805959597E3232327C2020
+      204F030303080000000000000000000000000000000037373780000000003737
+      3780767676807676768076767680767676807676768076767680767676803737
+      3780000000000000000000000000000000000000000037373780000000000000
+      00003333337637373780373737802A2A2A600000000000000000000000000000
+      0000000000000000000037373780000000000000000015151530262626580000
+      00000000000000000000000000001B1B1B401B1B1B4000000000000000000000
+      0000000000001F1F1F481B1B1B40000000000000000000000000181818405656
+      56807B7B7B807B7B7B807B7B7B80676767803737377A29292964080808160000
+      0000000000000000000000000000000000000000000037373780000000003737
+      3780767676807676768076767680767676807676768076767680767676803737
+      3780000000000000000000000000000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000001010104313131700F0F
+      0F240000000000000000000000001313132C1313132C00000000000000000000
+      00000B0B0B1A333333760505050C000000000000000000000000181818405656
+      56807B7B7B80707070804141417A2E2E2E730F0F0F2800000000000000000000
+      0000000000000000000000000000000000000000000037373780000000003737
+      3780373737803737378037373780373737803737378037373780373737803737
+      378000000000000000000000000000000000000000002828285C171717360000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000111111282F2F2F6C0000000000000000000000000B0B0B1A3131
+      31720F0F0F240000000000000000000000000000000000000000000000000C0C
+      0C1E3131317210101026000000000000000000000000000000000B0B0B1E3939
+      39784E4E4E7C3131317A1818183E010101040000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000000B0B0B1A2828285C3737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737802B2B2B620E0E0E22000000000000000000000000000000000B0B
+      0B1A31313170262626581111112807070710070707100E0E0E22242424523232
+      32740F0F0F240000000000000000000000000000000000000000000000001313
+      13341616163C0404040C00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000001010104151515302828285C2F2F2F6E313131702929295E171717360303
+      0308000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000000E0E0E222F2F
+      2F6C373737803737378037373780373737803737378037373780373737803737
+      3780313131721313132C00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000E0E
+      0E222F2F2F6C3737378037373780373737803737378037373780373737803131
+      31721313132C00000000000000000000000000000000000000002B2B2B641010
+      1026000000000000000000000000000000000000000000000000000000000000
+      00000A0A0A183131317200000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000002B2B
+      2B64101010260000000000000000000000000000000000000000000000000A0A
+      0A18313131720000000000000000000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000003737378000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000003737
+      3780000000000000000000000000000000000000000000000000000000000000
+      0000373737800000000000000000000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000003737378000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000003737
+      378000000000000000002D2D2D6800000000000000002D2D2D68000000000000
+      0000373737800000000000000000000000000000000000000000373737800000
+      0000000000002A2A2A60373737803737378037373780373737802A2A2A600000
+      0000000000003737378000000000000000000000000037373780373737803737
+      37802A2A2A600000000000000000000000000000000000000000000000000000
+      000000000000000000002D2D2D6800000000000000002B2B2B64020202060000
+      0000000000000000000000000000000000000000000000000000000000002A2A
+      2A60373737803737378037373780000000000000000000000000000000003737
+      3780000000000000000037373780000000000000000037373780000000000000
+      0000373737800000000000000000000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000003737378000000000000000000000000037373780343434781111
+      1128000000000000000000000000000000000000000000000000000000000000
+      0000000000000606060E3333337600000000000000002C2C2C660C0C0C1E0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000C0C0C1E3232327437373780000000000000000000000000000000003737
+      3780000000000000000037373780000000000000000037373780000000000000
+      0000373737800000000000000000000000000000000000000000373737800000
+      0000000000002A2A2A60373737803737378037373780373737802A2A2A600000
+      0000000000003737378000000000000000000000000037373780080808142F2F
+      2F6E1919193A0000000000000000000000000000000000000000000000000000
+      0000000000001A1A1A3C2222224E00000000000000001A1A1A3E2121214C0000
+      0000000000000000000000000000000000000000000000000000000000001414
+      142E323232740C0C0C1E37373780000000000000000000000000000000003737
+      3780000000000000000037373780000000000000000037373780000000000000
+      0000373737800000000000000000000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000003737378000000000000000000000000026262658000000000505
+      050C2B2B2B622A2A2A6007070710000000000000000000000000000000000000
+      00000C0C0C1C333333760707071200000000000000000404040A313131721111
+      112800000000000000000000000000000000000000000404040A252525562D2D
+      2D68080808140000000026262658000000000000000000000000000000003737
+      3780000000000000000026262658000000000000000026262658000000000000
+      0000373737800000000000000000000000000000000000000000373737800000
+      0000000000002A2A2A60373737803737378037373780373737802A2A2A600000
+      0000000000003737378000000000000000000000000000000000000000000000
+      00000000000017171736323232742121214C1313132C070707120A0A0A181818
+      1838323232740E0E0E2000000000000000000000000000000000080808143232
+      32741B1B1B400A0A0A1807070710111111281F1F1F48323232741B1B1B400000
+      0002000000000000000000000000000000000000000000000000000000003737
+      3780000000000000000000000000000000000000000000000000000000000000
+      0000373737800000000000000000000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000003737378000000000000000000000000000000000000000000000
+      000000000000000000000606060E1B1B1B402C2C2C66313131702D2D2D682222
+      224E0A0A0A180000000000000000000000000000000000000000000000000707
+      07101F1F1F482C2C2C66313131702D2D2D681E1E1E4607070712000000000000
+      0000000000000000000000000000000000000000000000000000373737803737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737803737378000000000000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000003737378000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000037373780000000000000000000000000000000002828285C1717
+      1736000000001A1A1A3E3636367C37373780373737803636367E2121214C0000
+      0000111111282F2F2F6C00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000002020204A3737
+      3780373737803737378037373780373737803737378037373780373737803737
+      37803737378026262658000000000000000000000000000000000B0B0B1A2828
+      285C37373780373737800E0E0E2000000000000000000E0E0E20373737803737
+      37802B2B2B620E0E0E2200000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000002828285C171717360000000000000000111111282F2F2F6C0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000015151530323232743737378037373780333333761A1A1A3C0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000B0B0B1A2828285C37373780373737802B2B2B620E0E0E220000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000000C0C0C1E2929
+      295E000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000323232743737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737803232327400000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000000C0C0C1E323232740C0C
+      0C1E0000000000000000000000000000000000000000000000000606060E2B2B
+      2B64373737802E2E2E6A08080814000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000000E0E0E222F2F
+      2F6C373737803737378037373780373737803737378037373780313131721313
+      132C000000000000000000000000000000000000000000000000373737800000
+      0000373737800000000000000000000000000000000000000000000000003737
+      3780000000003737378000000000000000000000000000000000000000021B1B
+      1B402E2E2E6A37373780323232741E1E1E4610101026323232740C0C0C1E0000
+      00000000000000000000000000000000000000000000000000002828285C1F1F
+      1F48020202061919193A2E2E2E6A000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000002B2B2B641010
+      10260000000000000000000000000000000000000000000000000A0A0A183131
+      3172000000000000000000000000000000000000000000000000373737800000
+      0000373737800000000000000000000000000000000000000000000000003737
+      37800000000037373780000000000000000000000000000000022A2A2A602323
+      235007070710000000000606060E2020204A3737378010101026000000000000
+      0000000000000000000000000000000000000000000000000000313131700808
+      081400000000020202063636367E000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000003737
+      3780000000000B0B0B1A00000000000000000000000000000000373737800000
+      0000373737800000000000000000000000000000000000000000000000003737
+      3780000000003737378000000000000000000000000018181838252525560000
+      0000000000000000000000000000000000002020204A1E1E1E46111111283737
+      378037373780313131721313132C000000000000000000000000242424522424
+      2454090909161F1F1F482A2A2A60000000000000000000000000000000000C0C
+      0C1C242424522B2B2B6200000000000000000000000000000000373737800000
+      0000000000002A2A2A6037373780373737802A2A2A6000000000000000003737
+      3780000000002F2F2F6E00000000000000000000000000000000373737800000
+      00002F2F2F6C3737378037373780373737803737378037373780373737802F2F
+      2F6C00000000373737800000000000000000000000002929295E0C0C0C1C0000
+      0000000000000000000000000000000000000606060E32323274000000000000
+      0000000000000A0A0A1831313172000000000000000000000000020202062424
+      24523636367E3636367E0B0B0B1A0000000001010104151515322C2C2C662E2E
+      2E6A161616340101010400000000000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000003737
+      3780000000003737378000000000000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000037373780000000000000000000000000313131720606060E0000
+      0000000000000000000000000000000000000000000037373780000000000000
+      0000000000000000000037373780000000000000000000000000000000000000
+      0000070707101E1E1E46333333762929295E33333376262626580E0E0E220000
+      0000000000000000000000000000000000000000000000000000373737800000
+      0000000000002A2A2A6037373780373737802A2A2A6000000000000000003737
+      3780000000003737378000000000000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000373737800000000000000000000000002727275A0E0E0E200000
+      000000000000000000000000000000000000070707122E2E2E6A020202063737
+      37802A2A2A600000000037373780000000000000000000000000000000000000
+      00000E0E0E2025252556333333762222224E2F2F2F6C2D2D2D68151515320101
+      0104000000000000000000000000000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000003737
+      3780000000003737378000000000000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000000000037373780000000000000000000000000151515302A2A2A600000
+      000000000000000000000000000000000000252525561A1A1A3E000000000000
+      00000000000000000000373737800000000000000000000000000404040A2929
+      295E373737803636367E0A0A0A1800000000000000000E0E0E22252525563232
+      32741D1D1D440606060E00000000000000000000000000000000373737800000
+      0000000000002A2A2A6037373780373737802A2A2A6000000000000000003737
+      3780000000003737378000000000000000000000000000000000373737800000
+      0000000000003232327437373780373737803737378037373780323232740000
+      0000000000003737378000000000000000000000000000000000242424522A2A
+      2A600E0E0E20070707100C0C0C1E2727275A2A2A2A6000000002000000000000
+      00000000000000000000373737800000000000000000000000002222224E1B1B
+      1B40000000021919193A2E2E2E6A000000000000000000000000000000000606
+      060E1C1C1C422626265800000000000000000000000000000000373737800000
+      0000000000000000000000000000000000000000000000000000000000003737
+      3780000000003737378000000000000000000000000000000000373737800000
+      0000000000003737378000000000000000000000000000000000373737800000
+      00001212122A3535357A00000000000000000000000000000000000000001515
+      15302727275A313131702929295E17171736030303082B2B2B62373737803737
+      37802A2A2A600000000037373780000000000000000000000000313131700707
+      0712000000000202020637373780000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000002828285C1717
+      1736000000000000000000000000000000000000000000000000111111282F2F
+      2F6C000000003737378000000000000000000000000000000000373737800000
+      0000000000003737378000000000000000000000000000000000373737801212
+      122A343434780C0C0C1E00000000000000000000000000000000000000000000
+      0000000000000000000008080814000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000000000000242424542424
+      2454090909161F1F1F482B2B2B62000000000000000000000000000000000000
+      00000000000000000000000000000000000000000000000000000B0B0B1A2828
+      285C3737378037373780373737803737378037373780373737802B2B2B620E0E
+      0E220000000237373780000000000000000000000000000000002F2F2F6C3737
+      3780373737803737378037373780373737803737378037373780373737803333
+      33760C0C0C1E0000000000000000000000000000000000000000000000000000
+      000000000000000000002828285C171717360000000000000000000000000000
+      000000000000111111282F2F2F6C000000000000000000000000030303082424
+      2454313131702727275A0505050C000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000202
+      02061C1C1C422D2D2D6800000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000B0B0B1A2828285C3737378037373780373737803737
+      3780373737802B2B2B620E0E0E22000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00000505050C252525563535357A373737803737378037373780373737803535
+      357A2929295E0808081400000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000373737800000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000000E0E0E222F2F2F6C3737
+      37803737378037373780313131721313132C0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000373737800000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000002B2B2B644A4A4A657575
+      758075757580757575805858586C3131317200000000000000000E0E0E223535
+      3572373737803737378037373780373737803737378037373780373737803737
+      3780363636771414142E0000000000000000000000001F1F1F48373737803737
+      378037373780373737801F1F1F48000000001F1F1F4837373780373737803737
+      3780373737801F1F1F480000000000000000000000001414142C3636367B3737
+      3780373737803737378037373780373737800000000000000000000000000000
+      000037373780000000000000000000000000000000002C2C2C463A3A3A7F3737
+      3780373737803737378037373780373737800000000037373780757575804747
+      47804747478075757580757575803737378000000000000000003232326B6363
+      6380757575807575758075757580757575807575758075757580757575807575
+      75806A6A6A803636367700000000000000000000000037373780000000000000
+      0000000000000000000037373780000000003737378000000000000000000000
+      00000000000037373780000000000000000000000000343434706A6A6A807575
+      7580757575807575758075757580757575800000000037373780373737803737
+      378037373780373737803737378037373780000000003F3F3F7C6A6A6A807575
+      7580757575807575758075757580757575800000000037373780757575807575
+      7580757575807575758075757580373737800000000000000000373737807575
+      7580757575807575758075757580666666806666668075757580757575807575
+      7580757575803737378000000000000000000000000037373780000000000000
+      0000000000000000000037373780000000003737378000000000000000000000
+      0000000000003737378000000000000000000000000037373780757575807575
+      7580757575807575758075757580757575800000000000000000000000000000
+      0000373737800000000000000000000000000000000037373780757575807575
+      7580757575807575758075757580757575800000000037373780757575807575
+      7580757575807575758075757580373737800000000000000000373737807575
+      7580757575807575758075757580565656805656568075757580757575807575
+      7580757575803737378000000000000000000000000037373780000000000000
+      0000000000000000000037373780000000003737378000000000000000000000
+      0000000000003737378000000000000000000000000037373780757575807575
+      7580757575807575758075757580757575807575758075757580757575800000
+      0000373737800000000037373780000000000000000037373780757575807575
+      758075757580757575807575758075757580151515182828285C3E3E3E607575
+      75807575758075757580484848642F2F2F6C0000000000000000373737807575
+      7580757575807575758075757580565656805656568075757580757575807575
+      7580757575803737378000000000000000000000000037373780000000000000
+      0000000000000000000037373780000000003737378000000000000000000000
+      0000000000003737378000000000000000000000000037373780757575807575
+      7580757575807575758075757580757575807575758075757580757575800000
+      0000373737800000000037373780000000000000000037373780757575807575
+      758075757580757575807575758075757580404040460B0B0B1A2828285C3737
+      378037373780373737802B2B2B620E0E0E220000000000000000373737807575
+      7580757575807575758075757580565656805656568075757580757575807575
+      7580757575803737378000000000000000000000000018181838373737803737
+      3780373737803737378018181838000000001818183837373780373737803737
+      3780373737801818183800000000000000000000000037373780757575807575
+      7580757575807575758075757580757575807575758075757580757575800000
+      0000000000000000000037373780000000000000000037373780757575807575
+      7580757575807575758075757580757575807474747E40404046151515180000
+      0000000000000000000000000000000000000000000000000000373737807575
+      7580757575807575758075757580565656805656568075757580757575807575
+      7580757575803737378000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000037373780757575807575
+      7580757575807575758075757580757575807575758075757580757575807575
+      7580757575807575758037373780000000000000000037373780757575807575
+      7580757575807575758075757580757575807575758075757580757575807575
+      7580757575807575758037373780000000000000000000000000373737807575
+      7580757575807575758075757580565656805656568075757580757575807575
+      758075757580373737800000000000000000000000001F1F1F48373737803737
+      378037373780373737801F1F1F48000000001F1F1F4837373780373737803737
+      3780373737801F1F1F4800000000000000000000000037373780757575807575
+      7580757575807575758075757580757575807575758075757580757575807575
+      7580757575807575758037373780000000000000000037373780757575807575
+      7580757575807575758075757580757575807575758075757580757575807575
+      7580757575807575758037373780000000000000000000000000373737807575
+      7580757575805656568056565680474747804747478056565680565656807575
+      7580757575803737378000000000000000000000000037373780000000000000
+      0000000000000000000037373780000000003737378000000000000000000000
+      0000000000003737378000000000000000000000000037373780757575807575
+      7580757575807575758075757580757575807575758075757580757575807575
+      7580757575806262628035353572000000000000000037373780757575807575
+      7580757575807575758075757580757575807575758075757580757575807575
+      758075757580626262803E3E3E7C000000000000000000000000373737807575
+      7580757575805656568056565680565656805656568056565680565656807575
+      7580757575803737378000000000000000000000000037373780000000000000
+      0000000000000000000037373780000000003737378000000000000000000000
+      0000000000003737378000000000000000000000000037373780757575807575
+      75807575758075757580757575805757577E3737378037373780373737803737
+      378037373780313131690E0E0E22000000000000000037373780757575807575
+      75807575758075757580757575805A5A5A803737378037373780373737803737
+      3780373737803F3F3F782525253B0000000000000000000000002E2E2E635B5B
+      5B80757575807575758075757580757575807575758075757580757575807575
+      7580626262803535357200000000000000000000000037373780000000000000
+      0000000000000000000037373780000000003737378000000000000000000000
+      000000000000373737800000000000000000000000003232326C666666807575
+      758075757580757575805858587E353535720505050C00000000000000000000
+      000000000000000000000000000000000000000000003F3F3F7A666666807575
+      758075757580757575805A5A5A803E3E3E7C0F0F0F1700000000000000000000
+      00000000000000000000000000000000000000000000000000000B0B0B1A2E2E
+      2E63373737803737378037373780373737803737378037373780373737803737
+      3780313131690E0E0E2200000000000000000000000037373780000000000000
+      0000000000000000000037373780000000003737378000000000000000000000
+      000000000000373737800000000000000000000000000F0F0F22353535743737
+      378037373780373737803131316A0505050C0000000000000000000000000000
+      00000000000000000000000000000000000000000000232323383E3E3E7D3737
+      378037373780373737803F3F3F7A0F0F0F170000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000018181838373737803737
+      3780373737803737378018181838000000001818183837373780373737803737
+      3780373737801818183800000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000B0B0B1A262626540E0E0E200000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000000E0E0E222F2F2F6C3737
+      3780373737803737378037373780373737803737378037373780373737803737
+      378037373780313131721313132C000000000000000000000000000000000000
+      0000000000000000000000000000000000002D2D2D614C4C4C7F3737377C1111
+      1128000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000000000002B2B2B64101010260000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000A0A0A1831313172000000000000000000000000000000000000
+      0000333333741919193900000000090909163838387A6F6F6F803737377C0505
+      050C000000000000000000000000000000000000000000000000373737803737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737803737378000000000000000000000000000000000141414303030
+      3070373737803737378037373780373737803737378037373780373737803737
+      3780313131721717173600000000000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000000000000000000000000
+      0000373737803A3A3A7C19191939262626525454547E5656567E262626540000
+      0000000000000000000000000000000000000000000000000000373737807575
+      7580757575807575758075757580757575807575758075757580757575807575
+      758075757580373737800000000000000000000000001111112A313131720B0B
+      0B1C000000000000000000000000000000000000000000000000000000000000
+      0000090909162E2E2E6C17171736000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000000000000000000000000
+      0000373737806C6C6C803B3B3B793838387E6E6E6E803939397A090909160000
+      0000000000000000000000000000000000000000000000000000373737807575
+      7580757575807575758075757580757575807575758075757580757575807575
+      758075757580373737800000000000000000000000002B2B2B640F0F0F240000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000909091631313172000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000000000000000000000000
+      000037373780757575806F6F6F8066666680666666803737377E313131683131
+      31682A2A2A5C0000000000000000000000000000000000000000373737807575
+      7580757575807575758075757580757575807575758075757580757575807575
+      758075757580373737800000000000000000000000003434347A020202060000
+      0000000000003737378037373780373737803737378037373780373737800000
+      0000000000000000000037373780000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000000000000000000000000
+      00003737378075757580757575807575758075757580666666805F5F5F803939
+      397E2121214A0000000000000000000000000000000000000000373737807575
+      7580757575807575758075757580757575807575758075757580757575807575
+      7580757575803737378000000000000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000000000000000000000000
+      000037373780757575807575758075757580757575806C6C6C803A3A3A7C1F1F
+      1F44000000000000000000000000000000000000000000000000373737807575
+      7580757575807575758075757580757575807575758075757580757575807575
+      7580757575803737378000000000000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000000000000000000000000
+      0000373737807575758075757580757575806C6C6C803A3A3A7C191919390000
+      0000000000000000000000000000000000000000000000000000373737807575
+      7580757575807575758075757580757575807575758075757580757575807575
+      7580757575803737378000000000000000000000000033333378030303080000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000037373780373737803737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737803737378037373780000000000000000000000000000000000000
+      00003737378075757580757575806C6C6C803A3A3A7C19191939000000000000
+      0000000000000000000000000000000000000000000000000000373737807575
+      7580757575807575758075757580757575807575758075757580757575807575
+      75807575758037373780000000000000000000000000292929601212122C0000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000C0C0C1E2F2F2F6E000000000000000037373780000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000037373780000000000000000000000000000000000000
+      00003737378075757580666666803838387C1818183700000000000000000000
+      0000000000000000000000000000000000000000000000000000373737807575
+      7580757575807575758075757580757575807575758075757580757575807575
+      758075757580373737800000000000000000000000000D0D0D20333333781212
+      122C030303080000000000000000000000000000000000000000000000000303
+      030810101026323232741111112A00000000000000002828285C171717360000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000111111282F2F2F6C000000000000000000000000000000000000
+      000037373780666666803737377C1212122A0000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000373737803737
+      3780373737803737378037373780373737803737378037373780373737803737
+      37803737378037373780000000000000000000000000000000000D0D0D202929
+      2960333333783737378037373780373737803737378037373780373737803333
+      33782A2A2A62101010260000000000000000000000000B0B0B1A2828285C3737
+      3780373737803737378037373780373737803737378037373780373737803737
+      3780373737802B2B2B620E0E0E22000000000000000000000000000000000000
+      0000373737803737377C1212122A000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      00002E2E2E661212122A00000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      0000000000000000000000000000000000000000000000000000000000000000
+      000000000000000000000000000000000000424D3E000000000000003E000000
+      2800000040000000100100000100010000000000800800000000000000000000
+      000000000000000000000000FFFFFF00FFFFFFFFFF0F0000FFFFFFFFFF470000
+      80018001C123000080018001DF11000080018001D380000080018001DFC00000
+      80018001C020000080018001FFF1000080018001FFFF000080018001C0030000
+      80018001DFFB000080018001D3FB000080018001DFFB000080018001C0030000
+      FFFFFFFFFFFF0000FFFFFFFFFFFF0000FFFFFFFFFFFFFFFFF00FF001F00FFFF9
+      E187F3F9E0078701C7E3F7FDC7E386038FF1F7FD8E71FE739FF9F73D9E79FEF3
+      9F19FF1D9E7986739E1DC00D9E79FE039E7DC00D9E79FF079E79FF1D9FF991FF
+      9E79F73D9E79911F8E71F7FD8E71FFFFC7E3F7FDC7E3F87FE007F3F9E0078843
+      F00FF001F00FF87FFFFFFFFFFFFFFFFFFFF7FF80FFFFFFFFFFF7FF80FFFFFFFF
+      80F78080FFFFC00380808080F00FDFFB80F78080E00FD3FB80158000E000DFFB
+      80158000000FC003801D801F000FFFFF80018001000FFFFF80018001000FC003
+      80018001E000DFFB80018001E00FD3FB807F807FF00FDFFB80FF80FFFFFFC003
+      FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFCF7FFFFFFFFFFFFFC77FE7F
+      C03FFE1FFCF7FE7FFFFFFF3FFC80FC3FFFFF8001FCF7FC3FC0038001FC97F81F
+      FFFF800180D7E007FFFF8001CFFF800199FF8001C7F18001C9FF8001E301E007
+      CC818001F13FF81FC4818001F83FFC3BE4FFFF3FFC3FFC31E67FFE1FFC3FFE60
+      FFFFFFFFFE3FFE71FFFFFFFFFF3FFFFBFFC7FFEF39FFFFFFFF01FFC703FFFFFF
+      C101E38303F3FFFFCE00E30183E3FC03DE00E7308007FFFFDA00EFF8C00FFFFF
+      DF01CFF4C78FDC03D901CFF7FFCFCFFFDFC7CFF3CFCF07FFD86BCFF3CFCF0003
+      DFEBEFF7CFCF07FFCFCBE7E7C78FCFFFC003E3C7E01FDC03FFE3E3C7F03FFFFF
+      F803FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFFFF7FFFFE3C7FE7FFFF7FFFF
+      C183FE7FFDF78001C101FC3FFC809FF9C130FC3FF8F7BFFDC0E8F81FF8F7BFFD
+      C004E007F077BFFDC0078001801FBFFDC00180010007BFFDC003E007C01FBFFD
+      C007F81FF07FBFF9C01FFC3BF8EFBE01C07FFC31F8C79C7FC0FFFE60FC8380FF
+      E3FFFE71FDC7FFFFFFFFFFFBFFEFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFF39F00F
+      F00F80298011E187FFFF9FEF9F83C7E3C003BE01BFC58E71C003BFEFBF839E79
+      C003BFEDBF119E79C003BFEDBF399E3DC003BFEDBFFD9F1DC003BFFDBFFD9999
+      C0038001BFF99819C003BFFDBE018C31C0039FF99C7FC7E3C003800180FFE007
+      FFFFFFFFFFFFF00FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF
+      FFFFC003BBBBFF87C003CFF3FFFFFF87FFFFDFFBFFFFE187FFFFD93BFFFFE187
+      CC03D01BB803E187C7FFD81BF803E187C7FFDC9BF8038001CC03D80BF803E187
+      FFFFDC9BB803E187FFFFDFFBFFFFE187C003CFF3FFFFE187FFFFC003FFFFFF87
+      FFFFFFFFBBBBFF87FFFFFFFFFFFFFFFFFFFFF3FFFFFFFFFFFFFFF1FFFFFFFE7F
+      FFF3F8F3F3CFFC3FFFE300E3F18FF81FE007F807F81FF18FC00FF10FFC3FF3CF
+      C78FD38FFE7FFFFF8FCFCFCFFFFFFFFF9FCFCFCFFFFFFFFF9FCFCFCFFE7FFFFF
+      9FCFCFCFFC3FF3CFCF8FC78FF81FF18FC70FE01FF18FF81FE01FF03FF3CFFC3F
+      F87FFFFFFFFFFE7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFC18FF1FFFFFFFFFF80
+      8001FFFFFFFFF0008001FFE7F9FFF080C0031C01F0FFFF88C0039C11E07FDF80
+      C0038081C03F8FC1C00380C1861F07E0C003C999CF0F07E0C003C181FF87CFF1
+      C003C1C3FFC3C7FBC003E3FFFFE1E3FF8001E3FFFFF1E00F8001FFFFFFFFF81F
+      8FF1FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFC003C003FFFFFFFF
+      FFFFFFFFE187C003FFFFFFFFEDB7C003FE7FFE7FEDB7C003FC3FFE7FEDB7C003
+      F81FFE7FEDB7C003F00FFE7FEDB7C003E247FE7FEDB7C003FE7FE667EDB7C003
+      FE7FE247EDB7C003FE7FF00FEDB7C003FE7FF81FEDB7C003FE7FFC3FE187C003
+      FE7FFE7FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF00FFFFFFFFFC003
+      E187FFFF861FFFFFC7E3E007860FFFFF8FF1C3C38607FFFF9FF98FF18603FFFF
+      9FF99FF98601CE03900D9FF98600C7E3900D9FF98600C3C39FF99FFD8601E18B
+      9FF98F878603F01B8FF1C3038607F83BC7E3E103860FFC7BE007FF03861FFFFF
+      F00FFF87FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFE3FFBFFFFFFFF00F
+      C0FFBFFF8001E187C03FA0019FF9C7E3C01FA001BFFD8E71C007A001BF0D9E79
+      C003A001BFED9E79C001BFFFB7ED900DC001BFFFB7ED900DC003A00FB7FD9E79
+      C007A00FB0FD9E79C01FA00FBFFD8E71C07FA00F9FF9C7E3C0FFBFFF8001E007
+      E3FFBFFFFFFFF00FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFC003FFFFFFFFE007
+      CFF3FFFFFFFFE7E7DFFBFFFFFFFFEFF7DFFBFFFFFFFFEDB7D81B87FD9FE1EDB7
+      DFFB8FF99FF1EDB7D81B87F99FE1EDB7DFFBA1F18F85EDB7D81BF803C00FEFF7
+      DFFBFC07E03FC003DFFBFFFFFFFFDFFBC813FFFFFFFFC003C183FFFFFFFFF99F
+      F81FFFFFFFFFF81FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFCFFFFFFFFF
+      C003FF8FC1FFC00FD7EBC01FC1FFCFCFD7EB843FC9FFDFEBD7EB9F01C1E3D86B
+      D00B9F39C103DFEBDFFB9FBDF01FD86BDFFB9F05F00FDFEBDFFB9F3DC183D86B
+      D81BC03DC1E3DFEBDBD3E005C9FFCFCBDBC3FDFDC1FFC003C007FCF9C1FFFFE3
+      FFFFFC01FFFFF003FFFFFFFFFFFFFFFFFFFFFFFFFFF7FF80FFFFFFFFFFF7FF80
+      C003810380F78080C003BD7B80808080C003BD7B80F78080C003BD7B80158000
+      C003BD7B80158000C0038103801D801FC003FFFF80018001C003810380018001
+      C003BD7B80018001C003BD7B80018001C003BD7B807F807FC003BD7B80FF80FF
+      FFFF8103FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFF1FFFFFFFFF
+      8001FF0FFFFFFFFF9FF9F20FC003C003BFFDF01FC0038FF1BFFDF01FC0039FF9
+      BFFDF007C003981DBFFDF007C003BFFDBFFDF00FC003BFFDBFFDF01FC0039FFD
+      8001F03FC0039FF9BFFDF07FC00387E19FF9F0FFC003C0038001F1FFFFFFFFFF
+      FFFFF3FFFFFFFFFFFFFFFFFFFFFFFFFF00000000000000000000000000000000
+      000000000000}
+  end
+  object ActionList1: TActionList
+    Images = ImageList1
+    OnExecute = ActionList1Execute
+    OnUpdate = ActionList1Update
+    Left = 12
+    Top = 96
+    object actNew: TAction
+      Category = 'File'
+      Caption = '&New Project'
+      Hint = 'New project'
+      ImageIndex = 6
+      ShortCut = 16462
+      OnExecute = actNewExecute
+    end
+    object actNewWithAssistant: TAction
+      Category = 'File'
+      Caption = 'New Project with A&I'
+      Hint = 'A new project, made by the AI assistant'
+      ImageIndex = 46
+      OnExecute = actAssistantExecute
+    end
+    object actOpen: TAction
+      Category = 'File'
+      Caption = '&Open Project...'
+      Hint = 'Open a project'
+      ImageIndex = 7
+      ShortCut = 16463
+      OnExecute = actOpenExecute
+    end
+    object actHub: TAction
+      Category = 'File'
+      Caption = 'LfsUI &Hub...'
+      Hint = 'Projects others share: look for one, install or update it'
+      ImageIndex = 58
+      OnExecute = actHubExecute
+    end
+    object actHandIn: TAction
+      Category = 'File'
+      Caption = 'Share in LfsUI Hu&b...'
+      Hint = 'Hand the project in to the LfsUI Hub, for others to install'
+      OnExecute = actHandInExecute
+    end
+    object actSave: TAction
+      Category = 'File'
+      Caption = '&Save'
+      Hint = 'Save the project'
+      ImageIndex = 8
+      ShortCut = 16467
+      OnExecute = actSaveExecute
+    end
+    object actSaveAs: TAction
+      Category = 'File'
+      Caption = 'Save &as...'
+      Hint = 'Save the project to another file'
+      OnExecute = actSaveAsExecute
+    end
+    object actClose: TAction
+      Category = 'File'
+      Caption = '&Close'
+      Hint = 'Close the project'
+      ImageIndex = 42
+      ShortCut = 16499
+      OnExecute = actCloseExecute
+    end
+    object actClearRecent: TAction
+      Category = 'File'
+      Caption = '&Clear recents'
+      Hint = 'Empty the list of recent projects'
+      OnExecute = actClearRecentExecute
+    end
+    object actExit: TAction
+      Category = 'File'
+      Caption = 'E&xit'
+      ImageIndex = 61
+      OnExecute = actExitExecute
+    end
+    object actUndo: TAction
+      Category = 'Edit'
+      Caption = '&Undo'#9'Ctrl+Z'
+      Hint = 'Undo the last change (Ctrl+Z)'
+      ImageIndex = 13
+      OnExecute = actEditCommandExecute
+    end
+    object actRedo: TAction
+      Tag = 1
+      Category = 'Edit'
+      Caption = '&Redo'#9'Ctrl+Y'
+      Hint = 'Redo the change undone last (Ctrl+Y)'
+      ImageIndex = 14
+      OnExecute = actEditCommandExecute
+    end
+    object actCut: TAction
+      Tag = 2
+      Category = 'Edit'
+      Caption = 'Cu&t'#9'Ctrl+X'
+      Hint = 'Cut the selected text or elements'
+      ImageIndex = 10
+      OnExecute = actEditCommandExecute
+    end
+    object actCopy: TAction
+      Tag = 3
+      Category = 'Edit'
+      Caption = '&Copy'#9'Ctrl+C'
+      Hint = 'Copy the selected text or elements'
+      ImageIndex = 11
+      OnExecute = actEditCommandExecute
+    end
+    object actPaste: TAction
+      Tag = 4
+      Category = 'Edit'
+      Caption = '&Paste'#9'Ctrl+V'
+      Hint = 'Paste what the clipboard has'
+      ImageIndex = 12
+      OnExecute = actEditCommandExecute
+    end
+    object actDelete: TAction
+      Tag = 5
+      Category = 'Edit'
+      Caption = '&Delete'#9'Del'
+      Hint = 'Delete the selected text or elements'
+      ImageIndex = 15
+      OnExecute = actEditCommandExecute
+    end
+    object actSelectAll: TAction
+      Tag = 6
+      Category = 'Edit'
+      Caption = 'Select &all'#9'Ctrl+A'
+      Hint = 'Select the whole text or every element'
+      OnExecute = actEditCommandExecute
+    end
+    object actDuplicate: TAction
+      Tag = 7
+      Category = 'Edit'
+      Caption = '&Duplicate'#9'Ctrl+D'
+      Hint = 'The selected text, or the line, once more'
+      OnExecute = actEditCommandExecute
+    end
+    object actDeleteLines: TAction
+      Tag = 8
+      Category = 'Edit'
+      Caption = 'D&elete'#9'Ctrl+Shift+L'
+      Hint = 'Delete the selected lines'
+      OnExecute = actEditCommandExecute
+    end
+    object actMoveUp: TAction
+      Tag = 9
+      Category = 'Edit'
+      Caption = 'Move &up'
+      Hint = 'Move the selected lines a line up'
+      ShortCut = 57382
+      OnExecute = actEditCommandExecute
+    end
+    object actMoveDown: TAction
+      Tag = 10
+      Category = 'Edit'
+      Caption = 'Move do&wn'
+      Hint = 'Move the selected lines a line down'
+      ShortCut = 57384
+      OnExecute = actEditCommandExecute
+    end
+    object actJoinLines: TAction
+      Tag = 11
+      Category = 'Edit'
+      Caption = '&Join'
+      Hint = 'Make one line of the selected ones'
+      ShortCut = 24650
+      OnExecute = actEditCommandExecute
+    end
+    object actSortLines: TAction
+      Tag = 12
+      Category = 'Edit'
+      Caption = '&Sort'
+      Hint = 'Sort the selected lines; sorted ones the other way round'
+      OnExecute = actEditCommandExecute
+    end
+    object actSelectNext: TAction
+      Tag = 13
+      Category = 'Edit'
+      Caption = 'Select the &next place'
+      Hint = 'Select the next place of the selected text too'
+      ShortCut = 41150
+      OnExecute = actEditCommandExecute
+    end
+    object actSelectPlaces: TAction
+      Tag = 14
+      Category = 'Edit'
+      Caption = 'Select &all places'
+      Hint = 'Select every place of the selected text'
+      ShortCut = 41146
+      OnExecute = actEditCommandExecute
+    end
+    object actCaretAbove: TAction
+      Tag = 15
+      Category = 'Edit'
+      Caption = 'Caret a&bove'
+      Hint = 'One more caret on the line above'
+      ShortCut = 49190
+      OnExecute = actEditCommandExecute
+    end
+    object actCaretBelow: TAction
+      Tag = 16
+      Category = 'Edit'
+      Caption = 'Caret be&low'
+      Hint = 'One more caret on the line below'
+      ShortCut = 49192
+      OnExecute = actEditCommandExecute
+    end
+    object actFind: TAction
+      Category = 'Edit'
+      Caption = 'Find...'
+      Hint = 'Find a text in the script'
+      ImageIndex = 32
+      ShortCut = 16454
+      OnExecute = actFindExecute
+    end
+    object actFindNext: TAction
+      Category = 'Edit'
+      Caption = 'Find next'
+      Hint = 'Find the text again'
+      ImageIndex = 33
+      ShortCut = 114
+      OnExecute = actFindNextExecute
+    end
+    object actFindPrevious: TAction
+      Category = 'Edit'
+      Caption = 'Find previous'
+      Hint = 'Find the text again, back'
+      ShortCut = 8306
+      OnExecute = actFindNextExecute
+    end
+    object actReplace: TAction
+      Category = 'Edit'
+      Caption = 'Replace...'
+      Hint = 'Replace a text by another'
+      ImageIndex = 50
+      ShortCut = 16456
+      OnExecute = actFindExecute
+    end
+    object actGotoLine: TAction
+      Category = 'Edit'
+      Caption = '&Go to line...'
+      Hint = 'Go to a line by its number'
+      ImageIndex = 51
+      ShortCut = 16455
+      OnExecute = actGotoLineExecute
+    end
+    object actComment: TAction
+      Category = 'Edit'
+      Caption = 'Co&mment lines'
+      Hint = 'Make the selected lines comments, or code again'
+      ImageIndex = 52
+      ShortCut = 16575
+      OnExecute = actCommentExecute
+    end
+    object actRename: TAction
+      Category = 'Edit'
+      Caption = 'Re&name...'
+      Hint = 'Rename what the caret is on, wherever it is used'
+      ImageIndex = 53
+      ShortCut = 8309
+      OnExecute = actRenameExecute
+    end
+    object actReferences: TAction
+      Category = 'Edit'
+      Caption = '&Find references'
+      Hint = 'List where what the caret is on is used, to go there'
+      ImageIndex = 63
+      ShortCut = 8315
+      OnExecute = actReferencesExecute
+    end
+    object actListPlaces: TAction
+      Category = 'Edit'
+      Caption = 'List all in the &messages'
+      Hint = 'List every place in the messages'
+      OnExecute = actListPlacesExecute
+    end
+    object actInsertEvent: TAction
+      Category = 'Edit'
+      Caption = 'Insert event...'
+      Hint = 'Add an event the script does not have yet'
+      ImageIndex = 54
+      OnExecute = actInsertEventExecute
+    end
+    object actFormat: TAction
+      Category = 'Edit'
+      Caption = 'Format'
+      Hint = 'Format the script as Prettier does'
+      ImageIndex = 36
+      ShortCut = 49228
+      OnExecute = actFormatExecute
+    end
+    object actCollapseAll: TAction
+      Category = 'Edit'
+      Caption = 'Collapse all'
+      Hint = 'Fold every function to its first line'
+      ImageIndex = 34
+      ShortCut = 24765
+      OnExecute = actFoldAllExecute
+    end
+    object actExpandAll: TAction
+      Category = 'Edit'
+      Caption = 'Expand all'
+      Hint = 'Open every fold'
+      ImageIndex = 35
+      ShortCut = 24763
+      OnExecute = actFoldAllExecute
+    end
+    object actZoomIn: TAction
+      Tag = 1
+      Category = 'View'
+      Caption = 'Zoom in'
+      Hint = 'Zoom in (Ctrl+wheel)'
+      ImageIndex = 19
+      ShortCut = 16571
+      OnExecute = actZoomExecute
+    end
+    object actZoomOut: TAction
+      Tag = -1
+      Category = 'View'
+      Caption = 'Zoom out'
+      Hint = 'Zoom out (Ctrl+wheel)'
+      ImageIndex = 20
+      ShortCut = 16573
+      OnExecute = actZoomExecute
+    end
+    object actZoomReset: TAction
+      Category = 'View'
+      Caption = 'Zoom 1:1'
+      Hint = 'Zoom 1:1, the text at its font'#39's own size'
+      ImageIndex = 18
+      ShortCut = 16432
+      OnExecute = actZoomExecute
+    end
+    object actCopyMessage: TAction
+      Category = 'Messages'
+      Caption = '&Copy message'
+      Hint = 'Copy the selected message'
+      OnExecute = actCopyMessageExecute
+    end
+    object actClearMessages: TAction
+      Category = 'Messages'
+      Caption = 'C&lear'
+      Hint = 'Remove every message'
+      OnExecute = actClearMessagesExecute
+    end
+    object actServer: TAction
+      Category = 'Project'
+      Caption = 'Server'
+      Hint = 'The server to connect to, one of server.ini'
+      ImageIndex = 59
+    end
+    object actEditServers: TAction
+      Category = 'Project'
+      Caption = '&Edit server list...'
+      Hint = 'Add, rename and remove servers, change their settings'
+      ImageIndex = 66
+    end
+    object actRun: TAction
+      Category = 'Project'
+      Caption = '&Run in LFS'
+      Hint = 
+        'Run and debug what is shown: the code in LFS, or the test; conti' +
+        'nue while paused (F9)'
+      ImageIndex = 16
+      ShortCut = 120
+      OnExecute = actRunExecute
+    end
+    object actTest: TAction
+      Category = 'Project'
+      Caption = 'Run &test'
+      Hint = 'Run the project'#39's test without LFS and without the debugger'
+      ImageIndex = 44
+      ShortCut = 16504
+      OnExecute = actTestExecute
+    end
+    object actDesigner: TAction
+      Category = 'Project'
+      Caption = 'Screen &designer'
+      Hint = 'Design the project'#39's screens, or back to its code and test'
+      ImageIndex = 28
+      ShortCut = 123
+      OnExecute = actDesignerExecute
+    end
+    object actValues: TAction
+      Category = 'Project'
+      Caption = 'Edit &values...'
+      Hint = 'The values of the placeholders, saved with the project'
+      OnExecute = actValuesExecute
+    end
+    object actSettings: TAction
+      Category = 'Project'
+      Caption = 'Edit &settings...'
+      Hint = 'The settings the script marks, as LfsUI Runner shows them'
+      OnExecute = actSettingsExecute
+    end
+    object actAboutProject: TAction
+      Category = 'Project'
+      Caption = 'Edit &information...'
+      Hint = 
+        'What it does, its author, version and licence, for those it is g' +
+        'iven to'
+      OnExecute = actAboutProjectExecute
+    end
+    object actCheck: TAction
+      Category = 'Project'
+      Caption = '&Check'
+      Hint = 
+        'Look for errors in the project: its script and test, its screens' +
+        ', what their buttons and texts name'
+      ImageIndex = 30
+      OnExecute = actCheckExecute
+    end
+    object actApply: TAction
+      Category = 'Project'
+      Caption = '&Apply Script changes'
+      Hint = 
+        'Load the changed script in the run in LFS (the AutoShow screens ' +
+        'shown again)'
+      ImageIndex = 31
+      OnExecute = actApplyExecute
+    end
+    object actStepOver: TAction
+      Category = 'Debug'
+      Caption = 'Step &over'
+      Hint = 'Step over: the next line of this function'
+      ImageIndex = 23
+      ShortCut = 119
+      OnExecute = actDebugExecute
+    end
+    object actStepInto: TAction
+      Category = 'Debug'
+      Caption = 'Step &into'
+      Hint = 'Step into: the next line, in a function called too'
+      ImageIndex = 24
+      ShortCut = 118
+      OnExecute = actDebugExecute
+    end
+    object actStepOut: TAction
+      Category = 'Debug'
+      Caption = 'Step o&ut'
+      Hint = 'Run until return: the next line of the caller'
+      ImageIndex = 25
+      ShortCut = 8311
+      OnExecute = actDebugExecute
+    end
+    object actPause: TAction
+      Category = 'Debug'
+      Caption = '&Pause'
+      Hint = 'Pause the script at its next line'
+      ImageIndex = 26
+      OnExecute = actPauseExecute
+    end
+    object actStop: TAction
+      Category = 'Debug'
+      Caption = '&Stop'
+      Hint = 'End the run in LFS and disconnect, or end the test'
+      ImageIndex = 27
+      ShortCut = 16497
+      OnExecute = actStopExecute
+    end
+    object actToggleBreakpoint: TAction
+      Category = 'Debug'
+      Caption = 'Toggle &breakpoint'
+      Hint = 'A breakpoint on the caret'#39's line, or none'
+      ShortCut = 116
+      OnExecute = actToggleBreakpointExecute
+    end
+    object actAddWatch: TAction
+      Category = 'Watches'
+      Caption = '&Add watch...'#9'Ins'
+      Hint = 'Watch an expression (Ins in the watches)'
+      OnExecute = actAddWatchExecute
+    end
+    object actEditWatch: TAction
+      Category = 'Watches'
+      Caption = '&Edit watch...'#9'Enter'
+      Hint = 'Change the selected watch'#39's expression (Enter or a double click)'
+      OnExecute = actEditWatchExecute
+    end
+    object actRemoveWatch: TAction
+      Category = 'Watches'
+      Caption = '&Remove watch'#9'Del'
+      Hint = 'Remove the selected watch (Del)'
+      OnExecute = actRemoveWatchExecute
+    end
+    object actRemoveAllWatches: TAction
+      Category = 'Watches'
+      Caption = 'Remove a&ll watches'
+      Hint = 'Remove every watch'
+      OnExecute = actRemoveAllWatchesExecute
+    end
+    object actGotoBreakpoint: TAction
+      Category = 'Breakpoints'
+      Caption = '&Go to line'#9'Enter'
+      Hint = 'The editor at the breakpoint'#39's line (Enter)'
+      OnExecute = actGotoBreakpointExecute
+    end
+    object actBreakpointEnabled: TAction
+      Category = 'Breakpoints'
+      Caption = '&On'#9'Space'
+      Hint = 'Switch the breakpoint on or off (its box, Space)'
+      OnExecute = actBreakpointEnabledExecute
+    end
+    object actBreakpointCondition: TAction
+      Category = 'Breakpoints'
+      Caption = '&Condition...'#9'F2'
+      Hint = 
+        'Stop at the breakpoint only when an expression is true (F2 or a ' +
+        'double click)'
+      OnExecute = actBreakpointConditionExecute
+    end
+    object actRemoveBreakpoint: TAction
+      Category = 'Breakpoints'
+      Caption = '&Remove breakpoint'#9'Del'
+      Hint = 'Remove the selected breakpoint (Del)'
+      OnExecute = actRemoveBreakpointExecute
+    end
+    object actRemoveAllBreakpoints: TAction
+      Category = 'Breakpoints'
+      Caption = 'Remove a&ll breakpoints'
+      Hint = 'Remove every breakpoint'
+      OnExecute = actRemoveAllBreakpointsExecute
+    end
+    object actViewTest: TAction
+      Category = 'View'
+      AutoCheck = True
+      Caption = 'Test'
+      Hint = 'The project'#39's test, or its script again'
+      ImageIndex = 49
+      OnExecute = actViewTestExecute
+    end
+    object actRaceMap: TAction
+      Category = 'View'
+      Caption = '&Race map'
+      Hint = 'The track and the cars in LFS while the project runs there'
+      ImageIndex = 21
+      OnExecute = actRaceMapExecute
+    end
+    object actRunner: TAction
+      Category = 'Tools'
+      Caption = 'LfsUI &Runner'
+      Hint = 'Start LfsUI Runner, which runs several projects at once'
+      ImageIndex = 64
+      OnExecute = actProgramExecute
+    end
+    object actPlayer: TAction
+      Category = 'Tools'
+      Caption = 'LfsUI &Player'
+      Hint = 'Start LfsUI Player, which shows what LfsUI Runner recorded'
+      ImageIndex = 65
+      OnExecute = actProgramExecute
+    end
+    object actAssistant: TAction
+      Category = 'Tools'
+      Caption = '&AI assistant'
+      Hint = 'The AI assistant on this project: it goes on where you left off'
+      ImageIndex = 45
+      OnExecute = actAssistantExecute
+    end
+    object actOptions: TAction
+      Category = 'Tools'
+      Caption = '&Options...'
+      Hint = 'The start, the script editor, the debugger, the AI assistant'
+      OnExecute = actOptionsExecute
+    end
+    object actCaptureLetters: TAction
+      Category = 'Tools'
+      Caption = 'Capture LFS letters...'
+      Hint = 
+        'Capture the letters of the LFS running on this computer and writ' +
+        'e LfsLetters.dat and LfsLetters.res'
+      OnExecute = actCaptureLettersExecute
+    end
+    object actHelp: TAction
+      Category = 'Help'
+      Caption = '&Overview'
+      Hint = 'What LfsUI Studio does and how to begin'
+      ImageIndex = 43
+      ShortCut = 112
+      OnExecute = actReadmeExecute
+    end
+    object actManual: TAction
+      Category = 'Help'
+      Caption = '&Manual'
+      Hint = 'How to use LfsUI Studio'
+      ImageIndex = 43
+      OnExecute = actManualExecute
+    end
+    object actJsApiHelp: TAction
+      Category = 'Help'
+      Caption = 'JavaScript A&PI'
+      Hint = 'Every event and function of a project'#39's script'
+      ImageIndex = 48
+      OnExecute = actJsApiExecute
+    end
+    object actUpdate: TAction
+      Category = 'Help'
+      Caption = 'Check for &updates'
+      Hint = 'Look for a newer LfsUI Studio on GitHub'
+      OnExecute = actUpdateExecute
+    end
+    object actAbout: TAction
+      Category = 'Help'
+      Caption = '&About LfsUI Studio'
+      ImageIndex = 62
+      OnExecute = actAboutExecute
+    end
+  end
+  object MainMenu1: TMainMenu
+    Images = ImageList1
+    Left = 44
+    Top = 96
+    object mnuFile: TMenuItem
+      Caption = '&File'
+      object mnuNew: TMenuItem
+        Action = actNew
+      end
+      object mnuNewWithAssistant: TMenuItem
+        Action = actNewWithAssistant
+      end
+      object N19: TMenuItem
+        Caption = '-'
+      end
+      object mnuOpen: TMenuItem
+        Action = actOpen
+      end
+      object mnuRecent: TMenuItem
+        Caption = '&Reopen'
+        ImageIndex = 47
+        object N10: TMenuItem
+          Caption = '-'
+        end
+        object mnuClearRecent: TMenuItem
+          Action = actClearRecent
+        end
+      end
+      object N4: TMenuItem
+        Caption = '-'
+      end
+      object mnuHub: TMenuItem
+        Action = actHub
+      end
+      object N1: TMenuItem
+        Caption = '-'
+      end
+      object mnuSave: TMenuItem
+        Action = actSave
+      end
+      object mnuSaveAs: TMenuItem
+        Action = actSaveAs
+      end
+      object mnuHandIn: TMenuItem
+        Action = actHandIn
+      end
+      object mnuClose: TMenuItem
+        Action = actClose
+      end
+      object N6: TMenuItem
+        Caption = '-'
+      end
+      object mnuExit: TMenuItem
+        Action = actExit
+      end
+    end
+    object mnuEdit: TMenuItem
+      Caption = '&Edit'
+      object mnuUndo: TMenuItem
+        Action = actUndo
+      end
+      object mnuRedo: TMenuItem
+        Action = actRedo
+      end
+      object N3: TMenuItem
+        Caption = '-'
+      end
+      object CutCtrlX1: TMenuItem
+        Action = actCut
+      end
+      object CopyCtrlC1: TMenuItem
+        Action = actCopy
+      end
+      object PasteCtrlV1: TMenuItem
+        Action = actPaste
+      end
+      object DeleteDel1: TMenuItem
+        Action = actDelete
+      end
+      object SelectallCtrlA1: TMenuItem
+        Action = actSelectAll
+      end
+    end
+    object mnuView: TMenuItem
+      Caption = '&View'
+      object mnuDesigner: TMenuItem
+        Action = actDesigner
+      end
+      object mnuRaceMap: TMenuItem
+        Action = actRaceMap
+      end
+    end
+    object mnuProject: TMenuItem
+      Caption = '&Project'
+      object mnuCheck: TMenuItem
+        Action = actCheck
+      end
+      object mnuApply: TMenuItem
+        Action = actApply
+      end
+      object N5: TMenuItem
+        Caption = '-'
+      end
+      object mnuValues: TMenuItem
+        Action = actValues
+      end
+      object mnuSettings: TMenuItem
+        Action = actSettings
+      end
+      object mnuAboutProject: TMenuItem
+        Action = actAboutProject
+      end
+    end
+    object mnuDebug: TMenuItem
+      Caption = '&Run'
+      object mnuRun: TMenuItem
+        Action = actRun
+      end
+      object N16: TMenuItem
+        Caption = '-'
+      end
+      object mnuTest: TMenuItem
+        Action = actTest
+      end
+      object N15: TMenuItem
+        Caption = '-'
+      end
+      object mnuStepOver: TMenuItem
+        Action = actStepOver
+      end
+      object mnuStepInto: TMenuItem
+        Action = actStepInto
+      end
+      object mnuStepOut: TMenuItem
+        Action = actStepOut
+      end
+      object mnuPause: TMenuItem
+        Action = actPause
+      end
+      object mnuStop: TMenuItem
+        Action = actStop
+      end
+    end
+    object mnuTools: TMenuItem
+      Caption = '&Tools'
+      object mnuOptions: TMenuItem
+        Action = actOptions
+      end
+      object mnuEditServers: TMenuItem
+        Action = actEditServers
+      end
+      object N18: TMenuItem
+        Caption = '-'
+      end
+      object mnuTheme: TMenuItem
+        Caption = '&Theme'
+      end
+      object N17: TMenuItem
+        Caption = '-'
+      end
+      object mnuRunner: TMenuItem
+        Action = actRunner
+      end
+      object mnuPlayer: TMenuItem
+        Action = actPlayer
+      end
+      object N26: TMenuItem
+        Caption = '-'
+      end
+      object mnuAssistant: TMenuItem
+        Action = actAssistant
+      end
+    end
+    object mnuHelp: TMenuItem
+      Caption = '&Help'
+      object mnuReadme: TMenuItem
+        Action = actHelp
+      end
+      object mnuManual: TMenuItem
+        Action = actManual
+      end
+      object N21: TMenuItem
+        Caption = '-'
+      end
+      object mnuJsApi: TMenuItem
+        Action = actJsApiHelp
+      end
+      object N14: TMenuItem
+        Caption = '-'
+      end
+      object mnuUpdate: TMenuItem
+        Action = actUpdate
+      end
+      object N2: TMenuItem
+        Caption = '-'
+      end
+      object mnuAbout: TMenuItem
+        Action = actAbout
+      end
+    end
+  end
+  object pmRecent: TPopupMenu
+    Left = 108
+    Top = 96
+    object N20: TMenuItem
+      Caption = '-'
+    end
+    object miClearRecent: TMenuItem
+      Action = actClearRecent
+    end
+  end
+  object pmServers: TPopupMenu
+    Images = ImageList1
+    Left = 236
+    Top = 96
+    object N24: TMenuItem
+      Caption = '-'
+    end
+    object miEditServers: TMenuItem
+      Action = actEditServers
+    end
+  end
+  object pmEditor: TPopupMenu
+    Images = ImageList1
+    Left = 204
+    Top = 96
+    object miUndo: TMenuItem
+      Action = actUndo
+    end
+    object miRedo: TMenuItem
+      Action = actRedo
+    end
+    object N12: TMenuItem
+      Caption = '-'
+    end
+    object miCut: TMenuItem
+      Action = actCut
+    end
+    object miCopy: TMenuItem
+      Action = actCopy
+    end
+    object miPaste: TMenuItem
+      Action = actPaste
+    end
+    object miDelete: TMenuItem
+      Action = actDelete
+    end
+    object N13: TMenuItem
+      Caption = '-'
+    end
+    object miSelectAll: TMenuItem
+      Action = actSelectAll
+    end
+    object N22: TMenuItem
+      Caption = '-'
+    end
+    object miReferences: TMenuItem
+      Action = actReferences
+    end
+    object miRename: TMenuItem
+      Action = actRename
+    end
+    object miComment: TMenuItem
+      Action = actComment
+    end
+    object miGotoLine: TMenuItem
+      Action = actGotoLine
+    end
+    object miLines: TMenuItem
+      Caption = '&Lines'
+      object miDuplicate: TMenuItem
+        Action = actDuplicate
+      end
+      object miDeleteLines: TMenuItem
+        Action = actDeleteLines
+      end
+      object miMoveUp: TMenuItem
+        Action = actMoveUp
+      end
+      object miMoveDown: TMenuItem
+        Action = actMoveDown
+      end
+      object miJoinLines: TMenuItem
+        Action = actJoinLines
+      end
+      object miSortLines: TMenuItem
+        Action = actSortLines
+      end
+    end
+    object miCarets: TMenuItem
+      Caption = 'Se&veral carets'
+      object miSelectNext: TMenuItem
+        Action = actSelectNext
+      end
+      object miSelectPlaces: TMenuItem
+        Action = actSelectPlaces
+      end
+      object miCaretAbove: TMenuItem
+        Action = actCaretAbove
+      end
+      object miCaretBelow: TMenuItem
+        Action = actCaretBelow
+      end
+    end
+    object N23: TMenuItem
+      Caption = '-'
+    end
+    object miToggleBreakpoint: TMenuItem
+      Action = actToggleBreakpoint
+    end
+  end
+  object pmPlaces: TPopupMenu
+    AutoHotkeys = maManual
+    Left = 76
+    Top = 128
+    object N25: TMenuItem
+      Caption = '-'
+    end
+    object miListPlaces: TMenuItem
+      Action = actListPlaces
+    end
+  end
+  object pmWatches: TPopupMenu
+    Left = 76
+    Top = 96
+    object miAddWatch: TMenuItem
+      Action = actAddWatch
+    end
+    object miEditWatch: TMenuItem
+      Action = actEditWatch
+    end
+    object miRemoveWatch: TMenuItem
+      Action = actRemoveWatch
+    end
+    object N8: TMenuItem
+      Caption = '-'
+    end
+    object miRemoveAllWatches: TMenuItem
+      Action = actRemoveAllWatches
+    end
+  end
+  object pmMessages: TPopupMenu
+    Left = 172
+    Top = 96
+    object miCopyMessage: TMenuItem
+      Action = actCopyMessage
+    end
+    object miClearMessages: TMenuItem
+      Action = actClearMessages
+    end
+  end
+  object pmBreakpoints: TPopupMenu
+    Left = 140
+    Top = 96
+    object miGotoBreakpoint: TMenuItem
+      Action = actGotoBreakpoint
+    end
+    object miBreakpointEnabled: TMenuItem
+      Action = actBreakpointEnabled
+    end
+    object miBreakpointCondition: TMenuItem
+      Action = actBreakpointCondition
+    end
+    object miRemoveBreakpoint: TMenuItem
+      Action = actRemoveBreakpoint
+    end
+    object N9: TMenuItem
+      Caption = '-'
+    end
+    object miRemoveAllBreakpoints: TMenuItem
+      Action = actRemoveAllBreakpoints
+    end
+  end
+  object OpenDialog1: TOpenDialog
+    DefaultExt = 'lfsproj'
+    Filter = 'LfsUI projects (*.lfsproj)|*.lfsproj|All files (*.*)|*.*'
+    Options = [ofHideReadOnly, ofFileMustExist, ofEnableSizing]
+    Left = 236
+    Top = 96
+  end
+  object SaveDialog1: TSaveDialog
+    DefaultExt = 'lfsproj'
+    Filter = 'LfsUI projects (*.lfsproj)|*.lfsproj'
+    Options = [ofOverwritePrompt, ofHideReadOnly, ofEnableSizing]
+    Left = 268
+    Top = 96
+  end
+  object dlgLetters: TSaveDialog
+    DefaultExt = 'dat'
+    FileName = 'LfsLetters.dat'
+    Filter = 'LFS letters (LfsLetters.dat)|LfsLetters.dat|All files (*.*)|*.*'
+    Options = [ofOverwritePrompt, ofHideReadOnly, ofEnableSizing]
+    Title = 
+      'Keep the letters: LfsLetters.dat and LfsLetters.res beside the u' +
+      'nits of the components'
+    Left = 300
+    Top = 96
+  end
+  object LfsUIProject1: TLfsUIProject
+    Screens = <>
+    Left = 140
+    Top = 128
+  end
+  object LfsUIProjectRunner1: TLfsUIProjectRunner
+    Runnable = LfsUIProject1
+    Game = LfsGame1
+    Race = LfsRace1
+    OnLog = LfsUIProjectRunner1Log
+    OnScriptLog = LfsUIProjectRunner1ScriptLog
+    OnChange = LfsUIProjectRunner1Change
+    RetryInterval = 0
+    LogNames = False
+    Switches = False
+    OnSessionStart = LfsUIProjectRunner1SessionStart
+    Left = 172
+    Top = 128
+  end
+  object LfsGame1: TLfsGame
+    Flags = [AF_ISF_LOCAL, AF_ISF_MCI, AF_ISF_CON, AF_ISF_OBH, AF_ISF_HLV, AF_ISF_SET]
+    Prefix = '!'
+    OnError = LfsGame1Error
+    IName = 'LfsUIStudio'
+    ConfigFile = 'server.ini'
+    Active = False
+    Left = 12
+    Top = 128
+  end
+  object LfsRace1: TLfsRace
+    Game = LfsGame1
+    Traces = 200
+    UnitsPerTrace = 5
+    Left = 76
+    Top = 128
+  end
+  object LfsUI1: TLfsUI
+    Game = LfsGame1
+    Left = 108
+    Top = 128
+  end
+  object LfsGameEmulator1: TLfsGameEmulator
+    Track = 'BL1'
+    Left = 44
+    Top = 128
+  end
+  object LfsUIProjectTester1: TLfsUIProjectTester
+    Testable = LfsUIProject1
+    Runner = LfsUIProjectRunner1
+    Emulator = LfsGameEmulator1
+    OnLine = LfsUIProjectRunner1Log
+    Left = 204
+    Top = 128
+  end
+end

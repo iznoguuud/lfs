@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <value name="nick" value="nobody"/>
+  <value name="said" value="nothing"/>
+  <screen name="Main" kind="menu" command="main">
+    <ui>
+      <element type="panel" id="0" left="20" top="40" width="160" height="80" bstyle="32">
+        <element type="text" id="1" left="24" top="44" width="150" height="10" bstyle="64" text="^3Said: ^7{said}"/>
+        <element type="text" id="2" left="24" top="56" width="150" height="10" bstyle="64" text="Go"/>
+        <element type="button" id="3" left="24" top="68" width="60" height="10" bstyle="43" text="^2Go" onclick="goClick"/>
+        <element type="button" id="4" left="24" top="80" width="60" height="10" bstyle="43" text="{nick}" typein="24" ontype="set:nick"/>
+      </element>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// A menu and two constants, for functions.test.js
+
+const LIMIT = 3; // changed by the test
+const WORDS = [
+  "one",
+  "two",
+];
+
+function goClick(ucid) {
+  setValue(ucid, "said", `${WORDS.join(" ")} up to ${LIMIT}`);
+}
+]]></script>
+</project>

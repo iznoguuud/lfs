@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <script><![CDATA[
+// What the drivers of the LFS Emulator bring a script, logged for drivers.test.js. !cars logs where the cars are, !pack how
+// near they came to each other and who was in the left half of the road once the first lap was over
+
+const cars = {}; // the last update of each, by plid
+const pack = { nearest: Infinity, left: [] };
+setCarUpdateInterval(50);
+
+function onPlayerJoin(plid, ucid, name, car, inRace, ai) {
+  log(`JOIN ${plid} ${name} ${car} ucid=${ucid} ai=${ai}`);
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+}
+
+function onCarUpdate(plid, position, lap, speed, x, y, heading, direction) {
+  const car = { position, lap, speed, x, y, heading, direction, at: Date.now() };
+  cars[plid] = car;
+  for (const other of Object.values(cars))
+    if (other !== car && other.at === car.at) pack.nearest = Math.min(pack.nearest, Math.hypot(other.x - x, other.y - y));
+  if (lap > 1 && !pack.left.includes(plid) && trackPosition(x, y).right < -1) pack.left.push(plid);
+}
+
+function onContact(plid1, plid2, closingSpeed, approach1, approach2) {
+  log(`CONTACT ${plid1} ${plid2} ${[closingSpeed, approach1, approach2].map((speed) => speed.toFixed(1)).join(" ")}`);
+}
+
+function onCommand(ucid, name) {
+  if (name === "cars") log(`CARS ${JSON.stringify(cars)}`);
+  if (name === "pack") log(`PACK ${JSON.stringify(pack)}`);
+  return true;
+}
+
+function onSplit(plid, split, splitTime, totalTime) {
+  log(`SPLIT ${plid} ${split} ${splitTime} ${totalTime}`);
+}
+
+function onLap(plid, lapTime, totalTime, lapsDone) {
+  log(`LAP ${plid} ${lapsDone} ${lapTime} ${totalTime}`);
+}
+
+function onFinish(plid, raceTime, bestLap, lapsDone) {
+  log(`FINISH ${plid} ${raceTime} ${bestLap} ${lapsDone}`);
+}
+
+function onResult(plid, name, car, position, raceTime, bestLap, lapsDone) {
+  log(`RESULT ${position} ${plid} ${name} ${car} ${raceTime} ${lapsDone}`);
+}
+
+function onCarFlag(plid, flag, raised) {
+  log(`FLAG ${plid} ${flag} ${raised}`);
+}
+]]></script>
+</project>

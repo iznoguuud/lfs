@@ -1,0 +1,1144 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <about description="Checks the setups drivers send against the limits an admin sets for each car, tells what does not fit, and who has not sent one" group="Servers and communities" author="iznoguuud" version="1.0" licence="GPL-3.0-or-later" needs="1.0.0.0" host="true" commands="true"/>
+  <value name="setupTitle" value=""/>
+  <value name="setupState" value=""/>
+  <value name="sPage" value=""/>
+  <value name="toLimits" value=""/>
+  <value name="toDrivers" value=""/>
+  <value name="toSaved" value=""/>
+  <value name="limitsCar" value=""/>
+  <value name="limitsNote" value=""/>
+  <value name="lPage" value=""/>
+  <value name="dPage" value=""/>
+  <value name="s1n" value=""/>
+  <value name="s1a" value=""/>
+  <value name="s1y" value=""/>
+  <value name="s2n" value=""/>
+  <value name="s2a" value=""/>
+  <value name="s2y" value=""/>
+  <value name="s3n" value=""/>
+  <value name="s3a" value=""/>
+  <value name="s3y" value=""/>
+  <value name="s4n" value=""/>
+  <value name="s4a" value=""/>
+  <value name="s4y" value=""/>
+  <value name="s5n" value=""/>
+  <value name="s5a" value=""/>
+  <value name="s5y" value=""/>
+  <value name="s6n" value=""/>
+  <value name="s6a" value=""/>
+  <value name="s6y" value=""/>
+  <value name="s7n" value=""/>
+  <value name="s7a" value=""/>
+  <value name="s7y" value=""/>
+  <value name="s8n" value=""/>
+  <value name="s8a" value=""/>
+  <value name="s8y" value=""/>
+  <value name="s9n" value=""/>
+  <value name="s9a" value=""/>
+  <value name="s9y" value=""/>
+  <value name="s10n" value=""/>
+  <value name="s10a" value=""/>
+  <value name="s10y" value=""/>
+  <value name="s11n" value=""/>
+  <value name="s11a" value=""/>
+  <value name="s11y" value=""/>
+  <value name="s12n" value=""/>
+  <value name="s12a" value=""/>
+  <value name="s12y" value=""/>
+  <value name="l1n" value=""/>
+  <value name="l1a" value=""/>
+  <value name="l1y" value=""/>
+  <value name="l2n" value=""/>
+  <value name="l2a" value=""/>
+  <value name="l2y" value=""/>
+  <value name="l3n" value=""/>
+  <value name="l3a" value=""/>
+  <value name="l3y" value=""/>
+  <value name="l4n" value=""/>
+  <value name="l4a" value=""/>
+  <value name="l4y" value=""/>
+  <value name="l5n" value=""/>
+  <value name="l5a" value=""/>
+  <value name="l5y" value=""/>
+  <value name="l6n" value=""/>
+  <value name="l6a" value=""/>
+  <value name="l6y" value=""/>
+  <value name="l7n" value=""/>
+  <value name="l7a" value=""/>
+  <value name="l7y" value=""/>
+  <value name="l8n" value=""/>
+  <value name="l8a" value=""/>
+  <value name="l8y" value=""/>
+  <value name="l9n" value=""/>
+  <value name="l9a" value=""/>
+  <value name="l9y" value=""/>
+  <value name="l10n" value=""/>
+  <value name="l10a" value=""/>
+  <value name="l10y" value=""/>
+  <value name="l11n" value=""/>
+  <value name="l11a" value=""/>
+  <value name="l11y" value=""/>
+  <value name="l12n" value=""/>
+  <value name="l12a" value=""/>
+  <value name="l12y" value=""/>
+  <value name="d1n" value=""/>
+  <value name="d1c" value=""/>
+  <value name="d1s" value=""/>
+  <value name="d2n" value=""/>
+  <value name="d2c" value=""/>
+  <value name="d2s" value=""/>
+  <value name="d3n" value=""/>
+  <value name="d3c" value=""/>
+  <value name="d3s" value=""/>
+  <value name="d4n" value=""/>
+  <value name="d4c" value=""/>
+  <value name="d4s" value=""/>
+  <value name="d5n" value=""/>
+  <value name="d5c" value=""/>
+  <value name="d5s" value=""/>
+  <value name="d6n" value=""/>
+  <value name="d6c" value=""/>
+  <value name="d6s" value=""/>
+  <value name="d7n" value=""/>
+  <value name="d7c" value=""/>
+  <value name="d7s" value=""/>
+  <value name="d8n" value=""/>
+  <value name="d8c" value=""/>
+  <value name="d8s" value=""/>
+  <value name="d9n" value=""/>
+  <value name="d9c" value=""/>
+  <value name="d9s" value=""/>
+  <value name="d10n" value=""/>
+  <value name="d10c" value=""/>
+  <value name="d10s" value=""/>
+  <value name="d11n" value=""/>
+  <value name="d11c" value=""/>
+  <value name="d11s" value=""/>
+  <value name="d12n" value=""/>
+  <value name="d12c" value=""/>
+  <value name="d12s" value=""/>
+  <screen name="Setup" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="10" top="36" width="212" height="158" bstyle="32">
+        <element type="text" id="1" left="12" top="38" width="208" height="14" bstyle="17" text="{setupTitle}"/>
+        <element type="text" id="2" left="14" top="55" width="90" height="8" bstyle="64" text="{setupState}"/>
+        <element type="text" id="5" left="104" top="55" width="54" height="8" bstyle="64" text="^7Allowed"/>
+        <element type="text" id="6" left="158" top="55" width="32" height="8" bstyle="64" text="^7Yours"/>
+        <element type="text" id="7" left="190" top="55" width="28" height="8" bstyle="128" text="{sPage}"/>
+        <element type="text" id="100" left="14" top="66" width="90" height="8" bstyle="64" text="{s1n}"/>
+        <element type="text" id="101" left="104" top="66" width="54" height="8" bstyle="64" text="{s1a}"/>
+        <element type="text" id="102" left="158" top="66" width="46" height="8" bstyle="64" text="{s1y}"/>
+        <element type="text" id="110" left="14" top="74" width="90" height="8" bstyle="64" text="{s2n}"/>
+        <element type="text" id="111" left="104" top="74" width="54" height="8" bstyle="64" text="{s2a}"/>
+        <element type="text" id="112" left="158" top="74" width="46" height="8" bstyle="64" text="{s2y}"/>
+        <element type="text" id="120" left="14" top="82" width="90" height="8" bstyle="64" text="{s3n}"/>
+        <element type="text" id="121" left="104" top="82" width="54" height="8" bstyle="64" text="{s3a}"/>
+        <element type="text" id="122" left="158" top="82" width="46" height="8" bstyle="64" text="{s3y}"/>
+        <element type="text" id="130" left="14" top="90" width="90" height="8" bstyle="64" text="{s4n}"/>
+        <element type="text" id="131" left="104" top="90" width="54" height="8" bstyle="64" text="{s4a}"/>
+        <element type="text" id="132" left="158" top="90" width="46" height="8" bstyle="64" text="{s4y}"/>
+        <element type="text" id="140" left="14" top="98" width="90" height="8" bstyle="64" text="{s5n}"/>
+        <element type="text" id="141" left="104" top="98" width="54" height="8" bstyle="64" text="{s5a}"/>
+        <element type="text" id="142" left="158" top="98" width="46" height="8" bstyle="64" text="{s5y}"/>
+        <element type="text" id="150" left="14" top="106" width="90" height="8" bstyle="64" text="{s6n}"/>
+        <element type="text" id="151" left="104" top="106" width="54" height="8" bstyle="64" text="{s6a}"/>
+        <element type="text" id="152" left="158" top="106" width="46" height="8" bstyle="64" text="{s6y}"/>
+        <element type="text" id="160" left="14" top="114" width="90" height="8" bstyle="64" text="{s7n}"/>
+        <element type="text" id="161" left="104" top="114" width="54" height="8" bstyle="64" text="{s7a}"/>
+        <element type="text" id="162" left="158" top="114" width="46" height="8" bstyle="64" text="{s7y}"/>
+        <element type="text" id="170" left="14" top="122" width="90" height="8" bstyle="64" text="{s8n}"/>
+        <element type="text" id="171" left="104" top="122" width="54" height="8" bstyle="64" text="{s8a}"/>
+        <element type="text" id="172" left="158" top="122" width="46" height="8" bstyle="64" text="{s8y}"/>
+        <element type="text" id="180" left="14" top="130" width="90" height="8" bstyle="64" text="{s9n}"/>
+        <element type="text" id="181" left="104" top="130" width="54" height="8" bstyle="64" text="{s9a}"/>
+        <element type="text" id="182" left="158" top="130" width="46" height="8" bstyle="64" text="{s9y}"/>
+        <element type="text" id="190" left="14" top="138" width="90" height="8" bstyle="64" text="{s10n}"/>
+        <element type="text" id="191" left="104" top="138" width="54" height="8" bstyle="64" text="{s10a}"/>
+        <element type="text" id="192" left="158" top="138" width="46" height="8" bstyle="64" text="{s10y}"/>
+        <element type="text" id="200" left="14" top="146" width="90" height="8" bstyle="64" text="{s11n}"/>
+        <element type="text" id="201" left="104" top="146" width="54" height="8" bstyle="64" text="{s11a}"/>
+        <element type="text" id="202" left="158" top="146" width="46" height="8" bstyle="64" text="{s11y}"/>
+        <element type="text" id="210" left="14" top="154" width="90" height="8" bstyle="64" text="{s12n}"/>
+        <element type="text" id="211" left="104" top="154" width="54" height="8" bstyle="64" text="{s12a}"/>
+        <element type="text" id="212" left="158" top="154" width="46" height="8" bstyle="64" text="{s12y}"/>
+        <element type="button" id="3" left="206" top="66" width="12" height="48" bstyle="43" text="^7&lt;" onclick="upClick"/>
+        <element type="button" id="4" left="206" top="114" width="12" height="48" bstyle="43" text="^7>" onclick="downClick"/>
+        <element type="button" id="10" left="14" top="178" width="40" height="12" bstyle="43" text="{toLimits}" onclick="limitsClick"/>
+        <element type="button" id="11" left="56" top="178" width="40" height="12" bstyle="43" text="{toDrivers}" onclick="driversClick"/>
+        <element type="button" id="12" left="98" top="178" width="60" height="12" bstyle="43" text="{toSaved}" caption="Name of a setup saved in LFS, as XFG_race" typein="40" ontype="savedTyped"/>
+        <element type="button" id="9" left="180" top="178" width="38" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Limits" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="10" top="36" width="212" height="158" bstyle="32">
+        <element type="text" id="1" left="12" top="38" width="208" height="14" bstyle="17" text="Limits"/>
+        <element type="button" id="2" left="14" top="54" width="60" height="10" bstyle="43" text="{limitsCar}" caption="Car: XFG, or a mod's code" typein="12" ontype="carTyped"/>
+        <element type="text" id="5" left="104" top="55" width="54" height="8" bstyle="64" text="^7Allowed"/>
+        <element type="text" id="6" left="158" top="55" width="32" height="8" bstyle="64" text="^7Your setup"/>
+        <element type="text" id="7" left="190" top="55" width="28" height="8" bstyle="128" text="{lPage}"/>
+        <element type="text" id="100" left="14" top="66" width="90" height="8" bstyle="64" text="{l1n}"/>
+        <element type="button" id="101" left="104" top="66" width="54" height="8" bstyle="107" text="{l1a}" caption="{l1n}" typein="168" ontype="ruleTyped"/>
+        <element type="text" id="102" left="160" top="66" width="44" height="8" bstyle="64" text="{l1y}"/>
+        <element type="text" id="110" left="14" top="74" width="90" height="8" bstyle="64" text="{l2n}"/>
+        <element type="button" id="111" left="104" top="74" width="54" height="8" bstyle="107" text="{l2a}" caption="{l2n}" typein="168" ontype="ruleTyped"/>
+        <element type="text" id="112" left="160" top="74" width="44" height="8" bstyle="64" text="{l2y}"/>
+        <element type="text" id="120" left="14" top="82" width="90" height="8" bstyle="64" text="{l3n}"/>
+        <element type="button" id="121" left="104" top="82" width="54" height="8" bstyle="107" text="{l3a}" caption="{l3n}" typein="168" ontype="ruleTyped"/>
+        <element type="text" id="122" left="160" top="82" width="44" height="8" bstyle="64" text="{l3y}"/>
+        <element type="text" id="130" left="14" top="90" width="90" height="8" bstyle="64" text="{l4n}"/>
+        <element type="button" id="131" left="104" top="90" width="54" height="8" bstyle="107" text="{l4a}" caption="{l4n}" typein="168" ontype="ruleTyped"/>
+        <element type="text" id="132" left="160" top="90" width="44" height="8" bstyle="64" text="{l4y}"/>
+        <element type="text" id="140" left="14" top="98" width="90" height="8" bstyle="64" text="{l5n}"/>
+        <element type="button" id="141" left="104" top="98" width="54" height="8" bstyle="107" text="{l5a}" caption="{l5n}" typein="168" ontype="ruleTyped"/>
+        <element type="text" id="142" left="160" top="98" width="44" height="8" bstyle="64" text="{l5y}"/>
+        <element type="text" id="150" left="14" top="106" width="90" height="8" bstyle="64" text="{l6n}"/>
+        <element type="button" id="151" left="104" top="106" width="54" height="8" bstyle="107" text="{l6a}" caption="{l6n}" typein="168" ontype="ruleTyped"/>
+        <element type="text" id="152" left="160" top="106" width="44" height="8" bstyle="64" text="{l6y}"/>
+        <element type="text" id="160" left="14" top="114" width="90" height="8" bstyle="64" text="{l7n}"/>
+        <element type="button" id="161" left="104" top="114" width="54" height="8" bstyle="107" text="{l7a}" caption="{l7n}" typein="168" ontype="ruleTyped"/>
+        <element type="text" id="162" left="160" top="114" width="44" height="8" bstyle="64" text="{l7y}"/>
+        <element type="text" id="170" left="14" top="122" width="90" height="8" bstyle="64" text="{l8n}"/>
+        <element type="button" id="171" left="104" top="122" width="54" height="8" bstyle="107" text="{l8a}" caption="{l8n}" typein="168" ontype="ruleTyped"/>
+        <element type="text" id="172" left="160" top="122" width="44" height="8" bstyle="64" text="{l8y}"/>
+        <element type="text" id="180" left="14" top="130" width="90" height="8" bstyle="64" text="{l9n}"/>
+        <element type="button" id="181" left="104" top="130" width="54" height="8" bstyle="107" text="{l9a}" caption="{l9n}" typein="168" ontype="ruleTyped"/>
+        <element type="text" id="182" left="160" top="130" width="44" height="8" bstyle="64" text="{l9y}"/>
+        <element type="text" id="190" left="14" top="138" width="90" height="8" bstyle="64" text="{l10n}"/>
+        <element type="button" id="191" left="104" top="138" width="54" height="8" bstyle="107" text="{l10a}" caption="{l10n}" typein="168" ontype="ruleTyped"/>
+        <element type="text" id="192" left="160" top="138" width="44" height="8" bstyle="64" text="{l10y}"/>
+        <element type="text" id="200" left="14" top="146" width="90" height="8" bstyle="64" text="{l11n}"/>
+        <element type="button" id="201" left="104" top="146" width="54" height="8" bstyle="107" text="{l11a}" caption="{l11n}" typein="168" ontype="ruleTyped"/>
+        <element type="text" id="202" left="160" top="146" width="44" height="8" bstyle="64" text="{l11y}"/>
+        <element type="text" id="210" left="14" top="154" width="90" height="8" bstyle="64" text="{l12n}"/>
+        <element type="button" id="211" left="104" top="154" width="54" height="8" bstyle="107" text="{l12a}" caption="{l12n}" typein="168" ontype="ruleTyped"/>
+        <element type="text" id="212" left="160" top="154" width="44" height="8" bstyle="64" text="{l12y}"/>
+        <element type="button" id="3" left="206" top="66" width="12" height="48" bstyle="43" text="^7&lt;" onclick="upClick"/>
+        <element type="button" id="4" left="206" top="114" width="12" height="48" bstyle="43" text="^7>" onclick="downClick"/>
+        <element type="text" id="8" left="14" top="166" width="204" height="8" bstyle="64" text="{limitsNote}"/>
+        <element type="button" id="10" left="14" top="178" width="58" height="12" bstyle="43" text="As my setup" onclick="mineClick"/>
+        <element type="button" id="11" left="74" top="178" width="36" height="12" bstyle="43" text="Clear" onclick="clearClick"/>
+        <element type="button" id="12" left="142" top="178" width="36" height="12" bstyle="43" text="Back" onclick="back"/>
+        <element type="button" id="9" left="180" top="178" width="38" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Drivers" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="10" top="36" width="212" height="158" bstyle="32">
+        <element type="text" id="1" left="12" top="38" width="208" height="14" bstyle="17" text="Setups of the drivers"/>
+        <element type="text" id="7" left="190" top="55" width="28" height="8" bstyle="128" text="{dPage}"/>
+        <element type="text" id="100" left="14" top="66" width="80" height="8" bstyle="64" text="{d1n}"/>
+        <element type="text" id="101" left="94" top="66" width="50" height="8" bstyle="64" text="{d1c}"/>
+        <element type="text" id="102" left="144" top="66" width="60" height="8" bstyle="64" text="{d1s}"/>
+        <element type="text" id="110" left="14" top="74" width="80" height="8" bstyle="64" text="{d2n}"/>
+        <element type="text" id="111" left="94" top="74" width="50" height="8" bstyle="64" text="{d2c}"/>
+        <element type="text" id="112" left="144" top="74" width="60" height="8" bstyle="64" text="{d2s}"/>
+        <element type="text" id="120" left="14" top="82" width="80" height="8" bstyle="64" text="{d3n}"/>
+        <element type="text" id="121" left="94" top="82" width="50" height="8" bstyle="64" text="{d3c}"/>
+        <element type="text" id="122" left="144" top="82" width="60" height="8" bstyle="64" text="{d3s}"/>
+        <element type="text" id="130" left="14" top="90" width="80" height="8" bstyle="64" text="{d4n}"/>
+        <element type="text" id="131" left="94" top="90" width="50" height="8" bstyle="64" text="{d4c}"/>
+        <element type="text" id="132" left="144" top="90" width="60" height="8" bstyle="64" text="{d4s}"/>
+        <element type="text" id="140" left="14" top="98" width="80" height="8" bstyle="64" text="{d5n}"/>
+        <element type="text" id="141" left="94" top="98" width="50" height="8" bstyle="64" text="{d5c}"/>
+        <element type="text" id="142" left="144" top="98" width="60" height="8" bstyle="64" text="{d5s}"/>
+        <element type="text" id="150" left="14" top="106" width="80" height="8" bstyle="64" text="{d6n}"/>
+        <element type="text" id="151" left="94" top="106" width="50" height="8" bstyle="64" text="{d6c}"/>
+        <element type="text" id="152" left="144" top="106" width="60" height="8" bstyle="64" text="{d6s}"/>
+        <element type="text" id="160" left="14" top="114" width="80" height="8" bstyle="64" text="{d7n}"/>
+        <element type="text" id="161" left="94" top="114" width="50" height="8" bstyle="64" text="{d7c}"/>
+        <element type="text" id="162" left="144" top="114" width="60" height="8" bstyle="64" text="{d7s}"/>
+        <element type="text" id="170" left="14" top="122" width="80" height="8" bstyle="64" text="{d8n}"/>
+        <element type="text" id="171" left="94" top="122" width="50" height="8" bstyle="64" text="{d8c}"/>
+        <element type="text" id="172" left="144" top="122" width="60" height="8" bstyle="64" text="{d8s}"/>
+        <element type="text" id="180" left="14" top="130" width="80" height="8" bstyle="64" text="{d9n}"/>
+        <element type="text" id="181" left="94" top="130" width="50" height="8" bstyle="64" text="{d9c}"/>
+        <element type="text" id="182" left="144" top="130" width="60" height="8" bstyle="64" text="{d9s}"/>
+        <element type="text" id="190" left="14" top="138" width="80" height="8" bstyle="64" text="{d10n}"/>
+        <element type="text" id="191" left="94" top="138" width="50" height="8" bstyle="64" text="{d10c}"/>
+        <element type="text" id="192" left="144" top="138" width="60" height="8" bstyle="64" text="{d10s}"/>
+        <element type="text" id="200" left="14" top="146" width="80" height="8" bstyle="64" text="{d11n}"/>
+        <element type="text" id="201" left="94" top="146" width="50" height="8" bstyle="64" text="{d11c}"/>
+        <element type="text" id="202" left="144" top="146" width="60" height="8" bstyle="64" text="{d11s}"/>
+        <element type="text" id="210" left="14" top="154" width="80" height="8" bstyle="64" text="{d12n}"/>
+        <element type="text" id="211" left="94" top="154" width="50" height="8" bstyle="64" text="{d12c}"/>
+        <element type="text" id="212" left="144" top="154" width="60" height="8" bstyle="64" text="{d12s}"/>
+        <element type="button" id="3" left="206" top="66" width="12" height="48" bstyle="43" text="^7&lt;" onclick="upClick"/>
+        <element type="button" id="4" left="206" top="114" width="12" height="48" bstyle="43" text="^7>" onclick="downClick"/>
+        <element type="button" id="12" left="142" top="178" width="36" height="12" bstyle="43" text="Back" onclick="back"/>
+        <element type="button" id="9" left="180" top="178" width="38" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// scrutineer: setups held to limits. The host or an admin says for each car what a setup may have, and each driver is told
+// what does not fit. Drivers switch on SS beside the host in LFS's list of connections: from then on LFS sends the setup
+// they drive with, at once, each time the car leaves the garage and as a race starts. So a car that comes without one has
+// it switched off. The player at the LFS that hosts has no SS: they name a setup saved in LFS.
+
+// ---- Settings
+const DEADLINE = 0; // setting: Seconds on the track without a fitting setup until /spec; 0: told only [0 to 3600]
+const SOUNDS = true; // setting: A sound of LFS's when a setup does not fit
+
+const HINT = 5; // seconds until a driver without a setup is told how to send it: LFS sends it within one
+const REMIND = 60; // ... and again
+const HOW = "send your setup: switch on SS beside the host in the list of connections (key N)";
+const ROWS = 12;
+const SURE_TIME = 8000; // ms in which a second click does what cannot be undone
+const TOLD_MOST = 3; // values told in the chat, the menu has all
+
+// ---- What a setup has
+// At most three decimals, no zeros at the end
+const digits = (value) => String(Math.round(value * 1000) / 1000);
+const YES_NO = ["no", "yes"];
+const TYRES = ["R1", "R2", "R3", "R4", "road super", "road normal", "hybrid", "knobbly"];
+const DIFFS = ["open", "locked", "viscous", "clutchPack"];
+
+// What can be limited: its key in the database, its name, what a setup has there (one value, or one for each side), for
+// texts those there are, for numbers the decimals LFS shows: less than that is no difference
+const number = (key, name, read, decimals = 1) => ({ key, name, decimals, read: (s) => [read(s)].flat() });
+const choice = (key, name, read, among) => ({ key, name, among, read: (s) => [read(s)].flat() });
+const yesNo = (key, name, read) => choice(key, name, (s) => YES_NO[Number(Boolean(read(s)))], YES_NO);
+
+function axle(key, name) {
+  // Reads from the setup's axle of this key
+  const of = (read) => (s) => read(s[key]);
+  return [
+    choice(
+      `${key}.tyre`,
+      `${name}: tyre`,
+      of((a) => a.tyre),
+      TYRES,
+    ),
+    number(
+      `${key}.pressure`,
+      `${name}: pressure, kPa`,
+      of((a) => a.pressure),
+    ),
+    yesNo(
+      `${key}.tyreWarmer`,
+      `${name}: tyre warmers`,
+      of((a) => a.tyreWarmer),
+    ),
+    number(
+      `${key}.rideHeight`,
+      `${name}: ride height, mm`,
+      of((a) => a.rideHeight * 1000),
+    ),
+    number(
+      `${key}.stiffness`,
+      `${name}: springs, N/mm`,
+      of((a) => a.stiffness),
+    ),
+    number(
+      `${key}.bumpDamping`,
+      `${name}: bump damping`,
+      of((a) => a.bumpDamping),
+    ),
+    number(
+      `${key}.reboundDamping`,
+      `${name}: rebound damping`,
+      of((a) => a.reboundDamping),
+    ),
+    number(
+      `${key}.antiRoll`,
+      `${name}: anti roll bar, N/mm`,
+      of((a) => a.antiRoll),
+    ),
+    number(
+      `${key}.camber`,
+      `${name}: camber, degrees`,
+      of((a) => a.camber),
+    ),
+    number(
+      `${key}.toe`,
+      `${name}: toe in, degrees`,
+      of((a) => a.toe),
+    ),
+    number(
+      `${key}.caster`,
+      `${name}: caster, degrees`,
+      of((a) => a.caster),
+    ),
+    choice(
+      `${key}.diff`,
+      `${name}: differential`,
+      of((a) => a.diff),
+      DIFFS,
+    ),
+    number(
+      `${key}.diffPreload`,
+      `${name}: diff preload, Nm`,
+      of((a) => a.diffPreload),
+    ),
+    number(
+      `${key}.diffViscous`,
+      `${name}: diff viscous`,
+      of((a) => a.diffViscous),
+    ),
+    number(
+      `${key}.diffPower`,
+      `${name}: diff power, %`,
+      of((a) => a.diffPower),
+    ),
+    number(
+      `${key}.diffCoast`,
+      `${name}: diff coast, %`,
+      of((a) => a.diffCoast),
+    ),
+  ];
+}
+
+const FIELDS = [
+  number("fuel", "Fuel at the start, %", (s) => s.fuel),
+  number("frontWing", "Wing, front", (s) => s.frontWing),
+  number("rearWing", "Wing, rear", (s) => s.rearWing),
+  number("addedMass", "Added mass, kg", (s) => s.addedMass),
+  number("restriction", "Intake restriction, %", (s) => s.restriction),
+  yesNo("abs", "ABS", (s) => s.abs),
+  yesNo("tractionControl", "Traction control", (s) => s.tractionControl),
+  number("brakeStrength", "Brakes, Nm", (s) => s.brakeStrength),
+  number("brakeBalance", "Brake balance, % front", (s) => s.brakeBalance),
+  number("engineBrakeReduction", "Engine brake reduction", (s) => s.engineBrakeReduction),
+  number("steeringLock", "Steering lock, degrees", (s) => s.steeringLock),
+  number("parallelSteering", "Parallel steering, %", (s) => s.parallelSteering),
+  ...[1, 2, 3, 4, 5, 6, 7].map((gear) => number(`gear${gear}`, `Gear ${gear}`, (s) => s.gears[gear - 1], 3)),
+  number("finalDrive", "Final drive", (s) => s.finalDrive, 3),
+  choice("centreDiff", "Centre differential", (s) => s.centreDiff, DIFFS),
+  number("torqueSplit", "Torque split, % front", (s) => s.torqueSplit),
+  ...axle("front", "Front"),
+  ...axle("rear", "Rear"),
+];
+const fieldOf = (key) => FIELDS.find((field) => field.key === key);
+const valuesText = (values) => [...new Set(values.map((v) => (typeof v === "number" ? digits(v) : v)))].join(" / ");
+
+// ---- What is allowed: a text as an admin types it, "5", "5 to 10", "from 5", "up to 10", "R1, R2", kept as it is shown
+const NUMBER = "-?\\d+(?:[.,]\\d+)?";
+const RANGE = new RegExp(`^(${NUMBER})\\s*(?:to|-|\\.\\.)\\s*(${NUMBER})$`);
+const LEAST = new RegExp(`^(?:from|min|>=?)\\s*(${NUMBER})$`);
+const MOST = new RegExp(`^(?:up to|to|max|<=?)\\s*(${NUMBER})$`);
+const EXACT = new RegExp(`^(${NUMBER})$`);
+const numberOf = (text) => Number(text.replace(",", "."));
+
+// { least, most } or { among } of a rule, null for one that is none
+function readRule(field, rule) {
+  const text = rule.trim().toLowerCase();
+  if (field.among) {
+    // A name that is none of them gives undefined
+    const names = text.split(",").map((name) => field.among.find((known) => known.toLowerCase() === name.trim()));
+    return text && !names.includes(undefined) ? { among: [...new Set(names)] } : null;
+  }
+  const exact = EXACT.exec(text);
+  if (exact) return { least: numberOf(exact[1]), most: numberOf(exact[1]) };
+  const range = RANGE.exec(text);
+  if (range) {
+    // "10 to 5" is taken too
+    const ends = [numberOf(range[1]), numberOf(range[2])].sort((a, b) => a - b);
+    return { least: ends[0], most: ends[1] };
+  }
+  const least = LEAST.exec(text);
+  if (least) return { least: numberOf(least[1]), most: Infinity };
+  const most = MOST.exec(text);
+  return most ? { least: -Infinity, most: numberOf(most[1]) } : null;
+}
+
+function ruleText({ among, least, most }) {
+  if (among) return among.join(", ");
+  if (least === most) return digits(least);
+  if (most === Infinity) return `from ${digits(least)}`;
+  return least === -Infinity ? `up to ${digits(most)}` : `${digits(least)} to ${digits(most)}`;
+}
+
+// What LFS does not tell is no fault of the driver
+function isAllowed(field, rule, value) {
+  if (value === null || value === undefined || value === "") return true;
+  const { among, least, most } = readRule(field, rule);
+  if (among) return among.includes(value);
+  // Half of the last decimal shown
+  const slack = 0.5 * 10 ** -field.decimals;
+  return value >= least - slack && value <= most + slack;
+}
+
+// ---- The database: the limits of each car
+dbExec("CREATE TABLE IF NOT EXISTS limits (car TEXT, field TEXT, rule TEXT, PRIMARY KEY (car, field))");
+const SQL = {
+  all: "SELECT car, field, rule FROM limits",
+  set: "INSERT OR REPLACE INTO limits VALUES (?, ?, ?)",
+  free: "DELETE FROM limits WHERE car = ? AND field = ?",
+  clear: "DELETE FROM limits WHERE car = ?",
+};
+let limits = {}; // by car, then by field: its rule
+
+function readLimits() {
+  limits = {};
+  // A field this script does not have any more is left out
+  for (const { car, field, rule } of dbQuery(SQL.all)) if (fieldOf(field)) (limits[car] ??= {})[field] = rule;
+}
+readLimits();
+
+// ---- State
+// By ucid: page (of each menu), car (whose limits an admin sees), sent { model, values } or null, problems (of that setup),
+// sure (what a second click does, and until when), note (a line of the menu Limits)
+const sessions = {};
+// By plid: ucid, name, model, seconds (on the track without a setup that fits), fresh (LFS told of it since the last second)
+const cars = {};
+
+const mayAdmin = (ucid) => ucid === 0 || isAdmin(ucid);
+const carOf = (ucid) => Object.values(cars).find((car) => car.ucid === ucid);
+const carName = (model) => getShared("carNames")?.[model] ?? model;
+const limited = (model) => FIELDS.filter(({ key }) => limits[model]?.[key]);
+const everybody = () => Object.keys(sessions).map(Number);
+
+function tell(ucid, text, isWrong = false) {
+  sendMessage(ucid, `^3Setups: ^8${text}`, isWrong && SOUNDS ? "error" : undefined);
+}
+
+// ---- Judging
+// What of a setup does not fit: { name, rule, yours } each
+function problemsOf({ model, values }) {
+  return limited(model).flatMap((field) => {
+    const rule = limits[model][field.key];
+    const wrong = field.read(values).filter((value) => !isAllowed(field, rule, value));
+    return wrong.length ? [{ name: field.name, rule, yours: valuesText(wrong) }] : [];
+  });
+}
+
+// "fits", "wrong", "none" for none sent in this car, "" for a car without limits, and for the host, who cannot send one
+function stateOf(ucid, model) {
+  if (!limited(model).length) return "";
+  const { sent, problems } = sessions[ucid] ?? {};
+  // A setup sent for another car says nothing of this one
+  if (sent?.model !== model) return ucid === 0 ? "" : "none";
+  return problems.length ? "wrong" : "fits";
+}
+
+function judge(ucid) {
+  const session = sessions[ucid];
+  session.problems = session.sent ? problemsOf(session.sent) : [];
+}
+
+function tellVerdict(ucid) {
+  const { sent, problems } = sessions[ucid];
+  if (!limited(sent.model).length) return tell(ucid, `nothing is limited for the ${carName(sent.model)}`);
+  if (!problems.length) return tell(ucid, "^2your setup fits");
+  const told = problems.slice(0, TOLD_MOST).map(({ name, rule, yours }) => `${name} ${yours}, allowed ${rule}`);
+  const more = problems.length - told.length;
+  tell(
+    ucid,
+    `^1your setup does not fit: ^8${problems.length} ${problems.length === 1 ? "value" : "values"}, /i setup`,
+    true,
+  );
+  for (const text of told) tell(ucid, text);
+  if (more) tell(ucid, `and ${more} more`);
+}
+
+function onSetup(plid, model, fuel, setup) {
+  const car = cars[plid];
+  const ucid = car ? car.ucid : driverUCID(plid);
+  if (!sessions[ucid]) return;
+  take(ucid, { model, values: { ...setupValues(setup), fuel } });
+  log(`${playerName(ucid)}^8: a setup of the ${carName(model)}, ${sessions[ucid].problems.length} values do not fit`);
+}
+
+function take(ucid, sent) {
+  sessions[ucid].sent = sent;
+  judge(ucid);
+  tellVerdict(ucid);
+  refresh();
+}
+
+// A setup saved in LFS, by its name, for the player at this computer
+function savedTyped(ucid, clickId, cflags, text) {
+  const name = text.trim();
+  if (ucid !== 0) return tell(ucid, "only the player at the host's computer can name a file", true);
+  if (!name) return;
+  try {
+    const saved = loadSetup(name);
+    // LFS names a setup file by its car: XFG_race
+    if (saved) return take(ucid, { model: name.split("_")[0].toUpperCase(), values: saved });
+    tell(ucid, `LFS has no setup ${name}, as XFG_race`, true);
+  } catch (error) {
+    tell(ucid, `${name} cannot be read: ${error.message}`, true);
+  }
+}
+
+// Every second a car without a setup that fits is on the track. The host is told of one that does not fit, no more
+function stepCar(car) {
+  if (!car.fresh) return; // paused, or in the garage
+  car.fresh = false;
+  const state = stateOf(car.ucid, car.model);
+  // The host has no SS, so they are never asked nor sent away
+  if (car.ucid === 0 || !state || state === "fits") return (car.seconds = 0);
+  car.seconds++;
+  if (DEADLINE && isHost() && car.seconds >= DEADLINE) {
+    car.seconds = 0;
+    const why = state === "none" ? "no setup sent" : "a setup that does not fit";
+    sendMessage(255, `^3Setups: ^8${car.name}^8 was sent to spectate: ${why}`);
+    sendCommand(`/spec ${userName(car.ucid)}`);
+  } else if (state === "none" && car.seconds === HINT) tell(car.ucid, HOW, true);
+  else if (car.seconds % REMIND === 0)
+    tell(car.ucid, state === "none" ? HOW : "your setup does not fit, /i setup", true);
+}
+
+// ---- The menus
+const PAGES = { Setup: "s", Limits: "l", Drivers: "d" };
+
+function setRow(ucid, prefix, r, columns) {
+  for (const column in columns) setValue(ucid, prefix + r + column, columns[column]);
+}
+
+// The rows of the page a menu is on, and which page that is
+function fillPage(ucid, menu, list, columnsOf, empty) {
+  const session = sessions[ucid];
+  const pages = Math.max(1, Math.ceil(list.length / ROWS));
+  // The list can be shorter than when the page was turned to
+  const page = (session.page[menu] = Math.min(session.page[menu] ?? 0, pages - 1));
+  for (let r = 0; r < ROWS; r++) {
+    const item = list[page * ROWS + r];
+    setRow(ucid, PAGES[menu], r + 1, item ? columnsOf(item) : empty);
+  }
+  setValue(ucid, `${PAGES[menu]}Page`, pages > 1 ? `${page + 1}/${pages}` : "");
+}
+
+// A driver's own: what is limited in their car, and what they have
+function fillSetup(ucid) {
+  const { sent, problems } = sessions[ucid];
+  const model = carOf(ucid)?.model ?? sent?.model ?? "";
+  const state = model && stateOf(ucid, model);
+  const states = {
+    fits: "^2Your setup fits",
+    wrong: `^1Does not fit: ${problems.length}`,
+    none: "^3None sent: switch on SS",
+  };
+  // The state "" has no text of its own
+  const texts = model ? (states[state] ?? "Nothing is limited for it") : "You have no car";
+  setValue(ucid, "setupTitle", model ? `Setups: ${carName(model)}` : "Setups");
+  setValue(ucid, "setupState", texts);
+  // What a driver may not use has no caption
+  setValue(ucid, "toLimits", mayAdmin(ucid) ? "Limits" : "");
+  setValue(ucid, "toDrivers", mayAdmin(ucid) ? "Drivers" : "");
+  setValue(ucid, "toSaved", ucid === 0 ? "Saved setup" : "");
+  const values = sent?.model === model ? sent.values : null;
+  const isWrong = (name) => problems.some((problem) => problem.name === name);
+  const columns = (field) => ({
+    n: field.name,
+    a: limits[model][field.key],
+    y: values ? (isWrong(field.name) ? "^1" : "^2") + valuesText(field.read(values)) : "",
+  });
+  fillPage(ucid, "Setup", limited(model), columns, { n: "", a: "", y: "" });
+}
+
+// An admin's: every value of a car, what is allowed, and what their own setup has
+function fillLimits(ucid) {
+  const { car, sent, note } = sessions[ucid];
+  const values = sent?.model === car ? sent.values : null;
+  setValue(ucid, "limitsCar", car ? carName(car) : "type a car");
+  setValue(
+    ucid,
+    "limitsNote",
+    note || (car ? "Click a value to type: 5, 5 to 10, from 5, up to 10, free" : "XFG, or a mod's code"),
+  );
+  const columns = (field) => ({
+    n: field.name,
+    a: limits[car]?.[field.key] ?? "free",
+    y: values ? valuesText(field.read(values)) : "",
+  });
+  fillPage(ucid, "Limits", car ? FIELDS : [], columns, { n: "", a: "", y: "" });
+}
+
+function fillDrivers(ucid) {
+  const STATES = { fits: "^2fits", wrong: "^1does not fit", none: "^3not sent", "": "no limits" };
+  const list = Object.values(cars).sort((a, b) => playerName(a.ucid).localeCompare(playerName(b.ucid)));
+  const columns = (car) => ({
+    n: playerName(car.ucid),
+    c: carName(car.model),
+    s: STATES[stateOf(car.ucid, car.model)],
+  });
+  fillPage(ucid, "Drivers", list, columns, { n: "", c: "", s: "" });
+}
+
+const FILL = { Setup: fillSetup, Limits: fillLimits, Drivers: fillDrivers };
+
+function refresh() {
+  for (const ucid of everybody()) for (const menu in FILL) if (showing(ucid, menu)) FILL[menu](ucid);
+}
+
+function open(ucid, menu) {
+  if (menu !== "Setup" && !mayAdmin(ucid)) return tell(ucid, "only the host and admins may do this", true);
+  const session = sessions[ucid];
+  session.note = "";
+  if (menu === "Limits" && !session.car) session.car = carOf(ucid)?.model ?? session.sent?.model ?? "";
+  FILL[menu](ucid);
+  show(ucid, menu);
+}
+
+function limitsClick(ucid) {
+  open(ucid, "Limits");
+}
+function driversClick(ucid) {
+  open(ucid, "Drivers");
+}
+
+function turn(ucid, by) {
+  const menu = Object.keys(PAGES).find((name) => showing(ucid, name));
+  if (!menu) return;
+  sessions[ucid].page[menu] = Math.max(0, (sessions[ucid].page[menu] ?? 0) + by);
+  FILL[menu](ucid);
+}
+function upClick(ucid) {
+  turn(ucid, -1);
+}
+function downClick(ucid) {
+  turn(ucid, 1);
+}
+
+// ---- The limits changed
+function changed(ucid, note) {
+  readLimits();
+  for (const other of everybody()) judge(other);
+  sessions[ucid].note = note;
+  refresh();
+}
+
+function carTyped(ucid, clickId, cflags, text) {
+  const code = text.trim().toUpperCase();
+  if (!mayAdmin(ucid)) return;
+  // A car's three characters, or a mod's SkinID in hexadecimal
+  if (!/^([A-Z][A-Z0-9]{2}|[0-9A-F]{6})$/.test(code)) {
+    sessions[ucid].note = `^1${code || "Nothing"}: a car has a code as XFG, a mod six digits`;
+  } else Object.assign(sessions[ucid], { car: code, note: "", page: { ...sessions[ucid].page, Limits: 0 } });
+  fillLimits(ucid);
+}
+
+const FIRST_ROW = 100; // the button of the first row, each next one 10 higher
+
+function ruleTyped(ucid, clickId, cflags, text) {
+  const { car, page } = sessions[ucid];
+  // The page turned to and the row, 10 IDs each, give the field
+  const field = FIELDS[page.Limits * ROWS + Math.floor((clickId - FIRST_ROW) / 10)];
+  if (!mayAdmin(ucid) || !car || !field) return;
+  if (["", "free"].includes(text.trim().toLowerCase())) {
+    dbExec(SQL.free, car, field.key);
+    return changed(ucid, `${field.name}: free`);
+  }
+  const rule = readRule(field, text);
+  if (rule) {
+    dbExec(SQL.set, car, field.key, ruleText(rule));
+    return changed(ucid, `${field.name}: ${ruleText(rule)}`);
+  }
+  sessions[ucid].note = field.among
+    ? `^1One or more of: ${field.among.join(", ")}`
+    : "^1As 5, 5 to 10, from 5, up to 10";
+  fillLimits(ucid);
+}
+
+// What takes away the limits there are asks for a second click
+function isSure(ucid, what) {
+  const { car, sure } = sessions[ucid];
+  const count = limited(car).length;
+  // Nothing to lose, or the second click for the same thing and car in time
+  if (!count || (sure?.what === what + car && Date.now() < sure.until)) return true;
+  Object.assign(sessions[ucid], {
+    sure: { what: what + car, until: Date.now() + SURE_TIME },
+    note: `^3Click again: ${count} ${count === 1 ? "limit" : "limits"} of the ${carName(car)} will go`,
+  });
+  fillLimits(ucid);
+  return false;
+}
+
+// Each value as the admin's own setup has it, from which some are then freed or widened
+function mineClick(ucid) {
+  const { car, sent } = sessions[ucid];
+  if (!mayAdmin(ucid) || !car) return;
+  if (sent?.model !== car) {
+    sessions[ucid].note = `^1Drive the ${carName(car)} with SS on first, or name a saved setup`;
+    return fillLimits(ucid);
+  }
+  if (!isSure(ucid, "mine")) return;
+  dbExec("BEGIN");
+  dbExec(SQL.clear, car);
+  for (const field of FIELDS) {
+    const values = field.read(sent.values);
+    // What the setup does not tell stays free, such as the fuel of a saved one
+    if (values.some((value) => value === null || value === undefined || value === "")) continue;
+    // Of two sides that differ the rule takes in both
+    const rule = field.among
+      ? { among: [...new Set(values)] }
+      : { least: Math.min(...values), most: Math.max(...values) };
+    dbExec(SQL.set, car, field.key, ruleText(rule));
+  }
+  dbExec("COMMIT");
+  changed(ucid, "Limited to your setup: free or widen what may differ");
+}
+
+function clearClick(ucid) {
+  const { car } = sessions[ucid];
+  if (!mayAdmin(ucid) || !car || !isSure(ucid, "clear")) return;
+  dbExec(SQL.clear, car);
+  changed(ucid, "Nothing is limited now");
+}
+
+// ---- Events
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "setup") return false;
+  const menus = { "": "Setup", limits: "Limits", drivers: "Drivers" };
+  open(ucid, menus[params.trim().toLowerCase()] ?? "Setup");
+  return true;
+}
+
+function onSessionStart(ucid) {
+  sessions[ucid] = { page: {}, car: "", sent: null, problems: [], sure: null, note: "" };
+}
+
+function onSessionEnd(ucid) {
+  delete sessions[ucid];
+}
+
+// Out of the garage too: with SS on LFS sends the setup right behind this, whatever was sent before is over
+function onPlayerJoin(plid, ucid, name, model, inRace, ai) {
+  if (ai || ucid < 0) return;
+  cars[plid] = { ucid, name, model, seconds: 0, fresh: false };
+  // The host's setup stays: it was named by hand and is not sent again
+  if (ucid !== 0 && sessions[ucid]) Object.assign(sessions[ucid], { sent: null, problems: [] });
+  refresh();
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+  refresh();
+}
+
+function onCarUpdate(plid) {
+  if (cars[plid]) cars[plid].fresh = true;
+}
+
+function onTimer() {
+  Object.values(cars).forEach(stepCar);
+}
+]]></script>
+  <test><![CDATA[
+// The test of scrutineer.lfsproj: limits typed and taken from a setup, setups that fit and that do not, who drives without
+// one, who drives with another one, the menus, what is kept, a guest and single player.
+
+fastClock();
+
+// LFS's own FBM_RACE_blackwood, as onSetup gives it, and the same with bytes changed: { at: value }
+// Two hexadecimal digits a byte
+const SETUP =
+  "81003203000016440506000014554000010100326062103bc72876216b19f1150000ef7b00001405af47613e00606a4700a08c45" +
+  "00a08c450000fa45000000000d1400002b2b000a03021e149b009b001f856b3e00c82f4700c05a4500409c450050c34600000000" +
+  "083c00003737000602011919a000a000";
+function withBytes(bytes) {
+  const pairs = SETUP.match(/../g);
+  for (const at in bytes) pairs[at] = bytes[at].toString(16).padStart(2, "0");
+  return pairs.join("");
+}
+const BRAKES = 14; // the balance
+const WING = 8; // the rear one
+const PRESSURE = 116; // of the left front tyre
+const values = setupValues(SETUP);
+const forget = () => messages({ clear: true });
+const said = () => {
+  const text = plain(messages({ clear: true })).join(" | ");
+  return text.replaceAll("Setups: ", "");
+};
+const commands = () => messages().filter((text) => text.startsWith("/"));
+const rows = (ucid) => plain(tableRows(100, 10, 12, ucid));
+const drive = (seconds, ...plids) =>
+  driveFor(seconds * 1000, () => plids.map((plid) => ovalCar(plid, 50 * plid, 80)), 500);
+
+// A server with its host in an FBM and two guests, one of them in an XFG
+function server(options = {}) {
+  settings(options);
+  startLfs({ track: "BL1", host: true });
+  joinMe({ car: "FBM" });
+  connectionJoin(2, "bob", "Bob", { remote: true });
+  connectionJoin(3, "cem", "Cem", { remote: true });
+  wait(100);
+}
+
+// The row of a value in the menu Limits, on the page it is on
+function rowOf(name) {
+  // Up to the first page, then down page by page until the row is there
+  for (let i = 0; i < 9; i++) click(3, { ucid: 0 });
+  for (let i = 0; i < 9; i++) {
+    const at = rows(0).findIndex((row) => row.startsWith(name));
+    if (at >= 0) return at;
+    click(4, { ucid: 0 });
+  }
+  return -1;
+}
+function rowNamed(name) {
+  const at = rowOf(name);
+  return rows(0)[at];
+}
+function limit(name, text) {
+  const at = rowOf(name);
+  // The button of what is allowed, one behind that of the name
+  typeIn(101 + 10 * at, text, 0);
+  return rows(0)[at];
+}
+
+// ================= Nothing is limited
+server();
+playerJoin(2, 2, "Bob", "FBM");
+setup(2, "FBM", 40, SETUP);
+check("a setup is taken", said(), /2: nothing is limited for the FBM/);
+drive(150, 1, 2);
+check("nobody is asked for one", said(), "");
+typeLine("/i setup", 2);
+checkShown("the menu says so", "Nothing is limited for it", 2);
+checkFit("the menu", 2);
+check("what a driver may not use has no caption", [10, 11, 12].map((id) => button(id, 2)).join(), ",,");
+click(10, { ucid: 2 });
+check("limits are for admins", said(), /2: only the host and admins/);
+check("not opened", button(1, 2), "Setups: FBM");
+typeLine("/i setup drivers", 2);
+check("nor the drivers", said(), /^2: only/);
+click("Close", { ucid: 2 });
+
+// ================= The limits typed
+typeLine("/i setup limits");
+checkButton("the car driven", 2, "FBM");
+check("all is free", rows(0)[0], "Fuel at the start, % free");
+checkFit("the menu of the limits");
+// Typed the wrong way round, and with spaces
+check("a range", limit("Wing, rear", " 10 - 5 "), "Wing, rear 5 to 10");
+check("one value", limit("Brake balance", "60"), "Brake balance, % front 60");
+check("at least", limit("Front: pressure", "From 150,5"), "Front: pressure, kPa from 150.5");
+check("at most", limit("Rear: pressure", "<= 170"), "Rear: pressure, kPa up to 170");
+// A minus in front of either number, and one between them
+check("below zero", limit("Front: camber", "-3--1"), "Front: camber, degrees -3 to -1");
+check("below zero, written out", limit("Rear: camber", "-0.5 to -2.5"), "Rear: camber, degrees -2.5 to -0.5");
+check("names, in any capitals", limit("Front: tyre", "r2, R1,ROAD super,r2"), "Front: tyre R2, R1, road super");
+check("yes and no", limit("ABS", "No"), "ABS no");
+check("what is no number is not taken", limit("Final drive", "short"), "Final drive free");
+checkShown("told how", "As 5, 5 to 10, from 5, up to 10");
+check("nor a tyre there is not", limit("Rear: tyre", "R9"), "Rear: tyre free");
+checkShown("told which there are", /^One or more of: R1, R2/);
+checkFit("that text");
+check("freed again", limit("ABS", "free"), "ABS free");
+check("by an empty text too", limit("Brake balance", ""), "Brake balance, % front free");
+checkShown("told", "Brake balance, % front: free");
+check("the last page", rowOf("Rear: diff coast") >= 0);
+click(4);
+check("there is none behind it", rowOf("Rear: diff coast") >= 0);
+typeIn(2, "zz", 0);
+checkShown("no car", /^ZZ: a car has a code/);
+typeIn(2, "xrg", 0);
+checkButton("another car", 2, "XRG");
+check("from its first page", rows(0)[0], "Fuel at the start, % free");
+check("has limits of its own", rowOf("Wing, rear") >= 0 && !rows(0).includes("Wing, rear 5 to 10"));
+typeIn(2, "FBM", 0);
+
+// ================= A setup against them
+const wing = values.rearWing;
+limit("Wing, rear", `${wing} to ${wing + 2}`);
+limit("Front: pressure", `from ${Math.min(...values.front.pressure)}`);
+limit("Rear: pressure", `up to ${Math.max(...values.rear.pressure)}`);
+limit("Front: camber", "free");
+limit("Rear: camber", "free");
+limit("Front: tyre", values.front.tyre);
+forget();
+setup(2, "FBM", 40, SETUP);
+check("it fits, at both ends of a range", said(), /2: your setup fits/);
+setup(2, "FBM", 40, withBytes({ [WING]: wing + 3, [PRESSURE]: 1 }));
+const wrong = said();
+check("two values do not", wrong, /your setup does not fit: 2 values, \/i setup/);
+check("which", wrong, new RegExp(`Wing, rear ${wing + 3}, allowed ${wing} to ${wing + 2}`));
+check("of two sides the wrong one alone", wrong, /Front: pressure, kPa \d+, allowed from/);
+typeLine("/i setup", 2);
+checkShown("the menu counts them", "Does not fit: 2", 2);
+check("with what is allowed and theirs", rows(2)[0], `Wing, rear ${wing} to ${wing + 2} ${wing + 3}`);
+checkFit("the menu with values", 2);
+typeLine("/i setup drivers");
+check("the drivers, the host without one", rows(0).join(" | "), "Bob FBM does not fit | Me FBM no limits");
+checkFit("their menu");
+typeLine("/i setup limits");
+limit("Wing, rear", "free");
+limit("Front: pressure", "free");
+typeLine("/i setup drivers");
+check("other limits judge it anew", rows(0).join(" | "), "Bob FBM fits | Me FBM no limits");
+playerJoin(3, 3, "Cem", "XFG");
+check("a car without limits", rows(0).join(" | "), /Cem XFG no limits/);
+typeLine("/i setup limits");
+limit("Wing, rear", "1 to 2");
+limit("Front: springs", "1");
+limit("Rear: springs", "1");
+limit("Rear: tyre", "hybrid");
+limit("Gear 1", "9");
+forget();
+setup(2, "FBM", 40, SETUP);
+check(
+  "of many the first three are told",
+  said(),
+  /5 values.* \| 2: Wing.* \| 2: Gear 1.* \| 2: Front: springs.* \| 2: and 2 more$/,
+);
+
+// ================= Taken from the admin's own setup
+typeLine("/i setup limits");
+click("As my setup");
+checkShown("a setup is needed", /^Drive the FBM with SS on first, or name a saved setup$/);
+saveBytes("FBM_mine.set", setupFile(SETUP));
+saveBytes("FBM_broken.set", setupFile(SETUP).slice(0, 90));
+typeLine("/i setup");
+forget();
+typeIn(12, "FBM_none", 0);
+check("a saved setup there is not", said(), /0: LFS has no setup FBM_none/);
+typeIn(12, "FBM_broken", 0);
+check("one that cannot be read", said(), /0: FBM_broken cannot be read: /);
+typeIn(12, " FBM_mine ", 0);
+check("the host's own, by its name", said(), /0: your setup does not fit: 5 values/);
+typeLine("/i setup", 2);
+typeIn(12, "FBM_mine", 2);
+check("nobody else's", said(), /2: only the player at the host/);
+typeLine("/i setup limits");
+check("what it has stands beside", rowNamed("Wing, rear"), `Wing, rear 1 to 2 ${wing}`);
+click("As my setup");
+checkShown("the limits there are go at a second click", /^Click again: 7 limits of the FBM will go$/);
+check("not yet", rowNamed("Wing, rear"), `Wing, rear 1 to 2 ${wing}`);
+// Longer than SURE_TIME
+wait(9000);
+click("As my setup");
+checkShown("too late is a first one", /^Click again/);
+click("As my setup");
+check("now all is as in it", rowNamed("Wing, rear"), `Wing, rear ${wing} ${wing}`);
+checkFit("the menu full of values");
+check("of what a saved setup does not tell nothing is limited", rowNamed("Fuel"), "Fuel at the start, % free");
+forget();
+setup(2, "FBM", 40, SETUP);
+check("the same one fits", said(), /2: your setup fits/);
+setup(2, "FBM", 41, withBytes({ [BRAKES]: 1 }));
+check("another one does not", said(), /1 value,.*Brake balance, % front 1, allowed/);
+click("Clear");
+click("Clear");
+check("all free again", rowNamed("Wing, rear"), `Wing, rear free ${wing}`);
+
+// ================= Who drives without one is told
+server();
+typeLine("/i setup limits");
+typeIn(2, "FBM", 0);
+limit("ABS", "no");
+forget();
+playerJoin(2, 2, "Bob", "FBM");
+playerJoin(3, 3, "Cem", "XFG");
+playerJoin(4, 0, "AI 1", "FBM", { ai: true });
+// Less than HINT
+drive(4, 1, 2, 3, 4);
+check("LFS may still send it", said(), "");
+drive(3, 1, 2, 3, 4);
+const HOW = "send your setup: switch on SS beside the host in the list of connections (key N)";
+check("then told how, no other car, no AI driver, not the host", said(), `2: ${HOW}`);
+// 57 s in all: less than REMIND
+drive(50, 1, 2, 3, 4);
+check("not all the time", said(), "");
+drive(8, 1, 2, 3, 4);
+check("but again", said(), `2: ${HOW}`);
+// No updates come: no time on the track counts
+wait(200000);
+check("in the garage the time stands still", said(), "");
+setup(2, "FBM", 40, SETUP);
+check("switched on: judged at once", said(), /2: your setup fits/);
+drive(200, 1, 2, 3, 4);
+check("and there is peace", said(), "");
+
+// ---- Out of the garage: LFS sends it again, or it is switched off
+playerJoin(2, 2, "Bob", "FBM");
+// The balance differs, but ABS alone is limited
+setup(2, "FBM", 40, withBytes({ [BRAKES]: 1 }));
+check("another setup is judged anew", said(), /2: your setup fits/);
+playerJoin(2, 2, "Bob", "FBM");
+typeLine("/i setup drivers");
+check("what was sent before the garage is over", rows(0).join(" | "), /Bob FBM not sent/);
+// A second more than HINT
+drive(6, 2);
+check("without a new one it is asked for", said(), `2: ${HOW}`);
+raceStart("race", 5);
+setup(2, "FBM", 40, SETUP);
+check("a race start sends it too", said(), /2: your setup fits/);
+typeLine("/i setup limits");
+limit("ABS", "yes");
+forget();
+drive(61, 2);
+check("one that does not fit is told of again", said(), /2: your setup does not fit, \/i setup$/);
+
+// ================= Sent away
+server({ DEADLINE: 30 });
+typeLine("/i setup limits");
+check("the limits are there at the next start", rowNamed("ABS"), "ABS yes");
+playerJoin(2, 2, "Bob", "FBM");
+forget();
+drive(28, 1, 2);
+check("not before", commands().join(), "");
+drive(4, 1, 2);
+check("sent to spectate, the host is not", commands().join(), "/spec bob");
+checkSaid("all are told why", /255: Setups: Bob was sent to spectate: no setup sent$/);
+playerJoin(2, 2, "Bob", "FBM");
+setup(2, "FBM", 40, SETUP);
+forget();
+drive(32, 1, 2);
+checkSaid("for one that does not fit too", /Bob was sent to spectate: a setup that does not fit$/);
+// ================= An admin who is no host, sounds, single player
+adminChange(2, true);
+// Asked once, the runner looks again every 5 s who is an admin
+isAdmin(2);
+wait(6000);
+typeLine("/i setup limits", 2);
+checkButton("an admin may", 1, "Limits", 2);
+sounds({ clear: true });
+setup(2, "FBM", 40, SETUP);
+check("a setup that does not fit has a sound", sounds({ clear: true }).length, 1);
+typeIn(2, "FBM", 2);
+// The row of ABS, the sixth of the first page
+typeIn(101 + 10 * 5, "no", 2);
+setup(2, "FBM", 40, SETUP);
+check("one that fits has none", sounds({ clear: true }).length, 0);
+settings({});
+startLfs("BL1");
+joinMe({ car: "FBM" });
+wait(100);
+typeLine("/i setup limits");
+typeIn(2, "FBM", 0);
+limit("ABS", "yes");
+drive(100, 1);
+check("alone: nobody is asked", said(), "");
+saveBytes("FBM_mine.set", setupFile(SETUP));
+typeLine("/i setup");
+check("the host may use all", [10, 11, 12].map((id) => button(id)).join(), "Limits,Drivers,Saved setup");
+typeIn(12, "FBM_mine", 0);
+check("a saved setup against the limits", said(), /your setup does not fit: 1 value,/);
+checkFit("the menu");
+drive(100, 1);
+check("and no more of it", said(), "");
+
+// ================= As in LFS: SS switched on and off, the limits kept from before
+settings({ DEADLINE: 30 });
+startLfs("BL1", { host: true, commands: true });
+connectionJoin(0, "host", "Host");
+connectionJoin(2, "bob", "Bob", { remote: true });
+typeLine("/i setup limits");
+typeIn(2, "FBM", 0);
+limit("ABS", "no");
+playerSetup(2, SETUP, 40);
+playerJoin(2, 2, "Bob", "FBM");
+checkSaid("judged out of the garage", /2: \S*Setups: \S*your setup fits/);
+forget();
+raceStart("race", 5);
+checkSaid("and as a race starts", /your setup fits/);
+// Longer than DEADLINE
+drive(40, 2);
+check("they stay", carDetails(2) !== null, true);
+playerSetup(2, null);
+playerLeave(2);
+playerJoin(2, 2, "Bob", "FBM");
+drive(31, 2);
+// commands: true lets /spec take the car out
+check("switched off they have to go", carDetails(2), null);
+typeLine("/i setup drivers");
+check("nobody is left", rows(0).length, 0);
+]]></test>
+</project>

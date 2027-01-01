@@ -1,0 +1,775 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <about description="Races between drivers of different speed, ranked by their usual pace" group="Races" author="iznoguuud" version="1.0" licence="GPL-3.0-or-later" needs="1.0.0.0"/>
+  <value name="handicapState" value="Handicap: no race"/>
+  <value name="page" value="1/1"/>
+  <value name="h1place" value=""/>
+  <value name="h1name" value=""/>
+  <value name="h1track" value=""/>
+  <value name="h1offset" value=""/>
+  <value name="h1gap" value=""/>
+  <value name="h1laps" value=""/>
+  <value name="h2place" value=""/>
+  <value name="h2name" value=""/>
+  <value name="h2track" value=""/>
+  <value name="h2offset" value=""/>
+  <value name="h2gap" value=""/>
+  <value name="h2laps" value=""/>
+  <value name="h3place" value=""/>
+  <value name="h3name" value=""/>
+  <value name="h3track" value=""/>
+  <value name="h3offset" value=""/>
+  <value name="h3gap" value=""/>
+  <value name="h3laps" value=""/>
+  <value name="h4place" value=""/>
+  <value name="h4name" value=""/>
+  <value name="h4track" value=""/>
+  <value name="h4offset" value=""/>
+  <value name="h4gap" value=""/>
+  <value name="h4laps" value=""/>
+  <value name="h5place" value=""/>
+  <value name="h5name" value=""/>
+  <value name="h5track" value=""/>
+  <value name="h5offset" value=""/>
+  <value name="h5gap" value=""/>
+  <value name="h5laps" value=""/>
+  <value name="h6place" value=""/>
+  <value name="h6name" value=""/>
+  <value name="h6track" value=""/>
+  <value name="h6offset" value=""/>
+  <value name="h6gap" value=""/>
+  <value name="h6laps" value=""/>
+  <value name="h7place" value=""/>
+  <value name="h7name" value=""/>
+  <value name="h7track" value=""/>
+  <value name="h7offset" value=""/>
+  <value name="h7gap" value=""/>
+  <value name="h7laps" value=""/>
+  <value name="h8place" value=""/>
+  <value name="h8name" value=""/>
+  <value name="h8track" value=""/>
+  <value name="h8offset" value=""/>
+  <value name="h8gap" value=""/>
+  <value name="h8laps" value=""/>
+  <value name="status" value=""/>
+  <value name="p1name" value=""/>
+  <value name="p1car" value=""/>
+  <value name="p1pace" value=""/>
+  <value name="p1laps" value=""/>
+  <value name="p1offset" value=""/>
+  <value name="p1race" value=""/>
+  <value name="p1start" value=""/>
+  <value name="p2name" value=""/>
+  <value name="p2car" value=""/>
+  <value name="p2pace" value=""/>
+  <value name="p2laps" value=""/>
+  <value name="p2offset" value=""/>
+  <value name="p2race" value=""/>
+  <value name="p2start" value=""/>
+  <value name="p3name" value=""/>
+  <value name="p3car" value=""/>
+  <value name="p3pace" value=""/>
+  <value name="p3laps" value=""/>
+  <value name="p3offset" value=""/>
+  <value name="p3race" value=""/>
+  <value name="p3start" value=""/>
+  <value name="p4name" value=""/>
+  <value name="p4car" value=""/>
+  <value name="p4pace" value=""/>
+  <value name="p4laps" value=""/>
+  <value name="p4offset" value=""/>
+  <value name="p4race" value=""/>
+  <value name="p4start" value=""/>
+  <value name="p5name" value=""/>
+  <value name="p5car" value=""/>
+  <value name="p5pace" value=""/>
+  <value name="p5laps" value=""/>
+  <value name="p5offset" value=""/>
+  <value name="p5race" value=""/>
+  <value name="p5start" value=""/>
+  <value name="p6name" value=""/>
+  <value name="p6car" value=""/>
+  <value name="p6pace" value=""/>
+  <value name="p6laps" value=""/>
+  <value name="p6offset" value=""/>
+  <value name="p6race" value=""/>
+  <value name="p6start" value=""/>
+  <value name="p7name" value=""/>
+  <value name="p7car" value=""/>
+  <value name="p7pace" value=""/>
+  <value name="p7laps" value=""/>
+  <value name="p7offset" value=""/>
+  <value name="p7race" value=""/>
+  <value name="p7start" value=""/>
+  <value name="p8name" value=""/>
+  <value name="p8car" value=""/>
+  <value name="p8pace" value=""/>
+  <value name="p8laps" value=""/>
+  <value name="p8offset" value=""/>
+  <value name="p8race" value=""/>
+  <value name="p8start" value=""/>
+  <screen name="Handicap" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="20" top="34" width="160" height="144" bstyle="32">
+        <element type="text" id="1" left="22" top="36" width="156" height="14" bstyle="17" text="Race with handicaps"/>
+        <element type="text" id="2" left="39" top="52" width="56" height="8" bstyle="65" text="Driver"/>
+        <element type="text" id="3" left="95" top="52" width="22" height="8" bstyle="129" text="On track"/>
+        <element type="text" id="4" left="117" top="52" width="18" height="8" bstyle="129" text="A lap"/>
+        <element type="text" id="5" left="135" top="52" width="26" height="8" bstyle="129" text="Adjusted"/>
+        <element type="text" id="6" left="161" top="52" width="14" height="8" bstyle="129" text="Laps"/>
+        <element type="text" id="100" left="24" top="62" width="12" height="8" bstyle="128" text="{h1place}"/>
+        <element type="text" id="102" left="39" top="62" width="56" height="8" bstyle="64" text="{h1name}"/>
+        <element type="text" id="103" left="95" top="62" width="22" height="8" bstyle="128" text="{h1track}"/>
+        <element type="text" id="104" left="117" top="62" width="18" height="8" bstyle="128" text="{h1offset}"/>
+        <element type="text" id="105" left="135" top="62" width="26" height="8" bstyle="128" text="{h1gap}"/>
+        <element type="text" id="106" left="161" top="62" width="14" height="8" bstyle="128" text="{h1laps}"/>
+        <element type="text" id="110" left="24" top="72" width="12" height="8" bstyle="128" text="{h2place}"/>
+        <element type="text" id="112" left="39" top="72" width="56" height="8" bstyle="64" text="{h2name}"/>
+        <element type="text" id="113" left="95" top="72" width="22" height="8" bstyle="128" text="{h2track}"/>
+        <element type="text" id="114" left="117" top="72" width="18" height="8" bstyle="128" text="{h2offset}"/>
+        <element type="text" id="115" left="135" top="72" width="26" height="8" bstyle="128" text="{h2gap}"/>
+        <element type="text" id="116" left="161" top="72" width="14" height="8" bstyle="128" text="{h2laps}"/>
+        <element type="text" id="120" left="24" top="82" width="12" height="8" bstyle="128" text="{h3place}"/>
+        <element type="text" id="122" left="39" top="82" width="56" height="8" bstyle="64" text="{h3name}"/>
+        <element type="text" id="123" left="95" top="82" width="22" height="8" bstyle="128" text="{h3track}"/>
+        <element type="text" id="124" left="117" top="82" width="18" height="8" bstyle="128" text="{h3offset}"/>
+        <element type="text" id="125" left="135" top="82" width="26" height="8" bstyle="128" text="{h3gap}"/>
+        <element type="text" id="126" left="161" top="82" width="14" height="8" bstyle="128" text="{h3laps}"/>
+        <element type="text" id="130" left="24" top="92" width="12" height="8" bstyle="128" text="{h4place}"/>
+        <element type="text" id="132" left="39" top="92" width="56" height="8" bstyle="64" text="{h4name}"/>
+        <element type="text" id="133" left="95" top="92" width="22" height="8" bstyle="128" text="{h4track}"/>
+        <element type="text" id="134" left="117" top="92" width="18" height="8" bstyle="128" text="{h4offset}"/>
+        <element type="text" id="135" left="135" top="92" width="26" height="8" bstyle="128" text="{h4gap}"/>
+        <element type="text" id="136" left="161" top="92" width="14" height="8" bstyle="128" text="{h4laps}"/>
+        <element type="text" id="140" left="24" top="102" width="12" height="8" bstyle="128" text="{h5place}"/>
+        <element type="text" id="142" left="39" top="102" width="56" height="8" bstyle="64" text="{h5name}"/>
+        <element type="text" id="143" left="95" top="102" width="22" height="8" bstyle="128" text="{h5track}"/>
+        <element type="text" id="144" left="117" top="102" width="18" height="8" bstyle="128" text="{h5offset}"/>
+        <element type="text" id="145" left="135" top="102" width="26" height="8" bstyle="128" text="{h5gap}"/>
+        <element type="text" id="146" left="161" top="102" width="14" height="8" bstyle="128" text="{h5laps}"/>
+        <element type="text" id="150" left="24" top="112" width="12" height="8" bstyle="128" text="{h6place}"/>
+        <element type="text" id="152" left="39" top="112" width="56" height="8" bstyle="64" text="{h6name}"/>
+        <element type="text" id="153" left="95" top="112" width="22" height="8" bstyle="128" text="{h6track}"/>
+        <element type="text" id="154" left="117" top="112" width="18" height="8" bstyle="128" text="{h6offset}"/>
+        <element type="text" id="155" left="135" top="112" width="26" height="8" bstyle="128" text="{h6gap}"/>
+        <element type="text" id="156" left="161" top="112" width="14" height="8" bstyle="128" text="{h6laps}"/>
+        <element type="text" id="160" left="24" top="122" width="12" height="8" bstyle="128" text="{h7place}"/>
+        <element type="text" id="162" left="39" top="122" width="56" height="8" bstyle="64" text="{h7name}"/>
+        <element type="text" id="163" left="95" top="122" width="22" height="8" bstyle="128" text="{h7track}"/>
+        <element type="text" id="164" left="117" top="122" width="18" height="8" bstyle="128" text="{h7offset}"/>
+        <element type="text" id="165" left="135" top="122" width="26" height="8" bstyle="128" text="{h7gap}"/>
+        <element type="text" id="166" left="161" top="122" width="14" height="8" bstyle="128" text="{h7laps}"/>
+        <element type="text" id="170" left="24" top="132" width="12" height="8" bstyle="128" text="{h8place}"/>
+        <element type="text" id="172" left="39" top="132" width="56" height="8" bstyle="64" text="{h8name}"/>
+        <element type="text" id="173" left="95" top="132" width="22" height="8" bstyle="128" text="{h8track}"/>
+        <element type="text" id="174" left="117" top="132" width="18" height="8" bstyle="128" text="{h8offset}"/>
+        <element type="text" id="175" left="135" top="132" width="26" height="8" bstyle="128" text="{h8gap}"/>
+        <element type="text" id="176" left="161" top="132" width="14" height="8" bstyle="128" text="{h8laps}"/>
+        <element type="text" id="7" left="24" top="154" width="152" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="8" left="24" top="164" width="20" height="10" bstyle="44" text="Pace" onclick="openPace"/>
+        <element type="button" id="9" left="46" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="10" left="58" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="11" left="78" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="12" left="154" top="164" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Pace" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="12" top="34" width="196" height="144" bstyle="32">
+        <element type="text" id="1" left="14" top="36" width="192" height="14" bstyle="17" text="Pace and offsets"/>
+        <element type="text" id="2" left="16" top="52" width="56" height="8" bstyle="65" text="Driver"/>
+        <element type="text" id="3" left="72" top="52" width="40" height="8" bstyle="65" text="Car"/>
+        <element type="text" id="4" left="112" top="52" width="24" height="8" bstyle="129" text="Pace"/>
+        <element type="text" id="5" left="136" top="52" width="14" height="8" bstyle="129" text="Laps"/>
+        <element type="text" id="6" left="150" top="52" width="16" height="8" bstyle="129" text="A lap"/>
+        <element type="text" id="7" left="166" top="52" width="18" height="8" bstyle="129" text="Race"/>
+        <element type="text" id="8" left="184" top="52" width="20" height="8" bstyle="129" text="Start"/>
+        <element type="text" id="100" left="16" top="62" width="56" height="8" bstyle="64" text="{p1name}"/>
+        <element type="text" id="101" left="72" top="62" width="40" height="8" bstyle="64" text="{p1car}"/>
+        <element type="text" id="102" left="112" top="62" width="24" height="8" bstyle="128" text="{p1pace}"/>
+        <element type="text" id="103" left="136" top="62" width="14" height="8" bstyle="128" text="{p1laps}"/>
+        <element type="text" id="104" left="150" top="62" width="16" height="8" bstyle="128" text="{p1offset}"/>
+        <element type="text" id="105" left="166" top="62" width="18" height="8" bstyle="128" text="{p1race}"/>
+        <element type="text" id="106" left="184" top="62" width="20" height="8" bstyle="128" text="{p1start}"/>
+        <element type="text" id="110" left="16" top="72" width="56" height="8" bstyle="64" text="{p2name}"/>
+        <element type="text" id="111" left="72" top="72" width="40" height="8" bstyle="64" text="{p2car}"/>
+        <element type="text" id="112" left="112" top="72" width="24" height="8" bstyle="128" text="{p2pace}"/>
+        <element type="text" id="113" left="136" top="72" width="14" height="8" bstyle="128" text="{p2laps}"/>
+        <element type="text" id="114" left="150" top="72" width="16" height="8" bstyle="128" text="{p2offset}"/>
+        <element type="text" id="115" left="166" top="72" width="18" height="8" bstyle="128" text="{p2race}"/>
+        <element type="text" id="116" left="184" top="72" width="20" height="8" bstyle="128" text="{p2start}"/>
+        <element type="text" id="120" left="16" top="82" width="56" height="8" bstyle="64" text="{p3name}"/>
+        <element type="text" id="121" left="72" top="82" width="40" height="8" bstyle="64" text="{p3car}"/>
+        <element type="text" id="122" left="112" top="82" width="24" height="8" bstyle="128" text="{p3pace}"/>
+        <element type="text" id="123" left="136" top="82" width="14" height="8" bstyle="128" text="{p3laps}"/>
+        <element type="text" id="124" left="150" top="82" width="16" height="8" bstyle="128" text="{p3offset}"/>
+        <element type="text" id="125" left="166" top="82" width="18" height="8" bstyle="128" text="{p3race}"/>
+        <element type="text" id="126" left="184" top="82" width="20" height="8" bstyle="128" text="{p3start}"/>
+        <element type="text" id="130" left="16" top="92" width="56" height="8" bstyle="64" text="{p4name}"/>
+        <element type="text" id="131" left="72" top="92" width="40" height="8" bstyle="64" text="{p4car}"/>
+        <element type="text" id="132" left="112" top="92" width="24" height="8" bstyle="128" text="{p4pace}"/>
+        <element type="text" id="133" left="136" top="92" width="14" height="8" bstyle="128" text="{p4laps}"/>
+        <element type="text" id="134" left="150" top="92" width="16" height="8" bstyle="128" text="{p4offset}"/>
+        <element type="text" id="135" left="166" top="92" width="18" height="8" bstyle="128" text="{p4race}"/>
+        <element type="text" id="136" left="184" top="92" width="20" height="8" bstyle="128" text="{p4start}"/>
+        <element type="text" id="140" left="16" top="102" width="56" height="8" bstyle="64" text="{p5name}"/>
+        <element type="text" id="141" left="72" top="102" width="40" height="8" bstyle="64" text="{p5car}"/>
+        <element type="text" id="142" left="112" top="102" width="24" height="8" bstyle="128" text="{p5pace}"/>
+        <element type="text" id="143" left="136" top="102" width="14" height="8" bstyle="128" text="{p5laps}"/>
+        <element type="text" id="144" left="150" top="102" width="16" height="8" bstyle="128" text="{p5offset}"/>
+        <element type="text" id="145" left="166" top="102" width="18" height="8" bstyle="128" text="{p5race}"/>
+        <element type="text" id="146" left="184" top="102" width="20" height="8" bstyle="128" text="{p5start}"/>
+        <element type="text" id="150" left="16" top="112" width="56" height="8" bstyle="64" text="{p6name}"/>
+        <element type="text" id="151" left="72" top="112" width="40" height="8" bstyle="64" text="{p6car}"/>
+        <element type="text" id="152" left="112" top="112" width="24" height="8" bstyle="128" text="{p6pace}"/>
+        <element type="text" id="153" left="136" top="112" width="14" height="8" bstyle="128" text="{p6laps}"/>
+        <element type="text" id="154" left="150" top="112" width="16" height="8" bstyle="128" text="{p6offset}"/>
+        <element type="text" id="155" left="166" top="112" width="18" height="8" bstyle="128" text="{p6race}"/>
+        <element type="text" id="156" left="184" top="112" width="20" height="8" bstyle="128" text="{p6start}"/>
+        <element type="text" id="160" left="16" top="122" width="56" height="8" bstyle="64" text="{p7name}"/>
+        <element type="text" id="161" left="72" top="122" width="40" height="8" bstyle="64" text="{p7car}"/>
+        <element type="text" id="162" left="112" top="122" width="24" height="8" bstyle="128" text="{p7pace}"/>
+        <element type="text" id="163" left="136" top="122" width="14" height="8" bstyle="128" text="{p7laps}"/>
+        <element type="text" id="164" left="150" top="122" width="16" height="8" bstyle="128" text="{p7offset}"/>
+        <element type="text" id="165" left="166" top="122" width="18" height="8" bstyle="128" text="{p7race}"/>
+        <element type="text" id="166" left="184" top="122" width="20" height="8" bstyle="128" text="{p7start}"/>
+        <element type="text" id="170" left="16" top="132" width="56" height="8" bstyle="64" text="{p8name}"/>
+        <element type="text" id="171" left="72" top="132" width="40" height="8" bstyle="64" text="{p8car}"/>
+        <element type="text" id="172" left="112" top="132" width="24" height="8" bstyle="128" text="{p8pace}"/>
+        <element type="text" id="173" left="136" top="132" width="14" height="8" bstyle="128" text="{p8laps}"/>
+        <element type="text" id="174" left="150" top="132" width="16" height="8" bstyle="128" text="{p8offset}"/>
+        <element type="text" id="175" left="166" top="132" width="18" height="8" bstyle="128" text="{p8race}"/>
+        <element type="text" id="176" left="184" top="132" width="20" height="8" bstyle="128" text="{p8start}"/>
+        <element type="text" id="9" left="16" top="154" width="188" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="10" left="16" top="164" width="20" height="10" bstyle="44" text="Race" onclick="openRace"/>
+        <element type="button" id="11" left="38" top="164" width="38" height="10" bstyle="43" text="Forget laps" onclick="forgetClick"/>
+        <element type="button" id="12" left="78" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="13" left="90" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="14" left="110" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="15" left="182" top="164" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="HandicapHud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="124" top="0" width="128" height="8" bstyle="32" text="{handicapState}"/>
+      <element type="button" id="201" left="253" top="0" width="24" height="8" bstyle="43" text="Handicap" onclick="openRace"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// handicap: gives each driver time from their usual pace, and ranks the race with it
+
+const HANDICAP_PART = 1; // of the difference to the fastest driver's pace that is given back
+const HANDICAP_LIMIT = 0.1; // of the fastest pace: the most a lap may give
+const PACE_LAPS = 20; // the newest laps a pace is worked out from
+const PACE_BEST = 5; // the best ones of them: their mean is the pace
+const PACE_MIN = 3; // laps a driver needs to have a pace
+const LAP_LIMIT = 1.3; // of a driver's pace: a slower lap (a spin, a stop) is not kept
+const LIST_ROWS = 8;
+const CONFIRM_TIME = 5000; // ms in which a second click acts
+const MENUS = ["Handicap", "Pace"];
+
+// ---- Database
+
+dbExec(`
+  CREATE TABLE IF NOT EXISTS laps (id INTEGER PRIMARY KEY, driver TEXT, car TEXT, track TEXT, ms INTEGER, at TEXT,
+    who TEXT, ai INTEGER);
+`);
+
+// who: whose lap it is, by driverKey; driver: the player name they had. A table of an older version has the names alone
+// '?' and the player name is what driverKey gives for a driver without a user name
+if (!dbQuery("SELECT name FROM pragma_table_info('laps')").some(({ name }) => name === "who"))
+  dbExec(`BEGIN; ALTER TABLE laps ADD COLUMN who TEXT; ALTER TABLE laps ADD COLUMN ai INTEGER;
+    UPDATE laps SET who = '?' || driver, ai = 0; DROP INDEX IF EXISTS laps_driver; COMMIT`);
+dbExec("CREATE INDEX IF NOT EXISTS laps_who ON laps (track, who, car, id)");
+
+const SQL = {
+  add: "INSERT INTO laps (driver, car, track, ms, at, who, ai) VALUES (?, ?, ?, ?, ?, ?, ?)",
+  // The mean of the best PACE_BEST of the newest PACE_LAPS laps, and how many laps there are
+  pace: `WITH newest AS (SELECT ms FROM laps WHERE track = ? AND who = ? AND car = ? ORDER BY id DESC LIMIT ?),
+      best AS (SELECT ms FROM newest ORDER BY ms LIMIT ?)
+    SELECT (SELECT avg(ms) FROM best) AS pace, (SELECT count(*) FROM newest) AS laps`,
+  forget: "DELETE FROM laps WHERE track = ?",
+  // The laps of a player name, from before its user was known, are the user's
+  claim: "UPDATE laps SET who = ? WHERE who = ? AND ai = 0",
+};
+
+// ---- The cars
+
+const cars = {}; // the cars in the race, by plid
+
+// A car joined, or an update of one known (it left its garage, maybe in another model); who: its driverKey
+function addCar(plid, ucid, name, model, ai) {
+  cars[plid] = {
+    plid,
+    ucid,
+    name,
+    model,
+    ai,
+    who: driverKey(plid),
+    x: 0,
+    y: 0,
+    speed: 0,
+    heading: 0,
+    direction: 0,
+    position: 0,
+    lap: 0,
+    seen: 0, // Date.now() of its last position, 0 for none
+    inPits: false,
+  };
+  return cars[plid];
+}
+
+// ---- Texts
+
+// The name of a mod, which the project mods tells; the code of any other car, and of a mod while its name is not known
+const carName = (car) => getShared("carNames")?.[car] ?? car;
+const shortCar = (car) => carName(car).slice(0, 15); // as a table has room for
+
+// A time in ms as m:ss.mmm
+function formatTime(ms) {
+  const time = Math.max(0, Math.round(ms));
+  return `${Math.floor(time / 60000)}:${((time % 60000) / 1000).toFixed(3).padStart(6, "0")}`;
+}
+
+// A difference in ms as seconds with its sign
+function formatGap(ms, digits = 2) {
+  return (ms < 0 ? "-" : "+") + (Math.abs(ms) / 1000).toFixed(digits);
+}
+
+// A name without its colour codes, cut to `length` characters
+function plainName(name, length = 24) {
+  return name.replace(/\^\d/g, "").slice(0, length);
+}
+
+// ---- Tables
+
+// Fills the rows 1 to `count` of a table, the values <prefix><row><column>: toRow gives an item's columns, the rows
+// past the items are emptied
+function fillRows(ucid, prefix, count, columns, items, toRow) {
+  for (let r = 1; r <= count; r++) {
+    const row = r <= items.length ? toRow(items[r - 1], r) : {};
+    for (const column of columns) setValue(ucid, prefix + r + column, String(row[column] ?? ""));
+  }
+}
+
+// Pages of a list that fills a menu's table; the script's refreshList() shows it
+let page = 0;
+let listed = []; // the items on the page shown
+
+// Shows the page of the items: its rows, the values <prefix><row><column>, and its number, {page}
+function showPage(items, size, prefix, columns, toRow) {
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  page = Math.min(Math.max(0, page), pages - 1);
+  listed = items.slice(page * size, (page + 1) * size);
+  setValue(0, "page", `${page + 1}/${pages}`);
+  fillRows(0, prefix, size, columns, listed, (item, r) => toRow(item, page * size + r));
+}
+
+function previousClick() {
+  page--;
+  refreshList();
+}
+
+function nextClick() {
+  page++;
+  refreshList();
+}
+
+// Tells the driver in the status line of the menu that is open (MENUS), else by a message
+function tell(text) {
+  setValue(0, "status", text);
+  if (!MENUS.some((menu) => showing(0, menu))) sendMessage(0, text);
+}
+
+// Whether a click repeats the one before within CONFIRM_TIME; the first one asks for it. `what` tells what is done
+let asked = { what: "", at: 0 };
+function confirmed(what) {
+  const again = asked.what === what && Date.now() - asked.at <= CONFIRM_TIME;
+  asked = again ? { what: "", at: 0 } : { what, at: Date.now() };
+  if (!again) tell(`Click again to ${what}`);
+  return again;
+}
+
+// ---- Pace and offsets
+
+// A driver's pace on this track in a car: { ms, laps }, ms null with too few laps
+function paceOf(who, model) {
+  const row = dbQuery(SQL.pace, trackName(), who, model, PACE_LAPS, PACE_BEST)[0];
+  return { ms: row.laps >= PACE_MIN ? row.pace : null, laps: row.laps }; // SQL's avg of nothing is null too
+}
+
+let grid = { fastest: 0, drivers: {} }; // the fastest pace, and by who { who, name, model, pace, laps, offset }
+
+// Works out every car's offset, the ms a lap it is given
+function makeGrid() {
+  grid = { fastest: 0, drivers: {} };
+  const list = Object.values(cars).map(({ who, name, model }) => ({ who, name, model, ...readPace(who, model) }));
+  const paces = list.filter((driver) => driver.pace !== null).map((driver) => driver.pace);
+  grid.fastest = paces.length ? Math.min(...paces) : 0;
+  for (const driver of list) addToGrid(driver);
+}
+
+function readPace(who, model) {
+  const { ms, laps } = paceOf(who, model);
+  return { pace: ms, laps };
+}
+
+// Gives a driver the offset. The race's fastest pace stays: one who joins later and is faster gets an offset below 0.
+// A driver without a pace gets none
+function addToGrid(driver) {
+  const behind = driver.pace === null || !grid.fastest ? 0 : (driver.pace - grid.fastest) * HANDICAP_PART;
+  // Only the time given has a limit, not what one who is faster than the fastest loses
+  driver.offset = Math.round(Math.min(behind, grid.fastest * HANDICAP_LIMIT));
+  grid.drivers[driver.who] = driver;
+  return driver;
+}
+
+// A driver of the race, added when the car joined after its start
+function gridDriver(who, name, model) {
+  return grid.drivers[who] || addToGrid({ who, name, model, ...readPace(who, model) });
+}
+
+// ---- The race
+
+let racing = false; // a race is being driven or its result is shown
+let raceLaps = 0; // the laps of the race, 0 when it goes by time
+let entries = {}; // by who: { who, name, laps, total, finished, place, out }, from laps and results
+
+// The race time a driver would have after `laps` laps, less the offset for them. A car with fewer laps done is
+// taken on at the fastest pace, less its own offset: cars on different laps can be compared so
+function adjusted(entry, laps) {
+  const { offset } = grid.drivers[entry.who];
+  // A driver's own pace is the fastest one and the offset: a lap not driven yet is added at it, with its offset taken
+  // off as for the others
+  return entry.total - offset * laps + (laps - entry.laps) * (grid.fastest + offset);
+}
+
+// The race's drivers by their adjusted time, each with it and its gap to the first
+function ranking() {
+  const list = Object.values(entries).filter((entry) => entry.laps > 0);
+  // All are compared at the lap of the one who has done most
+  const laps = Math.max(0, ...list.map((entry) => entry.laps));
+  // Those who are out come last, whatever their time
+  const table = list
+    .map((entry) => ({ ...entry, time: adjusted(entry, laps) }))
+    .sort((a, b) => (a.out ? 1 : 0) - (b.out ? 1 : 0) || a.time - b.time);
+  return table.map((entry) => ({ ...entry, gap: entry.time - table[0].time }));
+}
+
+// Keeps a driver's race so far
+function enter({ who, name, model }, values) {
+  gridDriver(who, name, model);
+  // What the lap or the result does not tell stays as it was, such as `finished`
+  entries[who] = { who, ...entries[who], name, ...values };
+}
+
+// Whose result it is: LFS gives no car of a driver who has left, who is known by the name then
+function whoseResult(plid, name) {
+  const known = cars[plid] ?? Object.values(grid.drivers).find((driver) => driver.name === name);
+  return known?.who ?? `?${name}`;
+}
+
+// Keeps a lap for the driver's pace, unless it was not driven at pace: out of or into the pits, or much too slow
+function keepLap(car, ms) {
+  const { pace } = readPace(car.who, car.model);
+  // pitted: the lap began in the garage, on the grid or in the pits, or went through them
+  if (car.pitted || (pace !== null && ms > pace * LAP_LIMIT)) return;
+  dbExec(SQL.add, car.name, car.model, trackName(), ms, formatDateTime("yyyy-mm-dd hh:nn"), car.who, car.ai);
+}
+
+// ---- Screens
+
+const RACE_COLUMNS = ["place", "name", "track", "offset", "gap", "laps"];
+const PACE_COLUMNS = ["name", "car", "pace", "laps", "offset", "race", "start"];
+
+function shownName({ who, name }) {
+  return (who === playerKey(0) ? "^3" : "") + plainName(name, 20);
+}
+
+function refreshHud() {
+  const me = grid.drivers[playerKey(0)];
+  const table = racing ? ranking() : [];
+  const place = table.findIndex((entry) => entry.who === playerKey(0));
+  let text = "Handicap: no race";
+  if (place >= 0) {
+    const { gap, place: onTrack } = table[place];
+    // The gap to the first; for the first, how far the second is behind, with a minus
+    const behind = place ? `, ${formatGap(gap)} s` : table[1] ? `, ${formatGap(-table[1].gap)} s` : "";
+    text = `Adjusted ^3P${place + 1}^8${behind}${onTrack ? `  on track P${onTrack}` : ""}`;
+  }
+  if (racing && me) text += `  you get ${(me.offset / 1000).toFixed(2)} a lap`;
+  setValue(0, "handicapState", text);
+}
+
+// The table of the menu that is open
+function refreshList() {
+  if (showing(0, "Handicap")) {
+    showPage(ranking(), LIST_ROWS, "h", RACE_COLUMNS, (entry, place) => ({
+      place: entry.out ? "-" : place,
+      name: shownName(entry),
+      track: entry.place || "",
+      offset: (grid.drivers[entry.who].offset / 1000).toFixed(2),
+      gap: place > 1 ? formatGap(entry.gap) : formatTime(entry.time),
+      laps: entry.laps,
+    }));
+  } else if (showing(0, "Pace")) {
+    const drivers = Object.values(grid.drivers).sort((a, b) => a.offset - b.offset || a.name.localeCompare(b.name));
+    const most = Math.max(0, ...drivers.map((driver) => driver.offset));
+    showPage(drivers, LIST_ROWS, "p", PACE_COLUMNS, (driver) => ({
+      name: shownName(driver),
+      car: shortCar(driver.model),
+      pace: driver.pace === null ? "^7new" : formatTime(driver.pace),
+      laps: driver.laps,
+      offset: (driver.offset / 1000).toFixed(2),
+      race: raceLaps ? ((driver.offset * raceLaps) / 1000).toFixed(1) : "",
+      // The driver with the largest offset goes first, at 0
+      start: raceLaps ? formatGap((most - driver.offset) * raceLaps, 1) : "",
+    }));
+  }
+}
+
+function openRace() {
+  page = 0;
+  show(0, "Handicap");
+  setValue(0, "status", racing ? "The race with the handicaps" : "No race yet: Pace shows the offsets");
+  refreshList();
+}
+
+function openPace() {
+  // In a race the offsets stay those of its start
+  if (!racing) makeGrid();
+  page = 0;
+  show(0, "Pace");
+  setValue(
+    0,
+    "status",
+    raceLaps
+      ? `Over ${raceLaps} laps; Start: when to go for one finish line`
+      : "A lap: the seconds given back for each lap",
+  );
+  refreshList();
+}
+
+function forgetClick() {
+  if (!confirmed("forget all laps on this track")) return;
+  dbExec(SQL.forget, trackName());
+  if (!racing) makeGrid();
+  tell("Forgotten: every driver is new here");
+  refreshList();
+}
+
+// ---- Events
+
+function onSessionStart() {
+  refreshHud();
+}
+
+// Laps under the player name alone are the user's from now on
+function onPlayerKnown(ucid, key, nameKey) {
+  if (key !== nameKey) dbExec(SQL.claim, key, nameKey);
+}
+
+// The driver stays who they were; the session's AI drivers keep their names
+function onPlayerRename(ucid, name, oldName) {
+  for (const car of Object.values(cars)) {
+    if (car.ucid !== ucid || car.ai || car.name !== oldName) continue;
+    for (const one of [car, grid.drivers[car.who], entries[car.who]]) if (one) one.name = name;
+  }
+  refreshList();
+}
+
+// /i handicap opens the race's table, /i handicap pace the drivers' paces and offsets
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "handicap") return false;
+  if (params.trim().toLowerCase() === "pace") openPace();
+  else openRace();
+  return true;
+}
+
+function onPlayerJoin(plid, ucid, name, model, inRace, ai) {
+  addCar(plid, ucid, name, model, ai).pitted = true; // out of the garage: the lap that follows is not driven at pace
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+}
+
+function onRaceStart(kind, laps) {
+  racing = kind === "race";
+  raceLaps = racing ? laps : 0;
+  entries = {};
+  makeGrid();
+  // The first lap is driven from standing
+  for (const car of Object.values(cars)) car.pitted = true;
+  const me = grid.drivers[playerKey(0)];
+  if (racing && me) sendMessage(0, `^3Handicap^8: you get ${(me.offset / 1000).toFixed(2)} s a lap`);
+  refreshHud();
+}
+
+function onPitLane(plid) {
+  if (cars[plid]) cars[plid].pitted = true;
+}
+
+function onLap(plid, ms, total, laps) {
+  const car = cars[plid];
+  if (!car) return;
+  keepLap(car, ms);
+  car.pitted = false; // the next lap begins at the line
+  if (racing) enter(car, { laps, total, place: racePosition(plid) });
+  refreshHud();
+  refreshList();
+}
+
+// A confirmed result replaces what the laps gave: its time holds the penalties
+function onResult(plid, name, model, position, ms, best, laps, penalty, disqualified) {
+  if (!racing) return;
+  const who = whoseResult(plid, name);
+  // LFS gives no place (0) to one who is not in the results
+  enter({ who, name, model }, { laps, total: ms, place: position, out: disqualified || !position, finished: true });
+  refreshHud();
+  refreshList();
+}
+
+// The race is over: its table stays until the next one starts
+function onRaceEnd() {
+  const table = ranking().filter((entry) => entry.finished && !entry.out);
+  if (!racing || !table.length) return;
+  const text = table.slice(0, 3).map((entry, i) => `${i + 1}. ${plainName(entry.name)}`);
+  sendMessage(0, `^3Handicap result^8: ${text.join("  ")}`);
+}
+]]></script>
+  <test><![CDATA[
+// The test of handicap.lfsproj: three drivers with laps of a known pace, then a race: the offsets and their limit,
+// the order after a lap and with cars on different laps, the adjusted result, a disqualification, and in a second run on
+// the same data the paces kept and drivers who join during the race.
+// Run it: LfsUIRunnerCon.exe handicap.lfsproj test=1
+
+function checkRow(name, row, wanted) {
+  check(name, tableRows()[row - 1], wanted);
+}
+
+// Laps of a car, one after the other
+function drive(plid, ...lapTimes) {
+  lapTimes.forEach((lapTime, i) => lap(plid, lapTime, { lapsDone: i + 1 }));
+}
+
+// ================= Run 1
+startLfs();
+joinMe();
+connectionJoin(4, "bob", "^1Bob", { remote: true });
+playerJoin(2, 4, "^1Bob");
+playerJoin(3, 0, "AI 1", { ai: true });
+
+// ---- Practice: Bob laps in 60 s, I in 62 s, the AI driver in 80 s. The first lap out of the pits and a very slow one
+// are not kept; of the others the best five make the pace
+drive(2, 90000, 60000, 60000, 60000);
+// The best five of the seven laps kept: 61.5, 62, 62, 62 and 62.5
+drive(1, 90000, 62500, 61500, 62000, 62000, 62000, 64000, 63000, 99000);
+drive(3, 99000, 80000, 80000, 80000);
+typeLine("/i handicap pace");
+checkRow("the fastest driver gets nothing", 1, "Bob XFG 1:00.000 3 0.00");
+checkRow("the pace is the mean of the best laps", 2, "Me XFG 1:02.000 7 2.00");
+// 20 s behind, but a tenth of the fastest pace, 60 s, is the most
+checkRow("the offset is limited", 3, "AI 1 XFG 1:20.000 3 6.00");
+checkFit("Pace");
+shared("mods", "carNames", { XFG: "Long Mod Name GT-R 2000" });
+typeLine("/i handicap pace");
+checkRow("a mod by its name", 1, "Bob Long Mod Name G 1:00.000 3 0.00");
+checkFit("Pace with a mod");
+shared("mods", "carNames", null);
+
+// ---- A race of three laps: Bob in front, the AI driver last
+raceStart("race", 3);
+checkSaid("the start tells the offset", /you get 2\.00 s a lap/);
+typeLine("/i handicap pace");
+checkRow("the offsets over the race, and when to start", 3, "AI 1 XFG 1:20.000 3 6.00 18.0 +0.0");
+checkRow("the fastest starts last", 1, "Bob XFG 1:00.000 3 0.00 0.0 +18.0");
+carUpdate({ plid: 2, position: 1 }, { plid: 1, position: 2 }, { plid: 3, position: 3 });
+drive(2, 64000);
+drive(1, 65000);
+drive(3, 75000);
+typeLine("/i handicap");
+// 65 - 2 = 63 for me, 64 for Bob, 75 - 6 = 69
+checkRow("the adjusted order after a lap", 1, "1 Me 2 2.00 1:03.000 1");
+checkRow("with the gaps", 2, "2 Bob 1 0.00 +1.00 1");
+checkShown("the HUD has both places", "Adjusted P1, -1.00 s  on track P2  you get 2.00 a lap");
+checkFit("Handicap");
+
+// ---- Bob is a lap ahead of the others: 64 + 60 = 124; I am taken on at my pace: 65 + 62 - 4 = 123
+lap(2, 60000, { totalTime: 124000, lapsDone: 2 });
+checkRow("cars on different laps are compared", 1, "1 Me 2 2.00 2:03.000 1");
+checkRow("the leader on the track is second", 2, "2 Bob 1 0.00 +1.00 2");
+
+// ---- The results: a penalty is in the time; a disqualified driver is out
+result(2, "^1Bob", "XFG", 1, 184000, { lapsDone: 3 });
+result(1, "Me", "XFG", 2, 191500, { lapsDone: 3 });
+result(3, "AI 1", "XFG", 3, 201000, { lapsDone: 3 });
+// 201 - 3 * 6 = 183 s for the AI driver, 184 for Bob, 191.5 - 3 * 2 = 185.5 for me
+checkRow("the last on the track wins", 1, "1 AI 1 3 6.00 3:03.000 3");
+checkRow("the winner is second", 2, "2 Bob 1 0.00 +1.00 3");
+checkRow("and I am third", 3, "3 Me 2 2.00 +2.50 3");
+raceEnd();
+checkSaid("the end tells the first three", /Handicap result: 1\. AI 1  2\. Bob  3\. Me/);
+result(3, "AI 1", "XFG", 0, 201000, { lapsDone: 3, disqualified: true });
+// Bob is first now, and the AI driver's 183 s are 1 less than his 184
+checkRow("a disqualified driver is last, without a place", 3, "- AI 1 6.00 -1.00 3");
+
+// ================= Run 2, on the same data
+startLfs();
+joinMe({ inRace: true });
+playerJoin(2, 4, "^1Bob", { inRace: true });
+raceStart("race", 5);
+playerJoin(3, 0, "AI 1", { ai: true });
+playerJoin(4, 4, "New");
+drive(3, 75000);
+drive(4, 70000);
+typeLine("/i handicap pace");
+check("a driver who joins the race has an offset", tableRows(), "AI 1 XFG 1:20.000 3 6.00 30.0 +0.0");
+check("one without laps gets none", tableRows(), "New XFG new 0 0.00 0.0 +30.0");
+// The second click confirms
+click("Forget laps");
+click("Forget laps");
+checkShown("the laps can be forgotten", /Forgotten/);
+
+// ================= Whose laps they are: the user's, whatever the player name is
+const drivers = () =>
+  dbQuery("SELECT who, count(*) AS n FROM laps GROUP BY who, ai ORDER BY who, ai")
+    .map(({ who, n }) => `${who} ${n}`)
+    .join(", ");
+startLfs({ host: true });
+connectionJoin(0, "me", "Me");
+connectionJoin(5, "Bob", "^1Bob", { remote: true });
+playerJoin(1, 0, "Me");
+playerJoin(2, 5, "^1Bob");
+playerJoin(3, 0, "Me", { ai: true });
+for (const plid of [1, 2, 3]) drive(plid, 90000, 60000, 60000, 60000);
+// Without a user name an AI driver's key is ? and the name
+check("by the users, an AI driver of one's name by itself", drivers(), "?Me 3, bob 3, me 3");
+raceStart("race", 2);
+drive(1, 61000);
+playerRename(0, "Me too");
+playerRename(5, "Robert");
+typeLine("/i handicap");
+checkRow("another name in the race", 1, "1 Me too 0.00 1:01.000 1");
+playerLeave(2);
+result(0, "Robert", "XFG", 1, 120000, { lapsDone: 2 });
+result(1, "Me too", "XFG", 2, 121000, { lapsDone: 2 });
+result(3, "Me", "XFG", 3, 122000, { lapsDone: 2 });
+// The result without a car (plid 0) was found by the name
+check("each has one row, one who left too", tableRows().length, 3);
+raceEnd();
+playerJoin(7, 5, "Robert");
+typeLine("/i handicap pace");
+check("the pace stays theirs", tableRows(), /Robert XFG 1:00\.000 3 0\.00/);
+
+// ---- A database of an older version has the player names alone
+// The laps of "Me", mine and the AI driver's, are given the name I have now: both go to my user. Bob has another name
+// by now
+dbExec(`DROP INDEX laps_who; ALTER TABLE laps DROP COLUMN who; ALTER TABLE laps DROP COLUMN ai;
+  UPDATE laps SET driver = 'Me too' WHERE driver = 'Me'`);
+reload();
+check("its laps are the user's who has the name", drivers(), "?^1Bob 3, me 6");
+]]></test>
+</project>

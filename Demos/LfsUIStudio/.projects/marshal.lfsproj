@@ -1,0 +1,925 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <about description="Race control for admins: the lights of the track and of a layout, which flash by themselves before a car in trouble, and the pit lane of a layout with its speed limit and an exit that can be closed" group="Servers and communities" author="iznoguuud" version="1.0" licence="GPL-3.0-or-later" needs="1.0.0.0" host="true" commands="true" packets="true"/>
+  <value name="inPits" value=""/>
+  <value name="lightsPage" value=""/>
+  <value name="exitButton" value=""/>
+  <value name="pitLimit" value=""/>
+  <value name="pitExit" value=""/>
+  <value name="l1n" value=""/>
+  <value name="l1s" value=""/>
+  <value name="b11" value=""/>
+  <value name="b12" value=""/>
+  <value name="b13" value=""/>
+  <value name="b14" value=""/>
+  <value name="b15" value=""/>
+  <value name="l2n" value=""/>
+  <value name="l2s" value=""/>
+  <value name="b21" value=""/>
+  <value name="b22" value=""/>
+  <value name="b23" value=""/>
+  <value name="b24" value=""/>
+  <value name="b25" value=""/>
+  <value name="l3n" value=""/>
+  <value name="l3s" value=""/>
+  <value name="b31" value=""/>
+  <value name="b32" value=""/>
+  <value name="b33" value=""/>
+  <value name="b34" value=""/>
+  <value name="b35" value=""/>
+  <value name="l4n" value=""/>
+  <value name="l4s" value=""/>
+  <value name="b41" value=""/>
+  <value name="b42" value=""/>
+  <value name="b43" value=""/>
+  <value name="b44" value=""/>
+  <value name="b45" value=""/>
+  <value name="l5n" value=""/>
+  <value name="l5s" value=""/>
+  <value name="b51" value=""/>
+  <value name="b52" value=""/>
+  <value name="b53" value=""/>
+  <value name="b54" value=""/>
+  <value name="b55" value=""/>
+  <value name="l6n" value=""/>
+  <value name="l6s" value=""/>
+  <value name="b61" value=""/>
+  <value name="b62" value=""/>
+  <value name="b63" value=""/>
+  <value name="b64" value=""/>
+  <value name="b65" value=""/>
+  <value name="l7n" value=""/>
+  <value name="l7s" value=""/>
+  <value name="b71" value=""/>
+  <value name="b72" value=""/>
+  <value name="b73" value=""/>
+  <value name="b74" value=""/>
+  <value name="b75" value=""/>
+  <value name="l8n" value=""/>
+  <value name="l8s" value=""/>
+  <value name="b81" value=""/>
+  <value name="b82" value=""/>
+  <value name="b83" value=""/>
+  <value name="b84" value=""/>
+  <value name="b85" value=""/>
+  <screen name="Lights" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="10" top="36" width="222" height="154" bstyle="32">
+        <element type="text" id="1" left="12" top="38" width="218" height="14" bstyle="17" text="Race control"/>
+        <element type="text" id="2" left="14" top="56" width="76" height="10" bstyle="64" text="^7All lights"/>
+        <element type="text" id="3" left="90" top="56" width="36" height="10" bstyle="64" text="{lightsPage}"/>
+        <element type="button" id="12" left="128" top="56" width="19" height="10" bstyle="43" text="^1Red" onclick="lightClick"/>
+        <element type="button" id="13" left="148" top="56" width="19" height="10" bstyle="43" text="^3Flash" onclick="lightClick"/>
+        <element type="button" id="14" left="168" top="56" width="19" height="10" bstyle="43" text="^2Green" onclick="lightClick"/>
+        <element type="button" id="15" left="188" top="56" width="19" height="10" bstyle="43" text="Off" onclick="lightClick"/>
+        <element type="button" id="16" left="208" top="56" width="19" height="10" bstyle="43" text="LFS" onclick="lightClick"/>
+        <element type="text" id="100" left="14" top="70" width="76" height="10" bstyle="64" text="{l1n}"/>
+        <element type="text" id="101" left="90" top="70" width="38" height="10" bstyle="64" text="{l1s}"/>
+        <element type="button" id="102" left="128" top="70" width="19" height="10" bstyle="11" text="{b11}" onclick="lightClick"/>
+        <element type="button" id="103" left="148" top="70" width="19" height="10" bstyle="11" text="{b12}" onclick="lightClick"/>
+        <element type="button" id="104" left="168" top="70" width="19" height="10" bstyle="11" text="{b13}" onclick="lightClick"/>
+        <element type="button" id="105" left="188" top="70" width="19" height="10" bstyle="11" text="{b14}" onclick="lightClick"/>
+        <element type="button" id="106" left="208" top="70" width="19" height="10" bstyle="11" text="{b15}" onclick="lightClick"/>
+        <element type="text" id="110" left="14" top="80" width="76" height="10" bstyle="64" text="{l2n}"/>
+        <element type="text" id="111" left="90" top="80" width="38" height="10" bstyle="64" text="{l2s}"/>
+        <element type="button" id="112" left="128" top="80" width="19" height="10" bstyle="11" text="{b21}" onclick="lightClick"/>
+        <element type="button" id="113" left="148" top="80" width="19" height="10" bstyle="11" text="{b22}" onclick="lightClick"/>
+        <element type="button" id="114" left="168" top="80" width="19" height="10" bstyle="11" text="{b23}" onclick="lightClick"/>
+        <element type="button" id="115" left="188" top="80" width="19" height="10" bstyle="11" text="{b24}" onclick="lightClick"/>
+        <element type="button" id="116" left="208" top="80" width="19" height="10" bstyle="11" text="{b25}" onclick="lightClick"/>
+        <element type="text" id="120" left="14" top="90" width="76" height="10" bstyle="64" text="{l3n}"/>
+        <element type="text" id="121" left="90" top="90" width="38" height="10" bstyle="64" text="{l3s}"/>
+        <element type="button" id="122" left="128" top="90" width="19" height="10" bstyle="11" text="{b31}" onclick="lightClick"/>
+        <element type="button" id="123" left="148" top="90" width="19" height="10" bstyle="11" text="{b32}" onclick="lightClick"/>
+        <element type="button" id="124" left="168" top="90" width="19" height="10" bstyle="11" text="{b33}" onclick="lightClick"/>
+        <element type="button" id="125" left="188" top="90" width="19" height="10" bstyle="11" text="{b34}" onclick="lightClick"/>
+        <element type="button" id="126" left="208" top="90" width="19" height="10" bstyle="11" text="{b35}" onclick="lightClick"/>
+        <element type="text" id="130" left="14" top="100" width="76" height="10" bstyle="64" text="{l4n}"/>
+        <element type="text" id="131" left="90" top="100" width="38" height="10" bstyle="64" text="{l4s}"/>
+        <element type="button" id="132" left="128" top="100" width="19" height="10" bstyle="11" text="{b41}" onclick="lightClick"/>
+        <element type="button" id="133" left="148" top="100" width="19" height="10" bstyle="11" text="{b42}" onclick="lightClick"/>
+        <element type="button" id="134" left="168" top="100" width="19" height="10" bstyle="11" text="{b43}" onclick="lightClick"/>
+        <element type="button" id="135" left="188" top="100" width="19" height="10" bstyle="11" text="{b44}" onclick="lightClick"/>
+        <element type="button" id="136" left="208" top="100" width="19" height="10" bstyle="11" text="{b45}" onclick="lightClick"/>
+        <element type="text" id="140" left="14" top="110" width="76" height="10" bstyle="64" text="{l5n}"/>
+        <element type="text" id="141" left="90" top="110" width="38" height="10" bstyle="64" text="{l5s}"/>
+        <element type="button" id="142" left="128" top="110" width="19" height="10" bstyle="11" text="{b51}" onclick="lightClick"/>
+        <element type="button" id="143" left="148" top="110" width="19" height="10" bstyle="11" text="{b52}" onclick="lightClick"/>
+        <element type="button" id="144" left="168" top="110" width="19" height="10" bstyle="11" text="{b53}" onclick="lightClick"/>
+        <element type="button" id="145" left="188" top="110" width="19" height="10" bstyle="11" text="{b54}" onclick="lightClick"/>
+        <element type="button" id="146" left="208" top="110" width="19" height="10" bstyle="11" text="{b55}" onclick="lightClick"/>
+        <element type="text" id="150" left="14" top="120" width="76" height="10" bstyle="64" text="{l6n}"/>
+        <element type="text" id="151" left="90" top="120" width="38" height="10" bstyle="64" text="{l6s}"/>
+        <element type="button" id="152" left="128" top="120" width="19" height="10" bstyle="11" text="{b61}" onclick="lightClick"/>
+        <element type="button" id="153" left="148" top="120" width="19" height="10" bstyle="11" text="{b62}" onclick="lightClick"/>
+        <element type="button" id="154" left="168" top="120" width="19" height="10" bstyle="11" text="{b63}" onclick="lightClick"/>
+        <element type="button" id="155" left="188" top="120" width="19" height="10" bstyle="11" text="{b64}" onclick="lightClick"/>
+        <element type="button" id="156" left="208" top="120" width="19" height="10" bstyle="11" text="{b65}" onclick="lightClick"/>
+        <element type="text" id="160" left="14" top="130" width="76" height="10" bstyle="64" text="{l7n}"/>
+        <element type="text" id="161" left="90" top="130" width="38" height="10" bstyle="64" text="{l7s}"/>
+        <element type="button" id="162" left="128" top="130" width="19" height="10" bstyle="11" text="{b71}" onclick="lightClick"/>
+        <element type="button" id="163" left="148" top="130" width="19" height="10" bstyle="11" text="{b72}" onclick="lightClick"/>
+        <element type="button" id="164" left="168" top="130" width="19" height="10" bstyle="11" text="{b73}" onclick="lightClick"/>
+        <element type="button" id="165" left="188" top="130" width="19" height="10" bstyle="11" text="{b74}" onclick="lightClick"/>
+        <element type="button" id="166" left="208" top="130" width="19" height="10" bstyle="11" text="{b75}" onclick="lightClick"/>
+        <element type="text" id="170" left="14" top="140" width="76" height="10" bstyle="64" text="{l8n}"/>
+        <element type="text" id="171" left="90" top="140" width="38" height="10" bstyle="64" text="{l8s}"/>
+        <element type="button" id="172" left="128" top="140" width="19" height="10" bstyle="11" text="{b81}" onclick="lightClick"/>
+        <element type="button" id="173" left="148" top="140" width="19" height="10" bstyle="11" text="{b82}" onclick="lightClick"/>
+        <element type="button" id="174" left="168" top="140" width="19" height="10" bstyle="11" text="{b83}" onclick="lightClick"/>
+        <element type="button" id="175" left="188" top="140" width="19" height="10" bstyle="11" text="{b84}" onclick="lightClick"/>
+        <element type="button" id="176" left="208" top="140" width="19" height="10" bstyle="11" text="{b85}" onclick="lightClick"/>
+        <element type="text" id="4" left="14" top="154" width="214" height="10" bstyle="64" text="{inPits}"/>
+        <element type="button" id="5" left="14" top="172" width="66" height="12" bstyle="43" text="{exitButton}" onclick="exitClick"/>
+        <element type="button" id="6" left="84" top="172" width="52" height="12" bstyle="43" text="Read layout" onclick="readClick"/>
+        <element type="button" id="7" left="140" top="172" width="40" height="12" bstyle="43" text="Next page" onclick="pageClick"/>
+        <element type="button" id="8" left="190" top="172" width="38" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="PitLane" kind="overlay">
+    <ui>
+      <element type="text" id="200" left="150" top="24" width="100" height="10" bstyle="32" text="^7Pit lane: ^3{pitLimit}"/>
+      <element type="text" id="201" left="150" top="34" width="100" height="8" bstyle="32" text="{pitExit}"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// marshal: race control for the host and admins. The lights of the track and of a layout by a menu, those before a car in
+// trouble flash by themselves, and the pit lane of a layout, which LFS does not watch, has its speed limit and an exit
+// that can be closed. LFS tells which lights a layout has and where, and who crosses its InSim checkpoints.
+
+// ---- Settings
+const PIT_LIMIT = 80; // setting: Speed limit in the pit lane of a layout, km/h; 0: none [0 to 300]
+const PIT_MORE = 1; // setting: km/h over it that are let pass [0 to 20]
+const PIT_IN = 1; // setting: Number of the InSim checkpoint at its entry, as the layout editor shows it [0 to 3]
+const PIT_OUT = 2; // setting: Number of the InSim checkpoint at its exit [0 to 3]
+const PENALTY = "drive-through"; // setting: What speeding there, or leaving at red, brings [warning, drive-through, 30 seconds, spectate]
+const EXIT_LIGHTS = -1; // setting: Identifier of the lights at the exit, as the layout editor shows it; -1: none [-1 to 63]
+const YELLOW = true; // setting: Lights before a car in trouble flash by themselves
+const SOUNDS = true; // setting: A sound of LFS's with a penalty
+
+const FLASH_TIME = 600; // ms
+const CLEAR_TIME = 5; // seconds a light is green after the trouble before it
+const READ_TIME = 1500; // ms in which LFS tells all objects of a layout
+const ROWS = 8;
+const FIRST_ROW = 100; // the button of the first row, each next one 10 higher
+
+// Of LFS's InSim.txt
+const TINY_AXM = 25;
+const PMO_TINY_AXM = 4; // the PMOAction of the packets that answer TINY_AXM
+const START_LIGHTS = [149, 150, 151]; // the kinds of lights a layout can have; their number is in the low 6 bits of Flags
+const CHECKPOINT = 252; // an InSim checkpoint; its number is in the low 2 bits of Flags
+// How a car crossed a checkpoint: in its direction or against it
+const UCO_FORWARD = 2;
+const UCO_REVERSE = 3;
+const OUR_REQUEST = 25; // the ReqI of our TINY_AXM, by which its answers are known from those to others
+
+// ---- State
+// By plid: ucid, name, ai, inPits, isFined (in this stay), x, y, inTrouble, laps and finished in this race
+const cars = {};
+let race = null; // { laps } while one runs, 0 laps for one by time or when they are not known
+// The lights: 0 is the track's own, then those of the layout: { number (null: the track's own), x, y, along (metres of the
+// lap, null where there is none), chosen ("red", "flash", "green", "off", "" for LFS's), auto ("flash", "green", ""), clear
+// (seconds green is left), shown (what LFS was told last) }
+const newLight = (number, x = 0, y = 0, along = null) => {
+  return { number, x, y, along, chosen: "", auto: "", clear: 0, shown: "" };
+};
+let lights = [newLight(null)];
+let found = null; // the lights LFS tells of now, by number; null while it is not asked
+let exitClosed = false;
+let isLit = false; // of those that flash
+const pages = {}; // by ucid, of everybody: the page of the menu
+
+const mayAdmin = (ucid) => ucid === 0 || isAdmin(ucid);
+const nameOf = (car) => `${car.name}^8`;
+
+function tell(ucid, text, isWrong = false) {
+  sendMessage(ucid, `^3Race control: ^8${text}`, isWrong && SOUNDS ? "error" : undefined);
+}
+
+// ---- The lights of the layout, as LFS tells them
+function readLayout() {
+  found = {};
+  sendPacket("TINY", { ReqI: OUR_REQUEST, SubT: TINY_AXM });
+  setTimeout(useFound, READ_TIME);
+}
+
+// Lights of one number are switched together: they stand where the first of them does. LFS gives places in 1/16 m
+function takeObjects(objects) {
+  for (const { X, Y, Index, Flags } of objects) {
+    if (START_LIGHTS.includes(Index)) found[Flags & 63] ??= { x: X / 16, y: Y / 16 };
+  }
+}
+
+function useFound() {
+  // Used already, by the timer of a request before this one
+  if (!found) return;
+  const before = Object.fromEntries(lights.slice(1).map((light) => [light.number, light]));
+  const numbers = Object.keys(found).map(Number);
+  const layout = numbers.map((number) => {
+    const { x, y } = found[number];
+    const light = newLight(number, x, y, trackPosition(x, y)?.along ?? null);
+    // What was chosen and told stays, or the lights would be switched back and told again
+    const { chosen = "", shown = "" } = before[number] ?? {};
+    return Object.assign(light, { chosen, shown });
+  });
+  found = null;
+  lights = [lights[0], ...layout.sort((a, b) => (a.along ?? Infinity) - (b.along ?? Infinity) || a.number - b.number)];
+  switchLights();
+  refresh();
+}
+
+// ---- What they show
+const BULBS = {
+  track: { red: ["red1", "red2", "red3"], green: ["green"], off: [], flash: ["red1", "red2", "red3"] },
+  layout: { red: ["red"], green: ["green"], off: [], flash: ["amber"] },
+};
+
+// A closed pit exit, then what an admin chose of red, then trouble, then the rest
+function stateOf(light) {
+  if (light.number !== null && light.number === EXIT_LIGHTS) return exitClosed ? "red" : light.chosen || "green";
+  if (light.chosen === "red") return "red";
+  return light.auto || light.chosen;
+}
+
+// Only what is another one than LFS was told goes to it
+function switchLights() {
+  for (const light of lights) {
+    const state = stateOf(light);
+    const isTrack = light.number === null;
+    // A flashing light is dark every other time
+    const now = state === "flash" && !isLit ? "off" : state;
+    if (now === light.shown) continue;
+    light.shown = now;
+    // The state "" has no bulbs: undefined gives the lights back to LFS
+    setLights(
+      isTrack ? "main" : "layout",
+      BULBS[isTrack ? "track" : "layout"][now],
+      isTrack ? undefined : light.number,
+    );
+  }
+}
+
+function flash() {
+  isLit = !isLit;
+  if (lights.some((light) => stateOf(light) === "flash")) switchLights();
+}
+
+// ---- Trouble: the lights a driver passes last before such a car
+function lightBefore({ x, y }) {
+  // useFound has them in the order of the lap
+  const placed = lights.filter(({ along, number }) => along !== null && number !== EXIT_LIGHTS);
+  const at = placed.length ? trackPosition(x, y)?.along : undefined;
+  if (at === undefined || at === null) return null;
+  // Before the first ones of a lap the last ones of the lap are those passed last
+  return placed.findLast(({ along }) => along <= at) ?? placed.at(-1);
+}
+
+function stepTrouble() {
+  if (!YELLOW) return;
+  const before = Object.values(cars)
+    .filter((car) => car.inTrouble && car.x !== undefined)
+    .map(lightBefore);
+  let isOther = false;
+  for (const light of lights) {
+    const was = light.auto;
+    if (before.includes(light)) Object.assign(light, { auto: "flash", clear: CLEAR_TIME });
+    // Counts down with every call, one a second from onTimer
+    else if (light.auto) light.auto = light.clear-- > 0 ? "green" : "";
+    isOther ||= was !== light.auto;
+  }
+  if (isOther) {
+    switchLights();
+    refresh();
+  }
+}
+
+function onCarFlag(plid, flag, raised) {
+  if (flag !== "yellow" || !cars[plid]) return;
+  cars[plid].inTrouble = raised;
+  stepTrouble();
+}
+
+// ---- The pit lane of the layout
+const WAYS = {
+  "drive-through": ["has to drive through the pits", (user) => `/p_dt ${user}`],
+  "30 seconds": ["gets 30 seconds added", (user) => `/p_30 ${user}`],
+  spectate: ["was sent to spectate", (user) => `/spec ${user}`],
+};
+
+// A penalty is for a race, outside of one the driver is told. In the last lap a drive-through cannot be driven any more:
+// there the time is added
+function wayFor(car) {
+  if (PENALTY === "warning" || !isHost()) return null;
+  if (PENALTY === "spectate") return WAYS.spectate;
+  if (!race || car.finished) return null;
+  const isLast = race.laps > 0 && car.laps >= race.laps - 1;
+  return WAYS[isLast ? "30 seconds" : PENALTY];
+}
+
+// Once for each stay; `why` gives the reason with its speeds as the function it gets writes them, for each in their units
+function fine(car, why) {
+  if (car.isFined || car.ai || car.ucid < 0) return;
+  car.isFined = true;
+  const way = wayFor(car);
+  log(`${nameOf(car)}: ${why((kmh) => `${Math.round(kmh)} km/h`)}`);
+  const forPlayer = (ucid) => why((kmh) => speedText(ucid, kmh));
+  if (!way) return tell(car.ucid, forPlayer(car.ucid), true);
+  for (const ucid of Object.keys(pages).map(Number)) {
+    tell(ucid, `${nameOf(car)} ${way[0]}: ${forPlayer(ucid)}`, ucid === car.ucid);
+  }
+  // LFS tells no user name in single player: its commands take the player name too
+  sendCommand(way[1](userName(car.ucid) || car.name.replace(/\^\d/g, "")));
+}
+
+function enterPits(car) {
+  Object.assign(car, { inPits: true, isFined: false });
+  if (car.ai || car.ucid < 0) return;
+  show(car.ucid, "PitLane");
+  fillPitLane();
+}
+
+function leavePits(car) {
+  car.inPits = false;
+  if (car.ucid >= 0 && !car.ai) hide(car.ucid, "PitLane");
+}
+
+function crossed({ PLID, UCOAction, Info }) {
+  const car = cars[PLID];
+  if (!car || Info.Index !== CHECKPOINT || ![UCO_FORWARD, UCO_REVERSE].includes(UCOAction)) return;
+  const number = Info.Flags & 3;
+  const isForward = UCOAction === UCO_FORWARD;
+  // Forward through the entry and backwards through the exit lead into the lane, the other two ways out of it
+  if (number === PIT_IN) {
+    if (isForward) enterPits(car);
+    else leavePits(car);
+  } else if (number === PIT_OUT && !isForward) {
+    enterPits(car);
+  } else if (number === PIT_OUT) {
+    if (exitClosed) {
+      // Counts even when the driver was fined for speeding in this stay
+      car.isFined = false;
+      fine(car, () => "left the pit lane at red");
+    }
+    leavePits(car);
+  }
+  refresh();
+}
+
+function onCarUpdate(plid, position, lap, speed, x, y) {
+  const car = cars[plid];
+  if (!car) return;
+  Object.assign(car, { x, y });
+  if (!car.inPits || !PIT_LIMIT || speed <= PIT_LIMIT + PIT_MORE) return;
+  fine(car, (text) => `${text(speed)} in the pit lane, ${text(PIT_LIMIT)} is the limit`);
+}
+
+function closeExit(isClosed) {
+  exitClosed = isClosed;
+  switchLights();
+  fillPitLane();
+  refresh();
+  log(`Pit exit ${isClosed ? "closed" : "open"}`);
+}
+
+function fillPitLane() {
+  setGlobal("pitExit", exitClosed ? "^1Exit closed" : "^2Exit open");
+  for (const { ucid, inPits } of Object.values(cars)) {
+    if (inPits && ucid >= 0) setValue(ucid, "pitLimit", PIT_LIMIT ? `limit ${speedText(ucid, PIT_LIMIT)}` : "no limit");
+  }
+}
+
+// ---- The menu
+const STATES = { "": "LFS's own", red: "^1red", green: "^2green", off: "off", flash: "^3flashing" };
+const TROUBLE = { flash: "^3trouble", green: "^2clear" };
+
+// The lights on the page a player looks at. A page that is no longer there becomes the last one
+function rowsOf(ucid) {
+  const last = Math.max(0, Math.ceil(lights.length / ROWS) - 1);
+  pages[ucid] = Math.min(pages[ucid] ?? 0, last);
+  return lights.slice(pages[ucid] * ROWS, (pages[ucid] + 1) * ROWS);
+}
+
+function stateText(light) {
+  const state = stateOf(light);
+  return light.auto && state === light.auto ? TROUBLE[state] : STATES[state];
+}
+
+function nameOfLight({ number, along }) {
+  if (number === null) return "The track's own";
+  if (number === EXIT_LIGHTS) return `Pit exit ^8(lights ${number})`;
+  return `Lights ${number}` + (along === null ? "" : ` ^8at ${Math.round(along)} m`);
+}
+
+const CHOICE_TEXTS = ["^1Red", "^3Flash", "^2Green", "Off", "LFS"]; // of a row's buttons, empty in one without lights
+
+function fillLights(ucid) {
+  const rows = rowsOf(ucid);
+  for (let r = 0; r < ROWS; r++) {
+    const light = rows[r];
+    setValue(ucid, `l${r + 1}n`, light ? nameOfLight(light) : "");
+    CHOICE_TEXTS.forEach((text, i) => setValue(ucid, `b${r + 1}${i + 1}`, light ? text : ""));
+    setValue(ucid, `l${r + 1}s`, light ? stateText(light) : "");
+  }
+  const inside = Object.values(cars).filter((car) => car.inPits);
+  setValue(
+    ucid,
+    "inPits",
+    inside.length ? `In the pit lane: ${inside.map(nameOf).join(", ")}` : "Nobody is in the pit lane",
+  );
+  setValue(ucid, "lightsPage", lights.length > ROWS ? `${pages[ucid] + 1}/${Math.ceil(lights.length / ROWS)}` : "");
+  setValue(ucid, "exitButton", exitClosed ? "^2Open the pit exit" : "^1Close the pit exit");
+}
+
+function refresh() {
+  for (const ucid in pages) if (showing(Number(ucid), "Lights")) fillLights(Number(ucid));
+}
+
+const CHOICES = ["red", "flash", "green", "off", ""]; // the buttons of a row, from the left
+
+// A button of a row, or of the row above them all
+function lightClick(ucid, clickId) {
+  if (!mayAdmin(ucid)) return;
+  // The IDs of the five buttons end in 2 to 6 in every row
+  const chosen = CHOICES[(clickId % 10) - 2];
+  const row = Math.floor((clickId - FIRST_ROW) / 10);
+  const clicked = clickId < FIRST_ROW ? lights : [rowsOf(ucid)[row]].filter(Boolean);
+  // A choice ends the flashing for trouble; giving the lights back to LFS does not
+  for (const light of clicked) Object.assign(light, { chosen, auto: chosen ? "" : light.auto });
+  switchLights();
+  refresh();
+}
+
+function exitClick(ucid) {
+  if (mayAdmin(ucid)) closeExit(!exitClosed);
+}
+
+function readClick(ucid) {
+  if (mayAdmin(ucid)) readLayout();
+}
+
+function pageClick(ucid) {
+  pages[ucid] = (pages[ucid] + 1) % Math.ceil(lights.length / ROWS);
+  fillLights(ucid);
+}
+
+function onCommand(ucid, name, params) {
+  const word = params.trim().toLowerCase();
+  if (!["lights", "pit"].includes(name.toLowerCase())) return false;
+  if (!mayAdmin(ucid)) tell(ucid, "only the host and admins may do this", true);
+  else if (["open", "close"].includes(word)) closeExit(word === "close");
+  else {
+    pages[ucid] = 0;
+    fillLights(ucid);
+    show(ucid, "Lights");
+  }
+  return true;
+}
+
+// ---- Events
+function onSessionStart(ucid) {
+  pages[ucid] = 0;
+}
+
+function onSessionEnd(ucid) {
+  delete pages[ucid];
+}
+
+// Out of the garage too, which is no place in the lane of a layout
+function onPlayerJoin(plid, ucid, name, model, inRace, ai) {
+  if (cars[plid]?.inPits) leavePits(cars[plid]);
+  // Driving already as the script loads: a race may be running, its laps not known
+  if (inRace) race ??= { laps: 0 };
+  cars[plid] = { ucid, name, ai, inPits: false, isFined: false, inTrouble: false, laps: 0, finished: false };
+  refresh();
+}
+
+function onPlayerLeave(plid) {
+  if (cars[plid]?.inPits) leavePits(cars[plid]);
+  delete cars[plid];
+  stepTrouble();
+  refresh();
+}
+
+// The track's own lights are LFS's as a race starts, those of the layout stay as they were chosen
+function onRaceStart(kind, laps) {
+  race = kind === "race" ? { laps } : null;
+  lights[0].chosen = "";
+  for (const car of Object.values(cars)) {
+    if (car.inPits) leavePits(car);
+    Object.assign(car, { inTrouble: false, laps: 0, finished: false });
+  }
+  switchLights();
+  refresh();
+}
+
+function onRaceEnd() {
+  race = null;
+}
+
+function onLap(plid, lapTime, totalTime, lapsDone) {
+  if (cars[plid]) cars[plid].laps = lapsDone;
+}
+
+function onFinish(plid) {
+  if (cars[plid]) cars[plid].finished = true;
+}
+
+function onTrack() {
+  lights = [lights[0]];
+  readLayout();
+}
+
+function onPacket(type, data) {
+  if (type === "UCO") crossed(packetFields(type, data));
+  if (type === "AXM" && found) {
+    const { ReqI, PMOAction, Info } = packetFields(type, data);
+    if (ReqI === OUR_REQUEST && PMOAction === PMO_TINY_AXM) takeObjects(Info);
+  }
+  // A layout was loaded, or cleared. The third byte is ReqI: 0 when LFS tells it by itself, not as an answer
+  if (type === "AXI" && data[2] === 0) readLayout();
+}
+
+function onTimer() {
+  stepTrouble();
+}
+
+fillPitLane();
+setInterval(flash, FLASH_TIME);
+]]></script>
+  <test><![CDATA[
+// The test of marshal.lfsproj: the lights by the menu, those before a car in trouble, the pit lane of a layout with its
+// limit and its exit, penalties in a race and outside one, a guest, single player.
+
+fastClock();
+
+const forget = () => messages({ clear: true });
+// What was said since the last call, in one line
+const said = () =>
+  plain(messages({ clear: true }))
+    .join(" | ")
+    .replaceAll("Race control: ", "");
+const commands = () => messages().filter((text) => text.startsWith("/"));
+const drive = (seconds, cars) => driveFor(seconds * 1000, cars, 250);
+const drop = () => sentPackets({ clear: true });
+// The fourth byte of a TINY is its SubT, 25 is TINY_AXM
+const asksLayout = () => drop().filter(({ type, data }) => type === "TINY" && data[3] === 25).length;
+
+// The lights of a layout on the test's circuit: { number: metres of the lap }, and something that is none
+const objectAt = (metres, Index, Flags) => {
+  const { x, y } = ovalPlace(metres, 8);
+  return { X: Math.round(x * 16), Y: Math.round(y * 16), Index, Flags };
+};
+function layout(places, kind = 149) {
+  const objects = Object.entries(places).map(([number, metres]) => objectAt(metres, kind, Number(number)));
+  packet("AXM", { ReqI: 25, PMOAction: 4, Info: [...objects, objectAt(5, 20, 3)] });
+  wait(1600);
+}
+const FORWARD = 2;
+const cross = (plid, checkpoint, action = FORWARD) =>
+  packet("UCO", { PLID: plid, UCOAction: action, Info: { Index: 252, Flags: checkpoint } });
+const rows = (ucid = 0) =>
+  // The buttons at a row's end are the same in each
+  plain(tableRows(100, 10, 8, ucid)).map((row) => row.replace(/ Red Flash Green Off LFS$/, ""));
+
+function server(options = {}, guests = ["bob", "cem"]) {
+  settings(options);
+  startLfs({ track: "BL1", host: true });
+  joinMe();
+  guests.forEach((user, i) => {
+    const name = user[0].toUpperCase() + user.slice(1);
+    connectionJoin(i + 2, user, name, { remote: true });
+    playerJoin(i + 2, i + 2, name);
+  });
+  wait(1100);
+}
+
+// ================= The lights
+server();
+check("LFS is asked for the layout", asksLayout(), 1);
+wait(2000);
+typeLine("/i lights");
+check("a track without one: its own lights", rows().filter(Boolean), "The track's own LFS's own");
+checkFit("the menu");
+click("Red");
+check("red", lights(), "red1");
+check("three bulbs", lights().length, 3);
+// The row of the track's own lights: 102 red, 103 flash, 104 green, 105 off, 106 LFS's own
+click(104);
+check("green", lights().join(), "green");
+click("Off");
+check("off", lights().join(), "");
+click(106);
+check("LFS's again", lights(), null);
+
+packet("AXI", { NumO: 3 });
+check("a layout is loaded: asked again", asksLayout(), 1);
+layout({ 7: 400, 3: 100, 0: 250 });
+check(
+  "its lights, in the order of the lap",
+  rows().filter(Boolean).join(" | "),
+  "The track's own LFS's own | Lights 3 at 100 m LFS's own | Lights 0 at 250 m LFS's own | Lights 7 at 400 m LFS's own",
+);
+checkFit("with places");
+// The red of the second row, lights 3
+click(112);
+check("one of them red", lights(3).join(), "red");
+check("the others as they were", lights(7), null);
+// The flash of the row above them all
+click(13);
+const seen = new Set();
+for (let i = 0; i < 6; i++) {
+  wait(300);
+  seen.add(`${lights(0)} ${lights(7)} ${lights()}`);
+}
+check("all flash, together", [...seen].sort().join("/"), "  /amber amber red1,red2,red3");
+check("the track's own in red", rows()[0], "The track's own flashing");
+click(14);
+check("all green", `${lights()} ${lights(3)} ${lights(7)}`, "green green green");
+layout({ 7: 400, 3: 100 });
+drop();
+click("Read layout");
+layout({ 3: 100, 9: 200 });
+check(
+  "read again: one is gone, one is new",
+  rows().filter(Boolean).join(" | "),
+  /Lights 3 .* green \| Lights 9 .* LFS's own$/,
+);
+raceStart("race", 5);
+check("a race start is LFS's", lights(), null);
+check("the layout's stay", lights(3).join(), "green");
+const many = Object.fromEntries(Array.from({ length: 11 }, (_, i) => [i + 10, 40 * i]));
+click("Read layout");
+layout(many, 151);
+check("more than a page", button(3), "1/2");
+click("Next page");
+// 12 lights with the track's own, 8 on the first page
+check("the second one", rows().filter(Boolean).length, 4);
+checkFit("the second page");
+// The red of the second page's second row, the tenth light in all
+click(112);
+check("its lights are switched", lights(18).join(), "red");
+click("Next page");
+check("and round again", rows()[0], /^The track's own/);
+
+// ================= A car in trouble
+server();
+wait(2000);
+packet("AXI", { NumO: 2 });
+layout({ 1: 100, 2: 300, 5: 500 });
+const at = (plid, metres, speed = 80) => ovalCar(plid, metres, speed);
+carUpdate(at(1, 20), at(2, 350, 0), at(3, 60));
+carUpdate({ ...at(2, 350, 0), flags: ["yellow"] });
+wait(700);
+const flashes = (number) => {
+  const all = [];
+  for (let i = 0; i < 5; i++) {
+    all.push(String(lights(number)));
+    wait(300);
+  }
+  return all.includes("amber") && all.includes("");
+};
+check("the lights before it flash", flashes(2));
+check("no others", `${lights(1)} ${lights(5)}`, "null null");
+typeLine("/i lights");
+check("the menu says why", rows()[2], /^Lights 2 at 300 m trouble$/);
+checkFit("that too");
+carUpdate({ ...at(3, 10, 0), flags: ["yellow"] });
+wait(700);
+check("a car before the first ones: the last of the lap", flashes(5));
+carUpdate({ ...at(2, 350, 60), flags: [] });
+wait(1100);
+check("it drives on: green for some seconds", lights(2).join(), "green");
+check("and the menu", rows()[2], /clear$/);
+wait(7000);
+check("then LFS's again", lights(2), null);
+// The red of the fourth row, lights 5
+click(132);
+check("an admin's red counts more than trouble", lights(5).join(), "red");
+playerLeave(3);
+wait(9000);
+check("and stays", lights(5).join(), "red");
+carUpdate({ ...at(2, 350, 0), flags: ["yellow"] });
+wait(1100);
+playerLeave(2);
+wait(8000);
+check("a car that is gone is no trouble", lights(2), null);
+server({ YELLOW: false });
+layout({ 1: 100 });
+carUpdate({ ...at(2, 350, 0), flags: ["yellow"] });
+wait(2000);
+check("switched off", lights(1), null);
+
+// ================= The pit lane of a layout
+server();
+raceStart("race", 5);
+carUpdate(at(1, 20), at(2, 60), at(3, 100));
+forget();
+drive(2, () => [at(2, 60, 120)]);
+check("no limit on the track", said(), "");
+cross(2, 1);
+checkShown("in the lane: the limit is shown", "Pit lane: limit 80 km/h", 2);
+checkShown("and the exit", "Exit open", 2);
+checkNotShown("not to the others", /Pit lane/, 3);
+drive(2, () => [at(2, 60, 80.9)]);
+check("the limit may be driven, and a little more", said(), "");
+drive(2, () => [at(2, 60, 95)]);
+const fined = messages();
+check("too fast: a drive-through", commands().join(), "/p_dt bob");
+check(
+  "all are told",
+  plain(fined).filter((text) =>
+    /Bob has to drive through the pits: 95 km\/h in the pit lane, 80 km\/h is the limit/.test(text),
+  ).length,
+  3,
+);
+forget();
+drive(3, () => [at(2, 60, 130)]);
+check("once for each stay", said(), "");
+cross(2, 2);
+checkNotShown("out of it", /Pit lane/, 2);
+drive(2, () => [at(2, 60, 130)]);
+check("free again", said(), "");
+cross(2, 1);
+drive(1, () => [at(2, 60, 130)]);
+check("the next stay is a new one", commands().join(), "/p_dt bob");
+forget();
+// Backwards through the entry, further down through the exit
+cross(2, 1, 3);
+drive(1, () => [at(2, 60, 130)]);
+check("out by the entry", said(), "");
+cross(2, 2, 3);
+drive(1, () => [at(2, 60, 130)]);
+check("in by the exit", commands().join(), "/p_dt bob");
+forget();
+// The checkpoints that are neither entry nor exit, a circle, and a car there is not
+cross(2, 0);
+cross(2, 3);
+packet("UCO", { PLID: 2, UCOAction: 0, Info: { Index: 253, Flags: 1 } });
+packet("UCO", { PLID: 99, UCOAction: 2, Info: { Index: 252, Flags: 1 } });
+check("other checkpoints, circles and cars are nothing", said(), "");
+typeLine("/i run units mph", 2);
+// The car leaves the garage: LFS tells of it as of one that joins
+playerJoin(2, 2, "Bob");
+checkNotShown("the garage is no pit lane", /Pit lane/, 2);
+cross(2, 1);
+checkShown("in their units", "Pit lane: limit 50 mph", 2);
+forget();
+drive(1, () => [at(2, 60, 130)]);
+checkSaid("told in them", /2: .*81 mph in the pit lane, 50 mph is the limit/);
+checkSaid("the others in theirs", /3: .*130 km\/h in the pit lane, 80 km\/h is the limit/);
+typeLine("/i run units km/h", 2);
+cross(2, 2);
+
+// ---- The last lap, the finish, practice
+lap(3, 80000, { lapsDone: 4 });
+forget();
+cross(3, 1);
+drive(1, () => [at(3, 60, 130)]);
+check("in the last lap the time is added", commands().join(), "/p_30 cem");
+cross(3, 2);
+finish(3, 400000);
+forget();
+cross(3, 1);
+drive(1, () => [at(3, 60, 130)]);
+check("after the finish it is told only", said(), /^3: 130 km\/h in the pit lane/);
+raceStart("practice");
+forget();
+cross(2, 1);
+drive(1, () => [at(2, 60, 130)]);
+check("in practice too", said(), /^2: 130 km\/h in the pit lane/);
+
+// ---- The exit closed
+typeLine("/i pit close");
+checkShown("a driver there sees it", "Exit closed", 2);
+raceStart("race", 5);
+cross(2, 1);
+forget();
+cross(2, 2);
+check("leaving at red", said(), /2: Bob has to drive through the pits: left the pit lane at red.*\/p_dt bob/);
+typeLine("/i pit open");
+cross(2, 1);
+checkShown("open again", "Exit open", 2);
+cross(2, 2);
+check("nothing against that", commands().join(), "");
+playerJoin(4, 0, "AI 1", { ai: true });
+cross(4, 1);
+drive(1, () => [at(4, 60, 130)]);
+check("AI drivers get no penalty", commands().join(), "");
+
+// ================= Settings
+server({ EXIT_LIGHTS: 4, PENALTY: "warning", PIT_IN: 3, PIT_OUT: 0, PIT_LIMIT: 50 });
+wait(2000);
+packet("AXI", { NumO: 2 });
+layout({ 4: 200, 1: 100 });
+check("the exit has lights: green", lights(4).join(), "green");
+typeLine("/i lights");
+check("marked", rows()[2], "Pit exit (lights 4) green");
+checkFit("that name");
+click("Close the pit exit");
+check("closed: red", lights(4).join(), "red");
+checkShown("the button opens it", "Open the pit exit");
+raceStart("race", 5);
+forget();
+cross(2, 3);
+drive(1, () => [at(2, 60, 60)]);
+check("a warning", said(), /^2: 60 km\/h in the pit lane, 50 km\/h is the limit$/);
+checkShown("the menu names who is in the lane", "In the pit lane: Bob");
+playerLeave(2);
+check("but not who went to spectate", texts().includes("Nobody is in the pit lane"));
+playerJoin(2, 2, "Bob", "XFG");
+cross(2, 0);
+check("and one for the red light", said(), "2: left the pit lane at red");
+click("Open the pit exit");
+check("green again", lights(4).join(), "green");
+server({ PENALTY: "spectate", PIT_LIMIT: 0 });
+cross(2, 1);
+drive(1, () => [at(2, 60, 200)]);
+check("no limit", said(), "");
+checkShown("told so", "Pit lane: no limit", 2);
+typeLine("/i pit close");
+forget();
+cross(2, 2);
+check("to spectate, in practice too", commands().join(), "/spec bob");
+server({ PENALTY: "30 seconds" });
+raceStart("race", 5);
+cross(2, 1);
+forget();
+drive(1, () => [at(2, 60, 200)]);
+check("30 seconds", commands().join(), "/p_30 bob");
+
+// ================= Who may, sounds, loaded again
+forget();
+typeLine("/i lights", 2);
+check("not a guest", said(), /2: only the host and admins/);
+check("nothing opened", button(1, 2), null);
+typeLine("/i pit close", 2);
+check("nor the exit", said(), /2: only the host and admins/);
+adminChange(2, true);
+// The first question has LFS asked; the answer is there 5 s later at most
+isAdmin(2);
+wait(6000);
+typeLine("/i lights", 2);
+checkButton("an admin may", 1, "Race control", 2);
+drop();
+reload();
+check("loaded again: the layout is asked for", asksLayout(), 1);
+setTrack("SO1");
+check("another track: again", asksLayout() > 0);
+
+// ================= Single player: one's own car is told, nothing is commanded
+settings({});
+startLfs("BL1");
+joinMe();
+raceStart("race", 5);
+carUpdate(at(1, 20));
+forget();
+cross(1, 1);
+drive(1, () => [at(1, 60, 130)]);
+check("told", said(), "130 km/h in the pit lane, 80 km/h is the limit");
+typeLine("/i lights");
+checkButton("the lights by the menu", 1, "Race control");
+click("Red");
+check("work", lights().length, 3);
+
+// ================= As in LFS: a layout that is there, a car that drives, commands that are done
+startLfs("BL1", { host: true, commands: true });
+connectionJoin(0, "host", "Host");
+connectionJoin(2, "bob", "^2Bob", { remote: true });
+placeObject(149, 5, 60, 0, { flags: 3 });
+// InSim checkpoints 1 and 2, 8 m to each side
+placeObject(252, 0, 100, 0, { flags: 1 | (8 << 2) });
+placeObject(252, 0, 200, 0, { flags: 2 | (8 << 2) });
+playerJoin(2, 2, "^2Bob", "XFG");
+raceStart("race", 5);
+typeLine("/i lights");
+click("Read layout");
+wait(2000);
+checkShown("its lights are found", /^Lights 3/);
+const past = (...metres) => metres.forEach((y) => carUpdate({ plid: 2, x: 0, y, speed: 120 }));
+past(90, 95);
+checkShown("before the entry", "Nobody is in the pit lane");
+past(110);
+checkShown("in the lane", "In the pit lane: Bob");
+past(120);
+checkSaid("too fast there", /Bob has to drive through the pits: 120 km\/h in the pit lane/);
+past(210);
+checkShown("behind the exit", "Nobody is in the pit lane");
+past(110);
+checkShown("in it backwards", "In the pit lane: Bob");
+sendCommand("/spec bob");
+wait(100);
+checkShown("sent away by somebody else", "Nobody is in the pit lane");
+settings({ PENALTY: "spectate" });
+startLfs("BL1", { host: true, commands: true });
+connectionJoin(0, "host", "Host");
+connectionJoin(2, "bob", "^2Bob", { remote: true });
+placeObject(252, 0, 100, 0, { flags: 1 | (8 << 2) });
+playerJoin(2, 2, "^2Bob", "XFG");
+typeLine("/i lights");
+past(90, 110, 120);
+wait(100);
+check("sent to spectate", carDetails(2), null);
+checkShown("and out of the lane", "Nobody is in the pit lane");
+]]></test>
+</project>

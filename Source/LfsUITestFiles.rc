@@ -1,0 +1,2 @@
+// The files of LFS's a test makes, for LfsUIProjectTester.pas, compiled into LfsUITestFiles.res by Demos\LfsUIStudio\build.ps1
+LFSUITESTFILES RCDATA "LfsUITestFiles.js"

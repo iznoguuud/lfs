@@ -1,0 +1,541 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <about description="Tells the other projects the names of LFS's mods, which it asks LFS's web API for. It looks through all of them too. It has no screens" group="Tools" author="iznoguuud" version="1.0" licence="GPL-3.0-or-later" needs="1.0.0.0" host="true"/>
+  <script><![CDATA[
+// mods: the names of LFS's vehicle mods, for the other projects that run at once: LFS tells a script only a mod's code,
+// such as C52608. The name comes from LFS's web API, once for each mod, and is kept in the project's database.
+//
+// For others: "carNames" shared { code: name }, the names known; "carNamesWanted" { cars: [code] } asks for more, as only
+// the mods on the track are looked up without it. "modsWanted" { search } looks through all of LFS's mods, which are asked
+// for then, once a day; its answer is "modsFound" { search, mods: [{ car, name, author }], count, state }, the most
+// downloaded first: state "" for a full answer, "asking" when another one follows, else why there is none.
+
+// ---- Settings
+const WEB_LFS_ID = false; // web: id.lfs.net
+const WEB_LFS_API = false; // web: api.lfs.net
+const CLIENT_ID = ""; // setting: Client ID of your application at lfs.net/account/api
+const CLIENT_SECRET = ""; // secret: Client secret of that application
+
+const TOKEN_ADDRESS = "https://id.lfs.net/oauth2/access_token";
+const MOD_ADDRESS = "https://api.lfs.net/vehiclemod/";
+const MOD = /^[0-9A-F]{6}$/; // any other car's code has three letters
+const PAUSE = 1000; // ms between two requests
+const FAILURE_WAIT = 600000; // ms after a failure until the next try
+const AGE = 30 * 24 * 3600000; // ms until a mod is asked for again: its author can give it another name
+const SHOWN = 8; // mods the command tells
+const LIST_AGE = 24 * 3600000; // ms until the list of all mods is asked for again
+const MOST_FOUND = 80; // mods an answer to another project has
+
+// ---- The database
+dbExec(`
+  CREATE TABLE IF NOT EXISTS mods (
+    car TEXT PRIMARY KEY,                  -- its code
+    name TEXT,                             -- NULL: LFS tells none, such as for a mod that was taken away
+    author TEXT,
+    asked INTEGER NOT NULL                 -- when, ms
+  );
+  CREATE TABLE IF NOT EXISTS list (        -- all of LFS's mods, as it told them last
+    car TEXT PRIMARY KEY,
+    name TEXT NOT NULL,
+    author TEXT,
+    downloads INTEGER NOT NULL
+  );
+`);
+
+const SQL = {
+  all: "SELECT car, name, author, asked FROM mods",
+  // One that LFS does not tell any more keeps the name it had
+  keep: `
+    INSERT INTO mods VALUES (?, ?, ?, ?) ON CONFLICT (car) DO UPDATE
+    SET name = coalesce(excluded.name, name), author = coalesce(excluded.author, author), asked = excluded.asked`,
+  listed: "SELECT name, author AS userName FROM list WHERE car = ?",
+  clearList: "DELETE FROM list",
+  // ?: a JSON array of [code, name, author, downloads]
+  fillList: `
+    INSERT OR REPLACE INTO list
+    SELECT value ->> 0, value ->> 1, value ->> 2, value ->> 3 FROM json_each(?)`,
+};
+
+// ---- State
+const known = Object.fromEntries(dbQuery(SQL.all).map((mod) => [mod.car, mod]));
+const wanted = []; // codes, the one asked for first
+const cars = {}; // plid -> code, of the mods on the track
+const searches = []; // { search, ucid } that wait for the list, ucid null for another project's
+let listAsked = Number(loadData("list")) || 0; // when LFS told all mods last, ms
+let fault = faultOf(); // why nothing is asked for, "" when all is well
+let token = ""; // what LFS's API wants to see, it ends after some time
+let isAsking = false; // or pausing
+let isRefused = false; // LFS did not take the token just given
+let isFailing = false;
+
+function faultOf() {
+  if (!WEB_LFS_ID || !WEB_LFS_API) {
+    const host = WEB_LFS_ID ? "api.lfs.net" : "id.lfs.net";
+    return `"May reach ${host} on the web" is off in the settings`;
+  }
+  return CLIENT_ID.trim() && CLIENT_SECRET.trim() ? "" : "the settings lack the client ID or the client secret";
+}
+
+function tellFault() {
+  if (fault) log(`LFS is not asked for the names of mods: ${fault}`);
+}
+
+const named = () => Object.values(known).filter(({ name }) => name);
+
+function shareNames() {
+  setShared("carNames", Object.fromEntries(named().map(({ car, name }) => [car, name])));
+}
+
+tellFault();
+shareNames();
+
+// ---- LFS's web API: one request at a time
+function want(car) {
+  // One never asked for has no time: the comparison with NaN is false, so it is
+  if (!MOD.test(car) || wanted.includes(car) || Date.now() - known[car]?.asked < AGE) return;
+  // The list of all mods, while it is new enough, spares a request
+  const [listed] = isListOld() ? [] : dbQuery(SQL.listed, car);
+  if (listed) return keepMod(car, listed);
+  wanted.push(car);
+  askNext();
+}
+
+function askNext() {
+  if (fault || isAsking || !(wanted.length || searches.length)) return;
+  isAsking = true;
+  const headers = { Authorization: `Bearer ${token}` };
+  // A search goes first: somebody waits for it, and the list may name the mods wanted too
+  if (token && searches.length) return webRequest("list", MOD_ADDRESS, null, "GET", headers);
+  // The first one stays in the list until it is answered
+  if (token) return webRequest("mod", MOD_ADDRESS + wanted[0], null, "GET", headers);
+  const fields = { grant_type: "client_credentials", client_id: CLIENT_ID.trim(), client_secret: CLIENT_SECRET.trim() };
+  const form = Object.entries(fields).map(([name, value]) => `${name}=${encodeURIComponent(value)}`);
+  const formHeaders = { "Content-Type": "application/x-www-form-urlencoded" };
+  webRequest("token", TOKEN_ADDRESS, form.join("&"), "POST", formHeaders);
+}
+
+// isAsking stays true meanwhile, so nothing else is asked for in the pause
+function askAgainIn(ms) {
+  setTimeout(() => {
+    isAsking = false;
+    askNext();
+  }, ms);
+}
+
+// An answer's JSON, {} for none
+function dataOf(text) {
+  try {
+    return JSON.parse(text) ?? {};
+  } catch {
+    return {};
+  }
+}
+
+// No answer, or one that is of no use: told once, until LFS answers again
+function fail(status, text) {
+  if (!isFailing) log(`LFS does not tell the names of mods, trying again: ${status || ""} ${text.slice(0, 200)}`);
+  isFailing = true;
+  answerSearches("LFS does not answer now");
+  askAgainIn(FAILURE_WAIT);
+}
+
+function takeToken(status, text) {
+  const { access_token: given } = dataOf(text);
+  // LFS refuses the application itself: asking again would not help, so there is no more until the settings change
+  if ([400, 401, 403].includes(status)) {
+    fault = `LFS does not know the application (${status}), look at the client ID and secret in the settings, and at its redirect URI at LFS`;
+    answerSearches(fault);
+    return tellFault();
+  }
+  if (status !== 200 || !given) return fail(status, "no token");
+  token = given;
+  askAgainIn(PAUSE);
+}
+
+// The token has ended; when a new one is not taken either something else is wrong
+function renewToken(status, text) {
+  token = "";
+  if (isRefused) return fail(status, text);
+  isRefused = true;
+  askAgainIn(PAUSE);
+}
+
+function answered() {
+  isRefused = false;
+  isFailing = false;
+  askAgainIn(PAUSE);
+}
+
+function takeMod(status, text) {
+  const { data } = dataOf(text);
+  // LFS has no such mod any more: that is kept as well, so that it is not asked for each time
+  const isNone = status === 404 || status === 410;
+  if (!isNone && (status !== 200 || typeof data?.name !== "string")) return fail(status, text);
+  keepMod(wanted.shift(), isNone ? {} : data);
+  answered();
+}
+
+// All of LFS's mods but those their authors keep to themselves
+function takeList(status, text) {
+  const { data } = dataOf(text);
+  if (status !== 200 || !Array.isArray(data) || !data.length) return fail(status, text);
+  const mods = data
+    .filter((mod) => !mod.private && MOD.test(mod.id) && mod.name)
+    .map((mod) => [mod.id, mod.name.trim(), mod.userName ?? null, mod.numDownloads ?? 0]);
+  dbExec("BEGIN");
+  dbExec(SQL.clearList);
+  dbExec(SQL.fillList, JSON.stringify(mods));
+  dbExec("COMMIT");
+  listAsked = Date.now();
+  saveData("list", String(listAsked));
+  log(`${mods.length} mods in LFS's list`);
+  answerSearches("");
+  // The mods still wanted are looked up in the new list; those it lacks are asked for one by one
+  wanted.splice(0).forEach(want);
+  answered();
+}
+
+function keepMod(car, data) {
+  const before = known[car] ?? { name: null, author: null };
+  const name = data.name?.trim() || before.name;
+  const author = data.userName || before.author;
+  known[car] = { car, name, author, asked: Date.now() };
+  dbExec(SQL.keep, car, name, author, known[car].asked);
+  log(`${car}: ${nameOf(car) || "LFS tells no name"}`);
+  if (name !== before.name) shareNames();
+}
+
+function onWebAnswer(name, status, text) {
+  if (name === "token") takeToken(status, text);
+  else if (status === 401) renewToken(status, text);
+  else if (name === "list") takeList(status, text);
+  else takeMod(status, text);
+}
+
+// ---- Looking through all mods
+const isListOld = () => Date.now() - listAsked >= LIST_AGE;
+
+// Every word in the name, the author or the code; those most often downloaded first
+function find(search) {
+  const words = search.split(/\s+/).filter(Boolean);
+  // Each word has to be in the code, the name or the author
+  const where = words.map(() => "car || ' ' || name || ' ' || coalesce(author, '') LIKE ? ESCAPE '~'").join(" AND ");
+  // ~ before a % or _ makes it a plain character for LIKE
+  const values = words.map((word) => `%${word.replace(/[~%_]/g, "~$&")}%`);
+  return dbQuery(`SELECT car, name, author FROM list WHERE ${where || "1"} ORDER BY downloads DESC, name`, ...values);
+}
+
+function answer({ search, ucid }, state) {
+  const mods = find(search);
+  if (ucid === null) {
+    return tellProjects("modsFound", { search, mods: mods.slice(0, MOST_FOUND), count: mods.length, state });
+  }
+  if (state === "asking") return sendMessage(ucid, "^3Mods: ^8asking LFS for its list");
+  for (const { car, name, author } of mods.slice(0, SHOWN))
+    sendMessage(ucid, `^3${car}: ^8${name}${author ? ` by ${author}` : ""}`);
+  sendMessage(ucid, `^3Mods: ^8${mods.length} found${mods.length > SHOWN ? `, the first ${SHOWN} are shown` : ""}`);
+  if (state) sendMessage(ucid, `^3Mods: ^8${state}`);
+}
+
+function answerSearches(state) {
+  for (const search of searches.splice(0)) answer(search, state);
+}
+
+// From the list as it is; one that is old is asked for first, and what it had is told meanwhile
+function lookFor(search, ucid) {
+  const wish = { search: search.trim(), ucid };
+  // An old list is still looked through when LFS cannot be asked
+  if (!isListOld() || fault) return answer(wish, isListOld() ? fault : "");
+  answer(wish, "asking");
+  searches.push(wish);
+  askNext();
+}
+
+// ---- Which mods
+function onPlayerJoin(plid, ucid, name, car) {
+  // It may be back from its garage in another car
+  delete cars[plid];
+  if (!MOD.test(car)) return;
+  cars[plid] = car;
+  want(car);
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+}
+
+function onProjectMessage(project, name, data) {
+  if (name === "carNamesWanted" && Array.isArray(data?.cars)) data.cars.map(String).forEach(want);
+  if (name === "modsWanted") lookFor(String(data?.search ?? ""), null);
+}
+
+// ---- The command: /i mods tells the mods on the track, and how it goes; /i mods <words> looks through all of them
+// "Super GT by Ann", "" while it is not known
+function nameOf(car) {
+  const { name, author } = known[car] ?? {};
+  return name ? name + (author ? ` by ${author}` : "") : "";
+}
+
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "mods") return false;
+  if (params.trim()) {
+    lookFor(params, ucid);
+    return true;
+  }
+  const driven = [...new Set(Object.values(cars))];
+  for (const car of driven.slice(0, SHOWN)) sendMessage(ucid, `^3${car}: ^8${nameOf(car) || "no name yet"}`);
+  const counts = `${driven.length} on the track, ${named().length} with a name, ${wanted.length} to ask for`;
+  sendMessage(ucid, `^3Mods: ^8${counts}`);
+  if (fault) sendMessage(ucid, `^3Mods: ^8${fault}`);
+  return true;
+}
+]]></script>
+  <test><![CDATA[
+// The test of mods.lfsproj: what LFS's web API is asked for, what the other projects get, and what happens when the API
+// does not answer. Nothing is sent in a test: webRequests has what would have been.
+// Run it: LfsUIRunnerCon.exe mods.lfsproj test=1
+
+fastClock();
+
+// What was asked for since the last look, which empties the list
+const asked = () => webRequests({ clear: true });
+const urls = () => asked().map(({ data }) => data.url.replace("https://", ""));
+const names = () => JSON.stringify(getShared("carNames"));
+const logged = (pattern) => runLog().filter((line) => pattern.test(line)).length;
+const TOKEN = "id.lfs.net/oauth2/access_token";
+const mod = (code) => `api.lfs.net/vehiclemod/${code}`;
+const tokenGiven = (token = "abc.def") =>
+  webAnswer("token", 200, JSON.stringify({ token_type: "Bearer", expires_in: 3600, access_token: token }));
+const modGiven = (id, name, userName) =>
+  webAnswer("mod", 200, JSON.stringify({ data: { id, name, userName, vehicle: { mass: 900 } } }));
+const aiJoins = (plid, car) => playerJoin(plid, 0, `AI ${plid}`, car, { ai: true });
+const laptimesWants = (...cars) => projectMessage("laptimes", "carNamesWanted", { cars });
+
+function begin(options) {
+  settings(options);
+  startLfs({ track: "BL1", host: true });
+  joinMe();
+  asked();
+}
+const allowed = () => begin({ WEB_LFS_ID: true, WEB_LFS_API: true, CLIENT_ID: " my id ", CLIENT_SECRET: "se&cret+1" });
+
+// ================= Not set up: nothing is asked for, and the log says why
+for (const [options, why] of [
+  [{}, /not asked .*"May reach id\.lfs\.net on the web" is off/],
+  [{ WEB_LFS_ID: true }, /not asked .*"May reach api\.lfs\.net on the web" is off/],
+  [{ WEB_LFS_ID: true, WEB_LFS_API: true, CLIENT_ID: "x" }, /not asked .*lack the client ID or the client secret/],
+]) {
+  begin(options);
+  check(`why nothing is asked for: ${Object.keys(options).join()}`, logged(why), 1);
+  aiJoins(2, "C52608");
+  wait(5000);
+  check("nothing is", urls().length, 0);
+  check("the others are told that it runs", names(), "{}");
+}
+typeLine("/i mods");
+checkSaid("the command tells it", /^0: Mods: the settings lack the client ID/);
+checkSaid("and the mods on the track", /^0: C52608: no name yet$/);
+
+// ================= A mod joins
+allowed();
+wait(5000);
+check("none on the track, nothing asked for", urls().length, 0);
+aiJoins(2, "XRG");
+wait(2000);
+check("nor for LFS's own cars", urls().length, 0);
+aiJoins(2, "C52608");
+aiJoins(3, "ABCDEF");
+aiJoins(4, "C52608");
+const [first, ...more] = asked();
+check("first LFS is asked for a token", `${first.data.method} ${first.data.url}`, `POST https://${TOKEN}`);
+const FORM = "grant_type=client_credentials&client_id=my%20id&client_secret=se%26cret%2B1";
+check("with the ID and the secret", first.data.body, FORM);
+check("as a form", JSON.stringify(first.data.headers), /"Content-Type":\s*"application\/x-www-form-urlencoded"/);
+check("alone", more.length, 0);
+wait(3000);
+check("until it answers", urls().length, 0);
+tokenGiven();
+wait(1100);
+const [second] = asked();
+check("then for the mod", `${second.data.method} ${second.data.url}`, `GET https://${mod("C52608")}`);
+check("with the token", JSON.stringify(second.data.headers), /"Bearer abc\.def"/);
+modGiven("C52608", " Super GT ", "Ann");
+check("the others have its name", names(), '{"C52608":"Super GT"}');
+check("a pause before the next", urls().length, 0);
+wait(1100);
+check("each once", urls().join(), mod("ABCDEF"));
+modGiven("ABCDEF", "Kart Ω", null);
+check("both", names(), '{"C52608":"Super GT","ABCDEF":"Kart Ω"}');
+wait(5000);
+check("no more to ask for", urls().length, 0);
+playerLeave(3);
+messages({ clear: true });
+typeLine("/i mods");
+check(
+  "the command",
+  plain(messages()).join(" | "),
+  "0: C52608: Super GT by Ann | 0: Mods: 1 on the track, 2 with a name, 0 to ask for",
+);
+check("neither the secret nor the token is in the log", /se&cret|abc\.def/.test(runLog().join()), false);
+
+// ================= What others ask for
+// Codes twice, LFS's own cars and what is no code are left out
+laptimesWants("C52608", "XFG", "111111", "222222", "111111", "x/y?z=1", 5);
+projectMessage("laptimes", "carNamesWanted", null);
+projectMessage("laptimes", "carNamesWanted", { cars: "333333" });
+projectMessage("laptimes", "other", { cars: ["333333"] }); // not a message this project knows
+check("one that is not known", urls().join(), mod("111111"));
+webAnswer("mod", 404, '{"error":{"message":"Not found"}}');
+check("LFS has none: told in the log", logged(/^111111: LFS tells no name$/), 1);
+wait(1100);
+check("the next one", urls().join(), mod("222222"));
+modGiven("222222", "Truck", "Bob");
+wait(1100);
+check("those alone", urls().length, 0);
+check("no name is not shared", names(), '{"222222":"Truck","C52608":"Super GT","ABCDEF":"Kart Ω"}');
+
+// ================= The next run
+const aMonth = () => {
+  for (let day = 0; day < 31; day++) wait(24 * 3600000);
+};
+allowed();
+check("the names are kept", names(), /"C52608":"Super GT"/);
+aiJoins(2, "C52608");
+laptimesWants("111111");
+wait(2000);
+check("and not asked for again", urls().length, 0);
+aMonth();
+aiJoins(2, "C52608");
+check("but after a month", urls().join(), TOKEN);
+tokenGiven();
+wait(1100);
+asked();
+webAnswer("mod", 404, "");
+check("one that is gone keeps its name", names(), /"C52608":"Super GT"/);
+aMonth();
+aiJoins(2, "C52608");
+check("the token is still there", urls().join(), mod("C52608"));
+webAnswer("mod", 401, '{"error":{"message":"Authorization error: token expired"}}');
+wait(1100);
+check("ended: a new one", urls().join(), TOKEN);
+tokenGiven("ghi");
+wait(1100);
+check("and the mod again", JSON.stringify(asked()[0].data.headers), /"Bearer ghi"/);
+modGiven("C52608", "Super GT2", "Ann");
+check("its new name", names(), /"C52608":"Super GT2"/);
+
+// ================= LFS does not answer
+aiJoins(3, "0000AA");
+wait(1100);
+asked();
+webAnswer("mod", 0, "no connection");
+check("told", logged(/LFS does not tell the names of mods, trying again: .*no connection/), 1);
+// FAILURE_WAIT is 600 s: 590 are too few, 11 more enough
+wait(590000);
+check("not at once again", urls().length, 0);
+wait(11000);
+check("some time later", urls().join(), mod("0000AA"));
+webAnswer("mod", 200, "<html>");
+wait(601000);
+check("no JSON: again", urls().length, 1);
+webAnswer("mod", 429, "too many");
+wait(601000);
+check("too many: again", urls().length, 1);
+check("told once", logged(/LFS does not tell the names/), 1);
+webAnswer("mod", 401, "");
+wait(1100);
+asked();
+tokenGiven();
+wait(1100);
+asked();
+// The new token is refused as the old one was, so the fault is another one: the next try is 600 s later
+webAnswer("mod", 401, "");
+wait(300000);
+check("a new token that is not taken: no storm", urls().length, 0);
+wait(301000);
+check("but later", urls().join(), TOKEN);
+webAnswer("token", 500, "");
+wait(601000);
+check("no token: later", urls().join(), TOKEN);
+webAnswer("token", 401, '{"error":{"message":"Client authentication failed: invalid_client"}}');
+check("a wrong ID or secret: told", logged(/LFS does not know the application \(401\)/), 1);
+laptimesWants("0000BB");
+wait(3600000);
+check("and never asked with again", urls().length, 0);
+typeLine("/i mods");
+checkSaid("the command tells it", /LFS does not know the application/);
+check("the names known stay", names(), /"C52608":"Super GT2"/);
+
+// ================= All of LFS's mods
+const listed = (id, name, userName, numDownloads, more) => ({ id, name, userName, numDownloads, ...more });
+const listGiven = (...mods) => webAnswer("list", 200, JSON.stringify({ data: mods }));
+const foundFor = () =>
+  toldProjects({ clear: true })
+    .filter(({ name }) => name === "modsFound")
+    .map(({ data }) => `${data.state || data.count}: ${data.mods.map(({ car }) => car).join()}`)
+    .join(" | ");
+const adminWants = (search) => projectMessage("admin", "modsWanted", { search });
+const ALL = "api.lfs.net/vehiclemod/";
+const start = () => {
+  allowed();
+  foundFor();
+  messages({ clear: true });
+};
+start();
+wait(5000);
+check("the list is not asked for by itself", urls().length, 0);
+adminWants("gt");
+check("told that it comes", foundFor(), "asking: ");
+check("a token first", urls().join(), TOKEN);
+tokenGiven();
+wait(1100);
+typeLine("/i mods Super 100%");
+checkSaid("a player is told too", "0: Mods: asking LFS for its list");
+aiJoins(5, "D00001");
+check("then all of them", urls().join(), ALL);
+listGiven(
+  listed("D00001", "Small GT", "Bob", 5),
+  listed("D00002", " Super GT ", "Ann", 900),
+  listed("D00003", "Super 100%_x", "Gtuner", 7),
+  listed("D00004", "Secret GT", "Ann", 1000, { private: true }),
+  listed("bad", "GT", "Ann", 1000),
+);
+check("those most often downloaded first, by the author too", foundFor(), "3: D00002,D00003,D00001");
+check(
+  "the player's own",
+  plain(messages())
+    .filter((text) => /D0000|found/.test(text))
+    .join(" | "),
+  "0: D00003: Super 100%_x by Gtuner | 0: Mods: 1 found",
+);
+check("a mod on the track has its name from it", names(), /"D00001":"Small GT"/);
+wait(5000);
+check("and is not asked for", urls().length, 0);
+adminWants("ann super");
+check("every word", foundFor(), "1: D00002");
+adminWants("%");
+check("a sign is no wildcard", foundFor(), "1: D00003");
+adminWants("d00001");
+check("by its code", foundFor(), "1: D00001");
+adminWants("");
+check("no word: all", foundFor(), "3: D00002,D00003,D00001");
+start();
+adminWants("small");
+check("kept for the next run", foundFor(), "1: D00001");
+check("without LFS", urls().length, 0);
+for (let hour = 0; hour < 25; hour++) wait(3600000);
+adminWants("small");
+// The old list's answer comes first, then the request
+check("a day later what it had, and LFS is asked", `${foundFor()} ${urls().join()}`, `asking: D00001 ${TOKEN}`);
+tokenGiven();
+wait(1100);
+asked();
+webAnswer("list", 0, "the answer is larger than 8 MB");
+check("no answer: told, with what it had", foundFor(), "LFS does not answer now: D00001");
+wait(601000);
+check("nobody waits any more", urls().length, 0);
+begin({});
+adminWants("small");
+check("not allowed on the web", foundFor(), /^"May reach id\.lfs\.net on the web" is off in the settings: D00001$/);
+]]></test>
+</project>

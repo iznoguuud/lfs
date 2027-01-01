@@ -1,0 +1,134 @@
+/* wiki article, like MediaWiki's MonoBook skin */
+
+/* Window: an outer border on its edges, a gap, and an inner border in which the page scrolls */
+html {
+    background: #f9f9f9;
+    height: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+    border: 1px solid #aaa;
+}
+body {
+    font: 12.7px/19.05px Arial,Helvetica,sans-serif;
+    color: #000;
+    background: #fff;
+    margin: 0;
+    position: absolute;
+    top: 11px;
+    right: 11px;
+    bottom: 11px;
+    left: 11px;
+    overflow: auto;
+    border: 1px solid #aaa;
+}
+
+/* Page: padding between the inner border and the text */
+.page { margin: 0 auto; padding: 20px 26px 28px; box-sizing: border-box; }
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    font-family: inherit;
+    color: #000000;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 1.4em 0 .6em;
+}
+h1 { font-size: 1.8em; margin-top: .2em; padding-bottom: .25em; border-bottom: 1px solid #a2a9b1; }
+h2 { font-size: 1.4em; padding-bottom: .2em; border-bottom: 1px solid #a2a9b1; }
+h3 { font-size: 1.17em; }
+h4 { font-size: 1em; }
+h5 { font-size: .9em; }
+h6 { font-size: .85em; color: #54595d; }
+
+/* Text and links */
+p, ul, ol, pre, table, blockquote { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li p { margin-bottom: .4em; }
+a { color: #0645ad; text-decoration: none; }
+a:hover { border-bottom: 1px solid; }  /* the viewer draws a real underline across letters such as g */
+
+/* Code */
+code, pre, kbd, samp { font-family: Consolas,'Courier New',monospace; font-size: .92em; }
+code { background: #f0f1f3; padding: .15em .35em; border-radius: 4px; }
+pre { background: #f8f9fa; padding: 10px 12px; border-radius: 5px; overflow: auto; line-height: 1.4; }
+pre code { background: none; padding: 0; font-size: 1em; }
+
+/* Quotes, tables, lines, images */
+blockquote { padding: 0 1em; color: #54595d; border-left: 4px solid #a2a9b1; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #a2a9b1; padding: 5px 11px; vertical-align: top; }
+th { background: #f8f9fa; font-weight: 600; }
+hr { border: 0; border-top: 2px solid #a2a9b1; margin: 1.6em 0; }
+img { max-width: 100%; border: 0; }
+
+/* Task lists */
+.task-list-item { list-style: none; }
+.task-list-item-checkbox { margin: 0 .4em 0 -1.4em; vertical-align: middle; }
+
+/* What sets this style apart; overrides the rules above */
+.page { padding: 1em; }
+h1, h2, h3, h4, h5, h6 { color: #000; font-weight: 700; line-height: inherit; margin: 0; padding: .5em 0 .17em; overflow: hidden; }
+h1, h2 { font-weight: 400; margin-bottom: .6em; }
+h3, h4, h5 { margin-bottom: .3em; }
+h1 { font-size: 188%; }
+h2 { font-size: 150%; }
+h3 { font-size: 128%; }
+h4 { font-size: 116%; }
+h5 { font-size: 108%; }
+h6 { font-size: 100%; }
+.page > h1:first-child { margin: .4em 0 14.9px; padding-top: 0; overflow: visible; }
+p { margin: .4em 0 .5em; }
+ul { margin: .3em 0 0 1.6em; padding: 0; list-style: square url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='5'%20height='13'%20viewBox='0%200%201.323%203.44'%3E%3Cpath%20fill='%23638c9c'%20d='M0%201.852v1.323h1.323V1.852z'/%3E%3C/svg%3E"); }
+ol { margin: .3em 0 0 3.2em; padding: 0; list-style-image: none; }
+li { margin-bottom: .1em; }
+a:visited { color: #0b0080; }
+a:active { color: #faa700; }
+a[target="_blank"] {  /* web links, with an arrow behind them */
+    color: #36b;
+    padding-right: 13px;
+    word-wrap: break-word;
+    background: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20width='13'%20height='13'%3E%3Cpath%20fill='%2336b'%20d='M5.002%201.01h7v7l-2-2-3%202v-1l3-2.25%201%201V2.01h-3.75l1%201-2.25%203h-1l2-3z'/%3E%3Cpath%20fill='%2336b'%20d='M7.002%203.01h-5v8h8v-5h-1v4h-6v-6h4z'/%3E%3Cpath%20fill='%2315a5ea'%20d='M4.082%205.51c0-.621.621-.621.621-.621%201.864.621%203.107%201.864%203.728%203.728%200%200%200%20.621-.62.621-1.245-1.864-1.866-2.485-3.73-3.728z'/%3E%3C/svg%3E") no-repeat right center;
+}
+a[target="_blank"]:visited { color: #636; }
+a[target="_blank"]:active { color: #b63; }
+abbr[title] { border-bottom: 1px dotted; cursor: help; }
+code, pre, kbd, samp { font-size: 1em; }
+code { background: #eee; border-radius: 0; padding: 0 .2em 0 .25em; letter-spacing: .05em; white-space: nowrap; }
+kbd {  /* a key of the keyboard */
+    font-family: inherit;
+    padding: .1em .3em;
+    border: 1px solid #aaa;
+    border-radius: .2em;
+    background: #f9f9f9 linear-gradient(to bottom, #eee, #f9f9f9, #eee);
+    box-shadow: .1em .2em .2em #ddd;
+    white-space: nowrap;
+}
+pre { margin: 1em 0; padding: 1em; border: 1px solid #eaecf0; border-radius: 0; line-height: 1.1em; white-space: pre-wrap; word-wrap: break-word; overflow: hidden; }
+pre code { padding: 0; letter-spacing: normal; white-space: inherit; }
+blockquote { margin: 1em 40px; padding: 0; border: 0; color: inherit; }
+table { margin: 1em 0; min-width: 800px; background: #f8f9fa; color: #202122; }
+@media screen and (max-width: 866px) { table { min-width: 100%; } }  /* 800px and what surrounds the text */
+th, td { padding: .2em .4em; vertical-align: middle; }
+th { background: #eaecf0; font-weight: 700; text-align: center; }
+th:first-child { width: 190px; }
+hr { height: 1px; margin: .2em 0; border: 0; background: #a2a9b1; }
+img { vertical-align: middle; }
+
+/* Syntax highlighting */
+.hk { color: #0033b3; }  /* keywords */
+.ht { color: #00627a; }  /* types, built-in names, keys, attributes */
+.hs { color: #a31515; }  /* strings */
+.hc { color: #38692f; }  /* comments */
+.hn { color: #8a4b00; }  /* numbers */
+.hp { color: #7a3e9d; }  /* directives, variables, decorators */
+.hf { color: #665500; }  /* functions */
+.hi { color: #1a6b2b; }  /* added lines of a diff */
+.hd { color: #b31d28; }  /* removed lines of a diff */
+
+/* Printing: everything black on white, without borders */
+@media print {
+    html, body { height: auto; overflow: visible; position: static; border: 0; }
+    .page { padding: 0; }
+    pre { white-space: pre-wrap; }
+    html, body, body * { color: #000!important; background: none!important; }
+}

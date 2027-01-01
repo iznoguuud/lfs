@@ -1,0 +1,2 @@
+// The timers of a script, for LfsUIScript.pas, compiled into LfsUITimers.res by Demos\LfsUIStudio\build.ps1
+LFSUITIMERS RCDATA "LfsUITimers.js"

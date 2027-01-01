@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="684" viewBox="0 0 880 684" role="img" aria-labelledby="units-dark-title units-dark-desc">
+<title id="units-dark-title">How the units build on each other</title>
+<desc id="units-dark-desc">LfsSocket carries LfsGame. LfsRace, LfsUI and LfsGamePlayer build on LfsGame. The race's views build on LfsRace and LfsCanvas. LfsUIProject builds on LfsUI, LfsUIDraw on its layouts, the designer and LfsScreenView on that. LfsUIProjectRunner, with the LfsUIScript units, builds on LfsUISessions, LfsUIProject, LfsRace, LfsJs and LfsSqlite, and the tests and the recordings on it.</desc>
+<style>
+text { font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, "Noto Sans", Helvetica, Arial, sans-serif; text-anchor: middle; }
+.name { font-size: 15px; font-weight: 600; fill: #F1F5FC; }
+.note, .title { font-size: 12.5px; fill: #A9B5CC; }
+.title { font-weight: 600; }
+.box { fill: #1A2130; stroke: #71809D; }
+.focal { fill: #12302F; stroke: #2FE0C4; stroke-width: 2; }
+.zone { fill: #141A25; stroke: #71809D; stroke-dasharray: 4 4; }
+.rule { stroke: #71809D; stroke-opacity: 0.5; }
+.arrow { fill: none; stroke: #A9B5CC; stroke-width: 1.5; }
+.head { fill: #A9B5CC; }
+</style>
+<path class="arrow" d="M440,80 L440,121"/>
+<path class="head" d="M440,128 L444.2,121 L435.8,121 Z"/>
+<path class="arrow" d="M320,160 L308,160 Q300,160 300,168 L300,254 Q300,262 292,262 L287,262"/>
+<path class="head" d="M280,262 L287,257.8 L287,266.2 Z"/>
+<path class="arrow" d="M440,192 L440,233"/>
+<path class="head" d="M440,240 L444.2,233 L435.8,233 Z"/>
+<path class="arrow" d="M560,160 L593,160"/>
+<path class="head" d="M600,160 L593,164.2 L593,155.8 Z"/>
+<path class="arrow" d="M40,160 L28,160 Q20,160 20,168 L20,380 Q20,388 28,388 L33,388"/>
+<path class="head" d="M40,388 L33,392.2 L33,383.8 Z"/>
+<path class="arrow" d="M720,192 L720,233"/>
+<path class="head" d="M720,240 L724.2,233 L715.8,233 Z"/>
+<path class="arrow" d="M160,304 L160,345"/>
+<path class="head" d="M160,352 L164.2,345 L155.8,345 Z"/>
+<path class="arrow" d="M280,286 L292,286 Q300,286 300,294 L300,476 Q300,484 308,484 L313,484"/>
+<path class="head" d="M320,484 L313,488.2 L313,479.8 Z"/>
+<path class="arrow" d="M440,304 L440,345"/>
+<path class="head" d="M440,352 L444.2,345 L435.8,345 Z"/>
+<path class="arrow" d="M560,380 L593,380"/>
+<path class="head" d="M600,380 L593,384.2 L593,375.8 Z"/>
+<path class="arrow" d="M560,404 L572,404 Q580,404 580,412 L580,476 Q580,484 588,484 L593,484"/>
+<path class="head" d="M600,484 L593,488.2 L593,479.8 Z"/>
+<path class="arrow" d="M780,352 L780,311"/>
+<path class="head" d="M780,304 L775.8,311 L784.2,311 Z"/>
+<path class="arrow" d="M720,424 L720,457"/>
+<path class="head" d="M720,464 L724.2,457 L715.8,457 Z"/>
+<path class="arrow" d="M440,424 L440,457"/>
+<path class="head" d="M440,464 L444.2,457 L435.8,457 Z"/>
+<path class="arrow" d="M280,508 L313,508"/>
+<path class="head" d="M320,508 L313,512.2 L313,503.8 Z"/>
+<path class="arrow" d="M560,508 L572,508 Q580,508 580,516 L580,624 Q580,632 588,632 L593,632"/>
+<path class="head" d="M600,632 L593,636.2 L593,627.8 Z"/>
+<path class="arrow" d="M440,528 L440,589"/>
+<path class="head" d="M440,596 L444.2,589 L435.8,589 Z"/>
+<rect class="box" x="320" y="16" width="240" height="64" rx="6"/>
+<text class="name" x="440" y="44">LfsSocket</text>
+<text class="note" x="440" y="64">TCP and UDP, with LfsQueue</text>
+<rect class="box" x="40" y="128" width="240" height="64" rx="6"/>
+<text class="name" x="160" y="156">LfsCanvas</text>
+<text class="note" x="160" y="176">GDI+, Direct2D, OpenGL</text>
+<rect class="focal" x="320" y="128" width="240" height="64" rx="6"/>
+<text class="name" x="440" y="156">LfsGame</text>
+<text class="note" x="440" y="176">with LfsCommands, LfsOutSim</text>
+<rect class="box" x="600" y="128" width="240" height="64" rx="6"/>
+<text class="name" x="720" y="156">LfsGamePlayer</text>
+<text class="note" x="720" y="176">a recorded run</text>
+<rect class="box" x="40" y="240" width="240" height="64" rx="6"/>
+<text class="name" x="160" y="268">LfsRace</text>
+<text class="note" x="160" y="288">the race's state, with LfsTrack</text>
+<rect class="box" x="320" y="240" width="240" height="64" rx="6"/>
+<text class="name" x="440" y="268">LfsUI</text>
+<text class="note" x="440" y="288">LFS's buttons</text>
+<rect class="box" x="600" y="240" width="240" height="64" rx="6"/>
+<text class="name" x="660" y="268">LfsTimeline</text>
+<text class="note" x="660" y="288">its moments</text>
+<path class="rule" d="M720,254 V290"/>
+<text class="name" x="780" y="268">LfsScreenView</text>
+<text class="note" x="780" y="288">its screens</text>
+<rect class="box" x="40" y="352" width="240" height="72" rx="6"/>
+<text class="name" x="160" y="373">LfsRaceMap</text>
+<text class="name" x="160" y="393">LfsRadar</text>
+<text class="name" x="160" y="413">LfsRace3D</text>
+<rect class="box" x="320" y="352" width="240" height="72" rx="6"/>
+<text class="name" x="440" y="384">LfsUIProject</text>
+<text class="note" x="440" y="404">projects, with LfsUILayout</text>
+<rect class="box" x="600" y="352" width="240" height="72" rx="6"/>
+<text class="name" x="720" y="384">LfsUIDraw</text>
+<text class="note" x="720" y="404">LFS's screen, drawn</text>
+<rect class="box" x="40" y="464" width="240" height="64" rx="6"/>
+<text class="name" x="100" y="492">LfsJs</text>
+<text class="note" x="100" y="512">JavaScript</text>
+<path class="rule" d="M160,478 V514"/>
+<text class="name" x="220" y="492">LfsSqlite</text>
+<text class="note" x="220" y="512">databases</text>
+<rect class="box" x="320" y="464" width="240" height="64" rx="6"/>
+<text class="name" x="440" y="492">LfsUIProjectRunner</text>
+<text class="note" x="440" y="512">runs them, with LfsUIScript...</text>
+<rect class="box" x="600" y="464" width="240" height="92" rx="6"/>
+<text class="name" x="720" y="485">LfsUIDesigner</text>
+<text class="name" x="720" y="505">LfsUIInspector</text>
+<text class="name" x="720" y="525">LfsUITreeView</text>
+<text class="name" x="720" y="545">LfsUIScriptEdit</text>
+<rect class="box" x="320" y="596" width="240" height="72" rx="6"/>
+<text class="name" x="440" y="628">LfsGameRecorder</text>
+<text class="note" x="440" y="648">records a run</text>
+<rect class="box" x="600" y="596" width="240" height="72" rx="6"/>
+<text class="name" x="720" y="628">LfsUIProjectTester</text>
+<text class="note" x="720" y="648">tests, with LfsGameEmulator</text>
+</svg>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <script><![CDATA[
+// For places.test.js: tells of the cars that come into a place and leave it
+watchPlace("start", { x: 0, y: 0, radius: 20 });
+
+function onTrack(track) {
+  log(`track ${track}`);
+  if (track === "SO1") watchPlace("south", { x: 100, y: 0 });
+}
+function onPlace(plid, name, inside, speed) {
+  log(`place ${plid} ${name} ${inside} ${Math.round(speed)}`);
+  if (name === "once") removePlace("once");
+}
+function onPlayerLeave(plid) {
+  log(`place ${plid} has left`);
+}
+]]></script>
+</project>

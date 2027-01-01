@@ -1,0 +1,1256 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <about description="A regularity rally: hold a set average speed past secret controls, the fewest points win" group="Driving" author="iznoguuud" version="1.0" licence="GPL-3.0-or-later" needs="1.0.0.0" host="true"/>
+  <value name="info" value="Regularity"/>
+  <value name="mine" value=""/>
+  <value name="speed" value=""/>
+  <value name="laps" value=""/>
+  <value name="level" value=""/>
+  <value name="levelHelp" value=""/>
+  <value name="best" value=""/>
+  <value name="status" value=""/>
+  <value name="go" value="Start"/>
+  <value name="resultTitle" value=""/>
+  <value name="resultSum" value=""/>
+  <value name="resultHabit" value=""/>
+  <value name="page" value=""/>
+  <value name="boardTitle" value=""/>
+  <value name="boardOwn" value=""/>
+  <value name="c1no" value=""/>
+  <value name="c1lap" value=""/>
+  <value name="c1place" value=""/>
+  <value name="c1target" value=""/>
+  <value name="c1error" value=""/>
+  <value name="c1points" value=""/>
+  <value name="c2no" value=""/>
+  <value name="c2lap" value=""/>
+  <value name="c2place" value=""/>
+  <value name="c2target" value=""/>
+  <value name="c2error" value=""/>
+  <value name="c2points" value=""/>
+  <value name="c3no" value=""/>
+  <value name="c3lap" value=""/>
+  <value name="c3place" value=""/>
+  <value name="c3target" value=""/>
+  <value name="c3error" value=""/>
+  <value name="c3points" value=""/>
+  <value name="c4no" value=""/>
+  <value name="c4lap" value=""/>
+  <value name="c4place" value=""/>
+  <value name="c4target" value=""/>
+  <value name="c4error" value=""/>
+  <value name="c4points" value=""/>
+  <value name="c5no" value=""/>
+  <value name="c5lap" value=""/>
+  <value name="c5place" value=""/>
+  <value name="c5target" value=""/>
+  <value name="c5error" value=""/>
+  <value name="c5points" value=""/>
+  <value name="c6no" value=""/>
+  <value name="c6lap" value=""/>
+  <value name="c6place" value=""/>
+  <value name="c6target" value=""/>
+  <value name="c6error" value=""/>
+  <value name="c6points" value=""/>
+  <value name="c7no" value=""/>
+  <value name="c7lap" value=""/>
+  <value name="c7place" value=""/>
+  <value name="c7target" value=""/>
+  <value name="c7error" value=""/>
+  <value name="c7points" value=""/>
+  <value name="c8no" value=""/>
+  <value name="c8lap" value=""/>
+  <value name="c8place" value=""/>
+  <value name="c8target" value=""/>
+  <value name="c8error" value=""/>
+  <value name="c8points" value=""/>
+  <value name="b1place" value=""/>
+  <value name="b1name" value=""/>
+  <value name="b1car" value=""/>
+  <value name="b1speed" value=""/>
+  <value name="b1laps" value=""/>
+  <value name="b1average" value=""/>
+  <value name="b1points" value=""/>
+  <value name="b2place" value=""/>
+  <value name="b2name" value=""/>
+  <value name="b2car" value=""/>
+  <value name="b2speed" value=""/>
+  <value name="b2laps" value=""/>
+  <value name="b2average" value=""/>
+  <value name="b2points" value=""/>
+  <value name="b3place" value=""/>
+  <value name="b3name" value=""/>
+  <value name="b3car" value=""/>
+  <value name="b3speed" value=""/>
+  <value name="b3laps" value=""/>
+  <value name="b3average" value=""/>
+  <value name="b3points" value=""/>
+  <value name="b4place" value=""/>
+  <value name="b4name" value=""/>
+  <value name="b4car" value=""/>
+  <value name="b4speed" value=""/>
+  <value name="b4laps" value=""/>
+  <value name="b4average" value=""/>
+  <value name="b4points" value=""/>
+  <value name="b5place" value=""/>
+  <value name="b5name" value=""/>
+  <value name="b5car" value=""/>
+  <value name="b5speed" value=""/>
+  <value name="b5laps" value=""/>
+  <value name="b5average" value=""/>
+  <value name="b5points" value=""/>
+  <value name="b6place" value=""/>
+  <value name="b6name" value=""/>
+  <value name="b6car" value=""/>
+  <value name="b6speed" value=""/>
+  <value name="b6laps" value=""/>
+  <value name="b6average" value=""/>
+  <value name="b6points" value=""/>
+  <value name="b7place" value=""/>
+  <value name="b7name" value=""/>
+  <value name="b7car" value=""/>
+  <value name="b7speed" value=""/>
+  <value name="b7laps" value=""/>
+  <value name="b7average" value=""/>
+  <value name="b7points" value=""/>
+  <value name="b8place" value=""/>
+  <value name="b8name" value=""/>
+  <value name="b8car" value=""/>
+  <value name="b8speed" value=""/>
+  <value name="b8laps" value=""/>
+  <value name="b8average" value=""/>
+  <value name="b8points" value=""/>
+  <screen name="Rally" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="18" top="34" width="164" height="114" bstyle="32">
+        <element type="text" id="1" left="20" top="36" width="160" height="14" bstyle="17" text="Regularity"/>
+        <element type="text" id="2" left="22" top="56" width="50" height="10" bstyle="64" text="Target speed"/>
+        <element type="button" id="3" left="76" top="56" width="12" height="10" bstyle="43" text="-" onclick="slowerClick"/>
+        <element type="text" id="4" left="90" top="56" width="44" height="10" bstyle="32" text="{speed}"/>
+        <element type="button" id="5" left="136" top="56" width="12" height="10" bstyle="43" text="+" onclick="fasterClick"/>
+        <element type="text" id="6" left="22" top="68" width="50" height="10" bstyle="64" text="Laps"/>
+        <element type="button" id="7" left="76" top="68" width="12" height="10" bstyle="43" text="-" onclick="fewerClick"/>
+        <element type="text" id="8" left="90" top="68" width="44" height="10" bstyle="32" text="{laps}"/>
+        <element type="button" id="9" left="136" top="68" width="12" height="10" bstyle="43" text="+" onclick="moreClick"/>
+        <element type="text" id="10" left="22" top="80" width="50" height="10" bstyle="64" text="Level"/>
+        <element type="button" id="11" left="76" top="80" width="72" height="10" bstyle="43" text="{level}" onclick="levelClick"/>
+        <element type="text" id="12" left="22" top="96" width="156" height="8" bstyle="64" text="{levelHelp}"/>
+        <element type="text" id="13" left="22" top="106" width="156" height="8" bstyle="64" text="{best}"/>
+        <element type="text" id="14" left="22" top="116" width="156" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="15" left="22" top="132" width="36" height="12" bstyle="44" text="{go}" onclick="goClick"/>
+        <element type="button" id="16" left="60" top="132" width="36" height="12" bstyle="43" text="Results" onclick="resultsClick"/>
+        <element type="button" id="17" left="98" top="132" width="36" height="12" bstyle="43" text="Board" onclick="boardClick"/>
+        <element type="button" id="18" left="142" top="132" width="36" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Results" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="18" top="34" width="164" height="146" bstyle="32">
+        <element type="text" id="1" left="20" top="36" width="160" height="14" bstyle="17" text="{resultTitle}"/>
+        <element type="text" id="21" left="22" top="52" width="12" height="8" bstyle="129" text="No"/>
+        <element type="text" id="22" left="36" top="52" width="16" height="8" bstyle="129" text="Lap"/>
+        <element type="text" id="23" left="52" top="52" width="28" height="8" bstyle="129" text="Place"/>
+        <element type="text" id="24" left="80" top="52" width="24" height="8" bstyle="129" text="Target"/>
+        <element type="text" id="25" left="104" top="52" width="46" height="8" bstyle="129" text="Error"/>
+        <element type="text" id="26" left="150" top="52" width="28" height="8" bstyle="129" text="Points"/>
+        <element type="text" id="100" left="22" top="62" width="12" height="8" bstyle="128" text="{c1no}"/>
+        <element type="text" id="101" left="36" top="62" width="16" height="8" bstyle="128" text="{c1lap}"/>
+        <element type="text" id="102" left="52" top="62" width="28" height="8" bstyle="128" text="{c1place}"/>
+        <element type="text" id="103" left="80" top="62" width="24" height="8" bstyle="128" text="{c1target}"/>
+        <element type="text" id="104" left="104" top="62" width="46" height="8" bstyle="128" text="{c1error}"/>
+        <element type="text" id="105" left="150" top="62" width="28" height="8" bstyle="128" text="{c1points}"/>
+        <element type="text" id="110" left="22" top="72" width="12" height="8" bstyle="128" text="{c2no}"/>
+        <element type="text" id="111" left="36" top="72" width="16" height="8" bstyle="128" text="{c2lap}"/>
+        <element type="text" id="112" left="52" top="72" width="28" height="8" bstyle="128" text="{c2place}"/>
+        <element type="text" id="113" left="80" top="72" width="24" height="8" bstyle="128" text="{c2target}"/>
+        <element type="text" id="114" left="104" top="72" width="46" height="8" bstyle="128" text="{c2error}"/>
+        <element type="text" id="115" left="150" top="72" width="28" height="8" bstyle="128" text="{c2points}"/>
+        <element type="text" id="120" left="22" top="82" width="12" height="8" bstyle="128" text="{c3no}"/>
+        <element type="text" id="121" left="36" top="82" width="16" height="8" bstyle="128" text="{c3lap}"/>
+        <element type="text" id="122" left="52" top="82" width="28" height="8" bstyle="128" text="{c3place}"/>
+        <element type="text" id="123" left="80" top="82" width="24" height="8" bstyle="128" text="{c3target}"/>
+        <element type="text" id="124" left="104" top="82" width="46" height="8" bstyle="128" text="{c3error}"/>
+        <element type="text" id="125" left="150" top="82" width="28" height="8" bstyle="128" text="{c3points}"/>
+        <element type="text" id="130" left="22" top="92" width="12" height="8" bstyle="128" text="{c4no}"/>
+        <element type="text" id="131" left="36" top="92" width="16" height="8" bstyle="128" text="{c4lap}"/>
+        <element type="text" id="132" left="52" top="92" width="28" height="8" bstyle="128" text="{c4place}"/>
+        <element type="text" id="133" left="80" top="92" width="24" height="8" bstyle="128" text="{c4target}"/>
+        <element type="text" id="134" left="104" top="92" width="46" height="8" bstyle="128" text="{c4error}"/>
+        <element type="text" id="135" left="150" top="92" width="28" height="8" bstyle="128" text="{c4points}"/>
+        <element type="text" id="140" left="22" top="102" width="12" height="8" bstyle="128" text="{c5no}"/>
+        <element type="text" id="141" left="36" top="102" width="16" height="8" bstyle="128" text="{c5lap}"/>
+        <element type="text" id="142" left="52" top="102" width="28" height="8" bstyle="128" text="{c5place}"/>
+        <element type="text" id="143" left="80" top="102" width="24" height="8" bstyle="128" text="{c5target}"/>
+        <element type="text" id="144" left="104" top="102" width="46" height="8" bstyle="128" text="{c5error}"/>
+        <element type="text" id="145" left="150" top="102" width="28" height="8" bstyle="128" text="{c5points}"/>
+        <element type="text" id="150" left="22" top="112" width="12" height="8" bstyle="128" text="{c6no}"/>
+        <element type="text" id="151" left="36" top="112" width="16" height="8" bstyle="128" text="{c6lap}"/>
+        <element type="text" id="152" left="52" top="112" width="28" height="8" bstyle="128" text="{c6place}"/>
+        <element type="text" id="153" left="80" top="112" width="24" height="8" bstyle="128" text="{c6target}"/>
+        <element type="text" id="154" left="104" top="112" width="46" height="8" bstyle="128" text="{c6error}"/>
+        <element type="text" id="155" left="150" top="112" width="28" height="8" bstyle="128" text="{c6points}"/>
+        <element type="text" id="160" left="22" top="122" width="12" height="8" bstyle="128" text="{c7no}"/>
+        <element type="text" id="161" left="36" top="122" width="16" height="8" bstyle="128" text="{c7lap}"/>
+        <element type="text" id="162" left="52" top="122" width="28" height="8" bstyle="128" text="{c7place}"/>
+        <element type="text" id="163" left="80" top="122" width="24" height="8" bstyle="128" text="{c7target}"/>
+        <element type="text" id="164" left="104" top="122" width="46" height="8" bstyle="128" text="{c7error}"/>
+        <element type="text" id="165" left="150" top="122" width="28" height="8" bstyle="128" text="{c7points}"/>
+        <element type="text" id="170" left="22" top="132" width="12" height="8" bstyle="128" text="{c8no}"/>
+        <element type="text" id="171" left="36" top="132" width="16" height="8" bstyle="128" text="{c8lap}"/>
+        <element type="text" id="172" left="52" top="132" width="28" height="8" bstyle="128" text="{c8place}"/>
+        <element type="text" id="173" left="80" top="132" width="24" height="8" bstyle="128" text="{c8target}"/>
+        <element type="text" id="174" left="104" top="132" width="46" height="8" bstyle="128" text="{c8error}"/>
+        <element type="text" id="175" left="150" top="132" width="28" height="8" bstyle="128" text="{c8points}"/>
+        <element type="text" id="9" left="22" top="144" width="156" height="8" bstyle="64" text="{resultSum}"/>
+        <element type="text" id="10" left="22" top="154" width="156" height="8" bstyle="64" text="{resultHabit}"/>
+        <element type="button" id="14" left="22" top="166" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="15" left="34" top="166" width="22" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="16" left="58" top="166" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="17" left="130" top="166" width="22" height="10" bstyle="43" text="Back" onclick="back"/>
+        <element type="button" id="18" left="156" top="166" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Board" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="18" top="34" width="164" height="136" bstyle="32">
+        <element type="text" id="1" left="20" top="36" width="160" height="14" bstyle="17" text="{boardTitle}"/>
+        <element type="text" id="21" left="34" top="52" width="44" height="8" bstyle="65" text="Driver"/>
+        <element type="text" id="22" left="78" top="52" width="22" height="8" bstyle="65" text="Car"/>
+        <element type="text" id="23" left="100" top="52" width="20" height="8" bstyle="129" text="{units}"/>
+        <element type="text" id="24" left="120" top="52" width="14" height="8" bstyle="129" text="Laps"/>
+        <element type="text" id="25" left="134" top="52" width="22" height="8" bstyle="129" text="Average"/>
+        <element type="text" id="26" left="156" top="52" width="22" height="8" bstyle="129" text="Points"/>
+        <element type="text" id="100" left="22" top="62" width="10" height="8" bstyle="128" text="{b1place}"/>
+        <element type="text" id="101" left="34" top="62" width="44" height="8" bstyle="64" text="{b1name}"/>
+        <element type="text" id="102" left="78" top="62" width="22" height="8" bstyle="64" text="{b1car}"/>
+        <element type="text" id="103" left="100" top="62" width="20" height="8" bstyle="128" text="{b1speed}"/>
+        <element type="text" id="104" left="120" top="62" width="14" height="8" bstyle="128" text="{b1laps}"/>
+        <element type="text" id="105" left="134" top="62" width="22" height="8" bstyle="128" text="{b1average}"/>
+        <element type="text" id="106" left="156" top="62" width="22" height="8" bstyle="128" text="{b1points}"/>
+        <element type="text" id="110" left="22" top="72" width="10" height="8" bstyle="128" text="{b2place}"/>
+        <element type="text" id="111" left="34" top="72" width="44" height="8" bstyle="64" text="{b2name}"/>
+        <element type="text" id="112" left="78" top="72" width="22" height="8" bstyle="64" text="{b2car}"/>
+        <element type="text" id="113" left="100" top="72" width="20" height="8" bstyle="128" text="{b2speed}"/>
+        <element type="text" id="114" left="120" top="72" width="14" height="8" bstyle="128" text="{b2laps}"/>
+        <element type="text" id="115" left="134" top="72" width="22" height="8" bstyle="128" text="{b2average}"/>
+        <element type="text" id="116" left="156" top="72" width="22" height="8" bstyle="128" text="{b2points}"/>
+        <element type="text" id="120" left="22" top="82" width="10" height="8" bstyle="128" text="{b3place}"/>
+        <element type="text" id="121" left="34" top="82" width="44" height="8" bstyle="64" text="{b3name}"/>
+        <element type="text" id="122" left="78" top="82" width="22" height="8" bstyle="64" text="{b3car}"/>
+        <element type="text" id="123" left="100" top="82" width="20" height="8" bstyle="128" text="{b3speed}"/>
+        <element type="text" id="124" left="120" top="82" width="14" height="8" bstyle="128" text="{b3laps}"/>
+        <element type="text" id="125" left="134" top="82" width="22" height="8" bstyle="128" text="{b3average}"/>
+        <element type="text" id="126" left="156" top="82" width="22" height="8" bstyle="128" text="{b3points}"/>
+        <element type="text" id="130" left="22" top="92" width="10" height="8" bstyle="128" text="{b4place}"/>
+        <element type="text" id="131" left="34" top="92" width="44" height="8" bstyle="64" text="{b4name}"/>
+        <element type="text" id="132" left="78" top="92" width="22" height="8" bstyle="64" text="{b4car}"/>
+        <element type="text" id="133" left="100" top="92" width="20" height="8" bstyle="128" text="{b4speed}"/>
+        <element type="text" id="134" left="120" top="92" width="14" height="8" bstyle="128" text="{b4laps}"/>
+        <element type="text" id="135" left="134" top="92" width="22" height="8" bstyle="128" text="{b4average}"/>
+        <element type="text" id="136" left="156" top="92" width="22" height="8" bstyle="128" text="{b4points}"/>
+        <element type="text" id="140" left="22" top="102" width="10" height="8" bstyle="128" text="{b5place}"/>
+        <element type="text" id="141" left="34" top="102" width="44" height="8" bstyle="64" text="{b5name}"/>
+        <element type="text" id="142" left="78" top="102" width="22" height="8" bstyle="64" text="{b5car}"/>
+        <element type="text" id="143" left="100" top="102" width="20" height="8" bstyle="128" text="{b5speed}"/>
+        <element type="text" id="144" left="120" top="102" width="14" height="8" bstyle="128" text="{b5laps}"/>
+        <element type="text" id="145" left="134" top="102" width="22" height="8" bstyle="128" text="{b5average}"/>
+        <element type="text" id="146" left="156" top="102" width="22" height="8" bstyle="128" text="{b5points}"/>
+        <element type="text" id="150" left="22" top="112" width="10" height="8" bstyle="128" text="{b6place}"/>
+        <element type="text" id="151" left="34" top="112" width="44" height="8" bstyle="64" text="{b6name}"/>
+        <element type="text" id="152" left="78" top="112" width="22" height="8" bstyle="64" text="{b6car}"/>
+        <element type="text" id="153" left="100" top="112" width="20" height="8" bstyle="128" text="{b6speed}"/>
+        <element type="text" id="154" left="120" top="112" width="14" height="8" bstyle="128" text="{b6laps}"/>
+        <element type="text" id="155" left="134" top="112" width="22" height="8" bstyle="128" text="{b6average}"/>
+        <element type="text" id="156" left="156" top="112" width="22" height="8" bstyle="128" text="{b6points}"/>
+        <element type="text" id="160" left="22" top="122" width="10" height="8" bstyle="128" text="{b7place}"/>
+        <element type="text" id="161" left="34" top="122" width="44" height="8" bstyle="64" text="{b7name}"/>
+        <element type="text" id="162" left="78" top="122" width="22" height="8" bstyle="64" text="{b7car}"/>
+        <element type="text" id="163" left="100" top="122" width="20" height="8" bstyle="128" text="{b7speed}"/>
+        <element type="text" id="164" left="120" top="122" width="14" height="8" bstyle="128" text="{b7laps}"/>
+        <element type="text" id="165" left="134" top="122" width="22" height="8" bstyle="128" text="{b7average}"/>
+        <element type="text" id="166" left="156" top="122" width="22" height="8" bstyle="128" text="{b7points}"/>
+        <element type="text" id="170" left="22" top="132" width="10" height="8" bstyle="128" text="{b8place}"/>
+        <element type="text" id="171" left="34" top="132" width="44" height="8" bstyle="64" text="{b8name}"/>
+        <element type="text" id="172" left="78" top="132" width="22" height="8" bstyle="64" text="{b8car}"/>
+        <element type="text" id="173" left="100" top="132" width="20" height="8" bstyle="128" text="{b8speed}"/>
+        <element type="text" id="174" left="120" top="132" width="14" height="8" bstyle="128" text="{b8laps}"/>
+        <element type="text" id="175" left="134" top="132" width="22" height="8" bstyle="128" text="{b8average}"/>
+        <element type="text" id="176" left="156" top="132" width="22" height="8" bstyle="128" text="{b8points}"/>
+        <element type="text" id="9" left="22" top="144" width="156" height="8" bstyle="64" text="{boardOwn}"/>
+        <element type="button" id="17" left="130" top="156" width="22" height="10" bstyle="43" text="Back" onclick="back"/>
+        <element type="button" id="18" left="156" top="156" width="22" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Hud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="134" top="0" width="132" height="8" bstyle="32" text="{info}"/>
+      <element type="text" id="201" left="134" top="8" width="132" height="8" bstyle="32" text="{mine}"/>
+      <element type="button" id="202" left="268" top="0" width="24" height="8" bstyle="43" text="Rally" onclick="rallyClick"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// regularity: hold a set average speed as exactly as you can. Secret controls along the way time the car against the
+// ideal time; every tenth of a second costs points, twice as many when early. The fewest points win
+
+// ---- Settings
+const TARGET_SPEED = 90; // setting: Target speed at first, km/h [40 to 200]
+const LAPS = 3; // setting: Laps of a run at first [1 to 10]
+const START_SHARE = 0.5; // setting: Part of the target speed needed at the finish line to start [0 to 1]
+const CONTROL_SPACING = 600; // setting: Metres of road for a control, about; 3 to 8 a lap [100 to 3000]
+const SECTIONS_PER_LAP = 2; // setting: Target speeds in a lap [1 to 6]
+const NOTICE_TIME = 8; // setting: Seconds before a new target speed in which the HUD tells it [0 to 30]
+const EARLY_FACTOR = 2; // setting: Points for being early, times those for being late [1 to 10]
+const POINTS_MOST = 50; // setting: Points at one control, at most [1 to 1000]
+const GIVE_UP_TIME = 120; // setting: Seconds late at which a run is stopped [10 to 600]
+const MEDALS = "2, 5, 10"; // setting: Points a control for gold, silver and bronze, at most
+const EXPERT_MEDALS = "5, 12, 25"; // setting: The same for an expert
+
+const SPEED_STEP = 10; // km/h
+const SPEED_LEAST = 40; // km/h
+const SPEED_MOST = 200; // km/h
+const LAPS_MOST = 10;
+
+const CONTROLS_LEAST = 3; // in a lap
+const CONTROLS_MOST = 8; // in a lap
+const SPEED_FACTORS = [0.8, 0.9, 1, 1.1]; // of the speed chosen, for the sections after the first
+const TENTH = 100; // ms that cost a point
+const PAUSE_TIME = 500; // ms without a car update after which LFS was paused, or the car lagged
+const JUMP_DISTANCE = 30; // m a car's place on the lap may jump beyond what its speed explains
+const LOST_TIME = 2000; // ms of such jumps after which the run is stopped
+const UPDATE_INTERVAL = 100; // ms between car updates
+const HUD_INTERVAL = 200; // ms between two HUD updates of a run
+const TABLE_ROWS = 8;
+
+const RED = "^1";
+const GREEN = "^2";
+const YELLOW = "^3";
+const WHITE = "^7";
+const PLAIN = "^8";
+const MEDAL_NAMES = ["gold", "silver", "bronze"];
+const [NORMAL_LIMITS, EXPERT_LIMITS] = [MEDALS, EXPERT_MEDALS].map((text) => text.split(",").slice(0, 3).map(Number));
+const DEFAULTS = { speed: Math.round(TARGET_SPEED), laps: Math.round(LAPS), expert: false };
+
+// ---- State
+// A run is { state: "armed" until the finish line, then "running"; options, sections, controls, section, passed, gone:
+// metres since the line, clock: ms since it }. A section is { from: metres, speed, time: ideal ms at its start }, a
+// control { at: metres, target, error: ms (below 0: early), points }
+// seen: { at, x, y } of the last update; clock: ms driven, pauses left out; along: metres from the line, null while not
+// known; placedAt: the clock at that place
+const cars = {}; // by plid, those with a driver of this program's: { ucid, model, seen, clock, along, placedAt }
+// result: of the last run finished; page: of its table; hudAt: when the HUD was last filled
+const sessions = {}; // by ucid: { run, result, page, hudAt }
+let road = null; // { track, length }; length 0: the track has no lap
+let isSessionsKnown = false;
+
+setCarUpdateInterval(UPDATE_INTERVAL);
+
+// ---- Saved data
+dbExec(`CREATE TABLE IF NOT EXISTS runs (track TEXT, car TEXT, expert INTEGER, driver TEXT, name TEXT, speed INTEGER,
+  laps INTEGER, controls INTEGER, points INTEGER, average REAL, at INTEGER)`);
+dbExec("CREATE INDEX IF NOT EXISTS runs_track ON runs (track, expert)");
+
+const SQL = {
+  add: "INSERT INTO runs VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+  claim: "UPDATE runs SET driver = ? WHERE driver = ?",
+  best: "SELECT min(average) AS average FROM runs WHERE track = ? AND expert = ? AND car = ? AND driver = ?",
+  // SQLite takes the other columns from the row with the minimum
+  board: `SELECT driver, name, car, speed, laps, points, min(average) AS average, at FROM runs
+    WHERE track = ? AND expert = ? GROUP BY driver, car ORDER BY average, at`,
+};
+
+function readSaved(name) {
+  try {
+    return JSON.parse(loadData(name) || "{}");
+  } catch (e) {
+    log(`${name}: ${e.message}`);
+    return {};
+  }
+}
+
+// By playerKey, as the runs' `driver`
+const savedOptions = readSaved("options");
+
+function optionsOf(ucid) {
+  return { ...DEFAULTS, ...savedOptions[playerKey(ucid)] };
+}
+
+function saveOptions() {
+  try {
+    saveData("options", JSON.stringify(savedOptions));
+  } catch (e) {
+    log(`options: ${e.message}`);
+  }
+}
+
+function changeOption(ucid, name, value) {
+  savedOptions[playerKey(ucid)] = { ...optionsOf(ucid), [name]: value };
+  saveOptions();
+  if (sessionOf(ucid).run) setValue(ucid, "status", "This counts from the next run");
+  refresh(ucid);
+}
+
+// ---- Sessions
+function sessionOf(ucid) {
+  sessions[ucid] ??= { run: null, result: null, page: 0, hudAt: 0 };
+  return sessions[ucid];
+}
+
+function carOf(ucid) {
+  return Object.values(cars).find((car) => car.ucid === ucid);
+}
+
+// Makes the sessions of those who show the HUD, once, so that onTimer fills it
+function findSessions() {
+  if (isSessionsKnown) return;
+  isSessionsKnown = true;
+  for (let ucid = 0; ucid < 255; ucid++) if (showing(ucid, "Hud")) sessionOf(ucid);
+}
+
+// ---- The road
+// Measures the lap when the track has changed; the runs on the old one end
+function loadRoad() {
+  const track = trackName();
+  if (!track || road?.track === track) return;
+  const path = trackPath();
+  road = { track, length: path?.lap.length ? path.length : 0 };
+  for (const car of Object.values(cars)) car.along = null;
+  stopRuns("the track has changed");
+}
+
+// ---- The plan of a run
+function between(from, to) {
+  return from + Math.random() * (to - from);
+}
+
+// The target speeds: the one chosen first, then always another than before
+function planSections({ speed, laps }) {
+  const count = SECTIONS_PER_LAP * laps;
+  const part = (laps * road.length) / count; // metres of a section, on average
+  const speeds = SPEED_FACTORS.map((factor) => 5 * Math.round((speed * factor) / 5)); // in steps of 5 km/h
+  const sections = [{ from: 0, speed, time: 0 }];
+  for (let i = 1; i < count; i++) {
+    const last = sections[i - 1];
+    const others = speeds.filter((other) => other !== last.speed);
+    // A fifth of a section's length to either side of the even place, so that the change cannot be foreseen
+    const from = (i + between(-0.2, 0.2)) * part;
+    const next = others.length ? others[Math.floor(Math.random() * others.length)] : last.speed;
+    sections.push({ from, speed: next, time: last.time + travelTime(from - last.from, last.speed) });
+  }
+  return sections;
+}
+
+// The controls: the run in equal parts, one somewhere in each
+function planControls({ laps }) {
+  const perLap = Math.max(CONTROLS_LEAST, Math.min(CONTROLS_MOST, Math.round(road.length / CONTROL_SPACING)));
+  const part = road.length / perLap;
+  // Not at the very start of its part, so that two controls keep a distance
+  return Array.from({ length: perLap * laps }, (_, i) => ({ at: (i + between(0.15, 0.95)) * part }));
+}
+
+// ms for metres at km/h
+function travelTime(metres, speed) {
+  // 1 km/h is 1 m in 3600 ms
+  return (metres * 3600) / speed;
+}
+
+function sectionAt(run, metres) {
+  return run.sections.findLast(({ from }) => from <= metres) ?? run.sections[0];
+}
+
+function idealTime(run, metres) {
+  const { from, speed, time } = sectionAt(run, metres);
+  return time + travelTime(metres - from, speed);
+}
+
+// ---- A run
+function startRun(ucid) {
+  const session = sessionOf(ucid);
+  const options = optionsOf(ucid);
+  session.run = {
+    state: "armed",
+    options,
+    sections: planSections(options),
+    controls: planControls(options),
+    section: 0,
+    passed: 0,
+    gone: 0,
+    clock: 0,
+  };
+  refresh(ucid);
+}
+
+function stopRun(ucid, reason) {
+  const session = sessionOf(ucid);
+  if (!session.run) return;
+  session.run = null;
+  sendMessage(ucid, `${RED}Regularity run stopped: ${PLAIN}${reason}`);
+  refresh(ucid);
+}
+
+// Ends the runs under way; those not yet over the line wait on
+function stopRuns(reason, isArmedToo = true) {
+  for (const key in sessions) {
+    const { run } = sessions[key];
+    if (run && (isArmedToo || run.state === "running")) stopRun(Number(key), reason);
+  }
+}
+
+// The clock starts on the line itself, between two car updates
+function tryStart(car, run, metres, ms, speed) {
+  // Metres driven past the line; car.along is still the place before this update
+  const over = car.along + metres - road.length;
+  if (metres <= 0 || over < 0) return;
+  const least = startSpeed(run);
+  if (speed < least) {
+    sendMessage(
+      car.ucid,
+      `${YELLOW}Too slow to start: ${PLAIN}cross the line at ${speedText(car.ucid, least)} or more`,
+    );
+    return;
+  }
+  run.state = "running";
+  run.gone = over;
+  // The part of the update that was driven after the line
+  run.clock = (ms * over) / metres;
+  sendMessage(car.ucid, `${GREEN}Go! ${PLAIN}Hold ${speedText(car.ucid, run.options.speed)}`);
+  refreshHud(car.ucid);
+}
+
+function startSpeed(run) {
+  return Math.ceil(run.options.speed * START_SHARE);
+}
+
+function pointsFor(error) {
+  const tenths = Math.floor(Math.abs(error) / TENTH);
+  return Math.round(Math.min(POINTS_MOST, tenths * (error < 0 ? EARLY_FACTOR : 1)));
+}
+
+function drive(car, run, metres, ms) {
+  const { ucid } = car;
+  const before = { gone: run.gone, clock: run.clock };
+  run.gone += metres;
+  run.clock += ms;
+  while (run.passed < run.controls.length && run.controls[run.passed].at <= run.gone) {
+    const control = run.controls[run.passed++];
+    // When in this update the control was passed, at an even speed between the two places
+    const share = metres > 0 ? Math.max(0, (control.at - before.gone) / metres) : 1;
+    control.target = sectionAt(run, control.at).speed;
+    control.error = before.clock + share * ms - idealTime(run, control.at);
+    control.points = pointsFor(control.error);
+    if (!run.options.expert) {
+      const text = `${errorText(control.error)}${PLAIN}, ${countText(control.points, "point")}`;
+      sendMessage(ucid, `Control ${run.passed} of ${run.controls.length}: ${text}`);
+    }
+  }
+  const next = run.sections[run.section + 1];
+  if (next && next.from <= run.gone) {
+    run.section++;
+    sendMessage(ucid, `${YELLOW}New target: ${WHITE}${speedText(ucid, next.speed)}`);
+    refreshHud(ucid);
+  }
+  if (run.gone >= run.options.laps * road.length) finishRun(car, run);
+  else if (run.clock - idealTime(run, run.gone) > 1000 * GIVE_UP_TIME) stopRun(ucid, "too late to go on");
+}
+
+function finishRun(car, run) {
+  const { ucid, model } = car;
+  const { speed, laps, expert } = run.options;
+  const session = sessionOf(ucid);
+  const points = run.controls.reduce((sum, control) => sum + control.points, 0);
+  const average = points / run.controls.length;
+  const best = bestAverage(ucid, model, expert);
+  const isBest = best === null || average < best;
+  const { track } = road;
+  const count = run.controls.length;
+  dbExec(
+    SQL.add,
+    track,
+    model,
+    expert,
+    playerKey(ucid),
+    playerName(ucid),
+    speed,
+    laps,
+    count,
+    points,
+    average,
+    Date.now(),
+  );
+  const medal = medalText(average, expert);
+  session.run = null;
+  session.page = 0;
+  session.result = { track, model, length: road.length, options: run.options, controls: run.controls, points, average };
+  Object.assign(session.result, { isBest, medal });
+  const text = `${countText(points, "point")} at ${count} controls, ${medal}`;
+  sendMessage(255, `${playerName(ucid)}${PLAIN} finishes a regularity run: ${text}`);
+  if (isBest) sendMessage(ucid, `${GREEN}Your best with the ${model} on ${track}`);
+  refresh(ucid);
+}
+
+function bestAverage(ucid, model, expert) {
+  return dbQuery(SQL.best, road.track, expert, model, playerKey(ucid))[0].average;
+}
+
+// ---- Texts
+function countText(count, noun) {
+  return `${count} ${noun}${count === 1 ? "" : "s"}`;
+}
+
+function errorText(error) {
+  const tenths = Math.floor(Math.abs(error) / TENTH);
+  if (!tenths) return `${GREEN}on time`;
+  return `${error < 0 ? RED : YELLOW}${(tenths / 10).toFixed(1)} s ${error < 0 ? "early" : "late"}`;
+}
+
+function medalText(average, expert) {
+  // The limits go from the strictest on: the first one met is the medal
+  const medal = (expert ? EXPERT_LIMITS : NORMAL_LIMITS).findIndex((most) => average <= most);
+  return medal < 0 ? "no medal" : MEDAL_NAMES[medal];
+}
+
+// A name without its colour codes, cut to `length` characters
+function plainName(name, length = 16) {
+  return name.replace(/\^\d/g, "").slice(0, length);
+}
+
+function levelName(expert) {
+  return expert ? "Expert" : "Normal";
+}
+
+// A speed as the player reads it, with the decimal that speedText rounds away
+function exactSpeed(ucid, kmh) {
+  return (speedText(ucid, 10 * kmh, false) / 10).toFixed(1);
+}
+
+// ---- The HUD
+function targetText(ucid, run) {
+  const lap = Math.min(run.options.laps, Math.max(1, 1 + Math.floor(run.gone / road.length)));
+  const { speed } = run.sections[run.section];
+  const texts = [`${WHITE}${speedText(ucid, speed)}${PLAIN}`];
+  const next = run.sections[run.section + 1];
+  const left = next && next.from - run.gone;
+  // What is left is under NOTICE_TIME seconds away at the target speed (3.6: km/h to m/s)
+  if (next && left <= (NOTICE_TIME * speed) / 3.6) {
+    const metres = 10 * Math.ceil(Math.max(0, left) / 10);
+    texts.push(`${YELLOW}${speedText(ucid, next.speed, false)} in ${metres} m${PLAIN}`);
+  }
+  return [...texts, `lap ${lap} of ${run.options.laps}`].join(" | ");
+}
+
+// How the run goes; for an expert only what does not tell early from late
+function progressText(ucid, run) {
+  if (run.options.expert) return `${run.passed} of ${run.controls.length} controls`;
+  const points = run.controls.slice(0, run.passed).reduce((sum, control) => sum + control.points, 0);
+  const average = run.clock > 0 ? (run.gone * 3600) / run.clock : 0; // metres in ms to km/h
+  const error = errorText(run.clock - idealTime(run, run.gone));
+  return `${error}${PLAIN} | average ${exactSpeed(ucid, average)} | ${countText(points, "point")}`;
+}
+
+function hudTexts(ucid) {
+  if (!road) return ["Regularity", ""];
+  if (!road.length) return ["Regularity needs a track with a lap", ""];
+  const { run, result } = sessionOf(ucid);
+  if (run?.state === "running") return [targetText(ucid, run), progressText(ucid, run)];
+  if (run) {
+    const least = speedText(ucid, startSpeed(run));
+    return [`Cross the finish line at ${least} or more`, `Then hold ${speedText(ucid, run.options.speed)}`];
+  }
+  const { speed, laps } = optionsOf(ucid);
+  const last = result ? `Last run: ${countText(result.points, "point")}, ${result.medal}` : "Start a run in the menu";
+  const chosen = `Regularity: ${speedText(ucid, speed)}, ${countText(laps, "lap")}`;
+  return [chosen, carOf(ucid) ? last : "Join the race to drive"];
+}
+
+function refreshHud(ucid) {
+  const [info, mine] = hudTexts(ucid);
+  sessionOf(ucid).hudAt = Date.now();
+  setValue(ucid, "info", info);
+  setValue(ucid, "mine", mine);
+}
+
+// ---- The menus
+function setRow(ucid, prefix, r, columns) {
+  for (const c in columns) setValue(ucid, prefix + r + c, String(columns[c]));
+}
+
+function fillRally(ucid) {
+  const { speed, laps, expert } = optionsOf(ucid);
+  const car = carOf(ucid);
+  const best = car && road ? bestAverage(ucid, car.model, expert) : null;
+  setValue(ucid, "speed", speedText(ucid, speed));
+  setValue(ucid, "laps", String(laps));
+  setValue(ucid, "level", levelName(expert));
+  setValue(
+    ucid,
+    "levelHelp",
+    expert ? "No help: the errors are told at the end" : "The HUD tells how early or late you are",
+  );
+  setValue(
+    ucid,
+    "best",
+    best === null ? "No run yet with this car here" : `Your best here: ${best.toFixed(1)} points a control`,
+  );
+  setValue(ucid, "go", sessionOf(ucid).run ? "Stop" : "Start");
+}
+
+function fillResults(ucid) {
+  const { result, page } = sessionOf(ucid);
+  const { controls, options, length, points, average, medal, isBest } = result;
+  const count = Math.ceil(controls.length / TABLE_ROWS);
+  // Under a tenth of a second there are no points: on time
+  const early = controls.filter((control) => control.points && control.error < 0).length;
+  const late = controls.filter((control) => control.points && control.error > 0).length;
+  setValue(ucid, "resultTitle", `${result.track}, ${result.model}, ${speedText(ucid, options.speed)}`);
+  const sum = `${countText(points, "point")}, ${average.toFixed(1)} a control: ${medal}`;
+  setValue(ucid, "resultSum", sum + (isBest ? ` ${GREEN}(your best)` : ""));
+  setValue(ucid, "resultHabit", `Early ${early}, late ${late}, on time ${controls.length - early - late}`);
+  setValue(ucid, "page", `${page + 1}/${count}`);
+  for (let r = 1; r <= TABLE_ROWS; r++) {
+    const no = page * TABLE_ROWS + r;
+    const control = controls[no - 1];
+    setRow(ucid, "c", r, {
+      no: control ? no : "",
+      lap: control ? 1 + Math.floor(control.at / length) : "",
+      place: control ? `${Math.round(control.at % length)} m` : "",
+      target: control ? speedText(ucid, control.target, false) : "",
+      error: control ? errorText(control.error) : "",
+      points: control ? control.points : "",
+    });
+  }
+}
+
+function fillBoard(ucid) {
+  const { expert } = optionsOf(ucid);
+  const rows = dbQuery(SQL.board, road.track, expert);
+  const own = rows.findIndex((row) => row.driver === playerKey(ucid));
+  setValue(ucid, "boardTitle", `${road.track}, ${levelName(expert)}`);
+  setValue(ucid, "boardOwn", own < 0 ? "You have no run here at this level" : `You are P${own + 1} of ${rows.length}`);
+  for (let r = 1; r <= TABLE_ROWS; r++) {
+    const row = rows[r - 1];
+    setRow(ucid, "b", r, {
+      place: row ? r : "",
+      name: row ? plainName(row.name) : "",
+      car: row ? row.car : "",
+      speed: row ? speedText(ucid, row.speed, false) : "",
+      laps: row ? row.laps : "",
+      average: row ? row.average.toFixed(1) : "",
+      points: row ? row.points : "",
+    });
+  }
+}
+
+function refresh(ucid) {
+  refreshHud(ucid);
+  if (showing(ucid, "Rally")) fillRally(ucid);
+}
+
+function rallyClick(ucid) {
+  if (showing(ucid, "Rally")) return closeMenus(ucid);
+  setValue(ucid, "status", "");
+  fillRally(ucid);
+  show(ucid, "Rally");
+}
+
+function changeSpeed(ucid, by) {
+  const speed = optionsOf(ucid).speed + by;
+  changeOption(ucid, "speed", Math.max(SPEED_LEAST, Math.min(SPEED_MOST, speed)));
+}
+
+function changeLaps(ucid, by) {
+  changeOption(ucid, "laps", Math.max(1, Math.min(LAPS_MOST, optionsOf(ucid).laps + by)));
+}
+
+function slowerClick(ucid) {
+  changeSpeed(ucid, -SPEED_STEP);
+}
+
+function fasterClick(ucid) {
+  changeSpeed(ucid, SPEED_STEP);
+}
+
+function fewerClick(ucid) {
+  changeLaps(ucid, -1);
+}
+
+function moreClick(ucid) {
+  changeLaps(ucid, 1);
+}
+
+function levelClick(ucid) {
+  changeOption(ucid, "expert", !optionsOf(ucid).expert);
+}
+
+// Why a connection cannot start a run, "" when it can
+function obstacle(ucid) {
+  if (!road) return "The track is not known yet";
+  if (!road.length) return "This needs a track with a lap";
+  return carOf(ucid) ? "" : "Join the race first";
+}
+
+function goClick(ucid) {
+  if (sessionOf(ucid).run) return stopRun(ucid, "by you");
+  const reason = obstacle(ucid);
+  if (reason) {
+    setValue(ucid, "status", RED + reason);
+    if (!showing(ucid, "Rally")) sendMessage(ucid, RED + reason);
+    return;
+  }
+  startRun(ucid);
+  closeMenus(ucid);
+}
+
+function resultsClick(ucid) {
+  if (!sessionOf(ucid).result) return setValue(ucid, "status", "Finish a run first");
+  sessionOf(ucid).page = 0;
+  fillResults(ucid);
+  show(ucid, "Results");
+}
+
+function boardClick(ucid) {
+  if (!road) return setValue(ucid, "status", "The track is not known yet");
+  fillBoard(ucid);
+  show(ucid, "Board");
+}
+
+function turnPage(ucid, by) {
+  const session = sessionOf(ucid);
+  if (!session.result) return;
+  const last = Math.ceil(session.result.controls.length / TABLE_ROWS) - 1;
+  session.page = Math.max(0, Math.min(last, session.page + by));
+  fillResults(ucid);
+}
+
+function previousClick(ucid) {
+  turnPage(ucid, -1);
+}
+
+function nextClick(ucid) {
+  turnPage(ucid, 1);
+}
+
+// ---- Events
+function onSessionStart(ucid) {
+  refreshHud(ucid);
+}
+
+// Runs and options under the player name alone are the user's from now on
+function onPlayerKnown(ucid, key, nameKey) {
+  if (key !== nameKey) {
+    dbExec(SQL.claim, key, nameKey);
+    if (savedOptions[nameKey]) {
+      savedOptions[key] ??= savedOptions[nameKey];
+      delete savedOptions[nameKey];
+      saveOptions();
+    }
+  }
+  refresh(ucid);
+}
+
+function onSessionEnd(ucid) {
+  delete sessions[ucid];
+}
+
+function onCommand(ucid, name, params) {
+  switch (name.toLowerCase()) {
+    case "rally": {
+      const isRunning = sessionOf(ucid).run !== null;
+      const what = params.trim().toLowerCase();
+      if (what === "start" || what === "stop") {
+        // goClick starts or stops: it is left out when the run is in the wanted state already
+        if (isRunning === (what === "stop")) goClick(ucid);
+      } else rallyClick(ucid);
+      return true;
+    }
+    case "rallyhud":
+      if (showing(ucid, "Hud")) hide(ucid, "Hud");
+      else show(ucid, "Hud");
+      return true;
+  }
+  return false;
+}
+
+function onTimer() {
+  findSessions();
+  loadRoad();
+  for (const key in sessions) refreshHud(Number(key));
+}
+
+// A car that comes out of its garage keeps its plid: its run is over, one not yet started waits on
+function onPlayerJoin(plid, ucid, name, model, inRace, ai) {
+  if (ucid < 0 || ai) return;
+  cars[plid] = { ucid, model, seen: null, clock: 0, along: null, placedAt: 0 };
+  if (sessionOf(ucid).run?.state === "running") stopRun(ucid, "you went to the garage");
+  refresh(ucid);
+}
+
+function onPlayerLeave(plid) {
+  const car = cars[plid];
+  if (!car) return;
+  delete cars[plid];
+  if (!sessions[car.ucid]) return;
+  stopRun(car.ucid, "you left the race");
+  refresh(car.ucid);
+}
+
+function onRaceStart() {
+  loadRoad();
+  // The cars are put on the grid: the step from their old place is no way driven
+  for (const car of Object.values(cars)) car.along = null;
+  stopRuns("the race has started again", false);
+}
+
+function onRaceEnd() {
+  stopRuns("the race is over", false);
+}
+
+// ms since the car's last update. After a gap only as long as the way driven took: the clock stands while LFS is paused
+function timeStep(car, now, speed, x, y) {
+  const { seen } = car;
+  car.seen = { at: now, x, y };
+  if (!seen) return 0;
+  const gap = now - seen.at;
+  if (gap <= PAUSE_TIME) return gap;
+  const metres = Math.hypot(x - seen.x, y - seen.y);
+  // Over 1 km/h the time the distance takes at the speed of now, else one usual update
+  return Math.min(gap, speed > 1 ? travelTime(metres, speed) : UPDATE_INTERVAL);
+}
+
+function onCarUpdate(plid, position, lap, speed, x, y) {
+  const car = cars[plid];
+  const at = car && road?.length ? trackPosition(x, y) : null;
+  if (!at) return;
+  car.clock += timeStep(car, Date.now(), speed, x, y);
+  const ms = car.clock - car.placedAt;
+  const { length } = road;
+  // The shorter way round the lap: below 0 when the car goes back
+  const metres =
+    // From -length / 2 to length / 2, over the line too: the second % makes a remainder below 0 positive
+    car.along === null ? 0 : ((((at.along - car.along + length / 2) % length) + length) % length) - length / 2;
+  const { run } = sessionOf(car.ucid);
+  // Where two pieces of road lie close, a car can seem to be on the other one for a moment
+  // Twice the way its speed explains, and some more
+  if (Math.abs(metres) > JUMP_DISTANCE + (2 * speed * ms) / 3600) {
+    // The old place and time stay: the car may be back on its road at the next update, else ms grows up to LOST_TIME
+    if (ms < LOST_TIME) return;
+    if (run?.state === "running") stopRun(car.ucid, "you left the route");
+  } else if (run && car.along !== null) {
+    if (run.state === "running") drive(car, run, metres, ms);
+    else tryStart(car, run, metres, ms, speed);
+  }
+  car.along = at.along;
+  car.placedAt = car.clock;
+  if (run?.state === "running" && Date.now() - sessionOf(car.ucid).hudAt >= HUD_INTERVAL) refreshHud(car.ucid);
+}
+]]></script>
+  <test><![CDATA[
+// The test of regularity.lfsproj: runs driven exactly, too fast, too slow and by the HUD's targets; the start, a pause,
+// what stops a run, the menus, the board, saved data, host mode, miles, the settings, a user known later.
+// Run it: LfsUIRunnerCon.exe regularity.lfsproj test=1
+
+fastClock();
+
+const STEP = 40; // ms between car updates
+const metres = {}; // driven, by plid
+
+// Cars drive, each at its km/h (a number or a function), for ms or until done
+function drive(ms, speeds, done = () => false) {
+  for (let gone = 0; gone < ms && !done(); gone += STEP) {
+    wait(STEP);
+    const updates = Object.entries(speeds).map(([key, speed]) => {
+      const now = typeof speed === "function" ? speed() : speed;
+      // From 500 m on, short of the circuit's line at 588 m; km/h in ms to metres
+      metres[key] = (metres[key] ?? 500) + (now * STEP) / 3600;
+      return ovalCar(Number(key), metres[key], now);
+    });
+    carUpdate(...updates);
+  }
+}
+
+const hud = (ucid = 0) => plain(button(200, ucid)) ?? "";
+const mine = (ucid = 0) => plain(button(201, ucid)) ?? "";
+const isRunning = () => /\| lap \d/.test(hud());
+const isOver = () => /^Last run/.test(mine());
+// The speed the HUD asks for, 90 before it does
+const target = () => Number(/^(\d+) km/.exec(hud())?.[1] ?? 90);
+const said = (pattern) => plain(messages()).filter((text) => pattern.test(text));
+
+// Starts a run and drives it to its end
+function driveRun(speed) {
+  typeLine("/i rally start");
+  drive(60000, { 1: speed }, isRunning);
+  drive(300000, { 1: speed }, () => !isRunning());
+}
+
+// The rows of the results: { error: tenths, below 0: early; points }
+function resultRows() {
+  return [0, 1, 2, 3, 4, 5, 6, 7]
+    .filter((row) => button(100 + 10 * row))
+    .map((row) => {
+      // A control on time has no such text: 0 tenths
+      const [, tenths, side] = /^([\d.]+) s (early|late)$/.exec(plain(button(104 + 10 * row))) ?? [0, 0, "late"];
+      const error = Math.round(10 * tenths) * (side === "early" ? -1 : 1);
+      return { error, points: Number(button(105 + 10 * row)) };
+    });
+}
+
+// ================= Run 1: one target speed all the way
+// With this factor alone all sections have the speed chosen
+settings({ SPEED_FACTORS: [1] });
+startLfs("BL1");
+connectionJoin(0, "me", "Me");
+wait(1100);
+checkButton("without a car", 201, "Join the race to drive");
+typeLine("/i rally");
+click(15);
+checkButton("no start without a car", 14, "Join the race first");
+playerJoin(1, 0, "Me", "XFG");
+checkButton("the HUD shows the run chosen", 200, "Regularity: 90 km/h, 3 laps");
+checkFit("Rally");
+
+// ---- The start
+click(15);
+check("Start closes the menu", button(1), null);
+checkButton("it waits for the line", 200, "Cross the finish line at 45 km/h or more");
+drive(20000, { 1: 30 }, () => said(/Too slow/).length > 0);
+checkSaid("a crawl over the line is no start", /^Too slow to start: cross the line at 45 km\/h or more$/);
+check("it still waits", isRunning(), false);
+drive(30000, { 1: 90 }, isRunning);
+checkButton("the line starts it", 200, /^90 km\/h \| lap 1 of 3$/);
+
+// ---- Driven exactly, with a pause
+drive(10000, { 1: 90 });
+checkButton("on time", 201, /^on time \| average (89\.\d|90\.\d) \| 0 points$/);
+// No car updates for 20 s
+wait(20000);
+drive(5000, { 1: 90 });
+checkButton("a pause of LFS does not count", 201, /^on time \|/);
+drive(120000, { 1: 90 }, isOver);
+checkButton("a perfect run", 201, "Last run: 0 points, gold");
+// The circuit is short, so it has CONTROLS_LEAST, 3, in each of the 3 laps
+check("each control was told", said(/^Control \d of 9: on time, 0 points$/).length, 9);
+checkSaid("the finish is told", "Me finishes a regularity run: 0 points at 9 controls, gold");
+checkFit("the HUD after a run");
+
+// ---- Too fast
+driveRun(100);
+typeLine("/i rally");
+click("Results");
+let rows = resultRows();
+// Of 9 controls a page shows 8
+check("the results list the controls", rows.length, 8);
+check(
+  "all early",
+  rows.every(({ error }) => error < 0),
+);
+check(
+  // POINTS_MOST ends it at 50
+  "early costs double",
+  rows.every(({ error, points }) => points === Math.min(50, -2 * error)),
+);
+// The error adds up along the run
+check(
+  "and more and more",
+  rows.every(({ error }, i) => !i || error < rows[i - 1].error),
+);
+checkFit("Results");
+click(16);
+check("the second page has the last one", resultRows().length, 1);
+checkButton("its number", 100, "9");
+click(16);
+checkButton("there is no third", 15, "2/2");
+checkButton("not the best", 9, /^\d+ points, \d+\.\d a control: (gold|silver|bronze|no medal)$/);
+click("Back");
+checkButton("the best stays", 13, "Your best here: 0.0 points a control");
+click("Close");
+
+// ---- Too slow
+driveRun(80);
+typeLine("/i rally");
+click("Results");
+rows = resultRows();
+check(
+  "all late",
+  rows.every(({ error }) => error > 0),
+);
+check(
+  "late costs once",
+  rows.every(({ error, points }) => points === Math.min(50, error)),
+);
+checkButton("the habit", 10, "Early 0, late 9, on time 0");
+click("Close");
+
+// ---- What stops a run
+function stopsBy(name, action, pattern) {
+  messages({ clear: true });
+  typeLine("/i rally start");
+  drive(60000, { 1: 90 }, isRunning);
+  drive(1000, { 1: 90 });
+  action();
+  checkSaid(name, pattern);
+  check(`${name}: no run`, isRunning(), false);
+}
+stopsBy("the command", () => typeLine("/i rally stop"), /stopped: by you/);
+stopsBy("the garage", () => playerJoin(1, 0, "Me", "XFG"), /stopped: you went to the garage/);
+stopsBy("a restart", () => raceStart("race", 5), /stopped: the race has started again/);
+stopsBy(
+  "a jump along the lap",
+  () => {
+    // Nearly half of the lap at once
+    metres[1] += 280;
+    drive(3000, { 1: 20 });
+  },
+  /stopped: you left the route/,
+);
+stopsBy("standing", () => drive(130000, { 1: 0 }), /stopped: too late to go on/);
+stopsBy(
+  "another track",
+  () => {
+    setTrack("SO1");
+    wait(1100);
+  },
+  /stopped: the track has changed/,
+);
+setTrack("BL1");
+wait(1100);
+typeLine("/i rally start");
+raceStart("race", 5);
+checkButton("a restart leaves a run that waits", 200, /^Cross the finish line/);
+playerLeave(1);
+checkButton("leaving does not", 201, "Join the race to drive");
+
+// ================= Run 2: the target changes; expert, two laps
+settings({});
+startLfs("BL1");
+joinMe();
+wait(1100);
+typeLine("/i rally");
+checkButton("the best is kept", 13, "Your best here: 0.0 points a control");
+messages({ clear: true });
+typeLine("/i rally");
+metres[1] = 500;
+driveRun(target);
+// 3 laps of 2 sections: the first speed is told at the start
+check("the target changes", said(/^New target: \d+ km\/h$/).length, 5);
+checkButton("driving by the HUD is good for gold", 201, /^Last run: \d+ points?, gold$/);
+
+typeLine("/i rally");
+click(7);
+click(11);
+checkButton("the laps", 8, "2");
+checkButton("the level", 11, "Expert");
+checkFit("Rally, expert");
+messages({ clear: true });
+click(15);
+drive(60000, { 1: 90 }, isRunning);
+drive(5000, { 1: 90 });
+checkButton("an expert sees no error", 201, /^\d of 6 controls$/);
+let notice = "";
+drive(120000, { 1: target }, () => {
+  if (/ in \d+ m/.test(hud())) notice = hud();
+  return !isRunning();
+});
+check("a new target is told ahead", notice, /^\d+ km\/h \| \d+ in \d+ m \| lap \d of 2$/);
+check("nor is told any on the way", said(/^Control/).length, 0);
+typeLine("/i rally");
+click("Results");
+check("but at the end", resultRows().length, 6);
+click("Back");
+click("Board");
+checkButton("the board of the level", 1, "BL1, Expert");
+check("has the run", tableRows(), /^1 Me XFG 90 2 \d+\.\d \d+$/);
+checkButton("and my place", 9, "You are P1 of 1");
+checkFit("Board");
+click("Back");
+// More clicks than there are steps, to see where it ends
+for (let i = 0; i < 12; i++) click(7);
+checkButton("one lap at least", 8, "1");
+for (let i = 0; i < 12; i++) click(3);
+checkButton("40 km/h at least", 4, "40 km/h");
+typeLine("/i rallyhud");
+check("the HUD can be hidden", button(200), null);
+typeLine("/i rallyhud");
+check("and shown", button(200) !== null);
+
+// ================= Run 3: host mode, two drivers at once
+settings({ SPEED_FACTORS: [1] });
+startLfs({ track: "BL1", host: true });
+connectionJoin(0, "me", "Me");
+connectionJoin(5, "bob", "^1Bob", { remote: true });
+playerJoin(1, 0, "Me", "XFG");
+playerJoin(2, 5, "^1Bob", "XRG");
+playerJoin(3, 0, "AI 1", "XFG", { ai: true });
+wait(1100);
+checkButton("my options are kept", 200, "Regularity: 40 km/h, 1 lap");
+check("a guest has their own", hud(5), "Regularity: 90 km/h, 3 laps");
+typeLine("/i rally start", 5);
+check("a guest's run is theirs", hud(5), /^Cross the finish line/);
+check("not mine", hud(), /^Regularity:/);
+metres[1] = metres[2] = 500;
+drive(200000, { 1: 60, 2: 90 }, () => /^Last run/.test(mine(5)));
+check("the guest's result", mine(5), "Last run: 0 points, gold");
+checkSaid("everyone is told", /^255: Bob finishes a regularity run: 0 points/);
+typeLine("/i rally", 5);
+click("Board", { ucid: 5 });
+// Me from the run before, by the same user
+check("the board has both", [plain(button(101, 5)), plain(button(111, 5))].sort().join(), "Bob,Me");
+
+// ---- Speeds as each player wants them
+typeLine("/i run units mph", 5);
+wait(1100);
+// 90 km/h in miles
+check("a guest reads miles", hud(5), "Regularity: 56 mph, 3 laps");
+check("I still read kilometres", hud(), "Regularity: 40 km/h, 1 lap");
+typeLine("/i rally", 5);
+checkButton("in the menu too", 4, "56 mph", 5);
+click("Board", { ucid: 5 });
+check("and on the board", [23, 103, 113].map((id) => plain(button(id, 5))).join(), "mph,56,56");
+typeLine("/i rally start", 5);
+check("at the start", hud(5), "Cross the finish line at 28 mph or more");
+drive(60000, { 2: 90 }, () => /\| lap 1/.test(hud(5)));
+drive(5000, { 2: 90 });
+check("while driving", hud(5), /^56 mph \|( 56 in \d+ m \|)? lap 1 of 3$/);
+check("the average", mine(5), /^on time \| average 5[56]\.\d \| 0 points$/);
+typeLine("/i rally stop", 5);
+typeLine("/i run units km/h", 5);
+
+// ---- The script loaded again
+typeLine("/i rally start");
+reload();
+wait(1100);
+checkButton("a reload ends the run and the HUD follows", 200, "Regularity: 40 km/h, 1 lap");
+
+// ================= Run 4: the settings, and a user LFS tells later
+// "x" is no number, so there is no silver: beyond 5 points no medal
+settings({ SPEED_FACTORS: [1], TARGET_SPEED: 120, LAPS: 1, EARLY_FACTOR: 1, POINTS_MOST: 5, MEDALS: "5, x" });
+startLfs({ track: "BL1", host: true });
+connectionJoin(0, "", "Host");
+playerJoin(1, 0, "Host", "XFG");
+wait(1100);
+checkButton("the speed and the laps of the settings", 200, "Regularity: 120 km/h, 1 lap");
+metres[1] = 500;
+// 20 km/h too fast: 0.1 s early after 23 m, and the first control can stand 29 m behind the line
+driveRun(140);
+// No control costs more than POINTS_MOST, 5, so the average is within gold's limit
+checkButton("the medals of the settings", 201, /^Last run: \d+ points, gold$/);
+typeLine("/i rally");
+click("Results");
+rows = resultRows();
+check(
+  "the points of the settings",
+  rows.every(({ error, points }) => error < 0 && points === Math.min(5, -error)),
+);
+click("Back");
+// Slower by a step, 110 km/h: an option of the player name, to be taken over
+click(3);
+const runners = () => dbQuery("SELECT DISTINCT driver FROM runs WHERE name = 'Host'").map(({ driver }) => driver);
+check("without a user name a run is the player name's", runners().join(), "?Host");
+startLfs({ track: "BL1", host: true });
+connectionJoin(0, "MyUser", "Host");
+wait(1100);
+check("then it becomes the user's", runners().join(), "myuser");
+checkButton("the options too", 200, "Regularity: 110 km/h, 1 lap");
+]]></test>
+</project>

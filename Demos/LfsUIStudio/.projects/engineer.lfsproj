@@ -1,0 +1,739 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <about description="Tells what a setup amounts to: ride frequency, damping, balance in roll, downforce and top speed, from the car LFS exports in the garage; compares two of them" group="The car" author="iznoguuud" version="1.0" licence="GPL-3.0-or-later" needs="1.0.0.0"/>
+  <value name="up" value="▲"/>
+  <value name="down" value="▼"/>
+  <value name="note" value=""/>
+  <value name="sheetNote" value=""/>
+  <value name="changes" value=""/>
+  <value name="nameA" value=""/>
+  <value name="nameB" value=""/>
+  <value name="e1" value=""/>
+  <value name="e2" value=""/>
+  <value name="e3" value=""/>
+  <value name="e4" value=""/>
+  <value name="e5" value=""/>
+  <value name="e6" value=""/>
+  <value name="e7" value=""/>
+  <value name="e8" value=""/>
+  <value name="e9" value=""/>
+  <value name="e10" value=""/>
+  <value name="r1n" value=""/>
+  <value name="r1a" value=""/>
+  <value name="r1b" value=""/>
+  <value name="r2n" value=""/>
+  <value name="r2a" value=""/>
+  <value name="r2b" value=""/>
+  <value name="r3n" value=""/>
+  <value name="r3a" value=""/>
+  <value name="r3b" value=""/>
+  <value name="r4n" value=""/>
+  <value name="r4a" value=""/>
+  <value name="r4b" value=""/>
+  <value name="r5n" value=""/>
+  <value name="r5a" value=""/>
+  <value name="r5b" value=""/>
+  <value name="r6n" value=""/>
+  <value name="r6a" value=""/>
+  <value name="r6b" value=""/>
+  <value name="r7n" value=""/>
+  <value name="r7a" value=""/>
+  <value name="r7b" value=""/>
+  <value name="r8n" value=""/>
+  <value name="r8a" value=""/>
+  <value name="r8b" value=""/>
+  <value name="r9n" value=""/>
+  <value name="r9a" value=""/>
+  <value name="r9b" value=""/>
+  <value name="r10n" value=""/>
+  <value name="r10a" value=""/>
+  <value name="r10b" value=""/>
+  <value name="r11n" value=""/>
+  <value name="r11a" value=""/>
+  <value name="r11b" value=""/>
+  <value name="r12n" value=""/>
+  <value name="r12a" value=""/>
+  <value name="r12b" value=""/>
+  <value name="r13n" value=""/>
+  <value name="r13a" value=""/>
+  <value name="r13b" value=""/>
+  <value name="r14n" value=""/>
+  <value name="r14a" value=""/>
+  <value name="r14b" value=""/>
+  <value name="r15n" value=""/>
+  <value name="r15a" value=""/>
+  <value name="r15b" value=""/>
+  <value name="r16n" value=""/>
+  <value name="r16a" value=""/>
+  <value name="r16b" value=""/>
+  <value name="r17n" value=""/>
+  <value name="r17a" value=""/>
+  <value name="r17b" value=""/>
+  <screen name="Exports" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="10" top="30" width="174" height="148" bstyle="32">
+        <element type="text" id="1" left="12" top="32" width="170" height="14" bstyle="17" text="Engineer"/>
+        <element type="button" id="100" left="14" top="50" width="152" height="10" bstyle="107" text="{e1}" onclick="exportClick"/>
+        <element type="button" id="101" left="14" top="60" width="152" height="10" bstyle="107" text="{e2}" onclick="exportClick"/>
+        <element type="button" id="102" left="14" top="70" width="152" height="10" bstyle="107" text="{e3}" onclick="exportClick"/>
+        <element type="button" id="103" left="14" top="80" width="152" height="10" bstyle="107" text="{e4}" onclick="exportClick"/>
+        <element type="button" id="104" left="14" top="90" width="152" height="10" bstyle="107" text="{e5}" onclick="exportClick"/>
+        <element type="button" id="105" left="14" top="100" width="152" height="10" bstyle="107" text="{e6}" onclick="exportClick"/>
+        <element type="button" id="106" left="14" top="110" width="152" height="10" bstyle="107" text="{e7}" onclick="exportClick"/>
+        <element type="button" id="107" left="14" top="120" width="152" height="10" bstyle="107" text="{e8}" onclick="exportClick"/>
+        <element type="button" id="108" left="14" top="130" width="152" height="10" bstyle="107" text="{e9}" onclick="exportClick"/>
+        <element type="button" id="109" left="14" top="140" width="152" height="10" bstyle="107" text="{e10}" onclick="exportClick"/>
+        <element type="button" id="3" left="168" top="50" width="12" height="50" bstyle="43" text="{up}" onclick="upClick"/>
+        <element type="button" id="4" left="168" top="100" width="12" height="50" bstyle="43" text="{down}" onclick="downClick"/>
+        <element type="text" id="9" left="14" top="152" width="166" height="8" bstyle="64" text="{note}"/>
+        <element type="button" id="5" left="14" top="164" width="32" height="12" bstyle="44" text="Show" onclick="showClick"/>
+        <element type="button" id="7" left="48" top="164" width="36" height="12" bstyle="44" text="Last two" onclick="lastClick"/>
+        <element type="button" id="8" left="86" top="164" width="28" height="12" bstyle="43" text="Name" typein="16" caption="A name for the export" ontype="nameTyped"/>
+        <element type="button" id="10" left="116" top="164" width="30" height="12" bstyle="43" text="Delete" onclick="deleteClick"/>
+        <element type="button" id="6" left="148" top="164" width="32" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Sheet" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="10" top="30" width="228" height="198" bstyle="32">
+        <element type="text" id="1" left="12" top="32" width="224" height="14" bstyle="17" text="What it amounts to"/>
+        <element type="text" id="2" left="92" top="48" width="70" height="8" bstyle="64" text="{nameA}"/>
+        <element type="text" id="7" left="164" top="48" width="70" height="8" bstyle="64" text="{nameB}"/>
+        <element type="text" id="100" left="14" top="58" width="78" height="8" bstyle="64" text="{r1n}"/>
+        <element type="text" id="101" left="92" top="58" width="72" height="8" bstyle="64" text="{r1a}"/>
+        <element type="text" id="102" left="164" top="58" width="70" height="8" bstyle="64" text="{r1b}"/>
+        <element type="text" id="104" left="14" top="66" width="78" height="8" bstyle="64" text="{r2n}"/>
+        <element type="text" id="105" left="92" top="66" width="72" height="8" bstyle="64" text="{r2a}"/>
+        <element type="text" id="106" left="164" top="66" width="70" height="8" bstyle="64" text="{r2b}"/>
+        <element type="text" id="108" left="14" top="74" width="78" height="8" bstyle="64" text="{r3n}"/>
+        <element type="text" id="109" left="92" top="74" width="72" height="8" bstyle="64" text="{r3a}"/>
+        <element type="text" id="110" left="164" top="74" width="70" height="8" bstyle="64" text="{r3b}"/>
+        <element type="text" id="112" left="14" top="82" width="78" height="8" bstyle="64" text="{r4n}"/>
+        <element type="text" id="113" left="92" top="82" width="72" height="8" bstyle="64" text="{r4a}"/>
+        <element type="text" id="114" left="164" top="82" width="70" height="8" bstyle="64" text="{r4b}"/>
+        <element type="text" id="116" left="14" top="90" width="78" height="8" bstyle="64" text="{r5n}"/>
+        <element type="text" id="117" left="92" top="90" width="72" height="8" bstyle="64" text="{r5a}"/>
+        <element type="text" id="118" left="164" top="90" width="70" height="8" bstyle="64" text="{r5b}"/>
+        <element type="text" id="120" left="14" top="98" width="78" height="8" bstyle="64" text="{r6n}"/>
+        <element type="text" id="121" left="92" top="98" width="72" height="8" bstyle="64" text="{r6a}"/>
+        <element type="text" id="122" left="164" top="98" width="70" height="8" bstyle="64" text="{r6b}"/>
+        <element type="text" id="124" left="14" top="106" width="78" height="8" bstyle="64" text="{r7n}"/>
+        <element type="text" id="125" left="92" top="106" width="72" height="8" bstyle="64" text="{r7a}"/>
+        <element type="text" id="126" left="164" top="106" width="70" height="8" bstyle="64" text="{r7b}"/>
+        <element type="text" id="128" left="14" top="114" width="78" height="8" bstyle="64" text="{r8n}"/>
+        <element type="text" id="129" left="92" top="114" width="72" height="8" bstyle="64" text="{r8a}"/>
+        <element type="text" id="130" left="164" top="114" width="70" height="8" bstyle="64" text="{r8b}"/>
+        <element type="text" id="132" left="14" top="122" width="78" height="8" bstyle="64" text="{r9n}"/>
+        <element type="text" id="133" left="92" top="122" width="72" height="8" bstyle="64" text="{r9a}"/>
+        <element type="text" id="134" left="164" top="122" width="70" height="8" bstyle="64" text="{r9b}"/>
+        <element type="text" id="136" left="14" top="130" width="78" height="8" bstyle="64" text="{r10n}"/>
+        <element type="text" id="137" left="92" top="130" width="72" height="8" bstyle="64" text="{r10a}"/>
+        <element type="text" id="138" left="164" top="130" width="70" height="8" bstyle="64" text="{r10b}"/>
+        <element type="text" id="140" left="14" top="138" width="78" height="8" bstyle="64" text="{r11n}"/>
+        <element type="text" id="141" left="92" top="138" width="72" height="8" bstyle="64" text="{r11a}"/>
+        <element type="text" id="142" left="164" top="138" width="70" height="8" bstyle="64" text="{r11b}"/>
+        <element type="text" id="144" left="14" top="146" width="78" height="8" bstyle="64" text="{r12n}"/>
+        <element type="text" id="145" left="92" top="146" width="72" height="8" bstyle="64" text="{r12a}"/>
+        <element type="text" id="146" left="164" top="146" width="70" height="8" bstyle="64" text="{r12b}"/>
+        <element type="text" id="148" left="14" top="154" width="78" height="8" bstyle="64" text="{r13n}"/>
+        <element type="text" id="149" left="92" top="154" width="72" height="8" bstyle="64" text="{r13a}"/>
+        <element type="text" id="150" left="164" top="154" width="70" height="8" bstyle="64" text="{r13b}"/>
+        <element type="text" id="152" left="14" top="162" width="78" height="8" bstyle="64" text="{r14n}"/>
+        <element type="text" id="153" left="92" top="162" width="72" height="8" bstyle="64" text="{r14a}"/>
+        <element type="text" id="154" left="164" top="162" width="70" height="8" bstyle="64" text="{r14b}"/>
+        <element type="text" id="156" left="14" top="170" width="78" height="8" bstyle="64" text="{r15n}"/>
+        <element type="text" id="157" left="92" top="170" width="72" height="8" bstyle="64" text="{r15a}"/>
+        <element type="text" id="158" left="164" top="170" width="70" height="8" bstyle="64" text="{r15b}"/>
+        <element type="text" id="160" left="14" top="178" width="78" height="8" bstyle="64" text="{r16n}"/>
+        <element type="text" id="161" left="92" top="178" width="72" height="8" bstyle="64" text="{r16a}"/>
+        <element type="text" id="162" left="164" top="178" width="70" height="8" bstyle="64" text="{r16b}"/>
+        <element type="text" id="164" left="14" top="186" width="78" height="8" bstyle="64" text="{r17n}"/>
+        <element type="text" id="165" left="92" top="186" width="72" height="8" bstyle="64" text="{r17a}"/>
+        <element type="text" id="166" left="164" top="186" width="70" height="8" bstyle="64" text="{r17b}"/>
+        <element type="text" id="9" left="14" top="196" width="220" height="8" bstyle="64" text="{sheetNote}"/>
+        <element type="text" id="11" left="14" top="204" width="220" height="8" bstyle="64" text="{changes}"/>
+        <element type="button" id="10" left="14" top="214" width="34" height="12" bstyle="43" text="Back" onclick="backClick"/>
+        <element type="button" id="6" left="202" top="214" width="32" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <script><![CDATA[// Tells what a setup amounts to: how fast the car swings on its springs, how it is damped, which end takes the roll,
+// downforce and top speed. LFS writes the car as it is set up at the key O in the garage; each such export is kept, and
+// two of them can be compared.
+
+// ---- Settings
+const AERO_SPEED = 150; // setting: Speed the downforce and the drag are told for, km/h [50 to 400]
+const TELL = true; // setting: Tell of a new export in a message, and what changed since the one before
+const KEEP = 30; // setting: Exports kept; the oldest without a name go first [2 to 100]
+const LOOK_EVERY = 2; // s between two looks for a new export
+const LIST_ROWS = 10;
+const FIRST_ROW = 100; // the button of the first row
+const SIDES = ["^2", "^3"]; // the colours of the two
+const RED = "^1";
+const G = 9.81; // m/s²
+
+// ---- What a car amounts to
+const sum = (list, of) => list.reduce((total, one) => total + of(one), 0);
+// NaN stands for a figure there is none of, shown as "-"
+const mean = (list, of) => (list.length ? sum(list, of) / list.length : NaN);
+const share = (part, whole) => (whole ? (100 * part) / whole : NaN);
+// Two springs one on the other: the tyre is the second one of each wheel
+const inSeries = (a, b) => (a && b ? (a * b) / (a + b) : a || b);
+
+// An axle, or the one wheel of a motorbike. The damping is in % of critical, at which a wheel no longer swings
+function axleOf(wheels) {
+  // The mass on a wheel's spring. Stiffness comes in N/mm and damping in Ns/mm: times 1000 for N/m
+  const sprung = (w) => w.load / G - w.unsprungMass;
+  const critical = (w) => 2 * Math.sqrt(w.stiffness * 1000 * sprung(w));
+  return {
+    y: mean(wheels, (w) => w.y),
+    tyre: wheels[0]?.tyre ?? "-",
+    // A mass on a spring swings with sqrt(stiffness / mass) / 2 pi
+    hertz: mean(wheels, (w) => Math.sqrt((inSeries(w.stiffness, w.tyreStiffness) * 1000) / sprung(w)) / (2 * Math.PI)),
+    bump: mean(wheels, (w) => share(w.bumpDamping * 1000, critical(w))),
+    rebound: mean(wheels, (w) => share(w.reboundDamping * 1000, critical(w))),
+    travel: mean(wheels, (w) => (w.travel - w.compression) * 1000),
+    // In roll the bar works against both wheels, which move opposite ways: twice as stiff for each. Nm for a degree
+    roll:
+      sum(wheels, (w) => inSeries(w.stiffness + 2 * w.antiRoll, w.tyreStiffness) * 1000 * w.x ** 2) * (Math.PI / 180),
+  };
+}
+
+function figuresOf(car) {
+  const { wheels, aero } = car;
+  // Which wheels are the front ones is told by their place, as a motorbike has two
+  const middle = (Math.min(...wheels.map((w) => w.y)) + Math.max(...wheels.map((w) => w.y))) / 2;
+  const front = axleOf(wheels.filter((w) => w.y > middle));
+  const rear = axleOf(wheels.filter((w) => w.y <= middle));
+  const parts = Object.values(aero);
+  // The wings' forces are those at 1 m/s: they grow with the square of the speed
+  const pressing = (AERO_SPEED / 3.6) ** 2;
+  const downforce = sum(parts, (part) => part.downforce);
+  const drag = sum(parts, (part) => part.drag);
+  // All-wheel drive goes by the rear wheels
+  const driven = car.drive === "front" ? wheels.filter((w) => w.y > middle) : wheels.filter((w) => w.y <= middle);
+  const round = 2 * Math.PI * mean(driven, (w) => w.radius); // metres a turn of the wheel
+  const rollFront = share(front.roll, front.roll + rear.roll);
+  return {
+    front,
+    rear,
+    mass: car.mass,
+    weightFront: car.frontWeight,
+    powerToWeight: car.power / (car.mass / 1000),
+    height: (car.centreOfMass.z - mean(wheels, (w) => w.z)) * 1000,
+    roll: front.roll + rear.roll,
+    rollFront,
+    // Above 0 the front takes more of the roll than of the weight, so it slides first
+    balance: rollFront - car.frontWeight,
+    downforce: (downforce * pressing) / G,
+    // By levers: what presses on the rear axle does not press on the front one
+    downforceFront: share(
+      sum(parts, (part) => part.downforce * (part.y - rear.y)),
+      downforce * (front.y - rear.y),
+    ),
+    drag: drag * pressing,
+    // Where the power that reaches the road is what the drag takes
+    topSpeed: drag ? Math.cbrt((car.power * 1000 * car.efficiency) / 100 / drag) * 3.6 : NaN,
+    // From the wheel's turns a second to km/h
+    gears: car.gears.map((ratio) => (car.powerRpm / 60 / ratio / car.finalDrive) * round * 3.6),
+  };
+}
+
+// ---- How it reads
+const digits = (value, places = 0) => (Number.isFinite(value) ? value.toFixed(places) : "-");
+const both = (f, name, places) => `${digits(f.front[name], places)} / ${digits(f.rear[name], places)}`;
+const signed = (value, places = 0) => (value > 0 ? "+" : "") + digits(value, places);
+const speed = (kmh) => (Number.isFinite(kmh) ? speedText(0, kmh) : "-");
+// The player's unit, cut from a speed's text
+const units = () => speedText(0, 100).split(" ")[1];
+
+// The rows of the sheet: the name, a function as the player can choose another unit, and the figure as text
+const FIGURES = [
+  [() => "Weight, kg", (f) => digits(f.mass)],
+  [() => "Weight on the front, %", (f) => digits(f.weightFront, 1)],
+  [() => "Power, kW for each tonne", (f) => digits(f.powerToWeight)],
+  [() => "Centre of mass, mm high", (f) => digits(f.height)],
+  [() => "Tyres", (f) => `${f.front.tyre} / ${f.rear.tyre}`],
+  [() => "Ride frequency, Hz", (f) => both(f, "hertz", 2)],
+  [() => "Bump damping, %", (f) => both(f, "bump")],
+  [() => "Rebound damping, %", (f) => both(f, "rebound")],
+  [() => "Travel left, mm", (f) => both(f, "travel")],
+  [() => "Roll stiffness, Nm a degree", (f) => digits(f.roll)],
+  [() => "Roll on the front, %", (f) => digits(f.rollFront, 1)],
+  [() => "Balance: roll less weight, %", (f) => signed(f.balance, 1)],
+  [() => `Downforce at ${speed(AERO_SPEED)}, kg`, (f) => digits(f.downforce)],
+  [() => "Downforce on the front, %", (f) => digits(f.downforceFront, 1)],
+  [() => `Drag at ${speed(AERO_SPEED)}, N`, (f) => digits(f.drag)],
+  [() => "Top speed by the power", (f) => speed(f.topSpeed)],
+  [() => `Gears at peak power, ${units()}`, (f) => f.gears.map((kmh) => speedText(0, kmh, false)).join(" ")],
+];
+
+// What differs from one car to another, the most telling first. `least`: a change worth a word
+function changesOf(a, b) {
+  const more = (value, up, down) => (value > 0 ? up : down);
+  const size = (value, places) => digits(Math.abs(value), places);
+  const damping = (axle) => (axle.bump + axle.rebound) / 2;
+  // Each: the difference, the least one worth a word, and its text
+  const all = [
+    ...["front", "rear"].flatMap((end) => [
+      [b[end].hertz - a[end].hertz, 0.05, (d) => `${end} ${size(d, 2)} Hz ${more(d, "stiffer", "softer")}`],
+      [damping(b[end]) - damping(a[end]), 3, (d) => `${end} damped ${size(d)} % ${more(d, "more", "less")}`],
+    ]),
+    [
+      b.balance - a.balance,
+      0.5,
+      (d) => `balance ${signed(d, 1)} %: ${more(d, "pushes more", "the rear slides sooner")}`,
+    ],
+    [b.downforce - a.downforce, 3, (d) => `${size(d)} kg ${more(d, "more", "less")} downforce`],
+    [b.downforceFront - a.downforceFront, 0.5, (d) => `downforce ${size(d, 1)} % further ${more(d, "front", "back")}`],
+    [b.topSpeed - a.topSpeed, 1, (d) => `top speed ${speed(Math.abs(d))} ${more(d, "higher", "lower")}`],
+    [b.mass - a.mass, 3, (d) => `${size(d)} kg ${more(d, "heavier", "lighter")}`],
+  ];
+  // Differences of unlike units are compared by how many times the least one they are
+  return all
+    .map(([value, least, text]) => ({ weight: Math.abs(value) / least, text, value }))
+    .filter(({ weight }) => weight >= 1)
+    .sort((x, y) => y.weight - x.weight)
+    .map(({ text, value }) => text(value));
+}
+
+const MOST_CHANGES = 3;
+function changesText(a, b) {
+  const [f, g] = [figuresOf(a.data), figuresOf(b.data)];
+  const tyres = f.front.tyre !== g.front.tyre || f.rear.tyre !== g.rear.tyre;
+  const list = [...(tyres ? [`tyres ${g.front.tyre} / ${g.rear.tyre}`] : []), ...changesOf(f, g)];
+  return list.length ? list.slice(0, MOST_CHANGES).join(", ") : "none of these figures";
+}
+
+// ---- State
+let kept = { next: 1, seen: {}, exports: [] }; // seen: by file, when LFS wrote the one kept last
+const failed = {}; // by file: when LFS wrote the one that could not be read
+let chosen = []; // the numbers of up to two exports
+let scroll = 0;
+let ticks = 0;
+let started = false; // the exports there were before are kept without a word
+
+function save() {
+  try {
+    saveData("exports", JSON.stringify(kept));
+  } catch (error) {
+    log(`Not saved: ${error.message}`);
+  }
+}
+
+try {
+  kept = JSON.parse(loadData("exports") || "null") ?? kept; // "" at the first start
+} catch (error) {
+  log(`The exports kept cannot be read: ${error.message}`);
+}
+
+// ---- The exports
+const exportOf = (number) => kept.exports.find((one) => one.number === number);
+const titleOf = (one) => `#${one.number} ${one.car}${one.name ? ` ${one.name}` : ""}`;
+const tell = (text) => sendMessage(0, `^3Engineer: ^8${text}`);
+const two = (value) => String(value).padStart(2, "0");
+function whenOf(time) {
+  const at = new Date(time);
+  return `${two(at.getDate())}/${two(at.getMonth() + 1)} ${two(at.getHours())}:${two(at.getMinutes())}`;
+}
+// The one of the same car before it
+const beforeOf = (one) => kept.exports.filter(({ car, number }) => car === one.car && number < one.number).at(-1);
+
+// Without its driver or fuel the car is lighter than it ever drives
+function missingOf({ data }) {
+  const missing = [...(data.driver ? [] : ["driver"]), ...(data.fuel > 0 ? [] : ["fuel"])];
+  return missing.length ? `without ${missing.join(" and ")}` : "";
+}
+
+function keepExport({ name, time }) {
+  const data = loadCarInfo(name);
+  if (!data?.wheels.length) throw new Error("it has no wheels");
+  kept.seen[name] = time;
+  const same = kept.exports.filter(({ car }) => car === data.car).at(-1);
+  // The same car written again, with nothing changed
+  if (same && JSON.stringify(same.data) === JSON.stringify(data)) return null;
+  const one = { number: kept.next++, car: data.car, name: "", at: time, data };
+  kept.exports.push(one);
+  // The oldest without a name goes, or the oldest of all when each has one; the new one stays
+  while (kept.exports.length > KEEP) {
+    const oldest = kept.exports.findIndex((other) => !other.name && other !== one);
+    kept.exports.splice(Math.max(0, oldest), 1);
+  }
+  // Those that have gone are chosen no more
+  chosen = chosen.filter(exportOf);
+  return one;
+}
+
+function announce(one) {
+  const f = figuresOf(one.data);
+  const missing = missingOf(one);
+  tell(`${titleOf(one)}: ${digits(f.mass)} kg, ${both(f, "hertz", 2)} Hz, balance ${signed(f.balance, 1)} %`);
+  if (missing) tell(`${RED}${missing}^8: set Driver and Fuel to In, then press O`);
+  const before = beforeOf(one);
+  if (before) tell(`since #${before.number}: ${changesText(before, one)}`);
+}
+
+// LFS writes one file for each car, over the one before
+function lookForExports() {
+  const files = lfsFiles("carInfo").filter(({ name }) => /_info$/i.test(name));
+  let any = false;
+  // The newest comes first: turned round, the numbers follow the time they were written
+  for (const file of files.reverse()) {
+    if (kept.seen[file.name] === file.time || failed[file.name] === file.time) continue;
+    try {
+      const one = keepExport(file);
+      any = true;
+      if (one && started && TELL) announce(one);
+    } catch (error) {
+      failed[file.name] = file.time;
+      log(`Left out: ${error.message}`);
+    }
+  }
+  started = true;
+  if (!any) return;
+  save();
+  if (showing(0, "Exports")) fillList();
+}
+
+// ---- Screens
+function setRow(prefix, r, columns) {
+  for (const column in columns) setValue(0, prefix + r + column, columns[column]);
+}
+
+function fillList() {
+  const list = [...kept.exports].reverse();
+  const last = Math.max(0, list.length - LIST_ROWS);
+  scroll = Math.min(Math.max(scroll, 0), last);
+  setValue(0, "up", scroll > 0 ? "▲" : "^0▲"); // ^0, black: there is no more that way
+  setValue(0, "down", scroll < last ? "▼" : "^0▼");
+  for (let r = 0; r < LIST_ROWS; r++) {
+    const one = list[scroll + r];
+    const color = SIDES[chosen.indexOf(one?.number)] ?? ""; // without a colour when it is not chosen
+    setValue(0, `e${r + 1}`, one ? `${color}${titleOf(one)}, ${whenOf(one.at)}` : "");
+  }
+  let note = "Click one, or two to compare";
+  if (chosen.length) note = "Click a second one to compare, or Show";
+  if (!list.length) note = "In the garage: Driver and Fuel to In, then press O";
+  setValue(0, "note", note);
+}
+
+function fillSheet() {
+  // The older one is at the left, whichever was clicked first
+  const pair = chosen.map(exportOf).sort((x, y) => x.number - y.number);
+  const [a, b] = pair.map(({ data }) => figuresOf(data));
+  FIGURES.forEach(([name, text], i) => {
+    const [left, right] = [text(a), b ? text(b) : ""];
+    const [green, yellow] = b && left !== right ? SIDES : ["", ""];
+    setRow("r", i + 1, { n: name(), a: green + left, b: yellow + right });
+  });
+  setValue(0, "nameA", SIDES[0] + titleOf(pair[0]));
+  setValue(0, "nameB", pair[1] ? SIDES[1] + titleOf(pair[1]) : "");
+  const missing = pair.filter(missingOf).map((one) => `#${one.number} ${missingOf(one)}`);
+  setValue(0, "sheetNote", missing.length ? RED + missing.join(", ") : "Two numbers: front / rear");
+  setValue(0, "changes", pair[1] ? `^7Changes: ${changesText(...pair)}` : "");
+}
+
+function openSheet() {
+  fillSheet();
+  show(0, "Sheet");
+}
+
+// ---- Buttons
+function exportClick(ucid, clickId) {
+  const one = [...kept.exports].reverse()[scroll + clickId - FIRST_ROW];
+  if (!one) return;
+  chosen = chosen.includes(one.number) ? chosen.filter((number) => number !== one.number) : [...chosen, one.number];
+  if (chosen.length === 2) openSheet();
+  else fillList();
+}
+
+function showClick() {
+  if (chosen.length) openSheet();
+}
+
+// The newest one beside the one before it of the same car
+function lastClick() {
+  const newest = kept.exports.at(-1);
+  if (!newest) return;
+  const before = beforeOf(newest);
+  chosen = before ? [before.number, newest.number] : [newest.number];
+  openSheet();
+}
+
+function nameTyped(ucid, clickId, cflags, text) {
+  const one = exportOf(chosen[0]);
+  if (!one) return tell("click the export first that gets the name");
+  one.name = text.trim();
+  save();
+  fillList();
+}
+
+function deleteClick() {
+  if (!chosen.length) return tell("click the export first that is to go");
+  kept.exports = kept.exports.filter(({ number }) => !chosen.includes(number));
+  chosen = [];
+  save();
+  fillList();
+}
+
+function backClick() {
+  chosen = [];
+  fillList();
+  show(0, "Exports");
+}
+
+function upClick() {
+  scroll -= LIST_ROWS;
+  fillList();
+}
+
+function downClick() {
+  scroll += LIST_ROWS;
+  fillList();
+}
+
+// ---- Events
+function onTimer() {
+  if (ticks++ % LOOK_EVERY === 0) lookForExports();
+}
+
+function onCommand(ucid, name) {
+  if (ucid !== 0 || name.toLowerCase() !== "engineer") return false;
+  lookForExports();
+  chosen = [];
+  scroll = 0;
+  fillList();
+  show(0, "Exports");
+  return true;
+}
+]]></script>
+  <test><![CDATA[// The test of engineer.lfsproj: exports kept as LFS writes them, the figures of a car, two compared, names and deleting.
+// The figures expected were worked out apart from the script, of the XR GT that carInfoFile makes.
+
+fastClock();
+
+// A new export: LFS writes over the car's file. The time of a file is Windows', which fastClock leaves as it is
+let written = "";
+function exportCar(fields = {}, name = `${fields.car ?? "XRG"}_info`) {
+  const time = () => lfsFiles("carInfo").find((file) => file.name === name)?.time;
+  const before = time();
+  written = carInfoFile(fields);
+  do saveBytes(`${name}.bin`, written);
+  while (time() === before);
+  wait(2500);
+}
+const FRONT = { stiffness: 40, antiRoll: 10 };
+const STIFFER = { wheels: [{}, {}, FRONT, FRONT] };
+const WINGS = {
+  car: "FXR",
+  drive: "all",
+  aero: {
+    rearWing: { y: -1.9, downforce: 0.6, drag: 0.15 },
+    frontWing: { y: 2.1, downforce: 0.4, drag: 0.1 },
+    body: { drag: 0.4 },
+  },
+};
+const rows = () => tableRows(100, 4, 17);
+const row = (name) => rows().find((text) => text.startsWith(name));
+// The list without the date and time of each
+const listed = () => tableRows(100, 1, 10).map((text) => text.replace(/, \d\d\/\d\d \d\d:\d\d$/, ""));
+
+// ---- No export yet
+startLfs("BL1");
+joinMe({ car: "XRG" });
+typeLine("/i engineer");
+checkButton("how to make one", 9, "In the garage: Driver and Fuel to In, then press O");
+checkFit("an empty list");
+check(
+  "no data is no error",
+  runLog().some((line) => /cannot be read/.test(line)),
+  false,
+);
+click("Show");
+click("Last two");
+check("nothing to show", showing(0, "Sheet"), false);
+click("Name");
+click("Delete");
+checkSaid("nothing to delete", "Engineer: click the export first that is to go");
+click("Close");
+
+// ---- The first one
+exportCar();
+checkSaid("it is told of", "Engineer: #1 XRG: 1245 kg, 1.42 / 1.54 Hz, balance +8.6 %");
+checkNotSaid("without one before", /since/);
+wait(6000);
+check("once", messages().filter((text) => /#1 XRG/.test(text)).length, 1);
+typeLine("/i engineer");
+check("it is in the list", listed().join(), "#1 XRG");
+checkFit("a list of one");
+click(100);
+checkButton("a second one is asked for", 9, "Click a second one to compare, or Show");
+click("Show");
+check("the weight", row("Weight, kg"), "Weight, kg 1245");
+check("... on the front", row("Weight on"), "Weight on the front, % 50.5");
+check("the power", row("Power"), "Power, kW for each tonne 84");
+check("the height of its mass", row("Centre"), "Centre of mass, mm high 484");
+check("the tyres", row("Tyres"), "Tyres road normal / road normal");
+check("the ride frequency", row("Ride"), "Ride frequency, Hz 1.42 / 1.54");
+check("the damping", `${row("Bump")}, ${row("Rebound")}`, "Bump damping, % 34 / 37, Rebound damping, % 68 / 68");
+check("the travel", row("Travel"), "Travel left, mm 64 / 67");
+check("the roll", `${row("Roll stiffness")}, ${row("Roll on")}`, /degree 1968, Roll on the front, % 59\.1$/);
+check("the balance", row("Balance"), "Balance: roll less weight, % +8.6");
+check("no wings", row("Downforce on"), "Downforce on the front, % -");
+check("the drag", row("Drag"), "Drag at 150 km/h, N 694");
+check("the top speed, as LFS has it in the garage", row("Top"), "Top speed by the power 218 km/h");
+check("the gears", row("Gears"), "Gears at peak power, km/h 50 82 123 168 196");
+checkFit("the sheet of one");
+savePicture("one");
+click("Close");
+
+// ---- A stiffer front spring, a softer bar
+exportCar(STIFFER);
+checkSaid(
+  "what changed",
+  /^Engineer: since #1: balance -3\.0 %: the rear slides sooner, front 0\.29 Hz stiffer, front damped/,
+);
+typeLine("/i engineer");
+check("the newest is first", listed().join(), "#2 XRG,#1 XRG");
+click("Last two");
+check("the two beside each other", row("Ride"), "Ride frequency, Hz 1.42 / 1.54 1.71 / 1.54");
+check("in their colours", button(121) + button(122), "^21.42 / 1.54^31.71 / 1.54");
+check("what is the same has none", button(101) + button(102), "12451245");
+checkShown("and in words", /^Changes: balance -3\.0 %/);
+checkFit("the sheet of two");
+savePicture("two");
+click("Back");
+click(100);
+click(101);
+check("the older one stays at the left", row("Ride"), "Ride frequency, Hz 1.42 / 1.54 1.71 / 1.54");
+click("Back");
+click(100);
+click(100);
+checkButton("a second click takes it back", 9, "Click one, or two to compare");
+click("Close");
+
+// ---- Other tyres alone; and one that LFS wrote again with the same in it
+const SLICKS = { ...FRONT, tyre: 1 };
+exportCar({ wheels: [{}, {}, SLICKS, SLICKS] });
+checkSaid("other tyres are a change", "Engineer: since #2: tyres R2 / road normal");
+exportCar({ wheels: [{}, {}, SLICKS, SLICKS] });
+checkNotSaid("the same again is not kept", /#4/);
+exportCar({ wheels: [{}, {}, SLICKS, { ...SLICKS, camber: -2 }] });
+checkSaid("what is no figure here", "Engineer: since #3: none of these figures");
+// The newest two, #4 and #3, go: #2 is the last XRG again
+typeLine("/i engineer");
+click(100);
+click("Delete");
+click(100);
+click("Delete");
+click("Close");
+
+// ---- Wings, another car; and one exported without its driver
+messages({ clear: true });
+exportCar(WINGS);
+checkNotSaid("another car is not compared by itself", /since/);
+typeLine("/i engineer");
+click("Last two");
+check("the downforce", row("Downforce at"), "Downforce at 150 km/h, kg 177");
+check("... on the front, by the levers", row("Downforce on"), "Downforce on the front, % 42.1");
+check("the drag of all", row("Drag"), "Drag at 150 km/h, N 1128");
+click("Close");
+exportCar({ driver: false, fuel: 0, mass: 1151 });
+checkSaid("its driver is missing", "Engineer: without driver and fuel: set Driver and Fuel to In, then press O");
+checkSaid("lighter", /since #2: .*94 kg lighter/);
+typeLine("/i engineer");
+click("Last two");
+checkButton("the sheet says so", 9, "#6 without driver and fuel");
+checkFit("the sheet with a warning");
+click("Back");
+
+// ---- A motorbike: two wheels, no roll
+exportCar({
+  car: "C5241E",
+  wheels: [
+    { x: 0, antiRoll: 0 },
+    { x: 0, y: 1.1, antiRoll: 0 },
+  ],
+});
+check("a mod by its code, in the list at once", listed()[0], "#7 C5241E");
+click(100);
+click("Show");
+check("no balance", row("Balance"), "Balance: roll less weight, % -");
+check("but its springs", row("Ride"), /^Ride frequency, Hz 1\.\d\d \/ 1\.\d\d$/);
+checkFit("the sheet of a motorbike");
+click("Back");
+
+// ---- A name, miles, deleting
+click(101);
+typeIn("Name", "a very long name");
+check("it has a name", listed()[1], "#6 XRG a very long name");
+checkFit("a list with a name");
+click("Show");
+checkFit("a sheet with a name");
+typeLine("/i run units mph");
+click("Back");
+click(101);
+click("Show");
+check(
+  "in miles",
+  `${row("Top")}, ${row("Gears")}`,
+  "Top speed by the power 135 mph, Gears at peak power, mph 31 51 77 104 122",
+);
+typeLine("/i run units km/h");
+click("Back");
+click(100);
+click("Delete");
+check("the motorbike is gone", listed().join(), "#6 XRG a very long name,#5 FXR,#2 XRG,#1 XRG");
+wait(4000);
+check("and does not come back", listed().length, 4);
+
+// ---- What is no export, or a broken one
+saveBytes("notes.bin", [1, 2, 3]);
+saveBytes("UF1_info.bin", carInfoFile({ car: "UF1" }).slice(0, 600));
+wait(6000);
+check(
+  "a broken one is left out, once",
+  runLog().filter((line) => /Left out: loadCarInfo: UF1_info/.test(line)).length,
+  1,
+);
+check("and none is kept of it", listed().length, 4);
+
+// ---- The next start: they are kept, those written meanwhile come without a word
+startLfs("BL1");
+joinMe({ car: "XRG" });
+wait(3000);
+messages({ clear: true });
+typeLine("/i engineer");
+check("they are still there", listed()[0], "#6 XRG a very long name");
+checkNotSaid("nothing is told again", /#/);
+settings({ KEEP: 3, TELL: false, AERO_SPEED: 200 });
+startLfs("BL1");
+joinMe({ car: "XRG" });
+wait(3000);
+exportCar(STIFFER);
+checkNotSaid("not told of when switched off", /#8/);
+typeLine("/i engineer");
+check("the oldest go, not one with a name", listed().join(), "#8 XRG,#6 XRG a very long name,#5 FXR");
+click(102);
+click("Show");
+check("the speed of the setting", row("Downforce at"), "Downforce at 200 km/h, kg 315");
+click("Back");
+
+// ---- More than a page
+settings({});
+startLfs("BL1");
+joinMe({ car: "XRG" });
+wait(3000);
+// With the three that were kept they are 12, #9 to #17 behind #5, #6 and #8
+for (let i = 0; i < 9; i++) exportCar({ mass: 1200 + 5 * i });
+typeLine("/i engineer");
+check("a full page", listed().length, 10);
+click(4);
+check("to the end", listed().at(-1), "#5 FXR");
+click(3);
+check("and back", listed()[0], "#17 XRG");
+checkFit("a full list");
+savePicture("list");
+]]></test>
+</project>

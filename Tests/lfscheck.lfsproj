@@ -1,0 +1,56 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <script><![CDATA[
+// To be run in LFS: what the LFS Emulator cannot tell. With an AI car in the race type
+//   /i gears   the AI car is given each gear, and LFS's answer to it is logged
+//   /i admin   who is an admin; again after /ad has made somebody one
+
+const GEARS = [-1, 0, 1, 2, 3];
+const GEAR_TIME = 3; // s for each
+
+let robot = 0; // the plid of the AI car
+let told = null; // the gear LFS told of it last
+let trial = null; // { step, seconds, right }
+
+function onPlayerJoin(plid, ucid, name, car, inRace, ai) {
+  if (ai) robot = plid;
+}
+
+function onAiInfo(plid, gear) {
+  if (plid === robot) told = gear;
+}
+
+function onCommand(ucid, name) {
+  if (name === "admin") log(`ADMIN host mode ${isHost()}, ucid ${ucid} ${playerName(ucid)}: ${isAdmin(ucid)}`);
+  else if (name === "gears") startGears();
+  else return false;
+  return true;
+}
+
+function startGears() {
+  if (!robot) return log("GEARS add an AI driver to the race first");
+  told = null;
+  trial = { step: 0, seconds: 0, right: 0 };
+  setAiInfoInterval(robot, 200);
+  aiControl(robot, "ignition", true);
+  aiControl(robot, "brake", 1);
+  aiControl(robot, "gear", GEARS[0]);
+}
+
+// Each gear for GEAR_TIME seconds, then what LFS tells against what was asked for
+function onTimer() {
+  if (!trial || ++trial.seconds < GEAR_TIME) return;
+  const asked = GEARS[trial.step];
+  if (told === asked) trial.right++;
+  log(`GEARS asked for ${asked}, LFS tells ${told}`);
+  trial.seconds = 0;
+  trial.step++;
+  if (trial.step < GEARS.length) return aiControl(robot, "gear", GEARS[trial.step]);
+  log(`GEARS ${trial.right} of ${GEARS.length} as asked for`);
+  trial = null;
+  setAiInfoInterval(robot, 0);
+  aiControl(robot, "gear");
+  aiControl(robot, "stop");
+}
+]]></script>
+</project>

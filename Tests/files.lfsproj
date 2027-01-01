@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <script><![CDATA[
+// For files.test.js: LFS's own files, read by a script
+function onCommand(ucid, name) {
+  if (name !== "files") return false;
+  const lap = loadLap("lap");
+  sendMessage(ucid, `FBM_race ${loadSetup("FBM_race").brakeStrength} Nm, hotlap ${loadReplay("hotlap").car}, ${lap.points.length} points`);
+  return true;
+}
+]]></script>
+</project>

@@ -1,0 +1,508 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <about description="Compares two saved setups value by value, and tells which of them a player has sent" group="The car" author="iznoguuud" version="1.0" licence="GPL-3.0-or-later" needs="1.0.0.0"/>
+  <value name="f1" value=""/>
+  <value name="f2" value=""/>
+  <value name="f3" value=""/>
+  <value name="f4" value=""/>
+  <value name="f5" value=""/>
+  <value name="f6" value=""/>
+  <value name="f7" value=""/>
+  <value name="f8" value=""/>
+  <value name="f9" value=""/>
+  <value name="f10" value=""/>
+  <value name="up" value="▲"/>
+  <value name="down" value="▼"/>
+  <value name="files" value=""/>
+  <value name="cars" value=""/>
+  <value name="nameA" value=""/>
+  <value name="nameB" value=""/>
+  <value name="v1n" value=""/>
+  <value name="v1a" value=""/>
+  <value name="v1b" value=""/>
+  <value name="v2n" value=""/>
+  <value name="v2a" value=""/>
+  <value name="v2b" value=""/>
+  <value name="v3n" value=""/>
+  <value name="v3a" value=""/>
+  <value name="v3b" value=""/>
+  <value name="v4n" value=""/>
+  <value name="v4a" value=""/>
+  <value name="v4b" value=""/>
+  <value name="v5n" value=""/>
+  <value name="v5a" value=""/>
+  <value name="v5b" value=""/>
+  <value name="v6n" value=""/>
+  <value name="v6a" value=""/>
+  <value name="v6b" value=""/>
+  <value name="v7n" value=""/>
+  <value name="v7a" value=""/>
+  <value name="v7b" value=""/>
+  <value name="v8n" value=""/>
+  <value name="v8a" value=""/>
+  <value name="v8b" value=""/>
+  <value name="v9n" value=""/>
+  <value name="v9a" value=""/>
+  <value name="v9b" value=""/>
+  <value name="v10n" value=""/>
+  <value name="v10a" value=""/>
+  <value name="v10b" value=""/>
+  <value name="v11n" value=""/>
+  <value name="v11a" value=""/>
+  <value name="v11b" value=""/>
+  <value name="v12n" value=""/>
+  <value name="v12a" value=""/>
+  <value name="v12b" value=""/>
+  <value name="v13n" value=""/>
+  <value name="v13a" value=""/>
+  <value name="v13b" value=""/>
+  <value name="v14n" value=""/>
+  <value name="v14a" value=""/>
+  <value name="v14b" value=""/>
+  <value name="values" value=""/>
+  <value name="which" value=""/>
+  <screen name="Setups" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="10" top="36" width="164" height="146" bstyle="32">
+        <element type="text" id="1" left="12" top="38" width="160" height="14" bstyle="17" text="Setups"/>
+        <element type="button" id="100" left="14" top="56" width="142" height="10" bstyle="107" text="{f1}" onclick="fileClick"/>
+        <element type="button" id="110" left="14" top="66" width="142" height="10" bstyle="107" text="{f2}" onclick="fileClick"/>
+        <element type="button" id="120" left="14" top="76" width="142" height="10" bstyle="107" text="{f3}" onclick="fileClick"/>
+        <element type="button" id="130" left="14" top="86" width="142" height="10" bstyle="107" text="{f4}" onclick="fileClick"/>
+        <element type="button" id="140" left="14" top="96" width="142" height="10" bstyle="107" text="{f5}" onclick="fileClick"/>
+        <element type="button" id="150" left="14" top="106" width="142" height="10" bstyle="107" text="{f6}" onclick="fileClick"/>
+        <element type="button" id="160" left="14" top="116" width="142" height="10" bstyle="107" text="{f7}" onclick="fileClick"/>
+        <element type="button" id="170" left="14" top="126" width="142" height="10" bstyle="107" text="{f8}" onclick="fileClick"/>
+        <element type="button" id="180" left="14" top="136" width="142" height="10" bstyle="107" text="{f9}" onclick="fileClick"/>
+        <element type="button" id="190" left="14" top="146" width="142" height="10" bstyle="107" text="{f10}" onclick="fileClick"/>
+        <element type="button" id="3" left="158" top="56" width="12" height="50" bstyle="43" text="{up}" onclick="upClick"/>
+        <element type="button" id="4" left="158" top="106" width="12" height="50" bstyle="43" text="{down}" onclick="downClick"/>
+        <element type="text" id="9" left="14" top="158" width="156" height="8" bstyle="64" text="{files}"/>
+        <element type="button" id="5" left="14" top="168" width="50" height="12" bstyle="43" text="{cars}" onclick="carsClick"/>
+        <element type="button" id="6" left="130" top="168" width="40" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Compare" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="10" top="36" width="198" height="168" bstyle="32">
+        <element type="text" id="1" left="12" top="38" width="194" height="14" bstyle="17" text="Two setups"/>
+        <element type="text" id="2" left="78" top="54" width="56" height="8" bstyle="64" text="{nameA}"/>
+        <element type="text" id="7" left="136" top="54" width="56" height="8" bstyle="64" text="{nameB}"/>
+        <element type="text" id="100" left="14" top="64" width="64" height="8" bstyle="64" text="{v1n}"/>
+        <element type="text" id="101" left="78" top="64" width="58" height="8" bstyle="64" text="{v1a}"/>
+        <element type="text" id="102" left="136" top="64" width="56" height="8" bstyle="64" text="{v1b}"/>
+        <element type="text" id="110" left="14" top="72" width="64" height="8" bstyle="64" text="{v2n}"/>
+        <element type="text" id="111" left="78" top="72" width="58" height="8" bstyle="64" text="{v2a}"/>
+        <element type="text" id="112" left="136" top="72" width="56" height="8" bstyle="64" text="{v2b}"/>
+        <element type="text" id="120" left="14" top="80" width="64" height="8" bstyle="64" text="{v3n}"/>
+        <element type="text" id="121" left="78" top="80" width="58" height="8" bstyle="64" text="{v3a}"/>
+        <element type="text" id="122" left="136" top="80" width="56" height="8" bstyle="64" text="{v3b}"/>
+        <element type="text" id="130" left="14" top="88" width="64" height="8" bstyle="64" text="{v4n}"/>
+        <element type="text" id="131" left="78" top="88" width="58" height="8" bstyle="64" text="{v4a}"/>
+        <element type="text" id="132" left="136" top="88" width="56" height="8" bstyle="64" text="{v4b}"/>
+        <element type="text" id="140" left="14" top="96" width="64" height="8" bstyle="64" text="{v5n}"/>
+        <element type="text" id="141" left="78" top="96" width="58" height="8" bstyle="64" text="{v5a}"/>
+        <element type="text" id="142" left="136" top="96" width="56" height="8" bstyle="64" text="{v5b}"/>
+        <element type="text" id="150" left="14" top="104" width="64" height="8" bstyle="64" text="{v6n}"/>
+        <element type="text" id="151" left="78" top="104" width="58" height="8" bstyle="64" text="{v6a}"/>
+        <element type="text" id="152" left="136" top="104" width="56" height="8" bstyle="64" text="{v6b}"/>
+        <element type="text" id="160" left="14" top="112" width="64" height="8" bstyle="64" text="{v7n}"/>
+        <element type="text" id="161" left="78" top="112" width="58" height="8" bstyle="64" text="{v7a}"/>
+        <element type="text" id="162" left="136" top="112" width="56" height="8" bstyle="64" text="{v7b}"/>
+        <element type="text" id="170" left="14" top="120" width="64" height="8" bstyle="64" text="{v8n}"/>
+        <element type="text" id="171" left="78" top="120" width="58" height="8" bstyle="64" text="{v8a}"/>
+        <element type="text" id="172" left="136" top="120" width="56" height="8" bstyle="64" text="{v8b}"/>
+        <element type="text" id="180" left="14" top="128" width="64" height="8" bstyle="64" text="{v9n}"/>
+        <element type="text" id="181" left="78" top="128" width="58" height="8" bstyle="64" text="{v9a}"/>
+        <element type="text" id="182" left="136" top="128" width="56" height="8" bstyle="64" text="{v9b}"/>
+        <element type="text" id="190" left="14" top="136" width="64" height="8" bstyle="64" text="{v10n}"/>
+        <element type="text" id="191" left="78" top="136" width="58" height="8" bstyle="64" text="{v10a}"/>
+        <element type="text" id="192" left="136" top="136" width="56" height="8" bstyle="64" text="{v10b}"/>
+        <element type="text" id="200" left="14" top="144" width="64" height="8" bstyle="64" text="{v11n}"/>
+        <element type="text" id="201" left="78" top="144" width="58" height="8" bstyle="64" text="{v11a}"/>
+        <element type="text" id="202" left="136" top="144" width="56" height="8" bstyle="64" text="{v11b}"/>
+        <element type="text" id="210" left="14" top="152" width="64" height="8" bstyle="64" text="{v12n}"/>
+        <element type="text" id="211" left="78" top="152" width="58" height="8" bstyle="64" text="{v12a}"/>
+        <element type="text" id="212" left="136" top="152" width="56" height="8" bstyle="64" text="{v12b}"/>
+        <element type="text" id="220" left="14" top="160" width="64" height="8" bstyle="64" text="{v13n}"/>
+        <element type="text" id="221" left="78" top="160" width="58" height="8" bstyle="64" text="{v13a}"/>
+        <element type="text" id="222" left="136" top="160" width="56" height="8" bstyle="64" text="{v13b}"/>
+        <element type="text" id="230" left="14" top="168" width="64" height="8" bstyle="64" text="{v14n}"/>
+        <element type="text" id="231" left="78" top="168" width="58" height="8" bstyle="64" text="{v14a}"/>
+        <element type="text" id="232" left="136" top="168" width="56" height="8" bstyle="64" text="{v14b}"/>
+        <element type="button" id="3" left="194" top="64" width="12" height="56" bstyle="43" text="{up}" onclick="upClick"/>
+        <element type="button" id="4" left="194" top="120" width="12" height="56" bstyle="43" text="{down}" onclick="downClick"/>
+        <element type="text" id="9" left="14" top="178" width="188" height="8" bstyle="64" text="{values}"/>
+        <element type="button" id="5" left="14" top="188" width="44" height="12" bstyle="43" text="{which}" onclick="whichClick"/>
+        <element type="button" id="8" left="60" top="188" width="34" height="12" bstyle="43" text="Swap" onclick="swapClick"/>
+        <element type="button" id="10" left="96" top="188" width="34" height="12" bstyle="43" text="Back" onclick="backClick"/>
+        <element type="button" id="6" left="166" top="188" width="40" height="12" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// Compares two setups saved in LFS, value by value, and tells which of them it is that a player sends.
+
+// ---- Settings
+const TELL_SENT = true; // setting: Tell which saved setup a player's is, when they send it
+const LIKE = 10; // setting: Values that may differ for "like" a saved one [0 to 60]
+const FILE_ROWS = 10;
+const VALUE_ROWS = 14;
+const FIRST_ROW = 100; // the button of the first row, each next one 10 higher
+const SIDES = ["^2", "^3"]; // the colours of the two
+
+// ---- What a setup has
+// Three decimals at most, without zeros at the end
+const digits = (value) => String(Math.round(value * 1000) / 1000);
+const yesNo = (value) => (value ? "yes" : "no");
+// The values of the left and the right wheel, one when they are the same
+const both = (pair) => (pair[0] === pair[1] ? digits(pair[0]) : `${digits(pair[0])} / ${digits(pair[1])}`);
+
+// Each with its name and how it reads
+const VALUES = [
+  ["Tyres", (s) => s.tyreMaker],
+  ["ABS", (s) => yesNo(s.abs)],
+  ["Traction control", (s) => yesNo(s.tractionControl)],
+  ["Traction control: slip", (s) => digits(s.tractionSlip)],
+  // LFS keeps it in m/s
+  ["Traction control: from", (s) => speedText(0, s.tractionSpeed * 3.6)],
+  ["Added mass, kg", (s) => digits(s.addedMass)],
+  ["Added mass: place", (s) => digits(s.massPosition)],
+  ["Intake restriction, %", (s) => digits(s.restriction)],
+  ["Brakes, Nm", (s) => digits(s.brakeStrength)],
+  ["Brake balance, % front", (s) => digits(s.brakeBalance)],
+  ["Handbrake, Nm", (s) => digits(s.handbrakeStrength)],
+  ["Engine brake reduction", (s) => digits(s.engineBrakeReduction)],
+  ["Steering lock, degrees", (s) => digits(s.steeringLock)],
+  ["Parallel steering, %", (s) => digits(s.parallelSteering)],
+  ["Wing, front", (s) => digits(s.frontWing)],
+  ["Wing, rear", (s) => digits(s.rearWing)],
+  ["Centre differential", (s) => s.centreDiff],
+  ["Centre: viscous", (s) => digits(s.centreDiffViscous)],
+  ["Torque split, % front", (s) => digits(s.torqueSplit)],
+  ...[1, 2, 3, 4, 5, 6, 7].map((gear) => [`Gear ${gear}`, (s) => digits(s.gears[gear - 1])]),
+  ["Final drive", (s) => digits(s.finalDrive)],
+  ...axle("Front", (s) => s.front),
+  ...axle("Rear", (s) => s.rear),
+];
+
+// The rows of VALUES for an axle; of gives the axle of a setup
+function axle(name, of) {
+  const values = [
+    ["ride height, mm", (a) => digits(a.rideHeight * 1000)],
+    ["springs, N/mm", (a) => digits(a.stiffness)],
+    ["bump damping", (a) => digits(a.bumpDamping)],
+    ["rebound damping", (a) => digits(a.reboundDamping)],
+    ["anti roll bar, N/mm", (a) => digits(a.antiRoll)],
+    ["toe in, degrees", (a) => digits(a.toe)],
+    ["caster, degrees", (a) => digits(a.caster)],
+    ["camber, degrees", (a) => both(a.camber)],
+    ["tyre", (a) => a.tyre],
+    ["pressure, kPa", (a) => both(a.pressure)],
+    ["tyre warmers", (a) => digits(a.tyreWarmer)],
+    ["tyre size", (a) => digits(a.tyreSize)],
+    ["differential", (a) => a.diff],
+    ["diff: preload, Nm", (a) => digits(a.diffPreload)],
+    ["diff: viscous", (a) => digits(a.diffViscous)],
+    ["diff: power, %", (a) => digits(a.diffPower)],
+    ["diff: coast, %", (a) => digits(a.diffCoast)],
+  ];
+  return values.map(([what, read]) => [`${name}: ${what}`, (s) => read(of(s))]);
+}
+
+const textsOf = (setup) => VALUES.map(([, read]) => read(setup));
+const countOther = (a, b) => a.filter((text, i) => text !== b[i]).length;
+
+// ---- State
+const read = {}; // by file name: when it was written, and its texts
+let car = ""; // of the setups listed: "" for all
+let files = []; // those listed
+let fileScroll = 0;
+let chosen = []; // the names of up to two
+let onlyOther = true; // only the values that differ
+let valueScroll = 0;
+
+// ---- The files
+// Whether a file is a setup of a car: LFS begins its name with the car's code, as in XRG_road
+const isOf = (model) => (file) => file.name.toUpperCase().startsWith(`${model.toUpperCase()}_`);
+
+// The texts of a file, read again only when LFS has written it since; null for one that cannot be read
+function textsOfFile({ name, time }) {
+  if (read[name]?.time === time) return read[name].texts;
+  let texts = null;
+  try {
+    texts = textsOf(loadSetup(name));
+  } catch (error) {
+    log(`Left out: ${error.message}`);
+  }
+  read[name] = { time, texts };
+  return texts;
+}
+
+// The texts of the two setups chosen; both could be read, or they were not chosen
+const chosenTexts = () => chosen.map((name) => textsOfFile(files.find((file) => file.name === name)));
+
+// The car this computer's driver has, "" without one
+function myCar() {
+  const mine = Object.values(cars).find(({ ucid, ai }) => ucid === 0 && !ai);
+  return mine?.model ?? "";
+}
+
+// ---- Screens
+const tell = (text) => sendMessage(0, `^3Setups: ^8${text}`);
+
+// Gives the first row shown, kept within the list, and shows an arrow in black when there is nothing further that way
+function setArrows(first, count, rows) {
+  const last = Math.max(0, count - rows);
+  const at = Math.min(Math.max(first, 0), last);
+  setValue(0, "up", at > 0 ? "▲" : "^0▲");
+  setValue(0, "down", at < last ? "▼" : "^0▼");
+  return at;
+}
+
+function fillFiles() {
+  fileScroll = setArrows(fileScroll, files.length, FILE_ROWS);
+  for (let r = 0; r < FILE_ROWS; r++) {
+    const file = files[fileScroll + r];
+    const side = file ? chosen.indexOf(file.name) : -1;
+    setValue(0, `f${r + 1}`, file ? (SIDES[side] ?? "") + file.name : "");
+  }
+  setValue(0, "cars", car ? "All cars" : myCar() ? `Only ${myCar()}` : "");
+  const hint = chosen.length ? "Click the second one" : "Click the two to compare";
+  setValue(0, "files", files.length ? hint : `No setups${car ? ` of the ${car}` : ""} in LFS's folder`);
+}
+
+function fillValues() {
+  const [a, b] = chosenTexts();
+  const all = VALUES.map(([name], i) => ({ name, a: a[i], b: b[i] }));
+  const list = onlyOther ? all.filter((row) => row.a !== row.b) : all;
+  valueScroll = setArrows(valueScroll, list.length, VALUE_ROWS);
+  for (let r = 0; r < VALUE_ROWS; r++) {
+    const row = list[valueScroll + r];
+    const [left, right] = row && row.a !== row.b ? SIDES : ["", ""];
+    setValue(0, `v${r + 1}n`, row?.name ?? "");
+    setValue(0, `v${r + 1}a`, row ? left + row.a : "");
+    setValue(0, `v${r + 1}b`, row ? right + row.b : "");
+  }
+  setValue(0, "nameA", SIDES[0] + chosen[0]);
+  setValue(0, "nameB", SIDES[1] + chosen[1]);
+  const other = countOther(a, b);
+  setValue(0, "values", other ? `${other} of ${VALUES.length} values differ` : "The two are the same");
+  setValue(0, "which", onlyOther ? "All values" : "Differences");
+}
+
+function openFiles() {
+  files = lfsFiles("setup").filter(car ? isOf(car) : () => true);
+  fileScroll = 0;
+  chosen = [];
+  fillFiles();
+  show(0, "Setups");
+}
+
+// ---- Buttons
+function fileClick(ucid, clickId) {
+  // The row, from 0, whose IDs are 10 apart
+  const file = files[fileScroll + (clickId - FIRST_ROW) / 10];
+  if (!file) return;
+  if (!textsOfFile(file)) return tell(`${file.name} cannot be read`);
+  chosen = chosen.includes(file.name) ? chosen.filter((name) => name !== file.name) : [...chosen, file.name];
+  if (chosen.length < 2) return fillFiles();
+  onlyOther = true;
+  valueScroll = 0;
+  fillValues();
+  show(0, "Compare");
+}
+
+function carsClick() {
+  if (!car && !myCar()) return;
+  car = car ? "" : myCar();
+  openFiles();
+}
+
+function scrollBy(pages) {
+  if (showing(0, "Compare")) {
+    valueScroll += pages * VALUE_ROWS;
+    fillValues();
+  } else {
+    fileScroll += pages * FILE_ROWS;
+    fillFiles();
+  }
+}
+
+function upClick() {
+  scrollBy(-1);
+}
+
+function downClick() {
+  scrollBy(1);
+}
+
+function whichClick() {
+  onlyOther = !onlyOther;
+  valueScroll = 0;
+  fillValues();
+}
+
+function swapClick() {
+  chosen.reverse();
+  fillValues();
+}
+
+function backClick() {
+  chosen = [];
+  fillFiles();
+  // The list is filled before it shows again
+  back(0);
+}
+
+// ---- A setup a player sends
+// LFS does not tell its name: it is that of the saved one with the fewest other values
+function onSetup(plid, model, fuel, setup) {
+  if (!TELL_SENT) return;
+  const texts = textsOf(setupValues(setup));
+  let nearest = null;
+  for (const file of lfsFiles("setup").filter(isOf(model))) {
+    const saved = textsOfFile(file);
+    const other = saved ? countOther(texts, saved) : Infinity;
+    if (other < (nearest?.other ?? Infinity)) nearest = { name: file.name, other };
+  }
+  const who = `${driverName(plid)}^8`;
+  if (!nearest || nearest.other > LIKE) tell(`${who}: a setup you have not saved`);
+  else if (!nearest.other) tell(`${who}: ^2${nearest.name}`);
+  else
+    tell(
+      `${who}: like ^2${nearest.name}^8, ${nearest.other} ${nearest.other === 1 ? "value differs" : "values differ"}`,
+    );
+}
+
+// ---- Events
+const cars = {}; // by plid: ucid, ai, model
+
+function onPlayerJoin(plid, ucid, name, model, inRace, ai) {
+  cars[plid] = { ucid, ai, model };
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+}
+
+function onCommand(ucid, name) {
+  if (ucid !== 0 || name.toLowerCase() !== "setups") return false;
+  car = myCar();
+  openFiles();
+  return true;
+}
+]]></script>
+  <test><![CDATA[
+// The test of setups.lfsproj: the list, two setups compared, and the setup a player sends.
+
+fastClock();
+
+// LFS's own FBM_RACE_blackwood, as onSetup gives it, and the same with bytes changed: { at: value }
+const SETUP =
+  "81003203000016440506000014554000010100326062103bc72876216b19f1150000ef7b00001405af47613e00606a4700a08c45" +
+  "00a08c450000fa45000000000d1400002b2b000a03021e149b009b001f856b3e00c82f4700c05a4500409c450050c34600000000" +
+  "083c00003737000602011919a000a000";
+function changed(bytes) {
+  const pairs = SETUP.match(/../g);
+  for (const at in bytes) pairs[at] = bytes[at].toString(16).padStart(2, "0");
+  return pairs.join("");
+}
+const BRAKES = 14; // the balance
+const WING = 8; // the rear one
+const PRESSURE = 116; // of the left front tyre
+const save = (name, setup) => saveBytes(`${name}.set`, setupFile(setup));
+
+// ---- No setups
+startLfs("BL1");
+joinMe({ car: "FBM" });
+typeLine("/i setups");
+checkButton("none of this car", 9, "No setups of the FBM in LFS's folder");
+checkFit("an empty list");
+click("Close");
+
+// ---- The list: of the car driven, then all
+save("FBM_race", SETUP);
+save("FBM_wet", changed({ [BRAKES]: 60, [WING]: 9, [PRESSURE]: 150 }));
+save("FBM_copy", SETUP);
+save("XFG_road", SETUP);
+// Cut short: no whole setup
+saveBytes("FBM_broken.set", setupFile(SETUP).slice(0, 90));
+typeLine("/i setups");
+check("those of the car", tableRows(100, 10, 10).sort().join(), "FBM_broken,FBM_copy,FBM_race,FBM_wet");
+checkFit("the list");
+click("All cars");
+check("all", tableRows(100, 10, 10).length, 5);
+click("Only FBM");
+check("and back", tableRows(100, 10, 10).length, 4);
+click("FBM_broken");
+checkSaid("one that cannot be read", "Setups: FBM_broken cannot be read");
+
+// ---- Two compared
+click("FBM_race");
+check("the first is marked", button(find("FBM_race")), "^2FBM_race");
+checkButton("the second is asked for", 9, "Click the second one");
+savePicture("list");
+click("FBM_wet");
+checkButton("how much differs", 9, "3 of 61 values differ");
+check(
+  "what differs",
+  tableRows(100, 10, 14).join("; "),
+  // The pressure differs on the left only, so the second setup has both sides told
+  "Brake balance, % front 64 60; Wing, rear 5 9; Front: pressure, kPa 160 150 / 160",
+);
+check("in the colours of the two", button(101) + button(102), "^264^360");
+checkFit("the differences");
+savePicture("compare");
+click("Swap");
+check("the other way round", tableRows(100, 10, 14)[0], "Brake balance, % front 60 64");
+click("All values");
+check("a page of all", tableRows(100, 10, 14).length, 14);
+// Down, more often than there are pages
+for (let i = 0; i < 6; i++) click(4);
+check("to the end", tableRows(100, 10, 14).at(-1), /^Rear: diff: coast, %/);
+checkFit("all values");
+click("Differences");
+check("only those again", tableRows(100, 10, 14).length, 3);
+click("Back");
+checkButton("nothing is chosen any more", 9, "Click the two to compare");
+click("FBM_race");
+click("FBM_race");
+checkButton("a second click takes it back", 9, "Click the two to compare");
+click("FBM_race");
+click("FBM_copy");
+checkButton("two that are the same", 9, "The two are the same");
+check("no rows", tableRows(100, 10, 14).length, 0);
+click("Close");
+
+// ---- One a player sends
+carUpdate({ plid: 1, speed: 0 });
+const sent = (name, text, expected) => {
+  messages({ clear: true });
+  setup(1, "FBM", 40, text);
+  checkSaid(name, expected);
+};
+sent("a saved one", changed({ [BRAKES]: 60, [WING]: 9, [PRESSURE]: 150 }), "Setups: Me: FBM_wet");
+sent("one nearly so", changed({ [BRAKES]: 60, [WING]: 9 }), "Setups: Me: like FBM_wet, 1 value differs");
+// Eight bytes, every second one from 20 to 34, each with another value
+const other = changed(Object.fromEntries(Array.from({ length: 12 }, (_, i) => [20 + 2 * (i % 8), 7 * i + 1])));
+sent("one with other gears is still like it", other, /like FBM_/);
+settings({ LIKE: 2 });
+startLfs("BL1");
+joinMe({ car: "FBM" });
+carUpdate({ plid: 1, speed: 0 });
+sent("not with fewer allowed", other, "Setups: Me: a setup you have not saved");
+
+// ---- Written again by LFS: read again
+wait(50);
+save("FBM_race", changed({ [WING]: 1 }));
+sent("the file as it is now", changed({ [WING]: 1 }), "Setups: Me: FBM_race");
+settings({ TELL_SENT: false });
+startLfs("BL1");
+joinMe({ car: "FBM" });
+messages({ clear: true });
+setup(1, "FBM", 40, SETUP);
+checkNotSaid("not when switched off", /Setups/);
+]]></test>
+</project>

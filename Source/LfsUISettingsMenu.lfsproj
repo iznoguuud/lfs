@@ -1,0 +1,80 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <screen name="Projects" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="16" top="30" width="204" height="162" bstyle="32">
+        <element type="text" id="1" left="20" top="32" width="196" height="14" bstyle="17" text="Settings of the projects"/>
+        <element type="button" id="20" left="20" top="50" width="96" height="10" bstyle="107" text="{p0n}" onclick="pickClick"/>
+        <element type="text" id="21" left="120" top="50" width="96" height="10" bstyle="64" text="{p0t}"/>
+        <element type="button" id="23" left="20" top="62" width="96" height="10" bstyle="107" text="{p1n}" onclick="pickClick"/>
+        <element type="text" id="24" left="120" top="62" width="96" height="10" bstyle="64" text="{p1t}"/>
+        <element type="button" id="26" left="20" top="74" width="96" height="10" bstyle="107" text="{p2n}" onclick="pickClick"/>
+        <element type="text" id="27" left="120" top="74" width="96" height="10" bstyle="64" text="{p2t}"/>
+        <element type="button" id="29" left="20" top="86" width="96" height="10" bstyle="107" text="{p3n}" onclick="pickClick"/>
+        <element type="text" id="30" left="120" top="86" width="96" height="10" bstyle="64" text="{p3t}"/>
+        <element type="button" id="32" left="20" top="98" width="96" height="10" bstyle="107" text="{p4n}" onclick="pickClick"/>
+        <element type="text" id="33" left="120" top="98" width="96" height="10" bstyle="64" text="{p4t}"/>
+        <element type="button" id="35" left="20" top="110" width="96" height="10" bstyle="107" text="{p5n}" onclick="pickClick"/>
+        <element type="text" id="36" left="120" top="110" width="96" height="10" bstyle="64" text="{p5t}"/>
+        <element type="button" id="38" left="20" top="122" width="96" height="10" bstyle="107" text="{p6n}" onclick="pickClick"/>
+        <element type="text" id="39" left="120" top="122" width="96" height="10" bstyle="64" text="{p6t}"/>
+        <element type="button" id="41" left="20" top="134" width="96" height="10" bstyle="107" text="{p7n}" onclick="pickClick"/>
+        <element type="text" id="42" left="120" top="134" width="96" height="10" bstyle="64" text="{p7t}"/>
+        <element type="button" id="44" left="20" top="146" width="96" height="10" bstyle="107" text="{p8n}" onclick="pickClick"/>
+        <element type="text" id="45" left="120" top="146" width="96" height="10" bstyle="64" text="{p8t}"/>
+        <element type="button" id="47" left="20" top="158" width="96" height="10" bstyle="107" text="{p9n}" onclick="pickClick"/>
+        <element type="text" id="48" left="120" top="158" width="96" height="10" bstyle="64" text="{p9t}"/>
+        <element type="button" id="3" left="20" top="178" width="12" height="10" bstyle="43" text="&lt;" onclick="pageClick"/>
+        <element type="text" id="4" left="34" top="178" width="24" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="5" left="60" top="178" width="12" height="10" bstyle="43" text="&gt;" onclick="pageClick"/>
+        <element type="button" id="8" left="176" top="178" width="40" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Settings" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="16" top="30" width="204" height="258" bstyle="32">
+        <element type="text" id="1" left="20" top="32" width="196" height="14" bstyle="17" text="Settings of {project}"/>
+        <element type="text" id="2" left="20" top="48" width="196" height="8" bstyle="64" text="{info}"/>
+        <element type="text" id="20" left="20" top="60" width="132" height="8" bstyle="64" text="{s0a}"/>
+        <element type="text" id="21" left="20" top="68" width="132" height="8" bstyle="64" text="{s0b}"/>
+        <element type="button" id="22" left="156" top="62" width="60" height="10" bstyle="43" typein="95" caption="{s0c}" text="{s0v}" onclick="changeClick" ontype="typeText"/>
+        <element type="text" id="23" left="20" top="78" width="132" height="8" bstyle="64" text="{s1a}"/>
+        <element type="text" id="24" left="20" top="86" width="132" height="8" bstyle="64" text="{s1b}"/>
+        <element type="button" id="25" left="156" top="80" width="60" height="10" bstyle="43" typein="95" caption="{s1c}" text="{s1v}" onclick="changeClick" ontype="typeText"/>
+        <element type="text" id="26" left="20" top="96" width="132" height="8" bstyle="64" text="{s2a}"/>
+        <element type="text" id="27" left="20" top="104" width="132" height="8" bstyle="64" text="{s2b}"/>
+        <element type="button" id="28" left="156" top="98" width="60" height="10" bstyle="43" typein="95" caption="{s2c}" text="{s2v}" onclick="changeClick" ontype="typeText"/>
+        <element type="text" id="29" left="20" top="114" width="132" height="8" bstyle="64" text="{s3a}"/>
+        <element type="text" id="30" left="20" top="122" width="132" height="8" bstyle="64" text="{s3b}"/>
+        <element type="button" id="31" left="156" top="116" width="60" height="10" bstyle="43" typein="95" caption="{s3c}" text="{s3v}" onclick="changeClick" ontype="typeText"/>
+        <element type="text" id="32" left="20" top="132" width="132" height="8" bstyle="64" text="{s4a}"/>
+        <element type="text" id="33" left="20" top="140" width="132" height="8" bstyle="64" text="{s4b}"/>
+        <element type="button" id="34" left="156" top="134" width="60" height="10" bstyle="43" typein="95" caption="{s4c}" text="{s4v}" onclick="changeClick" ontype="typeText"/>
+        <element type="text" id="35" left="20" top="150" width="132" height="8" bstyle="64" text="{s5a}"/>
+        <element type="text" id="36" left="20" top="158" width="132" height="8" bstyle="64" text="{s5b}"/>
+        <element type="button" id="37" left="156" top="152" width="60" height="10" bstyle="43" typein="95" caption="{s5c}" text="{s5v}" onclick="changeClick" ontype="typeText"/>
+        <element type="text" id="38" left="20" top="168" width="132" height="8" bstyle="64" text="{s6a}"/>
+        <element type="text" id="39" left="20" top="176" width="132" height="8" bstyle="64" text="{s6b}"/>
+        <element type="button" id="40" left="156" top="170" width="60" height="10" bstyle="43" typein="95" caption="{s6c}" text="{s6v}" onclick="changeClick" ontype="typeText"/>
+        <element type="text" id="41" left="20" top="186" width="132" height="8" bstyle="64" text="{s7a}"/>
+        <element type="text" id="42" left="20" top="194" width="132" height="8" bstyle="64" text="{s7b}"/>
+        <element type="button" id="43" left="156" top="188" width="60" height="10" bstyle="43" typein="95" caption="{s7c}" text="{s7v}" onclick="changeClick" ontype="typeText"/>
+        <element type="text" id="44" left="20" top="204" width="132" height="8" bstyle="64" text="{s8a}"/>
+        <element type="text" id="45" left="20" top="212" width="132" height="8" bstyle="64" text="{s8b}"/>
+        <element type="button" id="46" left="156" top="206" width="60" height="10" bstyle="43" typein="95" caption="{s8c}" text="{s8v}" onclick="changeClick" ontype="typeText"/>
+        <element type="text" id="47" left="20" top="222" width="132" height="8" bstyle="64" text="{s9a}"/>
+        <element type="text" id="48" left="20" top="230" width="132" height="8" bstyle="64" text="{s9b}"/>
+        <element type="button" id="49" left="156" top="224" width="60" height="10" bstyle="43" typein="95" caption="{s9c}" text="{s9v}" onclick="changeClick" ontype="typeText"/>
+        <element type="text" id="9" left="20" top="242" width="196" height="8" bstyle="65" text="{status}"/>
+        <element type="text" id="10" left="20" top="252" width="196" height="8" bstyle="64" text="{hint}"/>
+        <element type="button" id="3" left="20" top="270" width="12" height="10" bstyle="43" text="&lt;" onclick="pageClick"/>
+        <element type="text" id="4" left="34" top="270" width="24" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="5" left="60" top="270" width="12" height="10" bstyle="43" text="&gt;" onclick="pageClick"/>
+        <element type="button" id="6" left="78" top="270" width="40" height="10" bstyle="43" text="Projects" onclick="listClick"/>
+        <element type="button" id="7" left="120" top="270" width="50" height="10" bstyle="44" text="{load}" onclick="loadClick"/>
+        <element type="button" id="8" left="176" top="270" width="40" height="10" bstyle="45" text="Close" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+</project>

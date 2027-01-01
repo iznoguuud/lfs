@@ -1,0 +1,1960 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <about description="A championship: calendar, points and standings, for every player of a server too" group="Races" author="iznoguuud" version="1.0" licence="GPL-3.0-or-later" needs="1.0.0.0" host="true"/>
+  <value name="seasonState" value=""/>
+  <value name="seasonTitle" value=""/>
+  <value name="roundTitle" value=""/>
+  <value name="page" value="1/1"/>
+  <value name="s1place" value=""/>
+  <value name="s1name" value=""/>
+  <value name="s1points" value=""/>
+  <value name="s1gap" value=""/>
+  <value name="s1wins" value=""/>
+  <value name="s1podiums" value=""/>
+  <value name="s1rounds" value=""/>
+  <value name="s2place" value=""/>
+  <value name="s2name" value=""/>
+  <value name="s2points" value=""/>
+  <value name="s2gap" value=""/>
+  <value name="s2wins" value=""/>
+  <value name="s2podiums" value=""/>
+  <value name="s2rounds" value=""/>
+  <value name="s3place" value=""/>
+  <value name="s3name" value=""/>
+  <value name="s3points" value=""/>
+  <value name="s3gap" value=""/>
+  <value name="s3wins" value=""/>
+  <value name="s3podiums" value=""/>
+  <value name="s3rounds" value=""/>
+  <value name="s4place" value=""/>
+  <value name="s4name" value=""/>
+  <value name="s4points" value=""/>
+  <value name="s4gap" value=""/>
+  <value name="s4wins" value=""/>
+  <value name="s4podiums" value=""/>
+  <value name="s4rounds" value=""/>
+  <value name="s5place" value=""/>
+  <value name="s5name" value=""/>
+  <value name="s5points" value=""/>
+  <value name="s5gap" value=""/>
+  <value name="s5wins" value=""/>
+  <value name="s5podiums" value=""/>
+  <value name="s5rounds" value=""/>
+  <value name="s6place" value=""/>
+  <value name="s6name" value=""/>
+  <value name="s6points" value=""/>
+  <value name="s6gap" value=""/>
+  <value name="s6wins" value=""/>
+  <value name="s6podiums" value=""/>
+  <value name="s6rounds" value=""/>
+  <value name="s7place" value=""/>
+  <value name="s7name" value=""/>
+  <value name="s7points" value=""/>
+  <value name="s7gap" value=""/>
+  <value name="s7wins" value=""/>
+  <value name="s7podiums" value=""/>
+  <value name="s7rounds" value=""/>
+  <value name="s8place" value=""/>
+  <value name="s8name" value=""/>
+  <value name="s8points" value=""/>
+  <value name="s8gap" value=""/>
+  <value name="s8wins" value=""/>
+  <value name="s8podiums" value=""/>
+  <value name="s8rounds" value=""/>
+  <value name="status" value=""/>
+  <value name="c1no" value=""/>
+  <value name="c1track" value=""/>
+  <value name="c1laps" value=""/>
+  <value name="c1state" value=""/>
+  <value name="c1winner" value=""/>
+  <value name="c2no" value=""/>
+  <value name="c2track" value=""/>
+  <value name="c2laps" value=""/>
+  <value name="c2state" value=""/>
+  <value name="c2winner" value=""/>
+  <value name="c3no" value=""/>
+  <value name="c3track" value=""/>
+  <value name="c3laps" value=""/>
+  <value name="c3state" value=""/>
+  <value name="c3winner" value=""/>
+  <value name="c4no" value=""/>
+  <value name="c4track" value=""/>
+  <value name="c4laps" value=""/>
+  <value name="c4state" value=""/>
+  <value name="c4winner" value=""/>
+  <value name="c5no" value=""/>
+  <value name="c5track" value=""/>
+  <value name="c5laps" value=""/>
+  <value name="c5state" value=""/>
+  <value name="c5winner" value=""/>
+  <value name="c6no" value=""/>
+  <value name="c6track" value=""/>
+  <value name="c6laps" value=""/>
+  <value name="c6state" value=""/>
+  <value name="c6winner" value=""/>
+  <value name="c7no" value=""/>
+  <value name="c7track" value=""/>
+  <value name="c7laps" value=""/>
+  <value name="c7state" value=""/>
+  <value name="c7winner" value=""/>
+  <value name="c8no" value=""/>
+  <value name="c8track" value=""/>
+  <value name="c8laps" value=""/>
+  <value name="c8state" value=""/>
+  <value name="c8winner" value=""/>
+  <value name="r1place" value=""/>
+  <value name="r1name" value=""/>
+  <value name="r1car" value=""/>
+  <value name="r1time" value=""/>
+  <value name="r1best" value=""/>
+  <value name="r1points" value=""/>
+  <value name="r2place" value=""/>
+  <value name="r2name" value=""/>
+  <value name="r2car" value=""/>
+  <value name="r2time" value=""/>
+  <value name="r2best" value=""/>
+  <value name="r2points" value=""/>
+  <value name="r3place" value=""/>
+  <value name="r3name" value=""/>
+  <value name="r3car" value=""/>
+  <value name="r3time" value=""/>
+  <value name="r3best" value=""/>
+  <value name="r3points" value=""/>
+  <value name="r4place" value=""/>
+  <value name="r4name" value=""/>
+  <value name="r4car" value=""/>
+  <value name="r4time" value=""/>
+  <value name="r4best" value=""/>
+  <value name="r4points" value=""/>
+  <value name="r5place" value=""/>
+  <value name="r5name" value=""/>
+  <value name="r5car" value=""/>
+  <value name="r5time" value=""/>
+  <value name="r5best" value=""/>
+  <value name="r5points" value=""/>
+  <value name="r6place" value=""/>
+  <value name="r6name" value=""/>
+  <value name="r6car" value=""/>
+  <value name="r6time" value=""/>
+  <value name="r6best" value=""/>
+  <value name="r6points" value=""/>
+  <value name="r7place" value=""/>
+  <value name="r7name" value=""/>
+  <value name="r7car" value=""/>
+  <value name="r7time" value=""/>
+  <value name="r7best" value=""/>
+  <value name="r7points" value=""/>
+  <value name="r8place" value=""/>
+  <value name="r8name" value=""/>
+  <value name="r8car" value=""/>
+  <value name="r8time" value=""/>
+  <value name="r8best" value=""/>
+  <value name="r8points" value=""/>
+  <screen name="Standings" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="14" top="34" width="172" height="144" bstyle="32">
+        <element type="text" id="1" left="16" top="36" width="168" height="14" bstyle="17" text="{seasonTitle}"/>
+        <element type="text" id="2" left="33" top="52" width="60" height="8" bstyle="65" text="{driver}"/>
+        <element type="text" id="3" left="93" top="52" width="20" height="8" bstyle="129" text="{points}"/>
+        <element type="text" id="4" left="113" top="52" width="18" height="8" bstyle="129" text="{gap}"/>
+        <element type="text" id="5" left="131" top="52" width="15" height="8" bstyle="129" text="{wins}"/>
+        <element type="text" id="6" left="146" top="52" width="20" height="8" bstyle="129" text="{podiums}"/>
+        <element type="text" id="7" left="166" top="52" width="16" height="8" bstyle="129" text="{races}"/>
+        <element type="text" id="100" left="18" top="62" width="12" height="8" bstyle="128" text="{s1place}"/>
+        <element type="text" id="102" left="33" top="62" width="60" height="8" bstyle="64" text="{s1name}"/>
+        <element type="text" id="103" left="93" top="62" width="20" height="8" bstyle="128" text="{s1points}"/>
+        <element type="text" id="104" left="113" top="62" width="18" height="8" bstyle="128" text="{s1gap}"/>
+        <element type="text" id="105" left="131" top="62" width="15" height="8" bstyle="128" text="{s1wins}"/>
+        <element type="text" id="106" left="146" top="62" width="20" height="8" bstyle="128" text="{s1podiums}"/>
+        <element type="text" id="107" left="166" top="62" width="16" height="8" bstyle="128" text="{s1rounds}"/>
+        <element type="text" id="110" left="18" top="72" width="12" height="8" bstyle="128" text="{s2place}"/>
+        <element type="text" id="112" left="33" top="72" width="60" height="8" bstyle="64" text="{s2name}"/>
+        <element type="text" id="113" left="93" top="72" width="20" height="8" bstyle="128" text="{s2points}"/>
+        <element type="text" id="114" left="113" top="72" width="18" height="8" bstyle="128" text="{s2gap}"/>
+        <element type="text" id="115" left="131" top="72" width="15" height="8" bstyle="128" text="{s2wins}"/>
+        <element type="text" id="116" left="146" top="72" width="20" height="8" bstyle="128" text="{s2podiums}"/>
+        <element type="text" id="117" left="166" top="72" width="16" height="8" bstyle="128" text="{s2rounds}"/>
+        <element type="text" id="120" left="18" top="82" width="12" height="8" bstyle="128" text="{s3place}"/>
+        <element type="text" id="122" left="33" top="82" width="60" height="8" bstyle="64" text="{s3name}"/>
+        <element type="text" id="123" left="93" top="82" width="20" height="8" bstyle="128" text="{s3points}"/>
+        <element type="text" id="124" left="113" top="82" width="18" height="8" bstyle="128" text="{s3gap}"/>
+        <element type="text" id="125" left="131" top="82" width="15" height="8" bstyle="128" text="{s3wins}"/>
+        <element type="text" id="126" left="146" top="82" width="20" height="8" bstyle="128" text="{s3podiums}"/>
+        <element type="text" id="127" left="166" top="82" width="16" height="8" bstyle="128" text="{s3rounds}"/>
+        <element type="text" id="130" left="18" top="92" width="12" height="8" bstyle="128" text="{s4place}"/>
+        <element type="text" id="132" left="33" top="92" width="60" height="8" bstyle="64" text="{s4name}"/>
+        <element type="text" id="133" left="93" top="92" width="20" height="8" bstyle="128" text="{s4points}"/>
+        <element type="text" id="134" left="113" top="92" width="18" height="8" bstyle="128" text="{s4gap}"/>
+        <element type="text" id="135" left="131" top="92" width="15" height="8" bstyle="128" text="{s4wins}"/>
+        <element type="text" id="136" left="146" top="92" width="20" height="8" bstyle="128" text="{s4podiums}"/>
+        <element type="text" id="137" left="166" top="92" width="16" height="8" bstyle="128" text="{s4rounds}"/>
+        <element type="text" id="140" left="18" top="102" width="12" height="8" bstyle="128" text="{s5place}"/>
+        <element type="text" id="142" left="33" top="102" width="60" height="8" bstyle="64" text="{s5name}"/>
+        <element type="text" id="143" left="93" top="102" width="20" height="8" bstyle="128" text="{s5points}"/>
+        <element type="text" id="144" left="113" top="102" width="18" height="8" bstyle="128" text="{s5gap}"/>
+        <element type="text" id="145" left="131" top="102" width="15" height="8" bstyle="128" text="{s5wins}"/>
+        <element type="text" id="146" left="146" top="102" width="20" height="8" bstyle="128" text="{s5podiums}"/>
+        <element type="text" id="147" left="166" top="102" width="16" height="8" bstyle="128" text="{s5rounds}"/>
+        <element type="text" id="150" left="18" top="112" width="12" height="8" bstyle="128" text="{s6place}"/>
+        <element type="text" id="152" left="33" top="112" width="60" height="8" bstyle="64" text="{s6name}"/>
+        <element type="text" id="153" left="93" top="112" width="20" height="8" bstyle="128" text="{s6points}"/>
+        <element type="text" id="154" left="113" top="112" width="18" height="8" bstyle="128" text="{s6gap}"/>
+        <element type="text" id="155" left="131" top="112" width="15" height="8" bstyle="128" text="{s6wins}"/>
+        <element type="text" id="156" left="146" top="112" width="20" height="8" bstyle="128" text="{s6podiums}"/>
+        <element type="text" id="157" left="166" top="112" width="16" height="8" bstyle="128" text="{s6rounds}"/>
+        <element type="text" id="160" left="18" top="122" width="12" height="8" bstyle="128" text="{s7place}"/>
+        <element type="text" id="162" left="33" top="122" width="60" height="8" bstyle="64" text="{s7name}"/>
+        <element type="text" id="163" left="93" top="122" width="20" height="8" bstyle="128" text="{s7points}"/>
+        <element type="text" id="164" left="113" top="122" width="18" height="8" bstyle="128" text="{s7gap}"/>
+        <element type="text" id="165" left="131" top="122" width="15" height="8" bstyle="128" text="{s7wins}"/>
+        <element type="text" id="166" left="146" top="122" width="20" height="8" bstyle="128" text="{s7podiums}"/>
+        <element type="text" id="167" left="166" top="122" width="16" height="8" bstyle="128" text="{s7rounds}"/>
+        <element type="text" id="170" left="18" top="132" width="12" height="8" bstyle="128" text="{s8place}"/>
+        <element type="text" id="172" left="33" top="132" width="60" height="8" bstyle="64" text="{s8name}"/>
+        <element type="text" id="173" left="93" top="132" width="20" height="8" bstyle="128" text="{s8points}"/>
+        <element type="text" id="174" left="113" top="132" width="18" height="8" bstyle="128" text="{s8gap}"/>
+        <element type="text" id="175" left="131" top="132" width="15" height="8" bstyle="128" text="{s8wins}"/>
+        <element type="text" id="176" left="146" top="132" width="20" height="8" bstyle="128" text="{s8podiums}"/>
+        <element type="text" id="177" left="166" top="132" width="16" height="8" bstyle="128" text="{s8rounds}"/>
+        <element type="text" id="8" left="18" top="154" width="164" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="9" left="18" top="164" width="28" height="10" bstyle="44" text="{calendar}" onclick="openCalendar"/>
+        <element type="button" id="10" left="48" top="164" width="40" height="10" bstyle="43" text="{otherSeason}" onclick="seasonClick"/>
+        <element type="button" id="11" left="90" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="12" left="102" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="13" left="122" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="14" left="154" top="164" width="28" height="10" bstyle="45" text="{close}" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Calendar" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="14" top="34" width="172" height="144" bstyle="32">
+        <element type="text" id="1" left="16" top="36" width="168" height="14" bstyle="17" text="{seasonTitle}"/>
+        <element type="button" id="2" left="76" top="144" width="52" height="8" bstyle="43" text="{addRounds}" typein="60" caption="{addCaption}" ontype="addTyped"/>
+        <element type="button" id="3" left="130" top="144" width="52" height="8" bstyle="43" text="{newSeason}" typein="24" caption="{newCaption}" ontype="newTyped"/>
+        <element type="text" id="4" left="18" top="52" width="14" height="8" bstyle="1" text="{number}"/>
+        <element type="text" id="5" left="35" top="52" width="22" height="8" bstyle="65" text="{track}"/>
+        <element type="text" id="6" left="57" top="52" width="16" height="8" bstyle="129" text="{laps}"/>
+        <element type="text" id="7" left="79" top="52" width="32" height="8" bstyle="65" text="{driven}"/>
+        <element type="text" id="8" left="111" top="52" width="71" height="8" bstyle="65" text="{winner}"/>
+        <element type="button" id="100" left="18" top="62" width="14" height="8" bstyle="43" text="{c1no}" onclick="roundClick"/>
+        <element type="text" id="102" left="35" top="62" width="22" height="8" bstyle="64" text="{c1track}"/>
+        <element type="text" id="103" left="57" top="62" width="16" height="8" bstyle="128" text="{c1laps}"/>
+        <element type="text" id="105" left="79" top="62" width="32" height="8" bstyle="64" text="{c1state}"/>
+        <element type="text" id="106" left="111" top="62" width="71" height="8" bstyle="64" text="{c1winner}"/>
+        <element type="button" id="110" left="18" top="72" width="14" height="8" bstyle="43" text="{c2no}" onclick="roundClick"/>
+        <element type="text" id="112" left="35" top="72" width="22" height="8" bstyle="64" text="{c2track}"/>
+        <element type="text" id="113" left="57" top="72" width="16" height="8" bstyle="128" text="{c2laps}"/>
+        <element type="text" id="115" left="79" top="72" width="32" height="8" bstyle="64" text="{c2state}"/>
+        <element type="text" id="116" left="111" top="72" width="71" height="8" bstyle="64" text="{c2winner}"/>
+        <element type="button" id="120" left="18" top="82" width="14" height="8" bstyle="43" text="{c3no}" onclick="roundClick"/>
+        <element type="text" id="122" left="35" top="82" width="22" height="8" bstyle="64" text="{c3track}"/>
+        <element type="text" id="123" left="57" top="82" width="16" height="8" bstyle="128" text="{c3laps}"/>
+        <element type="text" id="125" left="79" top="82" width="32" height="8" bstyle="64" text="{c3state}"/>
+        <element type="text" id="126" left="111" top="82" width="71" height="8" bstyle="64" text="{c3winner}"/>
+        <element type="button" id="130" left="18" top="92" width="14" height="8" bstyle="43" text="{c4no}" onclick="roundClick"/>
+        <element type="text" id="132" left="35" top="92" width="22" height="8" bstyle="64" text="{c4track}"/>
+        <element type="text" id="133" left="57" top="92" width="16" height="8" bstyle="128" text="{c4laps}"/>
+        <element type="text" id="135" left="79" top="92" width="32" height="8" bstyle="64" text="{c4state}"/>
+        <element type="text" id="136" left="111" top="92" width="71" height="8" bstyle="64" text="{c4winner}"/>
+        <element type="button" id="140" left="18" top="102" width="14" height="8" bstyle="43" text="{c5no}" onclick="roundClick"/>
+        <element type="text" id="142" left="35" top="102" width="22" height="8" bstyle="64" text="{c5track}"/>
+        <element type="text" id="143" left="57" top="102" width="16" height="8" bstyle="128" text="{c5laps}"/>
+        <element type="text" id="145" left="79" top="102" width="32" height="8" bstyle="64" text="{c5state}"/>
+        <element type="text" id="146" left="111" top="102" width="71" height="8" bstyle="64" text="{c5winner}"/>
+        <element type="button" id="150" left="18" top="112" width="14" height="8" bstyle="43" text="{c6no}" onclick="roundClick"/>
+        <element type="text" id="152" left="35" top="112" width="22" height="8" bstyle="64" text="{c6track}"/>
+        <element type="text" id="153" left="57" top="112" width="16" height="8" bstyle="128" text="{c6laps}"/>
+        <element type="text" id="155" left="79" top="112" width="32" height="8" bstyle="64" text="{c6state}"/>
+        <element type="text" id="156" left="111" top="112" width="71" height="8" bstyle="64" text="{c6winner}"/>
+        <element type="button" id="160" left="18" top="122" width="14" height="8" bstyle="43" text="{c7no}" onclick="roundClick"/>
+        <element type="text" id="162" left="35" top="122" width="22" height="8" bstyle="64" text="{c7track}"/>
+        <element type="text" id="163" left="57" top="122" width="16" height="8" bstyle="128" text="{c7laps}"/>
+        <element type="text" id="165" left="79" top="122" width="32" height="8" bstyle="64" text="{c7state}"/>
+        <element type="text" id="166" left="111" top="122" width="71" height="8" bstyle="64" text="{c7winner}"/>
+        <element type="button" id="170" left="18" top="132" width="14" height="8" bstyle="43" text="{c8no}" onclick="roundClick"/>
+        <element type="text" id="172" left="35" top="132" width="22" height="8" bstyle="64" text="{c8track}"/>
+        <element type="text" id="173" left="57" top="132" width="16" height="8" bstyle="128" text="{c8laps}"/>
+        <element type="text" id="175" left="79" top="132" width="32" height="8" bstyle="64" text="{c8state}"/>
+        <element type="text" id="176" left="111" top="132" width="71" height="8" bstyle="64" text="{c8winner}"/>
+        <element type="text" id="9" left="18" top="154" width="164" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="10" left="18" top="164" width="30" height="10" bstyle="44" text="{standings}" onclick="openStandings"/>
+        <element type="button" id="11" left="50" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="12" left="62" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="13" left="82" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="14" left="154" top="164" width="28" height="10" bstyle="45" text="{close}" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="Round" kind="menu">
+    <ui>
+      <element type="panel" id="0" left="14" top="34" width="192" height="144" bstyle="32">
+        <element type="text" id="1" left="16" top="36" width="188" height="14" bstyle="17" text="{roundTitle}"/>
+        <element type="text" id="2" left="33" top="52" width="58" height="8" bstyle="65" text="{driver}"/>
+        <element type="text" id="3" left="91" top="52" width="40" height="8" bstyle="65" text="{car}"/>
+        <element type="text" id="4" left="131" top="52" width="32" height="8" bstyle="129" text="{time}"/>
+        <element type="text" id="5" left="163" top="52" width="24" height="8" bstyle="129" text="{bestLap}"/>
+        <element type="text" id="6" left="187" top="52" width="15" height="8" bstyle="129" text="{points}"/>
+        <element type="text" id="100" left="18" top="62" width="12" height="8" bstyle="128" text="{r1place}"/>
+        <element type="text" id="102" left="33" top="62" width="58" height="8" bstyle="64" text="{r1name}"/>
+        <element type="text" id="103" left="91" top="62" width="40" height="8" bstyle="64" text="{r1car}"/>
+        <element type="text" id="104" left="131" top="62" width="32" height="8" bstyle="128" text="{r1time}"/>
+        <element type="text" id="105" left="163" top="62" width="24" height="8" bstyle="128" text="{r1best}"/>
+        <element type="text" id="106" left="187" top="62" width="15" height="8" bstyle="128" text="{r1points}"/>
+        <element type="text" id="110" left="18" top="72" width="12" height="8" bstyle="128" text="{r2place}"/>
+        <element type="text" id="112" left="33" top="72" width="58" height="8" bstyle="64" text="{r2name}"/>
+        <element type="text" id="113" left="91" top="72" width="40" height="8" bstyle="64" text="{r2car}"/>
+        <element type="text" id="114" left="131" top="72" width="32" height="8" bstyle="128" text="{r2time}"/>
+        <element type="text" id="115" left="163" top="72" width="24" height="8" bstyle="128" text="{r2best}"/>
+        <element type="text" id="116" left="187" top="72" width="15" height="8" bstyle="128" text="{r2points}"/>
+        <element type="text" id="120" left="18" top="82" width="12" height="8" bstyle="128" text="{r3place}"/>
+        <element type="text" id="122" left="33" top="82" width="58" height="8" bstyle="64" text="{r3name}"/>
+        <element type="text" id="123" left="91" top="82" width="40" height="8" bstyle="64" text="{r3car}"/>
+        <element type="text" id="124" left="131" top="82" width="32" height="8" bstyle="128" text="{r3time}"/>
+        <element type="text" id="125" left="163" top="82" width="24" height="8" bstyle="128" text="{r3best}"/>
+        <element type="text" id="126" left="187" top="82" width="15" height="8" bstyle="128" text="{r3points}"/>
+        <element type="text" id="130" left="18" top="92" width="12" height="8" bstyle="128" text="{r4place}"/>
+        <element type="text" id="132" left="33" top="92" width="58" height="8" bstyle="64" text="{r4name}"/>
+        <element type="text" id="133" left="91" top="92" width="40" height="8" bstyle="64" text="{r4car}"/>
+        <element type="text" id="134" left="131" top="92" width="32" height="8" bstyle="128" text="{r4time}"/>
+        <element type="text" id="135" left="163" top="92" width="24" height="8" bstyle="128" text="{r4best}"/>
+        <element type="text" id="136" left="187" top="92" width="15" height="8" bstyle="128" text="{r4points}"/>
+        <element type="text" id="140" left="18" top="102" width="12" height="8" bstyle="128" text="{r5place}"/>
+        <element type="text" id="142" left="33" top="102" width="58" height="8" bstyle="64" text="{r5name}"/>
+        <element type="text" id="143" left="91" top="102" width="40" height="8" bstyle="64" text="{r5car}"/>
+        <element type="text" id="144" left="131" top="102" width="32" height="8" bstyle="128" text="{r5time}"/>
+        <element type="text" id="145" left="163" top="102" width="24" height="8" bstyle="128" text="{r5best}"/>
+        <element type="text" id="146" left="187" top="102" width="15" height="8" bstyle="128" text="{r5points}"/>
+        <element type="text" id="150" left="18" top="112" width="12" height="8" bstyle="128" text="{r6place}"/>
+        <element type="text" id="152" left="33" top="112" width="58" height="8" bstyle="64" text="{r6name}"/>
+        <element type="text" id="153" left="91" top="112" width="40" height="8" bstyle="64" text="{r6car}"/>
+        <element type="text" id="154" left="131" top="112" width="32" height="8" bstyle="128" text="{r6time}"/>
+        <element type="text" id="155" left="163" top="112" width="24" height="8" bstyle="128" text="{r6best}"/>
+        <element type="text" id="156" left="187" top="112" width="15" height="8" bstyle="128" text="{r6points}"/>
+        <element type="text" id="160" left="18" top="122" width="12" height="8" bstyle="128" text="{r7place}"/>
+        <element type="text" id="162" left="33" top="122" width="58" height="8" bstyle="64" text="{r7name}"/>
+        <element type="text" id="163" left="91" top="122" width="40" height="8" bstyle="64" text="{r7car}"/>
+        <element type="text" id="164" left="131" top="122" width="32" height="8" bstyle="128" text="{r7time}"/>
+        <element type="text" id="165" left="163" top="122" width="24" height="8" bstyle="128" text="{r7best}"/>
+        <element type="text" id="166" left="187" top="122" width="15" height="8" bstyle="128" text="{r7points}"/>
+        <element type="text" id="170" left="18" top="132" width="12" height="8" bstyle="128" text="{r8place}"/>
+        <element type="text" id="172" left="33" top="132" width="58" height="8" bstyle="64" text="{r8name}"/>
+        <element type="text" id="173" left="91" top="132" width="40" height="8" bstyle="64" text="{r8car}"/>
+        <element type="text" id="174" left="131" top="132" width="32" height="8" bstyle="128" text="{r8time}"/>
+        <element type="text" id="175" left="163" top="132" width="24" height="8" bstyle="128" text="{r8best}"/>
+        <element type="text" id="176" left="187" top="132" width="15" height="8" bstyle="128" text="{r8points}"/>
+        <element type="text" id="7" left="18" top="154" width="184" height="8" bstyle="64" text="{status}"/>
+        <element type="button" id="8" left="18" top="164" width="20" height="10" bstyle="43" text="{back}" onclick="backClick"/>
+        <element type="button" id="9" left="40" top="164" width="36" height="10" bstyle="43" text="{driveAgain}" onclick="redoClick"/>
+        <element type="button" id="10" left="78" top="164" width="24" height="10" bstyle="43" text="{remove}" onclick="removeClick"/>
+        <element type="button" id="11" left="104" top="164" width="10" height="10" bstyle="43" text="&lt;" onclick="previousClick"/>
+        <element type="text" id="12" left="116" top="164" width="18" height="10" bstyle="32" text="{page}"/>
+        <element type="button" id="13" left="136" top="164" width="10" height="10" bstyle="43" text="&gt;" onclick="nextClick"/>
+        <element type="button" id="14" left="174" top="164" width="28" height="10" bstyle="45" text="{close}" onclick="close"/>
+      </element>
+    </ui>
+  </screen>
+  <screen name="SeasonHud" kind="overlay" autoshow="1">
+    <ui>
+      <element type="text" id="200" left="140" top="0" width="96" height="8" bstyle="32" text="{seasonState}"/>
+      <element type="button" id="201" left="237" top="0" width="24" height="8" bstyle="43" text="{season}" onclick="openStandings"/>
+    </ui>
+  </screen>
+  <script><![CDATA[
+// season: a championship with a calendar of races, points and standings; every driver in the results counts, AI too. In
+// host mode each player of the server has the HUD and the menus, and the host and admins make the season
+
+const PLACE_POINTS = "25, 18, 15, 12, 10, 8, 6, 4, 2, 1"; // setting: Points for the places, the winner's first
+const FASTEST_LAP_POINTS = 1; // setting: Points for the fastest lap, to a driver who scored [0 to 100]
+const FINISHED_PART = 0.5; // setting: Part of the cars that must have a result for a round to count [0 to 1]
+
+const TELL_NEWS = true; // setting: Tell the Discord channel the standings after each round (needs the project discord)
+const LANGUAGE = "en"; // setting: Language of the news, and of a player whose LFS does not tell its own [en, de, el, es, fr, nl, no, tr]
+
+const POINTS = PLACE_POINTS.split(",").map((points) => Number(points) || 0);
+const LIST_ROWS = 8;
+const CONFIRM_TIME = 5000; // ms in which a second click acts
+const MENUS = ["Standings", "Calendar", "Round"];
+const DEFAULTS = { season: 0 }; // season: the id of the season being driven
+
+// ---- Database
+
+// laps: 0 when none were given; done: the day it was driven, NULL before
+dbExec(`
+  CREATE TABLE IF NOT EXISTS seasons (id INTEGER PRIMARY KEY, name TEXT, created TEXT);
+  CREATE TABLE IF NOT EXISTS rounds (id INTEGER PRIMARY KEY, season INTEGER, track TEXT, laps INTEGER, done TEXT);
+`);
+
+// who: whose result it is, the LFS user name in small letters, else '?' and the player name; driver: the player name they
+// had last
+// place: 0 for a result that is not in the table; penalty: seconds, in ms already
+const RESULTS = `CREATE TABLE IF NOT EXISTS results (round INTEGER, who TEXT, driver TEXT, car TEXT, place INTEGER,
+  ms INTEGER, best INTEGER, laps INTEGER, penalty INTEGER, disqualified INTEGER, points INTEGER, ai INTEGER,
+  PRIMARY KEY (round, who))`;
+
+// A table of an older version has the player names alone
+const columns = dbQuery("SELECT name FROM pragma_table_info('results')").map(({ name }) => name);
+if (columns.length && !columns.includes("who"))
+  dbExec(`BEGIN; ALTER TABLE results RENAME TO results_before; ${RESULTS};
+    INSERT INTO results SELECT round, '?' || driver, driver, car, place, ms, best, laps, penalty, disqualified, points, ai
+      FROM results_before;
+    DROP TABLE results_before; COMMIT`);
+else dbExec(RESULTS);
+
+const SQL = {
+  seasons: "SELECT * FROM seasons ORDER BY id",
+  addSeason: "INSERT INTO seasons (name, created) VALUES (?, ?) RETURNING id",
+  rounds:
+    // GROUP BY: one row a round, should two results have the first place
+    "SELECT r.*, w.driver AS winner, w.who AS winnerWho FROM rounds r " +
+    "LEFT JOIN results w ON w.round = r.id AND w.place = 1 WHERE season = ? GROUP BY r.id ORDER BY r.id",
+  addRound: "INSERT INTO rounds (season, track, laps) VALUES (?, ?, ?)",
+  removeRound: "DELETE FROM results WHERE round = ?; DELETE FROM rounds WHERE id = ?",
+  closeRound: "UPDATE rounds SET done = ? WHERE id = ?",
+  clearRound: "DELETE FROM results WHERE round = ?",
+  result: "INSERT OR REPLACE INTO results VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, 0, ?)",
+  points: "UPDATE results SET points = ? WHERE round = ? AND who = ?",
+  // Those in the table by their place, then the ones without one
+  roundResults: "SELECT * FROM results WHERE round = ? ORDER BY place = 0, place, driver",
+  seasonResults:
+    "SELECT results.* FROM results JOIN rounds ON rounds.id = results.round " +
+    "WHERE rounds.season = ? AND rounds.done IS NOT NULL ORDER BY rounds.id",
+  // The results of a player name, from before its user was known, are the user's
+  // OR IGNORE: in a round where the user has a result already, the one of the name stays apart
+  claim: "UPDATE OR IGNORE results SET who = ? WHERE who = ? AND ai = 0",
+  rename: "UPDATE results SET driver = ? WHERE who = ? AND driver <> ?",
+};
+
+// ---- Saved settings
+
+// A saved JSON object, empty when there is none or it cannot be read
+function readSaved(name) {
+  try {
+    return JSON.parse(loadData(name) || "{}");
+  } catch (e) {
+    log(`${name}: ${e.message}`);
+    return {};
+  }
+}
+
+const settings = { ...DEFAULTS, ...readSaved("settings") };
+
+function saveSettings() {
+  saveData("settings", JSON.stringify(settings));
+}
+
+// ---- The cars
+
+const cars = {}; // the cars in the race, by plid
+
+// A car joined, or an update of one known (it left its garage, maybe in another model); ai: an AI driver
+function addCar(plid, ucid, name, model, ai) {
+  cars[plid] = {
+    plid,
+    ucid,
+    name,
+    model,
+    ai,
+    x: 0,
+    y: 0,
+    speed: 0,
+    heading: 0,
+    direction: 0,
+    position: 0,
+    lap: 0,
+    seen: 0, // Date.now() of its last position, 0 for none
+    inPits: false,
+  };
+  return cars[plid];
+}
+
+// The car of a plid, made from what LFS tells when its joining was not seen
+function carAt(plid) {
+  return cars[plid] || addCar(plid, driverUCID(plid), driverName(plid), carModel(plid), carDetails(plid)?.ai);
+}
+
+// Keeps a car's place from onCarUpdate's arguments
+function moveCar(plid, position, lap, speed, x, y, heading, direction) {
+  return Object.assign(carAt(plid), { position, lap, speed, x, y, heading, direction, seen: Date.now() });
+}
+
+// ---- Whose results they are
+// The driver's by driverKey: the LFS user's, whatever their player name is. Results under the player name alone, from
+// before its user was known, become the user's; a driver is shown under the name they had last
+
+const sessions = {}; // by ucid: { page, listed (the items on it), round (the id of the one shown), asked }
+const everybody = () => Object.keys(sessions).map(Number);
+
+function onPlayerKnown(ucid, key, nameKey) {
+  const name = playerName(ucid);
+  // How many results were claimed; key is nameKey while the user is not known
+  const claimed = key !== nameKey ? dbExec(SQL.claim, key, nameKey) : 0;
+  // Nothing in the database has changed: only the player's own place on the HUD can be another one
+  if (!dbExec(SQL.rename, name, key, name) && !claimed) return refreshHud(ucid, racing ? liveStandings() : []);
+  loadRounds();
+  refreshAll();
+}
+
+// ---- Texts
+
+// The name of a mod, which the project mods tells; the code of any other car, and of a mod while its name is not known
+const carName = (car) => getShared("carNames")?.[car] ?? car;
+const shortCar = (car) => carName(car).slice(0, 15); // as a table has room for
+
+// A time in ms as m:ss.mmm
+function formatTime(ms) {
+  const time = Math.max(0, Math.round(ms));
+  return `${Math.floor(time / 60000)}:${((time % 60000) / 1000).toFixed(3).padStart(6, "0")}`;
+}
+
+// A name without its colour codes, cut to `length` characters
+function plainName(name, length = 24) {
+  return name.replace(/\^\d/g, "").slice(0, length);
+}
+
+// Each by the language of a player's LFS. sendMessage, setValue and setGlobal take one as [name, given], and a screen
+// shows a {name} that has no value by itself
+const TEXTS = {
+  driver: {
+    en: "Driver",
+    de: "Fahrer",
+    el: "Οδηγός",
+    es: "Piloto",
+    tr: "Sürücü",
+    fr: "Pilote",
+    nl: "Coureur",
+    no: "Fører",
+  },
+  points: {
+    en: "Points",
+    de: "Punkte",
+    el: "Πόντοι",
+    es: "Puntos",
+    tr: "Puan",
+    fr: "Points",
+    nl: "Punten",
+    no: "Poeng",
+  },
+  gap: { en: "Gap", de: "Abst.", el: "Διαφ.", es: "Dif.", tr: "Fark", fr: "Écart", nl: "Gat", no: "Avstand" },
+  wins: { en: "Wins", de: "Siege", el: "Νίκες", es: "Vict.", tr: "Zafer", fr: "Vict.", nl: "Zeges", no: "Seire" },
+  podiums: {
+    en: "Podiums",
+    de: "Podien",
+    el: "Βάθρα",
+    es: "Podios",
+    tr: "Podyum",
+    fr: "Podiums",
+    nl: "Podiums",
+    no: "Pallen",
+  },
+  races: { en: "Races", de: "Rennen", el: "Αγώνες", es: "Carr.", tr: "Yarış", fr: "Courses", nl: "Races", no: "Løp" },
+  calendar: {
+    en: "Calendar",
+    de: "Kalender",
+    el: "Ημερολόγιο",
+    es: "Calendario",
+    tr: "Takvim",
+    fr: "Calendrier",
+    nl: "Kalender",
+    no: "Kalender",
+  },
+  otherSeason: {
+    en: "Other season",
+    de: "Andere Saison",
+    el: "Άλλη σεζόν",
+    es: "Otra temporada",
+    tr: "Diğer sezon",
+    fr: "Autre saison",
+    nl: "Ander seizoen",
+    no: "Annen sesong",
+  },
+  close: {
+    en: "Close",
+    de: "Schließen",
+    el: "Κλείσιμο",
+    es: "Cerrar",
+    tr: "Kapat",
+    fr: "Fermer",
+    nl: "Sluiten",
+    no: "Lukk",
+  },
+  addRounds: {
+    en: "Add rounds...",
+    de: "Rennen dazu...",
+    el: "Προσθήκη αγώνων...",
+    es: "Añadir carreras...",
+    tr: "Yarış ekle...",
+    fr: "Ajouter...",
+    nl: "Toevoegen...",
+    no: "Legg til...",
+  },
+  addCaption: {
+    en: "Tracks and laps, as BL1 5 SO1R 4",
+    de: "Strecken und Runden, wie BL1 5 SO1R 4",
+    el: "Πίστες και γύροι, όπως BL1 5 SO1R 4",
+    es: "Circuitos y vueltas, como BL1 5 SO1R 4",
+    tr: "Pistler ve turlar, örnek: BL1 5 SO1R 4",
+    fr: "Pistes et tours, comme BL1 5 SO1R 4",
+    nl: "Banen en ronden, zoals BL1 5 SO1R 4",
+    no: "Baner og runder, som BL1 5 SO1R 4",
+  },
+  newSeason: {
+    en: "New season...",
+    de: "Neue Saison...",
+    el: "Νέα σεζόν...",
+    es: "Nueva temporada...",
+    tr: "Yeni sezon...",
+    fr: "Nouvelle...",
+    nl: "Nieuw seizoen...",
+    no: "Ny sesong...",
+  },
+  newCaption: {
+    en: "The new season's name",
+    de: "Name der neuen Saison",
+    el: "Το όνομα της νέας σεζόν",
+    es: "Nombre de la nueva temporada",
+    tr: "Yeni sezonun adı",
+    fr: "Le nom de la nouvelle saison",
+    nl: "De naam van het nieuwe seizoen",
+    no: "Navnet på den nye sesongen",
+  },
+  number: { en: "No", de: "Nr", el: "Αρ.", es: "N.", tr: "No", fr: "N°", nl: "Nr", no: "Nr" },
+  track: { en: "Track", de: "Strecke", el: "Πίστα", es: "Circuito", tr: "Pist", fr: "Piste", nl: "Baan", no: "Bane" },
+  laps: { en: "Laps", de: "Runden", el: "Γύροι", es: "Vueltas", tr: "Tur", fr: "Tours", nl: "Ronden", no: "Runder" },
+  driven: {
+    en: "Driven",
+    de: "Gefahren",
+    el: "Έγινε",
+    es: "Corrida",
+    tr: "Yapıldı",
+    fr: "Roulé",
+    nl: "Gereden",
+    no: "Kjørt",
+  },
+  winner: {
+    en: "Winner",
+    de: "Sieger",
+    el: "Νικητής",
+    es: "Ganador",
+    tr: "Kazanan",
+    fr: "Vainqueur",
+    nl: "Winnaar",
+    no: "Vinner",
+  },
+  standings: {
+    en: "Standings",
+    de: "Tabelle",
+    el: "Βαθμολογία",
+    es: "Tabla",
+    tr: "Puan durumu",
+    fr: "Classement",
+    nl: "Stand",
+    no: "Stilling",
+  },
+  car: { en: "Car", de: "Auto", el: "Αμάξι", es: "Coche", tr: "Araç", fr: "Voiture", nl: "Auto", no: "Bil" },
+  time: { en: "Time", de: "Zeit", el: "Χρόνος", es: "Tiempo", tr: "Süre", fr: "Temps", nl: "Tijd", no: "Tid" },
+  bestLap: {
+    en: "Best lap",
+    de: "Bestzeit",
+    el: "Καλύτερος",
+    es: "Mejor",
+    tr: "En iyi tur",
+    fr: "Meilleur",
+    nl: "Beste",
+    no: "Beste",
+  },
+  back: { en: "Back", de: "Zurück", el: "Πίσω", es: "Atrás", tr: "Geri", fr: "Retour", nl: "Terug", no: "Tilbake" },
+  driveAgain: {
+    en: "Drive again",
+    de: "Neu fahren",
+    el: "Ξανά",
+    es: "Repetir",
+    tr: "Tekrar sür",
+    fr: "Refaire",
+    nl: "Opnieuw",
+    no: "Kjør igjen",
+  },
+  remove: {
+    en: "Remove",
+    de: "Löschen",
+    el: "Αφαίρεση",
+    es: "Quitar",
+    tr: "Çıkar",
+    fr: "Enlever",
+    nl: "Weghalen",
+    no: "Fjern",
+  },
+  season: {
+    en: "Season",
+    de: "Saison",
+    el: "Σεζόν",
+    es: "Temporada",
+    tr: "Sezon",
+    fr: "Saison",
+    nl: "Seizoen",
+    no: "Sesong",
+  },
+  ai: {
+    en: "{name} ^7AI",
+    de: "{name} ^7KI",
+    el: "{name} ^7AI",
+    es: "{name} ^7IA",
+    tr: "{name} ^7YZ",
+    fr: "{name} ^7IA",
+    nl: "{name} ^7AI",
+    no: "{name} ^7AI",
+  },
+  next: {
+    en: "^2next",
+    de: "^2als Nächstes",
+    el: "^2επόμενος",
+    es: "^2próxima",
+    tr: "^2sıradaki",
+    fr: "^2suivant",
+    nl: "^2volgende",
+    no: "^2neste",
+  },
+  dsq: { en: "DSQ", de: "DSQ", el: "DSQ", es: "DSQ", tr: "DSQ", fr: "DSQ", nl: "DSQ", no: "DSQ" },
+  noSeason: {
+    en: "No season",
+    de: "Keine Saison",
+    el: "Καμία σεζόν",
+    es: "Sin temporada",
+    tr: "Sezon yok",
+    fr: "Pas de saison",
+    nl: "Geen seizoen",
+    no: "Ingen sesong",
+  },
+  roundTitle: {
+    en: "Round {number}: {track}",
+    de: "Rennen {number}: {track}",
+    el: "Αγώνας {number}: {track}",
+    es: "Carrera {number}: {track}",
+    tr: "Yarış {number}: {track}",
+    fr: "Manche {number} : {track}",
+    nl: "Race {number}: {track}",
+    no: "Løp {number}: {track}",
+  },
+
+  // The HUD
+  hudNone: {
+    en: "No season: /i season new name",
+    de: "Keine Saison: /i season new Name",
+    el: "Καμία σεζόν: /i season new όνομα",
+    es: "Sin temporada: /i season new nombre",
+    tr: "Sezon yok: /i season new ad",
+    fr: "Pas de saison : /i season new nom",
+    nl: "Geen seizoen: /i season new naam",
+    no: "Ingen sesong: /i season new navn",
+  },
+  hudRound: {
+    en: "Round {number}/{count}",
+    de: "Rennen {number}/{count}",
+    el: "Αγώνας {number}/{count}",
+    es: "Carrera {number}/{count}",
+    tr: "Yarış {number}/{count}",
+    fr: "Manche {number}/{count}",
+    nl: "Race {number}/{count}",
+    no: "Løp {number}/{count}",
+  },
+  hudPlace: {
+    en: "Round {number}/{count}  now P{place} with {points}",
+    de: "Rennen {number}/{count}  jetzt P{place} mit {points}",
+    el: "Αγώνας {number}/{count}  τώρα P{place} με {points}",
+    es: "Carrera {number}/{count}  ahora P{place} con {points}",
+    tr: "Yarış {number}/{count}  şu an P{place}, {points} puan",
+    fr: "Manche {number}/{count}  P{place} avec {points}",
+    nl: "Race {number}/{count}  nu P{place} met {points}",
+    no: "Løp {number}/{count}  nå P{place} med {points}",
+  },
+  hudNext: {
+    en: "{season}: next {track}{laps}",
+    de: "{season}: als Nächstes {track}{laps}",
+    el: "{season}: επόμενος {track}{laps}",
+    es: "{season}: próxima {track}{laps}",
+    tr: "{season}: sıradaki {track}{laps}",
+    fr: "{season} : ensuite {track}{laps}",
+    nl: "{season}: hierna {track}{laps}",
+    no: "{season}: neste {track}{laps}",
+  },
+  lapsOf: {
+    en: ", {laps} laps",
+    de: ", {laps} Runden",
+    el: ", γύροι: {laps}",
+    es: ", {laps} vueltas",
+    tr: ", {laps} tur",
+    fr: ", {laps} tours",
+    nl: ", {laps} ronden",
+    no: ", {laps} runder",
+  },
+  hudOver: {
+    en: "{season} is over",
+    de: "{season} ist zu Ende",
+    el: "Τέλος: {season}",
+    es: "{season}: terminada",
+    tr: "{season} bitti",
+    fr: "{season} est terminée",
+    nl: "{season} is voorbij",
+    no: "{season} er over",
+  },
+  hudEmpty: {
+    en: "{season}: no rounds yet",
+    de: "{season}: noch keine Rennen",
+    el: "{season}: κανένας αγώνας ακόμα",
+    es: "{season}: aún sin carreras",
+    tr: "{season}: henüz yarış yok",
+    fr: "{season} : pas encore de manches",
+    nl: "{season}: nog geen races",
+    no: "{season}: ingen løp ennå",
+  },
+
+  // The race
+  roundStart: {
+    en: "^3{season}^8: round {number} of {count}, {track}{other}",
+    de: "^3{season}^8: Rennen {number} von {count}, {track}{other}",
+    el: "^3{season}^8: αγώνας {number} από {count}, {track}{other}",
+    es: "^3{season}^8: carrera {number} de {count}, {track}{other}",
+    tr: "^3{season}^8: yarış {number}/{count}, {track}{other}",
+    fr: "^3{season}^8 : manche {number} sur {count}, {track}{other}",
+    nl: "^3{season}^8: race {number} van {count}, {track}{other}",
+    no: "^3{season}^8: løp {number} av {count}, {track}{other}",
+  },
+  otherLaps: {
+    en: " ^3(the calendar says {laps} laps)",
+    de: " ^3(im Kalender stehen {laps} Runden)",
+    el: " ^3(γύροι στο ημερολόγιο: {laps})",
+    es: " ^3(el calendario dice {laps} vueltas)",
+    tr: " ^3(takvimde {laps} tur yazıyor)",
+    fr: " ^3(le calendrier dit {laps} tours)",
+    nl: " ^3(de kalender zegt {laps} ronden)",
+    no: " ^3(kalenderen sier {laps} runder)",
+  },
+  leftEarly: {
+    en: "Round {number} was left early: it does not count",
+    de: "Rennen {number} wurde abgebrochen: es zählt nicht",
+    el: "Ο αγώνας {number} διακόπηκε: δεν μετράει",
+    es: "La carrera {number} se dejó a medias: no cuenta",
+    tr: "Yarış {number} yarıda kaldı: sayılmıyor",
+    fr: "Manche {number} quittée trop tôt : elle ne compte pas",
+    nl: "Race {number} is te vroeg verlaten: hij telt niet",
+    no: "Løp {number} ble avbrutt for tidlig: det teller ikke",
+  },
+  roundDone: {
+    en: "^3Round {number} done^8: {name}^8 leads with {points}{mine}",
+    de: "^3Rennen {number} vorbei^8: {name}^8 führt mit {points}{mine}",
+    el: "^3Τέλος αγώνα {number}^8: προηγείται {name}^8 με {points}{mine}",
+    es: "^3Carrera {number} terminada^8: {name}^8 va en cabeza con {points}{mine}",
+    tr: "^3Yarış {number} bitti^8: {name}^8 {points} puanla önde{mine}",
+    fr: "^3Manche {number} finie^8 : {name}^8 mène avec {points}{mine}",
+    nl: "^3Race {number} klaar^8: {name}^8 leidt met {points}{mine}",
+    no: "^3Løp {number} ferdig^8: {name}^8 leder med {points}{mine}",
+  },
+  ownPlace: {
+    en: ", you are P{place} with {points}",
+    de: ", du bist P{place} mit {points}",
+    el: ", εσύ είσαι P{place} με {points}",
+    es: ", tú eres P{place} con {points}",
+    tr: ", sen {points} puanla P{place}",
+    fr: ", tu es P{place} avec {points}",
+    nl: ", jij bent P{place} met {points}",
+    no: ", du er P{place} med {points}",
+  },
+  seasonOver: {
+    en: "^2{season} is over: {name}^2 is the champion",
+    de: "^2{season} ist zu Ende: {name}^2 ist Meister",
+    el: "^2Τέλος: {season}. Στην κορυφή: {name}",
+    es: "^2{season} ha terminado: {name}^2 gana el campeonato",
+    tr: "^2{season} bitti: şampiyon {name}",
+    fr: "^2{season} est terminée : {name}^2 est champion",
+    nl: "^2{season} is voorbij: {name}^2 is kampioen",
+    no: "^2{season} er over: {name}^2 er mester",
+  },
+
+  // The news
+  newsFinal: {
+    en: "{season}: final standings",
+    de: "{season}: Endstand",
+    el: "{season}: τελική βαθμολογία",
+    es: "{season}: clasificación final",
+    tr: "{season}: son puan durumu",
+    fr: "{season} : classement final",
+    nl: "{season}: eindstand",
+    no: "{season}: sluttstilling",
+  },
+  newsRound: {
+    en: "{season}: after round {number} of {count}",
+    de: "{season}: nach Rennen {number} von {count}",
+    el: "{season}: μετά τον αγώνα {number} από {count}",
+    es: "{season}: tras la carrera {number} de {count}",
+    tr: "{season}: {count} yarışın {number}. sonrası",
+    fr: "{season} : après la manche {number} sur {count}",
+    nl: "{season}: na race {number} van {count}",
+    no: "{season}: etter løp {number} av {count}",
+  },
+  newsWon: {
+    en: "{name}^8 won on {track}.",
+    de: "{name}^8 gewann auf {track}.",
+    el: "Νίκη στην {track}: {name}^8.",
+    es: "{name}^8 ganó en {track}.",
+    tr: "{track} pistinde kazanan {name}^8.",
+    fr: "{name}^8 a gagné sur {track}.",
+    nl: "{name}^8 won op {track}.",
+    no: "{name}^8 vant på {track}.",
+  },
+  newsChampion: {
+    en: "{name}^8 is the champion",
+    de: "{name}^8 ist Meister",
+    el: "Στην κορυφή: {name}",
+    es: "{name}^8 gana el campeonato",
+    tr: "Şampiyon {name}",
+    fr: "{name}^8 est champion",
+    nl: "{name}^8 is kampioen",
+    no: "{name}^8 er mester",
+  },
+
+  // What the menus tell
+  clickAgain: {
+    en: "Click again to {what}",
+    de: "Noch einmal klicken: {what}",
+    el: "Κλικ ξανά: {what}",
+    es: "Haz clic otra vez: {what}",
+    tr: "Tekrar tıkla: {what}",
+    fr: "Reclique pour {what}",
+    nl: "Klik nog eens om {what}",
+    no: "Klikk igjen for å {what}",
+  },
+  dropResults: {
+    en: "drop its results and drive it again",
+    de: "Ergebnisse löschen und neu fahren",
+    el: "διαγραφή αποτελεσμάτων και ξανά ο αγώνας",
+    es: "borrar sus resultados y repetirla",
+    tr: "sonuçları sil ve yeniden yarış",
+    fr: "effacer ses résultats et la refaire",
+    nl: "de uitslag te wissen en opnieuw te rijden",
+    no: "slette resultatene og kjøre på nytt",
+  },
+  takeOff: {
+    en: "take this round off the calendar",
+    de: "dieses Rennen aus dem Kalender nehmen",
+    el: "αφαίρεση του αγώνα από το ημερολόγιο",
+    es: "quitar esta carrera del calendario",
+    tr: "bu yarışı takvimden çıkar",
+    fr: "enlever cette manche du calendrier",
+    nl: "deze race van de kalender te halen",
+    no: "ta dette løpet av kalenderen",
+  },
+  hostOnly: {
+    en: "^1Only the host or an admin can do this",
+    de: "^1Das kann nur der Host oder ein Admin",
+    el: "^1Μόνο ο host ή ένας admin το κάνει αυτό",
+    es: "^1Solo el host o un admin puede hacerlo",
+    tr: "^1Bunu yalnızca host veya bir admin yapabilir",
+    fr: "^1Réservé à l'hôte ou à un admin",
+    nl: "^1Alleen de host of een admin kan dit",
+    no: "^1Bare verten eller en admin kan dette",
+  },
+  giveName: {
+    en: "Give the season a name: /i season new Winter cup",
+    de: "Gib der Saison einen Namen: /i season new Wintercup",
+    el: "Δώσε όνομα στη σεζόν: /i season new Χειμώνας",
+    es: "Pon nombre a la temporada: /i season new Copa",
+    tr: "Sezona ad ver: /i season new Kupa",
+    fr: "Donne un nom à la saison : /i season new Coupe d'hiver",
+    nl: "Geef het seizoen een naam: /i season new Wintercup",
+    no: "Gi sesongen et navn: /i season new Vintercup",
+  },
+  made: {
+    en: "{season} made: add its rounds, as BL1 5 (track, laps)",
+    de: "{season} angelegt: füge Rennen hinzu, wie BL1 5",
+    el: "Έτοιμη: {season}. Πρόσθεσε αγώνες, όπως BL1 5",
+    es: "{season} creada: añade carreras, como BL1 5",
+    tr: "{season} hazır: yarış ekle, örnek: BL1 5",
+    fr: "{season} créée : ajoute ses manches, comme BL1 5 (piste, tours)",
+    nl: "{season} gemaakt: voeg races toe, zoals BL1 5 (baan, ronden)",
+    no: "{season} laget: legg til løp, som BL1 5 (bane, runder)",
+  },
+  makeFirst: {
+    en: "Make a season first: /i season new name",
+    de: "Lege zuerst eine Saison an: /i season new Name",
+    el: "Φτιάξε πρώτα σεζόν: /i season new όνομα",
+    es: "Crea antes una temporada: /i season new nombre",
+    tr: "Önce bir sezon oluştur: /i season new ad",
+    fr: "Crée d'abord une saison : /i season new nom",
+    nl: "Maak eerst een seizoen: /i season new naam",
+    no: "Lag en sesong først: /i season new navn",
+  },
+  noTrack: {
+    en: "{word} is no track: give tracks as BL1 or SO4R",
+    de: "{word} ist keine Strecke: gib sie wie BL1 oder SO4R an",
+    el: "{word}: δεν υπάρχει τέτοια πίστα, γράψε BL1 ή SO4R",
+    es: "{word} no es un circuito: escribe BL1 o SO4R",
+    tr: "{word} bir pist değil: BL1 veya SO4R gibi yaz",
+    fr: "{word} n'est pas une piste : écris BL1 ou SO4R",
+    nl: "{word} is geen baan: schrijf BL1 of SO4R",
+    no: "{word} er ingen bane: skriv BL1 eller SO4R",
+  },
+  giveTrack: {
+    en: "Give a track and its laps, as BL1 5",
+    de: "Gib eine Strecke und ihre Runden an, wie BL1 5",
+    el: "Δώσε πίστα και γύρους, όπως BL1 5",
+    es: "Da un circuito y sus vueltas, como BL1 5",
+    tr: "Bir pist ve turlarını yaz, örnek: BL1 5",
+    fr: "Donne une piste et ses tours, comme BL1 5",
+    nl: "Geef een baan en haar ronden, zoals BL1 5",
+    no: "Gi en bane og runder, som BL1 5",
+  },
+  added: {
+    en: "{added} added: {count} rounds",
+    de: "{added} hinzugefügt: {count} Rennen",
+    el: "Προστέθηκαν {added}: αγώνες {count}",
+    es: "Añadidas {added}: {count} carreras",
+    tr: "{added} eklendi: {count} yarış",
+    fr: "{added} ajoutées : {count} manches",
+    nl: "{added} toegevoegd: {count} races",
+    no: "{added} lagt til: {count} løp",
+  },
+  roundsDriven: {
+    en: "{done} of {count} rounds driven",
+    de: "{done} von {count} Rennen gefahren",
+    el: "Έγιναν {done} από {count} αγώνες",
+    es: "{done} de {count} carreras corridas",
+    tr: "{count} yarıştan {done} yapıldı",
+    fr: "{done} manches roulées sur {count}",
+    nl: "{done} van {count} races gereden",
+    no: "{done} av {count} løp kjørt",
+  },
+  makeInCalendar: {
+    en: "Make a season in the calendar",
+    de: "Lege im Kalender eine Saison an",
+    el: "Φτιάξε σεζόν στο ημερολόγιο",
+    es: "Crea una temporada en el calendario",
+    tr: "Takvimde bir sezon oluştur",
+    fr: "Crée une saison dans le calendrier",
+    nl: "Maak een seizoen in de kalender",
+    no: "Lag en sesong i kalenderen",
+  },
+  clickRound: {
+    en: "Click a round for its results",
+    de: "Klick ein Rennen an für seine Ergebnisse",
+    el: "Κλικ σε αγώνα για τα αποτελέσματά του",
+    es: "Haz clic en una carrera para sus resultados",
+    tr: "Sonuçlar için bir yarışa tıkla",
+    fr: "Clique sur une manche pour ses résultats",
+    nl: "Klik op een race voor de uitslag",
+    no: "Klikk på et løp for resultatene",
+  },
+  typeName: {
+    en: "Type a name in New season",
+    de: "Gib bei Neue Saison einen Namen ein",
+    el: "Γράψε ένα όνομα στη Νέα σεζόν",
+    es: "Escribe un nombre en Nueva temporada",
+    tr: "Yeni sezon'a bir ad yaz",
+    fr: "Écris un nom dans Nouvelle",
+    nl: "Typ een naam in Nieuw seizoen",
+    no: "Skriv et navn i Ny sesong",
+  },
+  notNow: {
+    en: "Not during a round",
+    de: "Nicht während eines Rennens",
+    el: "Όχι κατά τη διάρκεια του αγώνα",
+    es: "Durante una carrera no",
+    tr: "Yarış sırasında olmaz",
+    fr: "Pas pendant une manche",
+    nl: "Niet tijdens een race",
+    no: "Ikke under et løp",
+  },
+  noOther: {
+    en: "There is no other season",
+    de: "Es gibt keine andere Saison",
+    el: "Δεν υπάρχει άλλη σεζόν",
+    es: "No hay otra temporada",
+    tr: "Başka sezon yok",
+    fr: "Il n'y a pas d'autre saison",
+    nl: "Er is geen ander seizoen",
+    no: "Det er ingen annen sesong",
+  },
+  drivenOn: {
+    en: "Driven on {date}",
+    de: "Gefahren am {date}",
+    el: "Έγινε {date}",
+    es: "Corrida el {date}",
+    tr: "Tarih: {date}",
+    fr: "Roulée le {date}",
+    nl: "Gereden op {date}",
+    no: "Kjørt {date}",
+  },
+  notDriven: {
+    en: "Not driven yet",
+    de: "Noch nicht gefahren",
+    el: "Δεν έγινε ακόμα",
+    es: "Aún sin correr",
+    tr: "Henüz yapılmadı",
+    fr: "Pas encore roulée",
+    nl: "Nog niet gereden",
+    no: "Ikke kjørt ennå",
+  },
+  stillToCome: {
+    en: "This round is still to be driven",
+    de: "Dieses Rennen steht noch aus",
+    el: "Αυτός ο αγώνας δεν έγινε ακόμα",
+    es: "Esta carrera aún no se ha corrido",
+    tr: "Bu yarış henüz yapılmadı",
+    fr: "Cette manche reste à rouler",
+    nl: "Deze race moet nog gereden worden",
+    no: "Dette løpet er ikke kjørt ennå",
+  },
+};
+
+setTexts(TEXTS, LANGUAGE);
+
+// ---- Tables
+
+// Fills the rows 1 to `count` of a table, the values <prefix><row><column>: toRow gives an item's columns, the rows
+// past the items are emptied
+function fillRows(ucid, prefix, count, columns, items, toRow) {
+  for (let r = 1; r <= count; r++) {
+    const row = r <= items.length ? toRow(items[r - 1], r) : {};
+    for (const column of columns) setValue(ucid, prefix + r + column, row[column] ?? "");
+  }
+}
+
+// The row (from 0) of a clicked cell: the cells of row r have the IDs 100 + 10 r and up
+function clickedRow(clickId) {
+  return Math.floor((clickId - 100) / 10);
+}
+
+// Shows a player's page of the items: its rows, the values <prefix><row><column>, and its number, {page}
+function showPage(ucid, items, size, prefix, columns, toRow) {
+  const session = sessions[ucid];
+  const pages = Math.max(1, Math.ceil(items.length / size));
+  const page = Math.min(Math.max(0, session.page), pages - 1);
+  Object.assign(session, { page, listed: items.slice(page * size, (page + 1) * size) });
+  setValue(ucid, "page", `${page + 1}/${pages}`);
+  fillRows(ucid, prefix, size, columns, session.listed, (item, r) => toRow(item, page * size + r));
+}
+
+function previousClick(ucid) {
+  sessions[ucid].page--;
+  refreshList(ucid);
+}
+
+function nextClick(ucid) {
+  sessions[ucid].page++;
+  refreshList(ucid);
+}
+
+// Tells a player a text of TEXTS in the status line of the menu that is open (MENUS), else by a message
+function tell(ucid, ...text) {
+  setValue(ucid, "status", text);
+  if (!MENUS.some((menu) => showing(ucid, menu))) sendMessage(ucid, text);
+}
+
+// Whether a click repeats the player's one before within CONFIRM_TIME; the first one asks for it. `what`, a
+// name of TEXTS, tells what is done
+function confirmed(ucid, what) {
+  const { asked } = sessions[ucid];
+  const again = asked.what === what && Date.now() - asked.at <= CONFIRM_TIME;
+  sessions[ucid].asked = again ? { what: "", at: 0 } : { what, at: Date.now() };
+  if (!again) tell(ucid, "clickAgain", { what: [what] });
+  return again;
+}
+
+// Whether a player may change the season: the host and admins; others are told
+function mayChange(ucid) {
+  if (ucid === 0 || isAdmin(ucid)) return true;
+  tell(ucid, "hostOnly");
+  return false;
+}
+
+// ---- Season and calendar
+
+let season = null; // the season driven, a row of seasons
+let rounds = []; // its calendar
+let driven = []; // the results of its rounds driven
+let standings = []; // its drivers, the leader first
+
+// Reads the season of an id, else the newest
+function loadSeason(id) {
+  const all = dbQuery(SQL.seasons);
+  season = all.find((s) => s.id === id) || all[all.length - 1] || null;
+  // The one asked for is gone, or none was driven yet
+  if (season && settings.season !== season.id) {
+    settings.season = season.id;
+    saveSettings();
+  }
+  loadRounds();
+}
+
+function loadRounds() {
+  rounds = season ? dbQuery(SQL.rounds, season.id).map((round, i) => ({ ...round, number: i + 1 })) : [];
+  driven = season ? dbQuery(SQL.seasonResults, season.id) : [];
+  standings = rank(driven);
+  if (racing) racing.round = roundOf(racing.round.id); // its number can be another one
+}
+
+const roundOf = (id) => rounds.find((round) => round.id === id);
+
+function newSeason(ucid, name) {
+  if (!name) return tell(ucid, "giveName");
+  loadSeason(dbQuery(SQL.addSeason, name.slice(0, 24), formatDateTime("yyyy-mm-dd"))[0].id);
+  tell(ucid, "made", { season: season.name });
+}
+
+// Adds rounds from a text such as "BL1 5 SO1R 4 KY3": tracks, each with its laps when a number follows
+function addRounds(ucid, text) {
+  if (!season) return tell(ucid, "makeFirst");
+  const words = text
+    .toUpperCase()
+    .split(/[\s,]+/)
+    .filter(Boolean);
+  const added = [];
+  for (const word of words) {
+    if (/^\d+$/.test(word) && added.length) added[added.length - 1].laps = parseInt(word, 10);
+    // A track's short name: two letters, the configuration's digit and a letter for reversed or open ones
+    else if (/^[A-Z]{2}\d[A-Z]?$/.test(word)) added.push({ track: word, laps: 0 });
+    else return tell(ucid, "noTrack", { word });
+  }
+  if (!added.length) return tell(ucid, "giveTrack");
+  for (const round of added) dbExec(SQL.addRound, season.id, round.track, round.laps);
+  loadRounds();
+  tell(ucid, "added", { added: added.length, count: rounds.length });
+}
+
+// ---- Points
+
+function pointsFor(place) {
+  // No points past the last place of PLACE_POINTS, nor for place 0
+  return POINTS[place - 1] || 0;
+}
+
+// The points of a round's results: by place, and the fastest lap's to a driver who scored
+function setPoints(round) {
+  const results = dbQuery(SQL.roundResults, round.id);
+  const timed = results.filter((r) => r.best > 0 && !r.disqualified);
+  // Infinity when nobody has a time: then no one is the fastest
+  const fastest = Math.min(...timed.map((r) => r.best));
+  for (const r of results) {
+    const placed = r.disqualified ? 0 : pointsFor(r.place);
+    const extra = placed && r.best === fastest ? FASTEST_LAP_POINTS : 0;
+    dbExec(SQL.points, placed + extra, round.id, r.who);
+  }
+}
+
+// The standings of results: points, then the most wins, second places and so on
+function rank(results) {
+  const drivers = {};
+  for (const r of results) {
+    // places[n]: how often the driver came in n-th
+    const driver = (drivers[r.who] ??= { who: r.who, name: r.driver, ai: r.ai, points: 0, rounds: 0, places: [] });
+    driver.points += r.points;
+    driver.rounds++;
+    driver.ai = r.ai;
+    // No entry for 0, which is no place
+    if (r.place && !r.disqualified) driver.places[r.place] = (driver.places[r.place] || 0) + 1;
+  }
+  return Object.values(drivers).sort((a, b) => {
+    if (a.points !== b.points) return b.points - a.points;
+    // Up to the worst place either of them had
+    for (let place = 1; place < Math.max(a.places.length, b.places.length); place++) {
+      const more = (b.places[place] || 0) - (a.places[place] || 0);
+      if (more) return more;
+    }
+    return a.name.localeCompare(b.name);
+  });
+}
+
+// ---- The race
+
+let racing = null; // { round, cars, results, drivers }: the round being driven, how many cars started and have a result,
+// and by player name { who, ai } of all who drove in it; null in any other race
+
+// From 1; 0 for a player who is not in the table
+const placeOf = (table, ucid) => table.findIndex((driver) => driver.who === playerKey(ucid)) + 1;
+
+// Who has a result is known by the name alone, as LFS tells no car of a driver who has left
+function addDriver(car) {
+  racing.drivers[car.name] = { who: driverKey(car.plid), ai: car.ai };
+}
+
+// A race started: the first round to come on this track is driven by it
+function startRound(laps, count) {
+  const track = trackName().toUpperCase();
+  const round = rounds.find((r) => !r.done && r.track === track);
+  racing = round ? { round, cars: count, results: 0, drivers: {} } : null;
+  if (!round) return;
+  Object.values(cars).forEach(addDriver);
+  // What a race that was broken off, by a disconnect say, may have left
+  dbExec(SQL.clearRound, round.id);
+  // laps is 0 in a race by time, round.laps when the calendar tells none
+  const other = round.laps && laps && round.laps !== laps ? ["otherLaps", { laps: round.laps }] : "";
+  const { number } = round;
+  sendMessage(255, ["roundStart", { season: season.name, number, count: rounds.length, track, other }]);
+}
+
+// The race is over or left: the round is done when enough of the cars have a result, else it stays to be driven
+function endRound() {
+  if (!racing) return;
+  const { round, cars: count, results } = racing;
+  // From here on a result that still comes is left out
+  racing = null;
+  if (!results || results < count * FINISHED_PART) {
+    dbExec(SQL.clearRound, round.id);
+    if (results) sendMessage(255, ["leftEarly", { number: round.number }]);
+    return;
+  }
+  setPoints(round);
+  dbExec(SQL.closeRound, formatDateTime("yyyy-mm-dd"), round.id);
+  loadRounds();
+  const [first] = standings;
+  for (const ucid of everybody()) {
+    const place = placeOf(standings, ucid);
+    const mine = place ? ["ownPlace", { place, points: standings[place - 1].points }] : "";
+    sendMessage(ucid, ["roundDone", { number: round.number, name: first.name, points: first.points, mine }]);
+  }
+  const isOver = rounds.every((r) => r.done);
+  if (isOver) sendMessage(255, ["seasonOver", { season: season.name, name: first.name }]);
+  tellNews(round, isOver);
+  refreshLists();
+}
+
+// "news" for other projects, such as discord: the standings as the rows of a table, with notes under it, and in a line
+// of text. None of AI drivers among themselves
+function tellNews(round, isOver) {
+  if (!TELL_NEWS || standings.every((driver) => driver.ai)) return;
+  const won = roundOf(round.id).winner;
+  const say = (name, given) => textIn(LANGUAGE, name, given);
+  const now = { season: season.name, number: round.number, count: rounds.length };
+  const title = say(isOver ? "newsFinal" : "newsRound", now);
+  const rows = standings.map((driver, i) => [String(i + 1), driver.name, String(driver.points)]);
+  // The first five are enough for a line of text; the table has all
+  const table = rows.slice(0, 5).map(([place, name, points]) => `${place}. ${name}^8 ${points}`);
+  const winner = won ? say("newsWon", { name: won, track: round.track }) : "";
+  const notes = [winner, isOver ? say("newsChampion", { name: standings[0].name }) : ""].filter(Boolean);
+  const text = [`${title}.`, winner, table.join(", ")].filter(Boolean).join(" ");
+  tellProjects("news", { kind: "standings", title, rows, notes, text });
+}
+
+// The standings if the race ended with the cars where they are now
+function liveStandings() {
+  // 0: LFS has not told a position yet
+  const now = Object.values(cars).filter((car) => car.position > 0);
+  // As results, so that rank treats them like the rounds driven; without a best lap, as that point is not known yet
+  return rank([
+    ...driven,
+    ...now.map((car) => ({
+      who: driverKey(car.plid),
+      driver: car.name,
+      ai: car.ai,
+      points: pointsFor(car.position),
+      place: car.position,
+    })),
+  ]);
+}
+
+// ---- Screens
+
+const STANDING_COLUMNS = ["place", "name", "points", "gap", "wins", "podiums", "rounds"];
+const ROUND_COLUMNS = ["no", "track", "laps", "state", "winner"];
+const RESULT_COLUMNS = ["place", "name", "car", "time", "best", "points"];
+
+function nameOf(ucid, { who, driver, ai }) {
+  // ^3: the player's own row
+  const name = (who === playerKey(ucid) ? "^3" : "") + plainName(driver, 20);
+  return ai ? ["ai", { name }] : name;
+}
+
+function refreshHuds() {
+  const table = racing ? liveStandings() : [];
+  everybody().forEach((ucid) => refreshHud(ucid, table));
+}
+
+// table: the standings as the race stands
+function refreshHud(ucid, table) {
+  let text = ["hudNone"];
+  if (racing) {
+    const place = placeOf(table, ucid);
+    const now = { number: racing.round.number, count: rounds.length };
+    text = place ? ["hudPlace", { ...now, place, points: table[place - 1].points }] : ["hudRound", now];
+  } else if (season) {
+    const next = rounds.find((round) => !round.done);
+    const laps = next?.laps ? ["lapsOf", { laps: next.laps }] : "";
+    if (next) text = ["hudNext", { season: season.name, track: next.track, laps }];
+    else text = [rounds.length ? "hudOver" : "hudEmpty", { season: season.name }];
+  }
+  setValue(ucid, "seasonState", text);
+}
+
+function refreshLists() {
+  everybody().forEach(refreshList);
+}
+
+// The table of the menu that is open on a player's screen
+function refreshList(ucid) {
+  setValue(ucid, "seasonTitle", season ? season.name : ["noSeason"]);
+  if (showing(ucid, "Standings")) {
+    showPage(ucid, standings, LIST_ROWS, "s", STANDING_COLUMNS, (driver, place) => ({
+      place,
+      name: nameOf(ucid, { ...driver, driver: driver.name }),
+      points: driver.points,
+      gap: place > 1 ? driver.points - standings[0].points : "",
+      wins: driver.places[1] || "",
+      podiums: [1, 2, 3].reduce((sum, p) => sum + (driver.places[p] || 0), 0) || "",
+      rounds: driver.rounds,
+    }));
+  } else if (showing(ucid, "Calendar")) {
+    const next = rounds.find((round) => !round.done);
+    showPage(ucid, rounds, LIST_ROWS, "c", ROUND_COLUMNS, (round) => ({
+      no: round.number,
+      track: round.track,
+      laps: round.laps || "",
+      state: round.done || (round === next ? ["next"] : ""),
+      // No ai here: the calendar shows the winner's name without the mark
+      winner: round.done && round.winner ? nameOf(ucid, { who: round.winnerWho, driver: round.winner }) : "",
+    }));
+  } else if (showing(ucid, "Round")) {
+    showPage(ucid, dbQuery(SQL.roundResults, sessions[ucid].round), LIST_ROWS, "r", RESULT_COLUMNS, (r) => ({
+      place: r.disqualified ? ["dsq"] : r.place || "-",
+      name: nameOf(ucid, r),
+      car: shortCar(r.car),
+      time: formatTime(r.ms) + (r.penalty ? ` ^1+${r.penalty}s` : ""),
+      best: r.best ? formatTime(r.best) : "",
+      points: r.points || "",
+    }));
+  }
+}
+
+// status: a text of TEXTS as [name, given]
+function openMenu(ucid, name, status) {
+  sessions[ucid].page = 0;
+  show(ucid, name);
+  setValue(ucid, "status", status);
+  refreshList(ucid);
+}
+
+function openStandings(ucid) {
+  const done = rounds.filter((round) => round.done).length;
+  openMenu(ucid, "Standings", season ? ["roundsDriven", { done, count: rounds.length }] : ["makeInCalendar"]);
+}
+
+function openCalendar(ucid) {
+  openMenu(ucid, "Calendar", [season ? "clickRound" : "typeName"]);
+}
+
+// After a change of the season or its calendar
+function refreshAll() {
+  refreshLists();
+  refreshHuds();
+}
+
+// The other seasons, one after the other
+function seasonClick(ucid) {
+  if (!mayChange(ucid)) return;
+  const all = dbQuery(SQL.seasons);
+  if (racing) return tell(ucid, "notNow");
+  if (all.length < 2) return tell(ucid, "noOther");
+  // findIndex + 1, and round again after the last
+  loadSeason(all[(all.findIndex((s) => s.id === season.id) + 1) % all.length].id);
+  openStandings(ucid);
+  refreshAll();
+}
+
+function newTyped(ucid, clickId, cflags, text) {
+  if (!mayChange(ucid)) return;
+  if (racing) return tell(ucid, "notNow");
+  newSeason(ucid, text.trim());
+  refreshAll();
+}
+
+function addTyped(ucid, clickId, cflags, text) {
+  if (!mayChange(ucid)) return;
+  addRounds(ucid, text);
+  refreshAll();
+}
+
+function roundClick(ucid, clickId) {
+  const round = sessions[ucid].listed[clickedRow(clickId)];
+  if (!round) return;
+  sessions[ucid].round = round.id;
+  setValue(ucid, "roundTitle", ["roundTitle", { number: round.number, track: round.track }]);
+  openMenu(ucid, "Round", round.done ? ["drivenOn", { date: round.done }] : ["notDriven"]);
+}
+
+// Back over the calendar's other tables: a menu's history does not refresh them
+function backClick(ucid) {
+  openCalendar(ucid);
+}
+
+function redoClick(ucid) {
+  const round = roundOf(sessions[ucid].round);
+  if (!mayChange(ucid)) return;
+  if (!round || !round.done) return tell(ucid, "stillToCome");
+  if (!confirmed(ucid, "dropResults")) return;
+  dbExec(SQL.clearRound, round.id);
+  dbExec(SQL.closeRound, null, round.id);
+  loadRounds();
+  openCalendar(ucid);
+  refreshAll();
+}
+
+function removeClick(ucid) {
+  const round = roundOf(sessions[ucid].round);
+  if (!mayChange(ucid) || !round || !confirmed(ucid, "takeOff")) return;
+  if (racing && racing.round.id === round.id) racing = null;
+  dbExec(SQL.removeRound, round.id, round.id);
+  loadRounds();
+  openCalendar(ucid);
+  refreshAll();
+}
+
+// ---- Events
+
+loadSeason(settings.season);
+
+function onSessionStart(ucid) {
+  sessions[ucid] = { page: 0, listed: [], round: 0, asked: { what: "", at: 0 } };
+  refreshHuds();
+}
+
+function onSessionEnd(ucid) {
+  delete sessions[ucid];
+}
+
+// The session's AI drivers keep theirs
+function onPlayerRename(ucid, name, oldName) {
+  for (const car of Object.values(cars)) {
+    if (car.ucid !== ucid || car.ai || car.name !== oldName) continue;
+    car.name = name;
+    if (racing) addDriver(car);
+  }
+  refreshAll();
+}
+
+// /i season opens the standings; /i season new name, add BL1 5 SO1 4, calendar
+function onCommand(ucid, name, params) {
+  if (name.toLowerCase() !== "season") return false;
+  const [what, ...rest] = params.trim().split(/\s+/);
+  const given = rest.join(" ");
+  if (what.toLowerCase() === "new") newTyped(ucid, 0, 0, given);
+  else if (what.toLowerCase() === "add") addTyped(ucid, 0, 0, given);
+  else if (what.toLowerCase() === "calendar") openCalendar(ucid);
+  else openStandings(ucid);
+  return true;
+}
+
+function onTimer() {
+  refreshHuds();
+}
+
+function onPlayerJoin(plid, ucid, name, model, inRace, ai) {
+  const car = addCar(plid, ucid, name, model, ai);
+  if (racing) addDriver(car);
+}
+
+function onPlayerLeave(plid) {
+  delete cars[plid];
+}
+
+function onCarUpdate(...place) {
+  moveCar(...place);
+}
+
+function onRaceStart(kind, laps, minutes, count) {
+  // A start in the middle of a round is a restart: the race before ends here
+  endRound();
+  // They are of the race before until LFS tells new ones
+  for (const car of Object.values(cars)) car.position = 0;
+  if (kind === "race" && season) startRound(laps, count);
+  refreshHuds();
+}
+
+function onResult(plid, name, car, position, ms, best, laps, penalty, disqualified) {
+  if (!racing) return;
+  // Nobody seen by that name: known by the name alone. LFS gives plid 0 for who has left
+  const { who, ai } = racing.drivers[name] ?? { who: `?${name}`, ai: !!cars[plid]?.ai };
+  dbExec(SQL.result, racing.round.id, who, name, car, position, ms, best, laps, penalty, disqualified, ai);
+  // Counted, not added up: LFS can tell a driver's result again
+  racing.results = dbQuery(SQL.roundResults, racing.round.id).length;
+}
+
+function onRaceEnd() {
+  endRound();
+  refreshHuds();
+}
+]]></script>
+  <test><![CDATA[
+// The test of season.lfsproj: a season of three rounds with an AI driver and a driver of another computer: points,
+// fastest laps, a disqualification, a race on a track with no round, one left early, the live standings, the champion,
+// equal points, what is kept for the second run, an AI driver of another computer, and host mode: everybody's own
+// screens, whose results they are, who may change what, and the news for other projects.
+// Run it: LfsUIRunnerCon.exe season.lfsproj test=1
+
+fastClock(); // what it waits for passes at once
+const DRIVERS = { 1: "Me", 2: "AI 1", 3: "^1Bob", 4: "Robot" };
+
+function joinAll() {
+  joinMe();
+  connectionJoin(4, "bob", "^1Bob", { remote: true });
+  playerJoin(2, 0, DRIVERS[2], { ai: true });
+  playerJoin(3, 4, DRIVERS[3]);
+}
+
+// A race on a track: order has the cars as they finish, bestLaps by car
+function race(track, order, bestLaps) {
+  setTrack(track);
+  raceStart("race", 5);
+  // One second between them
+  order.forEach((plid, i) => result(plid, DRIVERS[plid], "XFG", i + 1, 301000 + 1000 * i, { bestLap: bestLaps[plid] }));
+  raceEnd();
+}
+
+// ================= Run 1
+startLfs();
+joinAll();
+checkShown("no season at first", /No season/);
+typeLine("/i season add BL1 5");
+checkSaid("rounds need a season", /Make a season first/);
+typeLine("/i season new Winter cup");
+typeLine("/i season add BL1 5 so1r");
+typeLine("/i season calendar");
+typeIn(/^Add rounds/, "BL1 3, NOWHERE 2");
+checkShown("a text that is no track is refused", /NOWHERE is no track/);
+typeIn(/^Add rounds/, "KY1 3");
+checkShown("the calendar has three rounds", /3 rounds/);
+checkShown("the next one is marked", "next");
+checkShown("and on the HUD", /Winter cup: next BL1, 5 laps/);
+checkFit("Calendar");
+
+// ---- Round 1: I win, the AI driver is second with the fastest lap
+race("BL1", [1, 2, 3], { 1: 61000, 2: 60000, 3: 62000 });
+checkSaid("the race start tells the round", /Winter cup: round 1 of 3, BL1/);
+checkSaid("its end the leader", /Round 1 done: Me leads with 25, you are P1 with 25/);
+checkShown("the winner is in the calendar", "Me");
+click("Standings");
+// The columns: place, name, points, gap, wins, podiums, races
+check("the winner has 25 points", tableRows(), "1 Me 25 1 1 1");
+// 18 for the second place and 1 for the fastest lap
+check("the AI driver is in the standings, with the fastest lap", tableRows(), "2 AI 1 AI 19 -6 1 1");
+check("the other computer's driver too", tableRows(), "3 Bob 15 -10 1 1");
+checkFit("Standings");
+
+// ---- A race on a track with no round left, and one left with a single result
+messages({ clear: true });
+race("BL1", [2, 1, 3], { 1: 61000, 2: 60000, 3: 62000 });
+check("a race on another track is no round", messages().join(" / "), "");
+race("SO1R", [2], { 2: 60000 });
+checkSaid("a race left early does not count", /Round 2 was left early/);
+
+// ---- Round 2: live standings, then the AI driver wins; I am disqualified. A restart ends the round as well
+setTrack("SO1R");
+raceStart();
+carUpdate({ plid: 1, position: 3 }, { plid: 2, position: 1 }, { plid: 3, position: 2 });
+// So far 25, 19 and 15; now 15, 25 and 18 with it: 40, 44 and 33
+checkShown("the HUD shows the standings as the race stands", /Round 2\/3  now P2 with 40/);
+result(2, "AI 1", "XFG", 1, 300000, { bestLap: 60000 });
+result(3, "^1Bob", "XFG", 2, 301000, { bestLap: 61000, penaltySeconds: 30 });
+// LFS gives no plid for a driver who has left
+result(0, "Me", "XFG", 0, 302000, { bestLap: 59000, disqualified: true });
+// A start again ends the round, with three results
+raceStart();
+check("a disqualified driver gets nothing", tableRows(), "3 Me 25 -20 1 1 2");
+check("the AI driver leads", tableRows(), "1 AI 1 AI 45 1 2 2");
+check("Bob is second", tableRows(), "2 Bob 33 -12 2 2");
+click("Calendar");
+click(110);
+checkShown("a round shows its results", /Round 2: SO1R/);
+checkShown("with penalties", /\+30s/);
+checkShown("and disqualified drivers", "DSQ");
+checkFit("Round");
+shared("mods", "carNames", { XFG: "Long Mod Name GT-R 2000" });
+click("Back");
+click(110);
+checkShown("a mod by its name", "Long Mod Name G");
+checkFit("Round with a mod");
+shared("mods", "carNames", null);
+
+// ================= Run 2, on the same data: the last round
+startLfs();
+joinAll();
+checkShown("the season goes on after a restart", /Winter cup: next KY1, 3 laps/);
+race("KY1", [1, 3, 2], { 1: 60000, 2: 61000, 3: 62000 });
+checkSaid("other laps than the calendar's are told", /the calendar says 3 laps/);
+checkSaid("the last round makes the champion", /Winter cup is over: AI 1 is the champion/);
+typeLine("/i season");
+// 51 points like Me, who has won twice
+check("equal points are ranked by wins and places", tableRows(), /^3 Bob 51/);
+// 45 + 15 for the third place
+check("the final points", tableRows(), /^1 AI 1 AI 60/);
+click("Calendar");
+click(120);
+click("Drive again");
+click("Drive again");
+checkShown("a round can be driven again", /Winter cup: next KY1/);
+typeIn(/^New season/, "Summer cup");
+click("Standings");
+click("Other season");
+checkShown("the seasons are kept side by side", "Winter cup");
+
+// ---- The round driven again, with an AI driver of another computer
+playerJoin(4, 4, DRIVERS[4], { ai: true });
+race("KY1", [4, 1, 2, 3], { 1: 61000, 2: 62000, 3: 63000, 4: 60000 });
+// 25 + 1 for the fastest lap
+check("an AI driver of another computer is marked too", tableRows(), /^4 Robot AI 26/);
+
+// ================= Host mode
+const newsTold = () =>
+  toldProjects({ clear: true })
+    .filter(({ name }) => name === "news")
+    .map(({ data }) => data);
+const lines = (list) => plain(list).join(" | ");
+const own = (ucid) => tableRows(100, 10, 8, ucid);
+newsTold();
+startLfs({ track: "BL1", host: true });
+// A rented server's own connection: it has no user name
+connectionJoin(0, "", "Host");
+connectionJoin(5, "Bob", "^1Bob", { remote: true });
+connectionJoin(6, "ann", "Ann", { remote: true });
+connectionJoin(7, "cem", "Cem", { remote: true });
+playerJoin(5, 5, "^1Bob");
+playerJoin(6, 6, "Ann");
+playerJoin(7, 7, "Cem");
+playerJoin(8, 0, "AI 1", { ai: true });
+checkShown("a guest has the HUD", /Winter cup is over/, 6);
+typeLine("/i season", 5);
+checkShown("results of the player name are the user's once LFS tells it", "Bob", 5);
+check(
+  "... in yellow for them",
+  buttons(5).some(({ text }) => text === "^3Bob"),
+);
+check(
+  "and in no other row",
+  dbQuery("SELECT DISTINCT who FROM results WHERE driver = '^1Bob'")
+    .map(({ who }) => who)
+    .join(),
+  "bob",
+);
+
+// ---- Only the host and admins change it
+messages({ clear: true });
+typeLine("/i season new Mine", 6);
+checkSaid("a guest makes no season", /^6: Only the host or an admin can do this/);
+typeLine("/i season calendar", 6);
+typeIn(/^Add rounds/, "BL1", 6);
+checkShown("nor rounds", "Only the host or an admin can do this", 6);
+click(100, { ucid: 6 });
+for (const what of ["Drive again", "Drive again", "Remove", "Remove"]) click(what, { ucid: 6 });
+checkShown("nor takes one away", "Only the host or an admin can do this", 6);
+click("Back", { ucid: 6 });
+checkShown("all are there", /3 KY1/.test(lines(own(6))) ? "Winter cup" : "three rounds", 6);
+adminChange(6, true);
+wait(6000);
+typeLine("/i season new Server cup", 6);
+typeLine("/i season add BL1 5 SO1 4 KY1", 6);
+checkShown("an admin does", /Server cup: next BL1, 5 laps/, 7);
+
+// ---- A round: each is told their own place, on their own page
+const drive = (track, ...order) => {
+  setTrack(track);
+  raceStart("race", 5);
+  carUpdate(...order.map(([plid], i) => ({ plid, position: i + 1 })));
+  wait(1100);
+  // Read before the race ends: P and points as each of the three sees it
+  const huds = [5, 6, 7].map((ucid) => /P\d with \d+/.exec(texts(ucid).join(" "))?.[0] ?? "-").join();
+  order.forEach(([plid, name], i) => result(plid, name, "XFG", i + 1, 300000 + i, { bestLap: 60000 + i }));
+  raceEnd();
+  return huds;
+};
+const BOB = [5, "^1Bob"];
+const ANN = [6, "Ann"];
+const CEM = [7, "Cem"];
+const AI = [8, "AI 1"];
+messages({ clear: true });
+// Ann 25, Bob 18, AI 1 15, Cem 12, without the fastest lap
+check("the HUDs during the race", drive("BL1", ANN, BOB, AI, CEM), "P2 with 18,P1 with 25,P4 with 12");
+checkSaid("the round is told to all", /^7: Server cup: round 1 of 3, BL1/);
+checkSaid("its end to each", /^5: Round 1 done: Ann leads with 26, you are P2 with 18/);
+checkSaid("... with their own place", /^7: .*you are P4 with 12/);
+checkNotSaid("and without one to who did not drive", /^0: .*you are/);
+let [news] = newsTold();
+check("the news: its kind and title", `${news.kind}: ${news.title}`, "standings: Server cup: after round 1 of 3");
+check("a table", lines(news.rows.map((row) => row.join(" "))), "1 Ann 26 | 2 Bob 18 | 3 AI 1 15 | 4 Cem 12");
+check(
+  "a line",
+  plain(news.text),
+  "Server cup: after round 1 of 3. Ann won on BL1. 1. Ann 26, 2. Bob 18, 3. AI 1 15, 4. Cem 12",
+);
+check("a note", lines(news.notes), "Ann won on BL1.");
+
+// ---- Another name, before the race and in it; who has left has a result too
+playerRename(7, "Cem the 1st");
+setTrack("SO1");
+raceStart("race", 5);
+playerRename(6, "Anna");
+playerLeave(5);
+connectionLeave(5);
+result(7, "Cem the 1st", "XFG", 1, 300000, { bestLap: 60000 });
+result(6, "Anna", "XFG", 2, 301000, { bestLap: 61000 });
+result(0, "^1Bob", "XFG", 3, 302000, { bestLap: 62000 });
+raceEnd();
+typeLine("/i season", 7);
+// 26 + 18, 12 + 25 + 1, 18 + 15, and 15 without a second race
+check("another name is the same driver", lines(own(7)), /^1 Anna 44 .*2 Cem the 1st 38 .*3 Bob 33 .*4 AI 1 AI 15/);
+typeLine("/i season", 6);
+check(
+  "each has their own row marked",
+  [6, 7].map((u) => buttons(u).find(({ text }) => /^\^3(Anna|Cem)/.test(text))?.text).join(),
+  "^3Anna,^3Cem the 1st",
+);
+checkFit("a guest's standings", 7);
+typeLine("/i season calendar", 6);
+check("each has a menu of their own", showing(7, "Standings") && showing(6, "Calendar"));
+
+// ---- Taken off meanwhile by somebody else; the round driven keeps its number
+// The second of three rounds is on SO1, which is driven: this race is none of the season
+raceStart("race", 5);
+click(120, { ucid: 6 });
+typeLine("/i season calendar");
+click(120);
+click("Remove");
+click("Remove");
+// Its menu still shows the round the host took off
+for (let i = 0; i < 2; i++) click("Drive again", { ucid: 6 });
+checkShown("a round that is gone is not driven again", /still to be driven/, 6);
+typeLine("/i season add KY1 3 BL2");
+setTrack("KY1");
+raceStart("race", 3);
+checkShown("the third round", /Round 3\/4/, 6);
+typeLine("/i season calendar");
+click(100);
+click("Remove");
+click("Remove");
+checkShown("the second, as the first is taken off", /Round 2\/3/, 6);
+raceStart("practice");
+
+// ---- The champion, AI drivers among themselves
+newsTold();
+CEM[1] = "Cem the 1st";
+ANN[1] = "Anna";
+drive("KY1", CEM, ANN);
+checkNotSaid("not over yet", /is over/);
+newsTold();
+drive("BL2", CEM, ANN);
+checkSaid("the champion is told to all", /^7: Server cup is over: Cem the 1st is the champion/);
+[news] = newsTold();
+check(
+  "in the news",
+  `${news.title} | ${lines(news.notes)}`,
+  "Server cup: final standings | Cem the 1st won on BL2. | Cem the 1st is the champion",
+);
+typeLine("/i season new Robots");
+typeLine("/i season add BL1");
+[5, 6, 7].forEach(playerLeave);
+drive("BL1", AI);
+check("a season of AI drivers is no news", newsTold().length, 0);
+
+// ---- The settings, and what a claim in the middle of a race does
+// "x" is no number: no points for the second place; 0: any result makes the round count
+settings({ PLACE_POINTS: "10, x, 5", FASTEST_LAP_POINTS: 2, FINISHED_PART: 0, TELL_NEWS: false });
+startLfs({ track: "BL1", host: true });
+joinMe();
+connectionJoin(6, "ann", "Anna", { remote: true });
+playerJoin(6, 6, "Anna");
+playerJoin(8, 0, "AI 1", { ai: true });
+typeLine("/i season new Short");
+typeLine("/i season add BL1 SO1");
+drive("BL1", [1, "Me"], ANN, AI);
+typeLine("/i season");
+check(
+  "the points as set, a fastest lap only for who scored",
+  lines(tableRows()),
+  // 10 + 2 for the fastest lap; 5 for the third place; nothing for the second
+  "1 Me 12 1 1 1 | 2 AI 1 AI 5 -7 1 1 | 3 Anna 0 -12 1 1",
+);
+setTrack("SO1");
+raceStart("race", 5);
+result(1, "Me", "XFG", 1, 300000);
+raceEnd();
+checkSaid("a part of 0: one result is enough", /Short is over/);
+check("none of it is news when these are off", newsTold().length, 0);
+settings({});
+
+// ================= The languages
+check("every text in every language, with the same put in", textProblems(), "");
+// Everything after it is made for the languages, and deleted at the end
+const allSeasons = dbQuery("SELECT max(id) AS id FROM seasons")[0].id;
+for (const language of ["en", "de", "el", "es", "fr", "nl", "no", "tr"]) {
+  settings({ LANGUAGE: language });
+  startLfs({ track: "BL1", host: true });
+  connectionJoin(0, "", "Host");
+  connectionJoin(5, "Bob", "^1Bob", { remote: true, language });
+  connectionJoin(6, "ann", "Ann", { remote: true, language: "en" });
+  adminChange(5, true);
+  playerJoin(5, 5, "^1Bob");
+  playerJoin(6, 6, "Ann");
+  playerJoin(8, 0, "AI 1", { ai: true });
+  typeLine("/i season new Not yet", 5); // from now on it is asked who is an admin
+  wait(6000);
+  const say = (name, given) => plain(textIn(language, name, given));
+  messages({ clear: true });
+  typeLine("/i season new Winter cup", 5);
+  checkSaid(`${language}: a season`, `5: ${say("made", { season: "Winter cup" })}`);
+  typeLine("/i season add BL1 5 SO1R", 5);
+  checkSaid("its rounds", `5: ${say("added", { added: 2, count: 2 })}`);
+  checkShown("the HUD", say("hudNext", { season: "Winter cup", track: "BL1", laps: ["lapsOf", { laps: 5 }] }), 5);
+  newsTold();
+  setTrack("BL1");
+  raceStart("race", 3);
+  carUpdate({ plid: 5, position: 1 }, { plid: 6, position: 2 }, { plid: 8, position: 3 });
+  wait(1100);
+  checkShown("in the race", say("hudPlace", { number: 1, count: 2, place: 1, points: 25 }), 5);
+  checkFit("the HUD", 5);
+  result(5, "^1Bob", "XFG", 1, 300000, { bestLap: 60000 });
+  result(6, "Ann", "XFG", 0, 301000, { bestLap: 60001, disqualified: true });
+  result(8, "AI 1", "XFG", 3, 302000, { bestLap: 60002 });
+  raceEnd();
+  const start = { season: "Winter cup", number: 1, count: 2, track: "BL1", other: ["otherLaps", { laps: 5 }] };
+  checkSaid("the start", `5: ${say("roundStart", start)}`);
+  const mine = ["ownPlace", { place: 1, points: 26 }];
+  checkSaid("the end", `5: ${say("roundDone", { number: 1, name: "Bob", points: 26, mine })}`);
+  checkSaid("in English for who has that", /^6: Round 1 done: Bob leads with 26/);
+  check("the news in the language set", newsTold()[0].title, say("newsRound", start));
+  typeLine("/i season", 5);
+  checkFit("the standings", 5);
+  check("an AI driver among them", tableRows(100, 10, 8, 5)[1], new RegExp(`^2 ${say("ai", { name: "AI 1" })} 15`));
+  typeLine("/i season calendar", 5);
+  checkFit("the calendar", 5);
+  click(100, { ucid: 5 });
+  checkButton("a round", 1, say("roundTitle", { number: 1, track: "BL1" }), 5);
+  checkFit("it", 5);
+  click(9, { ucid: 5 });
+  checkShown("what it asks", say("clickAgain", { what: ["dropResults"] }), 5);
+  checkFit("the question", 5);
+}
+settings({});
+dbExec("DELETE FROM rounds WHERE season > ?; DELETE FROM seasons WHERE id > ?", allSeasons, allSeasons);
+
+// ---- A database of a version with the player names alone
+playerRename(6, "Anna");
+dbExec(`DROP TABLE results; CREATE TABLE results (round INTEGER, driver TEXT, car TEXT, place INTEGER, ms INTEGER,
+  best INTEGER, laps INTEGER, penalty INTEGER, disqualified INTEGER, points INTEGER, ai INTEGER, PRIMARY KEY (round, driver))`);
+const [{ id: first }] = dbQuery("SELECT min(id) AS id FROM rounds WHERE season = (SELECT max(id) FROM seasons)");
+// The first three places of the first round of the newest season, as that version kept them
+for (const [i, name] of ["Anna", "Other", "AI 1"].entries())
+  dbExec(
+    "INSERT INTO results VALUES (?, ?, 'XFG', ?, 300000, 60000, 5, 0, 0, ?, ?)",
+    first,
+    name,
+    i + 1,
+    30 - i,
+    i === 2,
+  );
+reload();
+typeLine("/i season", 6);
+check("its results are kept", lines(own(6)), "1 Anna 30 1 1 1 | 2 Other 29 -1 1 1 | 3 AI 1 AI 28 -2 1 1");
+check(
+  "a user's are theirs",
+  dbQuery("SELECT group_concat(who) AS all_ FROM (SELECT who FROM results ORDER BY place)")[0].all_,
+  // LFS has told the user of Anna alone
+  "ann,?Other,?AI 1",
+);
+]]></test>
+</project>

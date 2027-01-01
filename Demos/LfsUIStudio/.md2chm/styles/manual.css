@@ -1,0 +1,99 @@
+/* technical manual with numbered sections */
+
+/* Window: an outer border on its edges, a gap, and an inner border in which the page scrolls */
+html {
+    background: #f0f0f0;
+    height: 100%;
+    overflow: hidden;
+    box-sizing: border-box;
+    border: 1px solid #828790;
+}
+body {
+    font: 10pt/1.5 Arial,Helvetica,sans-serif;
+    color: #1c1c1c;
+    background: #ffffff;
+    margin: 0;
+    position: absolute;
+    top: 11px;
+    right: 11px;
+    bottom: 11px;
+    left: 11px;
+    overflow: auto;
+    border: 1px solid #828790;
+}
+
+/* Page: padding between the inner border and the text */
+.page { margin: 0 auto; padding: 20px 26px 28px; box-sizing: border-box; }
+
+/* Headings */
+h1, h2, h3, h4, h5, h6 {
+    font-family: 'Arial Narrow',Arial,sans-serif;
+    color: #1c1c1c;
+    font-weight: 600;
+    line-height: 1.25;
+    margin: 1.4em 0 .6em;
+}
+h1 { font-size: 1.8em; margin-top: .2em; padding-bottom: .25em; border-bottom: 1px solid #bdbdbd; }
+h2 { font-size: 1.4em; padding-bottom: .2em; border-bottom: 1px solid #bdbdbd; }
+h3 { font-size: 1.17em; }
+h4 { font-size: 1em; }
+h5 { font-size: .9em; }
+h6 { font-size: .85em; color: #5a5a5a; }
+
+/* Text and links */
+p, ul, ol, pre, table, blockquote { margin: 0 0 1em; }
+ul, ol { padding-left: 2em; }
+li p { margin-bottom: .4em; }
+a { color: #b03a00; text-decoration: none; }
+a:hover { border-bottom: 1px solid; }  /* the viewer draws a real underline across letters such as g */
+
+/* Code */
+code, pre, kbd, samp { font-family: Consolas,'Courier New',monospace; font-size: .92em; }
+code { background: #eeeeee; padding: .15em .35em; border-radius: 4px; }
+pre { background: #f4f4f4; padding: 10px 12px; border-radius: 5px; overflow: auto; line-height: 1.4; }
+pre code { background: none; padding: 0; font-size: 1em; }
+
+/* Quotes, tables, lines, images */
+blockquote { padding: 0 1em; color: #5a5a5a; border-left: 4px solid #bdbdbd; }
+table { border-collapse: collapse; }
+th, td { border: 1px solid #bdbdbd; padding: 5px 11px; vertical-align: top; }
+th { background: #f4f4f4; font-weight: 600; }
+hr { border: 0; border-top: 2px solid #bdbdbd; margin: 1.6em 0; }
+img { max-width: 100%; border: 0; }
+
+/* Task lists */
+.task-list-item { list-style: none; }
+.task-list-item-checkbox { margin: 0 .4em 0 -1.4em; vertical-align: middle; }
+
+/* What sets this style apart; overrides the rules above */
+.page { counter-reset: section; }
+h1, h2, h3, h4, h5, h6 { font-weight: 700; }
+h1 { font-size: 2em; border-bottom: 6px solid #e65100; }
+h2 { counter-increment: section; counter-reset: subsection; border-bottom: 2px solid #1c1c1c; }
+h2:before { content: counter(section) '\00a0\00a0'; color: #b03a00; }
+h3 { counter-increment: subsection; }
+h3:before { content: counter(section) '.' counter(subsection) '\00a0\00a0'; color: #b03a00; }
+code, pre { border-radius: 0; }
+pre { border: 1px solid #bdbdbd; border-left: 6px solid #1c1c1c; }
+blockquote { background: #fff3e0; border: 1px solid #e65100; border-left-width: 6px; color: #1c1c1c; padding: 8px 14px; }
+th { background: #1c1c1c; color: #fff; border-color: #1c1c1c; text-align: left; }
+blockquote > :last-child { margin-bottom: 0; }
+
+/* Syntax highlighting */
+.hk { color: #0033b3; }  /* keywords */
+.ht { color: #00627a; }  /* types, built-in names, keys, attributes */
+.hs { color: #a31515; }  /* strings */
+.hc { color: #38692f; }  /* comments */
+.hn { color: #8a4b00; }  /* numbers */
+.hp { color: #7a3e9d; }  /* directives, variables, decorators */
+.hf { color: #665500; }  /* functions */
+.hi { color: #1a6b2b; }  /* added lines of a diff */
+.hd { color: #b31d28; }  /* removed lines of a diff */
+
+/* Printing: everything black on white, without borders */
+@media print {
+    html, body { height: auto; overflow: visible; position: static; border: 0; }
+    .page { padding: 0; }
+    pre { white-space: pre-wrap; }
+    html, body, body * { color: #000!important; background: none!important; }
+}

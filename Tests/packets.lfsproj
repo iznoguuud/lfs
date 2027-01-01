@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project>
+  <script><![CDATA[
+// For packets.test.js: packets by the names of their fields, and the values of a setup
+function onPacket(type, data) {
+  log(`${type} ${JSON.stringify(packetFields(type, data))}`);
+}
+function onSetup(plid, car, fuel, setup) {
+  log(`setup ${JSON.stringify(setupValues(setup))}`);
+}
+]]></script>
+</project>
