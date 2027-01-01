@@ -15,8 +15,8 @@ unit LfsUIPlayer_frmMain;
 // it, the others are linked to it: the timeline, the moments (TLfsMomentList), the screen a driver had (TLfsScreenView),
 // and by its game and race the race map. The box on the tool bar, or a click on a car, chooses the driver; the field over
 // the moments looks for a text in them. A contact has the map show the ways of its cars, close
-// (LfsGamePlayer1Contact). Tools > Options has the rows of the timeline (LfsUIPlayer_frmOptions), Tools > Theme the
-// theme of all the programs.
+// (LfsGamePlayer1Contact). Tools > Options has the rows of the timeline (LfsUIPlayer_frmOptions), a button on
+// the title bar the theme of all the programs.
 // LfsUIPlayer.exe [recording]
 
 interface
@@ -67,8 +67,6 @@ type
     mnuCopyLink: TMenuItem;
     mnuTools: TMenuItem;
     mnuOptions: TMenuItem;
-    N10: TMenuItem;
-    mnuTheme: TMenuItem;
     mnuHelp: TMenuItem;
     mnuReadme: TMenuItem;
     N4: TMenuItem;
@@ -201,11 +199,11 @@ begin
   SendMessage(edFind.Handle, EM_SETCUEBANNER, 1, LPARAM(PWideChar(Hint)));
   edFind.DoubleBuffered := true;
   ReadThemedMessages(Self, true);
-  ThemeUi_FillMenu(mnuTheme, ApplyTheme, [toTinted, toMessageDialogs]);
+  AddThemeButton(Self, ApplyTheme);
 end;
 
-// A choice in Tools > Theme; the player starts again with the recording that is open. Its settings are written as it
-// closes, before that
+// A choice in the themes' menu on the title bar; the player starts again with the recording that is open. Its settings
+// are written as it closes, before that
 procedure TfrmPlayer.ApplyTheme(const Theme: string; Options: TThemeOptions; RequiresRestart: Boolean);
 begin
   KeepTheme(Theme, Options);

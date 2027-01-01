@@ -255,7 +255,7 @@ While it is connected the project is read only for you. A click on the bar at th
 | AI assistant | Which assistant the *Tools* menu starts, its *Auto mode* and its command line ([Choosing the assistant](assistant.md#choosing-the-assistant)) |
 
 ## Theme
-*Tools > Theme* has the themes of the windows, each with its colours, in LfsUI Studio, LfsUI Runner and LfsUI Player: one choice for all three. A new one comes with the next start. The program asks: *Restart* starts it again at once, the studio with the project that is open; *Later* keeps the choice for the next start. A click on the theme in use takes that back.
+*Theme* on the title bar has the themes of the windows, each with its colours, in LfsUI Studio, LfsUI Runner and LfsUI Player: one choice for all three. A new one comes with the next start. The program asks: *Restart* starts it again at once, the studio with the project that is open; *Later* keeps the choice for the next start. A click on the theme in use takes that back.
 
 - **System** has Windows' own colours and square corners.
 - **Light themes**: *Light*, *Cool Breeze*, *Icy Mint*, *Sunny Day*, *Mango Paradise*, *Silky Pink* and *Bubblegum*.
@@ -274,7 +274,7 @@ Accent=#5FD3C6
 ```
 
 1. Make the folder `Themes` where `LfsUIStudio.exe` is, and the file in it with a text editor.
-2. Start the studio again and choose the theme in *Tools > Theme*. LfsUI Runner and LfsUI Player have it too.
+2. Start the studio again and choose the theme in *Theme* on its title bar. LfsUI Runner and LfsUI Player have it too.
 
 - **Light or dark** goes by `Ground`: a dark one makes a dark theme, with light texts.
 - **`Pane` and `Menu`** are two more colours you can give: that of the script, the lists and the fields, and that of the menus. Without them they are made from `Ground`. They have to be dark with a dark `Ground`, light with a light one.
@@ -314,7 +314,7 @@ Without changes, LfsUI Studio and LfsUI Runner connect to the LFS running on thi
 | `.lfsproj` | A project: its screens, values, script and test, and the breakpoints and watches of both |
 | `.lfsui` | One screen's layout, to share between projects: *Import screens...* and *Save as layout...* |
 | `<project>.data` | A folder with one for each [server](#connection-settings-serverini), in it what the script saves (accounts, records, its database), in `settings.ini` the project's settings that were changed, and in `drawings.ini` where you moved its drawings (`/i run move` in LFS). Keep it with the project |
-| `lfsui.ini` beside the program | What LfsUI Studio, LfsUI Runner, its console and LfsUI Player share: the theme (`Theme`, its name) and the tinted panes of the light themes and of the dark ones (`TintedPanes`, `TintedPanesDark`), chosen in *Tools > Theme*, whether newer versions are looked for (`CheckForUpdates`), chosen in *Tools > Options*, and the folder of the recordings (`Recordings`), chosen in LfsUI Runner's *Tools > Options* |
+| `lfsui.ini` beside the program | What LfsUI Studio, LfsUI Runner, its console and LfsUI Player share: the theme (`Theme`, its name) and the tinted panes of the light themes and of the dark ones (`TintedPanes`, `TintedPanesDark`), chosen in *Theme* on the title bar, whether newer versions are looked for (`CheckForUpdates`), chosen in *Tools > Options*, and the folder of the recordings (`Recordings`), chosen in LfsUI Runner's *Tools > Options* |
 | `Themes\` beside the program | [Your own themes](#your-own-theme), a file for each |
 | `players.ini` beside the program | Your LFS user name, for single player, and which players have [speeds in miles](LfsUIRunner.md#commands-in-lfs) |
 

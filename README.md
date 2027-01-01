@@ -229,14 +229,14 @@ The largest program made with the components: it makes menus and HUDs for LFS, d
 
 <table>
   <tr>
-    <td width="33%" align="center" valign="top"><a href="Demos/LfsUIStudio/.screenshots/studio-start-v11.png"><img src="Demos/LfsUIStudio/.screenshots/studio-start-v11.png" alt="The start page with recent projects and examples"></a><br>Start a project, or open one</td>
-    <td width="33%" align="center" valign="top"><a href="Demos/LfsUIStudio/.screenshots/studio-designer-v9.png"><img src="Demos/LfsUIStudio/.screenshots/studio-designer-v9.png" alt="The screen designer with a menu open"></a><br>Design the screens</td>
-    <td width="33%" align="center" valign="top"><a href="Demos/LfsUIStudio/.screenshots/studio-debugger-v8.png"><img src="Demos/LfsUIStudio/.screenshots/studio-debugger-v8.png" alt="The script paused at a breakpoint"></a><br>Write and debug the script</td>
+    <td width="33%" align="center" valign="top"><a href="Demos/LfsUIStudio/.screenshots/studio-start-v12.png"><img src="Demos/LfsUIStudio/.screenshots/studio-start-v12.png" alt="The start page with recent projects and examples"></a><br>Start a project, or open one</td>
+    <td width="33%" align="center" valign="top"><a href="Demos/LfsUIStudio/.screenshots/studio-designer-v10.png"><img src="Demos/LfsUIStudio/.screenshots/studio-designer-v10.png" alt="The screen designer with a menu open"></a><br>Design the screens</td>
+    <td width="33%" align="center" valign="top"><a href="Demos/LfsUIStudio/.screenshots/studio-debugger-v9.png"><img src="Demos/LfsUIStudio/.screenshots/studio-debugger-v9.png" alt="The script paused at a breakpoint"></a><br>Write and debug the script</td>
   </tr>
   <tr>
-    <td width="33%" align="center" valign="top"><a href="Demos/LfsUIStudio/.screenshots/studio-assistant-v8.png"><img src="Demos/LfsUIStudio/.screenshots/studio-assistant-v8.png" alt="Claude Code beside LfsUI Studio"></a><br>Let an AI assistant do it</td>
-    <td width="33%" align="center" valign="top"><a href="Demos/LfsUIStudio/.screenshots/runner-v13.png"><img src="Demos/LfsUIStudio/.screenshots/runner-v13.png" alt="LfsUI Runner with three projects and the race map"></a><br>Run the projects with LfsUI Runner</td>
-    <td width="33%" align="center" valign="top"><a href="Demos/LfsUIStudio/.screenshots/studio-hub-v7.png"><img src="Demos/LfsUIStudio/.screenshots/studio-hub-v7.png" alt="The LfsUI Hub's window with its list of projects"></a><br>Install projects of others from the LfsUI Hub, and share yours</td>
+    <td width="33%" align="center" valign="top"><a href="Demos/LfsUIStudio/.screenshots/studio-assistant-v9.png"><img src="Demos/LfsUIStudio/.screenshots/studio-assistant-v9.png" alt="Claude Code beside LfsUI Studio"></a><br>Let an AI assistant do it</td>
+    <td width="33%" align="center" valign="top"><a href="Demos/LfsUIStudio/.screenshots/runner-v14.png"><img src="Demos/LfsUIStudio/.screenshots/runner-v14.png" alt="LfsUI Runner with three projects and the race map"></a><br>Run the projects with LfsUI Runner</td>
+    <td width="33%" align="center" valign="top"><a href="Demos/LfsUIStudio/.screenshots/studio-hub-v8.png"><img src="Demos/LfsUIStudio/.screenshots/studio-hub-v8.png" alt="The LfsUI Hub's window with its list of projects"></a><br>Install projects of others from the LfsUI Hub, and share yours</td>
   </tr>
 </table>
 

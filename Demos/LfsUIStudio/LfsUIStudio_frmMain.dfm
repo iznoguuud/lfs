@@ -6003,12 +6003,6 @@ object frmMain: TfrmMain
       object N18: TMenuItem
         Caption = '-'
       end
-      object mnuTheme: TMenuItem
-        Caption = '&Theme'
-      end
-      object N17: TMenuItem
-        Caption = '-'
-      end
       object mnuRunner: TMenuItem
         Action = actRunner
       end

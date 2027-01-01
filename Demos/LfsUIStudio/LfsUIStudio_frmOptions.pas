@@ -16,7 +16,7 @@ unit LfsUIStudio_frmOptions;
 // the project is checked while it is edited, what the script editor shows and does by itself (its Features), the script
 // debugger (whether an error pauses the script), the AI assistant (one of those installed or a command line, whether it
 // works without asking) and the start (how many recent projects are kept, the start page's look, the last project opened).
-// OK applies them. The theme is chosen in Tools > Theme. The servers have a window of their own
+// OK applies them. The theme is chosen on the title bar. The servers have a window of their own
 // (LfsUIStudio_frmInsimEdit), the recordings are an option of LfsUI Runner (LfsUIRunner_frmOptions).
 
 interface

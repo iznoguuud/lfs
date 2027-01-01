@@ -17,7 +17,7 @@ Three more programs come with it: LfsUI Runner and LfsUI Runner Console run the 
 
 ## Get started
 
-![The start page of LfsUI Studio with the recent projects and some examples](.screenshots/studio-start-v11.png)
+![The start page of LfsUI Studio with the recent projects and some examples](.screenshots/studio-start-v12.png)
 
 1. Download the setup from the [releases](https://github.com/iznoguuud/lfs/releases) and install it. The studio offers later releases itself.
 2. Add the line `/insim 29999` to `data\script\autoexec.lfs` in LFS's folder.
@@ -31,7 +31,7 @@ A project is one file (`.lfsproj`). The [example projects](.projects/README.md),
 
 ## Design a screen
 
-![The screen designer, with the three screens of a project in its tree and the Main menu open](.screenshots/studio-designer-v9.png)
+![The screen designer, with the three screens of a project in its tree and the Main menu open](.screenshots/studio-designer-v10.png)
 
 1. Press F12 for the designer, and again to go back to the script.
 2. Click a screen in the tree, or add one with Ctrl+Shift+N.
@@ -42,7 +42,7 @@ While the project runs in LFS, the game shows each change at once.
 
 ## Write and debug its script
 
-![LfsUI Studio paused at a breakpoint, with the call stack, the watches, the breakpoints and the variables](.screenshots/studio-debugger-v8.png)
+![LfsUI Studio paused at a breakpoint, with the call stack, the watches, the breakpoints and the variables](.screenshots/studio-debugger-v9.png)
 
 The script reacts to what happens in LFS and changes what the screens show:
 
@@ -59,7 +59,7 @@ function onLap(plid, lapTime) {
 
 ## Let an AI assistant do it
 
-![Claude Code beside LfsUI Studio, answering a question about the open project](.screenshots/studio-assistant-v8.png)
+![Claude Code beside LfsUI Studio, answering a question about the open project](.screenshots/studio-assistant-v9.png)
 
 1. Install Claude Code, Codex, Antigravity, GitHub Copilot or OpenCode, and sign in to it once.
 2. Choose *Tools > AI assistant* for the open project, or *File > New project with AI*.
@@ -69,7 +69,7 @@ It changes, checks and tests the project in the studio while you watch, and trie
 
 ## Run your projects
 
-![LfsUI Runner with three projects running, their log and the race map tilted](.screenshots/runner-v13.png)
+![LfsUI Runner with three projects running, their log and the race map tilted](.screenshots/runner-v14.png)
 
 1. Start LfsUI Runner and choose *Project > Add projects*.
 2. Press F9 (*Run in LFS*). The first time it asks you to save them as a group, which is there again at the next start. The box before a project switches it on or off, also while the others run.
@@ -84,11 +84,11 @@ LfsUIRunnerCon.exe .projects\laptimes.lfsproj record=1
 
 `record=1` records what happens, from the start on; without it the key S does, while it runs.
 
-![LfsUI Runner Console running a project](.screenshots/runner-console-v5.png)
+![LfsUI Runner Console running a project](.screenshots/runner-console-v6.png)
 
 ## Look at a race again
 
-![LfsUI Player at a contact: what happened to one driver, the two cars on the map with the way they came, that driver's screen and the timeline](.screenshots/player-v4.png)
+![LfsUI Player at a contact: what happened to one driver, the two cars on the map with the way they came, that driver's screen and the timeline](.screenshots/player-v5.png)
 
 A penalty for nothing, a vote that failed, a driver who says that he was hit: LfsUI Player shows it again afterwards, without LFS. For that it must have been recorded, so **switch it on before the race**: *Run > Record* in LfsUI Runner, or its button on the tool bar, the camera with a red dot. It stays on for the next start too, and [the last 3 days](LfsUIRunner.md#recordings) are kept.
 
@@ -100,7 +100,7 @@ More in the [player's guide](LfsUIPlayer.md); [what a recording holds, and who m
 
 ## Get projects from the LfsUI Hub, and share yours
 
-![The LfsUI Hub's window: the list of projects, and what the one selected does and may do](.screenshots/studio-hub-v7.png)
+![The LfsUI Hub's window: the list of projects, and what the one selected does and may do](.screenshots/studio-hub-v8.png)
 
 The [LfsUI Hub](https://github.com/iznoguuud/lfsui-hub) is where people share their projects. The examples are in it too.
 

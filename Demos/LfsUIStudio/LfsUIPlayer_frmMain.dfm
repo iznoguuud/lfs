@@ -355,12 +355,6 @@ object frmPlayer: TfrmPlayer
       object mnuOptions: TMenuItem
         Action = actOptions
       end
-      object N10: TMenuItem
-        Caption = '-'
-      end
-      object mnuTheme: TMenuItem
-        Caption = '&Theme'
-      end
     end
     object mnuHelp: TMenuItem
       Caption = '&Help'

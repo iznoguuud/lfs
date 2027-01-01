@@ -2678,12 +2678,6 @@ object frmMain: TfrmMain
       object Editserverlist1: TMenuItem
         Action = actEditServers
       end
-      object N20: TMenuItem
-        Caption = '-'
-      end
-      object mnuTheme: TMenuItem
-        Caption = '&Theme'
-      end
     end
     object mnuHelp: TMenuItem
       Caption = '&Help'

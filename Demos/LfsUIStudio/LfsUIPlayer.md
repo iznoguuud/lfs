@@ -42,7 +42,7 @@ Drag the lines between them to size them. To close a part, double click the line
 
 The recording does not tell which project sent a message or a command, so those are marked *Projects*. The scripts' lines have the project's name, and a script's error is one of the *Errors*.
 
-*Tools > Theme* has the [themes](LfsUIStudio.md#theme) of the windows, each with its colours, and *Tinted panes*: one choice for LfsUI Studio, LfsUI Runner and LfsUI Player. *Themed message boxes*, on at first, is of LfsUI Player alone and works at once: without it they are in Windows' own colours. A theme comes with the next start; *Restart* starts the player again at once, with the recording that is open.
+*Theme* on the title bar has the [themes](LfsUIStudio.md#theme) of the windows, each with its colours, and *Tinted panes*: one choice for LfsUI Studio, LfsUI Runner and LfsUI Player. *Themed message boxes*, on at first, is of LfsUI Player alone and works at once: without it they are in Windows' own colours. A theme comes with the next start; *Restart* starts the player again at once, with the recording that is open.
 
 ## Go to a moment
 

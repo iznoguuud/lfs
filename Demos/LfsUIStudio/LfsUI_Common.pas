@@ -31,7 +31,10 @@ function ChosenTheme: string;
 // Whether the message boxes of this program are in the colours of the theme, else in Windows' own: its own choice, kept
 // in its settings file, in the section of Form's name. Read as Form is made, with Default without a choice
 procedure ReadThemedMessages(Form: TForm; Default: boolean);
-// Keeps a choice in Tools > Theme: another theme or its tint for the next start of all the programs, or the theme in
+// The button Theme on Form's title bar, as Form is made: it drops the menu of all themes, the one in use checked, with
+// the tint and the message boxes (Windows' border stays round the windows). OnApply gets each choice
+procedure AddThemeButton(Form: TForm; OnApply: TApplyThemeEvent);
+// Keeps a choice in that menu: another theme or its tint for the next start of all the programs, or the theme in
 // use, which takes back one that waits; the message boxes of this one, which have it already
 procedure KeepTheme(const Theme: string; Options: TThemeOptions);
 // The theme chosen, or its tint, is not in use yet, and the user wants the program to start again for it now. Ends: what
@@ -235,6 +238,19 @@ begin
       Free;
     end;
   ThemeUi_SetMessageDialogs(MessagesThemed);
+end;
+
+procedure AddThemeButton(Form: TForm; OnApply: TApplyThemeEvent);
+var
+  Popup: TPopupMenu;
+  Button: TThemeUiCaptionButton;
+begin
+  Popup := TPopupMenu.Create(Form);
+  ThemeUi_FillMenu(Popup.Items, OnApply, [toTinted, toMessageDialogs]);
+  Button := TThemeUiCaptionButton.Create(Form);
+  Button.Caption := 'Theme';
+  Button.DropArrow := true;
+  Button.Menu := Popup;
 end;
 
 procedure KeepTheme(const Theme: string; Options: TThemeOptions);

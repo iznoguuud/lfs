@@ -174,7 +174,6 @@ type
     mnuNewWithAssistant: TMenuItem;
     N18: TMenuItem;
     mnuOptions: TMenuItem;
-    mnuTheme: TMenuItem;
     mnuHelp: TMenuItem;
     mnuReadme: TMenuItem;
     mnuManual: TMenuItem;
@@ -417,7 +416,6 @@ type
     miEditServers: TMenuItem;
     mnuEditServers: TMenuItem;
     ToolButton15: TToolButton;
-    N17: TMenuItem;
     mnuRunner: TMenuItem;
     mnuPlayer: TMenuItem;
     N26: TMenuItem;
@@ -948,8 +946,7 @@ begin
 	LoadSettings;
   TServerMenu.Create(tbServer, actEditServers, LfsGame1, ChooseServer);
   ReadThemedMessages(Self, false);
-  // Windows' border stays round the windows
-  ThemeUi_FillMenu(mnuTheme, ApplyTheme, [toTinted, toMessageDialogs]);
+  AddThemeButton(Self, ApplyTheme);
   CloseProject;
 end;
 
@@ -2847,7 +2844,7 @@ begin
   EditOptions;
 end;
 
-// A choice in Tools > Theme
+// A choice in the themes' menu on the title bar
 procedure TfrmMain.ApplyTheme(const Theme: string; Options: TThemeOptions; RequiresRestart: Boolean);
 var
   Ends: string;

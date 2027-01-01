@@ -23,7 +23,7 @@ unit LfsUIRunner_frmMain;
 // Reload (F5) reads them again while they run; Host mode reaches every player of the server this LFS hosts (kept in server.ini); Server chooses one of the
 // servers server.ini names, each with its own list, and its menu edits them; Server admin switches the project that
 // looks after it; Debug log logs every event of the run, Log console what LFS writes on its screen, the chat too; Tools > Options has
-// the folder of the recordings (LfsUIRunner_frmOptions), Tools > Theme the theme of all the programs. A newer release is offered at start (LfsUIStudio_Update).
+// the folder of the recordings (LfsUIRunner_frmOptions), a button on the title bar the theme of all the programs. A newer release is offered at start (LfsUIStudio_Update).
 // The list is the group the server had last, or the command line's; autoconnect=1 there runs it at start, in a group or not
 // (LfsUIRunner.exe [project [move=0,8]] ... [insim=file] [server=name] [admin=0|1] [debug=0|1]
 // [autoconnect=1] [record=0|1] [flush=1] [days=3]).
@@ -161,8 +161,6 @@ type
     mnuClear: TMenuItem;
     mnuTools: TMenuItem;
     mnuOptions: TMenuItem;
-    N20: TMenuItem;
-    mnuTheme: TMenuItem;
     mnuHelp: TMenuItem;
     mnuReadme: TMenuItem;
     N11: TMenuItem;
@@ -254,10 +252,10 @@ begin
   FLayout := TWindowLayout.Create(Self, ['MapWidth', 'ProjectsHeight'], [pnlMap, pnlProjects]);
   FLayout.Read;
   ReadThemedMessages(Self, true);
-  ThemeUi_FillMenu(mnuTheme, ApplyTheme, [toTinted, toMessageDialogs]);
+  AddThemeButton(Self, ApplyTheme);
 end;
 
-// A choice in Tools > Theme; the runner starts again with the parameters it had
+// A choice in the themes' menu on the title bar; the runner starts again with the parameters it had
 procedure TfrmMain.ApplyTheme(const Theme: string; Options: TThemeOptions; RequiresRestart: Boolean);
 begin
   KeepTheme(Theme, Options);

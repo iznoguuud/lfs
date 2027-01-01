@@ -79,6 +79,10 @@ unit ThemeUi;
 // - ThemeUi_Exclude names the classes left out of that. Each control of them gets WM_SYSCOLORCHANGE before it is shown:
 //   with the result 1 it says that it has taken the theme's colours, else it keeps Windows' own.
 //
+// TThemeUiCaptionButton, with any theme or none: a button on a form's title bar, beside Windows' own. What is drawn
+// here, the title row and a dialog's caption, has it drawn in; Windows' title bar, which no program can draw into, has
+// a see-through window over it that shows the buttons (TCaptionBar). The mouse is the form's in both.
+//
 // The dark ones of them (Painter.Dark):
 // - Windows' system colours are dark ones for all code of the program: its imports of GetSysColor and GetSysColorBrush
 //   lead here, so clWindow, clBtnFace and the like need no change in a form or a component.
@@ -271,6 +275,66 @@ function ThemeUi_DpiOf(Wnd: HWND): Integer;
 // Size, in px at 96 dpi, at Dpi
 function ThemeUi_AtDpi(Size, Dpi: Integer): Integer;
 
+type
+  // A button on the title bar of a form, TThemeUiCaptionButton.Create(Form), left of Windows' own (minimize, maximize,
+  // close); it looks and works as those do, with any theme or none. A click, pressed and let go on it, drops its Menu
+  // under it, else runs its Action or OnClick. It shows its Caption and the DropArrow, or a Glyph. It goes away, with
+  // those left of it, while the title bar has no room for it, and is freed with the form. Caption, Enabled, Visible,
+  // Action and OnClick are as those of any control
+  TThemeUiCaptionButton = class(TControl)
+  private
+    FOrder, FMinWidth, FMaxWidth: Integer;
+    FMenu: TPopupMenu;
+    FDropArrow: Boolean;
+    FGlyph: WideChar;
+    FEmptyText: string;
+    FPlace: TRect;                           // from the window's corner, empty while it has none
+    FFreed: ^Boolean;                        // while its menu is open: DropDown's, which the button's end is told by
+    FClosedAt: Cardinal;                     // when that closed, 0 once the mouse was pressed after it
+    FLevel: Integer;                         // how far the box under the mouse has faded in, to 255
+    procedure SetOrder(Value: Integer);
+    procedure SetMinWidth(Value: Integer);
+    procedure SetMaxWidth(Value: Integer);
+    procedure SetMenu(Value: TPopupMenu);
+    procedure SetDropArrow(Value: Boolean);
+    procedure SetGlyph(Value: WideChar);
+    procedure SetEmptyText(const Value: string);
+    function ShowsGlyph: Boolean;
+    function ShownText: string;
+    function InkOn(Ground, Ink: TColor): TColor;
+    function IsOpen: Boolean;
+    function TakesPress: Boolean;
+  protected
+    procedure Notification(AComponent: TComponent; Operation: TOperation); override;
+    procedure WndProc(var Message: TMessage); override;
+    // For a button that shows something else: its width at Dpi, with the room at its sides, and what it shows in R, in
+    // Ink alone, which is grey without a Caption; DC has the font of the texts. Changed shows it anew
+    function ContentWidth(DC: HDC; Dpi: Integer): Integer; virtual;
+    procedure DrawContent(DC: HDC; R: TRect; Ink: TColor; Dpi: Integer); virtual;
+    procedure Changed;
+  public
+    constructor Create(AOwner: TComponent); override;   // AOwner: the form
+    destructor Destroy; override;
+    procedure Click; override;
+    // opens Menu under the button
+    procedure DropDown;
+    // the lowest is beside Windows' buttons, 0 without this; of equal ones the one made first
+    property Order: Integer read FOrder write SetOrder;
+    property Menu: TPopupMenu read FMenu write SetMenu;
+    // an arrow right of the text
+    property DropArrow: Boolean read FDropArrow write SetDropArrow;
+    // a sign of Windows' icon font, Segoe MDL2 Assets, in the place of the text and the arrow; #0: none. Before Windows
+    // 10, which has no such font, the Caption is shown
+    property Glyph: WideChar read FGlyph write SetGlyph;
+    // shown in grey while Caption is empty
+    property EmptyText: string read FEmptyText write SetEmptyText;
+    // limits of its width, in heights of its text; 0: none
+    property MinWidth: Integer read FMinWidth write SetMinWidth;
+    property MaxWidth: Integer read FMaxWidth write SetMaxWidth;
+    property Caption;
+    property OnClick;
+  end;
+
 implementation
 
 uses
@@ -320,8 +384,8 @@ type
   private
     FControl: TControl;
     FOldProc: TWndMethod;
-    procedure Take(var Message: TMessage);
   protected
+    procedure Take(var Message: TMessage); virtual;
     procedure DrawListRow(var Message: TMessage; Ground: TColor; Items: TStrings; Mark: Integer = 0);
     procedure WndProc(var Message: TMessage); virtual;
   public
@@ -810,6 +874,9 @@ var
   WindowDpi: function(Wnd: HWND): UINT; stdcall;
   MetricsForDpi: function(Index: Integer; Dpi: UINT): Integer; stdcall;
   MonitorDpi: function(Monitor: THandle; Kind: Integer; out X, Y: UINT): HRESULT; stdcall;
+  // of Windows 8.1, nil in an older one: LogicalToPhysicalPointForPerMonitorDPI
+  ScreenPoint: function(Wnd: HWND; var P: TPoint): BOOL; stdcall;
+  WindowsBuild: DWORD;         // Windows' build number: 10240 is the first Windows 10
   LargeCaptions: Boolean = True;   // ThemeUi_SetCaptions'
   PanesTinted: Boolean = True;     // ThemeUi_SetTint's
   WindowBorder: Boolean = True;    // ThemeUi_SetBorder's
@@ -1461,6 +1528,12 @@ begin
     end;
   end;
   Result := Font.Handle;
+end;
+
+// the same for the texts of TThemeUiCaptionButtons, kept: several DPIs are in use at once
+function CaptionFontAt(Dpi: Integer): HFONT;
+begin
+  Result := KeptFont(Screen.MenuFont.Name, MulDiv(Abs(Screen.MenuFont.Height), Dpi, Screen.PixelsPerInch), FW_NORMAL);
 end;
 
 // what the first and the last item shown in a menu have over and under them, at Dpi
@@ -4751,6 +4824,8 @@ begin
   end;
 end;
 
+procedure ShowCaptionBar(Form: TCustomForm); forward;
+
 procedure TFormHook.ShowNow;
 var
   Wnd: HWND;
@@ -4760,6 +4835,7 @@ begin
   if IsWindowVisible(Wnd) then
     RedrawWindow(Wnd, nil, 0, RDW_INVALIDATE or RDW_ERASE or RDW_FRAME or RDW_ALLCHILDREN or RDW_UPDATENOW);
   SetDwmValue(Wnd, DWMWA_CLOAK, 0);
+  ShowCaptionBar(TCustomForm(FControl));
 end;
 
 // Wnd, a combo box on a tool bar, as high as the bar's buttons at the DPI its form has now, and centred by that
@@ -4858,6 +4934,13 @@ const
   NameGap = 10;               // beside the document's box
   NamePad = 9;                // in it beside the name, with its edge
   CloseHot = $1C2BC4;         // Windows' red of the close button under the mouse
+  // The TThemeUiCaptionButtons of a form
+  CaptionHit = $100;          // the first one as WM_NCHITTEST tells it, clear of Windows' codes; the others follow
+  // the opacities (of 255) of the boxes of Windows' own buttons, black on a light title bar and white on a dark one
+  HotOver: array[Boolean] of Integer = (8, 15);
+  PressedOver: array[Boolean] of Integer = (6, 11);
+  FadeIn = 130;               // ms, of the box under the mouse on Windows' title bar
+  FadeOut = 200;
   // The caption of a dialog
   CaptionHeight = 46;         // of the room for it, over the client area
   CaptionButtons = 30;        // of the buttons in it
@@ -4880,6 +4963,9 @@ const
   DWMWA_WINDOW_CORNER_PREFERENCE = 33;
   DWMWCP_DONOTROUND = 1;
   DWMWCP_ROUND = 2;
+  DWMWA_CAPTION_BUTTON_BOUNDS = 5;
+  DWMWA_EXTENDED_FRAME_BOUNDS = 9;
+  DWMWA_VISIBLE_FRAME_BORDER_THICKNESS = 37;
   DWMWA_COLOR_NONE = $FFFFFFFE;
   DWMWA_COLOR_DEFAULT = $FFFFFFFF;
   DWMWA_BORDER_COLOR = 34;
@@ -4962,6 +5048,10 @@ const
 var
   Palettes: array of TPalette;    // of all themes but System, those added too
   Shade: TShades;                 // of the theme in use
+  TitleMouse: record
+    Wnd: HWND;                    // the form whose title the mouse is in ...
+    Hot, Down: Integer;           // ... the button under it, the one pressed (HTCLOSE and the like, 0: none)
+  end;
 
 type
   // The place of the title row at the top of a form's client area
@@ -4981,10 +5071,45 @@ type
   TTabsAccess = class(TCustomTabControl);
   TFormAccess = class(TCustomForm);
 
+  // on a form with TThemeUiCaptionButtons, which it owns in the order of their places, from the right. On Windows'
+  // title bar they are in FLayer, a window over it that is only seen: the mouse goes through it to the form
+  TCaptionBar = class(TThemeHook)
+  private
+    FLayer: HWND;                   // 0 until it is needed
+    FArea: TRect;                   // its place, from the form's window's corner
+    FDpi: Integer;                  // the buttons are laid out for
+    FActive: Boolean;               // the title bar looks it
+    FFadedAt: Cardinal;
+    function Form: TCustomForm;
+    function Corner: TPoint;
+    function IsSeen: Boolean;
+    function GetButton(Index: Integer): TThemeUiCaptionButton;
+    function Arrange(const Room: TRect; Dpi: Integer): Integer;
+    function HitAt(X, Y: Integer): Integer;
+    function TitleGround: TColor;
+    function TextEnd(Left, Dpi: Integer): Integer;
+    function FindRoom(out Room: TRect): Boolean;
+    procedure Place;
+    procedure Paint;
+    function IsOver: Boolean;
+    procedure KeepOver;
+    procedure PutOver;
+    procedure StartTimer;
+    procedure Hide;
+    procedure StartFade;
+    procedure Fade;
+  protected
+    procedure Take(var Message: TMessage); override;
+    procedure WndProc(var Message: TMessage); override;
+  public
+    constructor Create(AOwner: TComponent); override;
+    destructor Destroy; override;
+    property Buttons[Index: Integer]: TThemeUiCaptionButton read GetButton; default;
+  end;
+
   TColorPainter = class(TThemePainter)
   private
-    FMouseForm: HWND;               // the form whose title row the mouse is in ...
-    FHot, FDown: Integer;           // ... the button under it, the one pressed (HTCLOSE and the like, 0: none)
+    FTitleColored: Boolean;         // Windows takes the theme's colour for a title bar
     FTop: Integer;                  // of the window whose client area is worked out
     FIcon: HICON;                   // the program's, for the title row ...
     FIconSize: Integer;             // ... at the DPI it was drawn for last
@@ -5008,12 +5133,12 @@ type
     function TitleSize(Form: TCustomForm; Size: Integer): Integer;
     procedure TitlePlaces(Form: TCustomForm; out Row, Items: TRect);
     function TitleHit(Form: TCustomForm; X, Y: Integer): Integer;
+    function PlaceCaptionButtons(Form: TCustomForm; const Row, Items: TRect; Left: Integer): Integer;
     procedure DrawTitleButtons(Form: TCustomForm; DC: HDC; const Row, Items: TRect; Ground: TColor);
     procedure DrawTitleRow(Form: TCustomForm; DC: HDC);
     procedure DrawCaption(Form: TCustomForm; DC: HDC; const R: TRect);
     procedure ShowTitle(Form: TCustomForm);
     procedure PaintTitleMouse(Form: TCustomForm);
-    procedure SetTitleMouse(Form: TCustomForm; Hot, Down: Integer);
     procedure TitleMessage(Form: TCustomForm; var Message: TMessage);
   public
     Ground, Pane: TColor;           // of the window, of its framed panels
@@ -5046,6 +5171,8 @@ type
 
 function DwmSetWindowAttribute(Wnd: HWND; Attribute: DWORD; Value: Pointer; Size: DWORD): HRESULT; stdcall;
   external 'dwmapi.dll';
+function DwmGetWindowAttribute(Wnd: HWND; Attribute: DWORD; Value: Pointer; Size: DWORD): HRESULT; stdcall;
+  external 'dwmapi.dll';
 
 // False: this Windows does not know the attribute
 function SetDwmValue(Wnd: HWND; Attribute, Value: DWORD): Boolean;
@@ -5059,11 +5186,23 @@ begin
   Result := @Shades[IsDark(Ground)];
 end;
 
+// of what is disabled on Ground
+function GrayInk(Ground: TColor): TColor;
+begin
+  Result := Inked(Ground, ShadeOn(Ground).Gray);
+end;
+
+// of a title's text on Ground, and of the buttons beside it
+function TitleInk(Ground: TColor; Active: Boolean): TColor;
+begin
+  Result := Inked(Ground, ShadeOn(Ground).Title[Active]);
+end;
+
 // a caption on Ground, in the themes with colours; grey while its control is disabled
 function CaptionColor(Control: TControl; Ground: TColor): TColor;
 begin
   if Control.Enabled then Result := TControlAccess(Control).Font.Color
-  else Result := Inked(Ground, ShadeOn(Ground).Gray);
+  else Result := GrayInk(Ground);
 end;
 
 // Ground under the mouse: darker, a dark one lighter
@@ -5117,6 +5256,25 @@ begin
   Bmp := GetCurrentObject(DC, OBJ_BITMAP);
   DeleteDC(DC);
   DeleteObject(Bmp);
+end;
+
+// DC's pixels, of a bitmap as large as R, seen by their opacity at R of the screen, in the window Wnd, which the mouse
+// goes through; 0: it is made, of Owner's and hidden
+procedure SetLayer(var Wnd: HWND; Owner: HWND; const R: TRect; DC: HDC; ExStyle: DWORD = 0);
+const
+  LayerStyle = $00080000 or WS_EX_TRANSPARENT or WS_EX_TOOLWINDOW or $08000000;   // layered, never active
+var
+  At, Zero: TPoint;
+  Size: TSize;
+begin
+  if Wnd = 0 then
+    Wnd := CreateWindowEx(LayerStyle or ExStyle, 'STATIC', nil, WS_POPUP or WS_DISABLED, 0, 0, 0, 0, Owner, 0,
+      HInstance, nil);
+  At := R.TopLeft;
+  Zero := Point(0, 0);
+  Size.cx := R.Right - R.Left;
+  Size.cy := R.Bottom - R.Top;
+  UpdateLayeredWindow(Wnd, 0, @At, @Size, DC, @Zero, 0, @ByOpacity, 2 {ULW_ALPHA});
 end;
 
 // a TColor as a pixel, and back
@@ -5509,7 +5667,7 @@ begin
   TextColor := Blend(MenuColor, Shade.Ink, Shade.Text);
   GrayColor := Blend(MenuColor, Shade.Ink, Shade.Gray);
   BarTextColor := Inked(Ground, ShadeOn(Ground).Text);
-  BarGrayColor := Inked(Ground, ShadeOn(Ground).Gray);
+  BarGrayColor := GrayInk(Ground);
   if FDark then DisabledColor := Blend(Pane, clBlack, 0.15)
   else if FTinted then DisabledColor := Blend(Pane, Ground, 0.4);
 end;
@@ -5623,9 +5781,8 @@ begin
   Result := TDialogCaption(PartOf(Form, TDialogCaption));
 end;
 
-// the colour Windows gives the line round an active window, when its user has chosen the accent colour for title bars
-// and borders; else its default
-function ActiveBorder: DWORD;
+// the accent colour Name of Windows' settings when its user has chosen it for title bars and borders, else Default
+function ChosenAccent(Name: PChar; Default: DWORD): DWORD;
 var
   Key: HKEY;
 
@@ -5638,10 +5795,10 @@ var
   end;
 
 begin
-  Result := DWMWA_COLOR_DEFAULT;
+  Result := Default;
   if RegOpenKeyEx(HKEY_CURRENT_USER, 'Software\Microsoft\Windows\DWM', 0, KEY_QUERY_VALUE, Key) <> ERROR_SUCCESS then
     Exit;
-  if (Value('ColorPrevalence') = 1) and (Value('AccentColor') <> 0) then Result := Value('AccentColor') and $FFFFFF;
+  if (Value('ColorPrevalence') = 1) and (Value(Name) <> 0) then Result := Value(Name) and $FFFFFF;
   RegCloseKey(Key);
 end;
 
@@ -5653,10 +5810,11 @@ var
   Line: DWORD;
 begin
   Color := ColorToRGB(Color);
-  SetDwmValue(Wnd, DWMWA_CAPTION_COLOR, Color);
-  SetDwmValue(Wnd, DWMWA_TEXT_COLOR, Inked(Color, ShadeOn(Color).Title[Active]));
+  FTitleColored := SetDwmValue(Wnd, DWMWA_CAPTION_COLOR, Color);
+  SetDwmValue(Wnd, DWMWA_TEXT_COLOR, TitleInk(Color, Active));
   if not WindowBorder then Line := DWMWA_COLOR_NONE
-  else if Active and (GetWindowLong(Wnd, GWL_STYLE) and (WS_CAPTION or WS_THICKFRAME) = 0) then Line := ActiveBorder
+  else if Active and (GetWindowLong(Wnd, GWL_STYLE) and (WS_CAPTION or WS_THICKFRAME) = 0) then
+    Line := ChosenAccent('AccentColor', DWMWA_COLOR_DEFAULT)
   else Line := DWMWA_COLOR_DEFAULT;
   SetDwmValue(Wnd, DWMWA_BORDER_COLOR, Line);
 end;
@@ -5695,6 +5853,94 @@ end;
 function TColorPainter.HasCaption(Form: TCustomForm): Boolean;
 begin
   Result := StylesAre(Form, 0, WS_CAPTION or WS_THICKFRAME) and (CaptionOf(Form) <> nil);
+end;
+
+// Form's title is drawn here, not by Windows
+function OwnTitle(Form: TCustomForm): Boolean;
+begin
+  Result := (Painter is TColorPainter) and
+    (TColorPainter(Painter).HasTitleRow(Form) or TColorPainter(Painter).HasCaption(Form));
+end;
+
+// nil: Form has no TThemeUiCaptionButtons
+function CaptionBarOf(Form: TCustomForm): TCaptionBar;
+begin
+  Result := TCaptionBar(PartOf(Form, TCaptionBar));
+end;
+
+procedure ShowCaptionBar(Form: TCustomForm);
+var
+  Bar: TCaptionBar;
+begin
+  Bar := CaptionBarOf(Form);
+  if Bar <> nil then Bar.Place;
+end;
+
+// the mouse is on the button Hit of Form's title
+function IsTitleHot(Form: TCustomForm; Hit: Integer): Boolean;
+begin
+  Result := (TitleMouse.Wnd = Form.Handle) and (TitleMouse.Hot = Hit);
+end;
+
+procedure SetTitleMouse(Form: TCustomForm; Hot, Down: Integer);
+begin
+  if Hot <> 0 then TrackLeave(Form.Handle);
+  if IsTitleHot(Form, Hot) and (TitleMouse.Down = Down) then Exit;
+  TitleMouse.Wnd := Form.Handle;
+  TitleMouse.Hot := Hot;
+  TitleMouse.Down := Down;
+  if OwnTitle(Form) then TColorPainter(Painter).PaintTitleMouse(Form) else CaptionBarOf(Form).StartFade;
+end;
+
+// The mouse on the buttons of Form's title that are drawn here: the TThemeUiCaptionButtons, and in a title of our own
+// those for Windows' commands. True: Windows gets nothing of it
+function TakeTitleMouse(Form: TCustomForm; var Message: TMessage): Boolean;
+var
+  Hit: Integer;
+  Command: WPARAM;
+  Button: TThemeUiCaptionButton;
+  Clicked: Boolean;
+begin
+  Hit := 0;
+  Button := nil;
+  if Message.Msg <> WM_NCMOUSELEAVE then
+    case Message.WParam of
+      HTCLOSE, HTMAXBUTTON, HTMINBUTTON:
+        if OwnTitle(Form) then Hit := Message.WParam;
+      CaptionHit..CaptionHit + $FF:
+        begin
+          Hit := Message.WParam;
+          Button := CaptionBarOf(Form)[Hit - CaptionHit];
+        end;
+    end;
+  Result := Hit <> 0;
+  if Result then Message.Result := 0;
+  if (Button <> nil) and not Button.Enabled then Hit := 0;
+  case Message.Msg of
+    WM_NCMOUSEMOVE:
+      if GetKeyState(VK_LBUTTON) < 0 then SetTitleMouse(Form, Hit, TitleMouse.Down) else SetTitleMouse(Form, Hit, 0);
+    WM_NCMOUSELEAVE:
+      SetTitleMouse(Form, 0, TitleMouse.Down);
+    WM_NCLBUTTONDOWN, WM_NCLBUTTONDBLCLK:
+      if (Hit <> 0) and ((Button = nil) or Button.TakesPress) then SetTitleMouse(Form, Hit, Hit);
+    WM_NCLBUTTONUP:
+      if Hit <> 0 then
+      begin
+        Clicked := TitleMouse.Down = Hit;
+        SetTitleMouse(Form, Hit, 0);
+        if not Clicked then Exit;
+        if Button <> nil then
+        begin
+          Button.Click;              // can free the form
+          Exit;
+        end;
+        if Hit = HTCLOSE then Command := SC_CLOSE
+        else if Hit = HTMINBUTTON then Command := SC_MINIMIZE
+        else if IsZoomed(Form.Handle) then Command := SC_RESTORE
+        else Command := SC_MAXIMIZE;
+        PostMessage(Form.Handle, WM_SYSCOMMAND, Command, 0);
+      end;
+  end;
 end;
 
 // Form's window without the frame that Windows draws for these styles
@@ -5865,6 +6111,7 @@ function TColorPainter.TitleHit(Form: TCustomForm; X, Y: Integer): Integer;
 var
   W, Row, Items: TRect;
   I: Integer;
+  Bar: TCaptionBar;
 begin
   Result := 0;
   GetWindowRect(Form.Handle, W);
@@ -5879,6 +6126,9 @@ begin
     Exit;
   end;
   if Result <> 0 then Exit;
+  Bar := CaptionBarOf(Form);
+  if Bar <> nil then Result := Bar.HitAt(X, Y);
+  if Result <> 0 then Exit;
   I := (Row.Right - 1 - X) div TitleSize(Form, TitleButtonWidth);
   if (I < TitleButtonCount(Form)) and (Y < Items.Bottom + TitleSize(Form, TitleRoom)) then Result := TitleButtons[I]
   else if X < Items.Left + TitleSize(Form, BarLead) then Result := HTSYSMENU
@@ -5886,36 +6136,65 @@ begin
   else Result := HTCAPTION;
 end;
 
+// Form's TThemeUiCaptionButtons laid out beside the buttons for Windows' commands, no further than Left; the result is
+// where all of them begin
+function TColorPainter.PlaceCaptionButtons(Form: TCustomForm; const Row, Items: TRect; Left: Integer): Integer;
+var
+  Bar: TCaptionBar;
+begin
+  Result := Row.Right - TitleButtonCount(Form) * TitleSize(Form, TitleButtonWidth);
+  Bar := CaptionBarOf(Form);
+  if Bar <> nil then
+    Result := Bar.Arrange(Rect(Left, Row.Top, Result, Items.Bottom + TitleSize(Form, TitleRoom)), TitleSize(Form, 96));
+end;
+
 // Form's buttons at the right of its title row or its caption, which is on Ground (TitlePlaces)
 procedure TColorPainter.DrawTitleButtons(Form: TCustomForm; DC: HDC; const Row, Items: TRect; Ground: TColor);
+
+  // the box under the mouse, for the button Hit in R; the result is the ink on it
+  function Box(const R: TRect; Hit: Integer; Open: Boolean = False): TColor;
+  var
+    Pressed: Boolean;
+  begin
+    Result := TitleInk(Ground, GetActiveWindow = Form.Handle);
+    if not Open and not IsTitleHot(Form, Hit) then Exit;
+    Pressed := Open or (TitleMouse.Down = Hit);
+    if Hit = HTCLOSE then
+    begin
+      Fill(DC, R, Blend(CloseHot, Ground, 0.15 * Ord(Pressed)));
+      Result := clWhite;
+    end
+    else
+    begin
+      Fill(DC, R, Hot(Ground, 1 + Ord(Pressed)));
+      Result := Inked(Ground, ShadeOn(Ground).Text);
+    end;
+  end;
+
 var
   R: TRect;
   Ink: TColor;
   Sign: Word;
   I, Width: Integer;
-  Pressed: Boolean;
+  Bar: TCaptionBar;
 begin
   Width := TitleSize(Form, TitleButtonWidth);
   for I := 0 to TitleButtonCount(Form) - 1 do
   begin
     R := Rect(Row.Right - (I + 1) * Width, Row.Top, Row.Right - I * Width, Items.Bottom + TitleSize(Form, TitleRoom));
-    Ink := Inked(Ground, ShadeOn(Ground).Title[GetActiveWindow = Form.Handle]);
-    if (FMouseForm = Form.Handle) and (FHot = TitleButtons[I]) then
-    begin
-      Pressed := FDown = FHot;
-      if FHot = HTCLOSE then
-      begin
-        Fill(DC, R, Blend(CloseHot, Ground, 0.15 * Ord(Pressed)));
-        Ink := clWhite;
-      end
-      else
-      begin
-        Fill(DC, R, Hot(Ground, 1 + Ord(Pressed)));
-        Ink := Inked(Ground, ShadeOn(Ground).Text);
-      end;
-    end;
+    Ink := Box(R, TitleButtons[I]);
     if (TitleButtons[I] = HTMAXBUTTON) and IsZoomed(Form.Handle) then Sign := RestoreSign else Sign := TitleSigns[I];
     Glyph(DC, Sign, TitleSize(Form, TitleSignSize), Rect(R.Left, Items.Top, R.Right, Items.Bottom), Ink, False);
+  end;
+  Bar := CaptionBarOf(Form);
+  if Bar = nil then Exit;
+  SelectObject(DC, CaptionFontAt(Bar.FDpi));
+  for I := 0 to Bar.ComponentCount - 1 do
+  begin
+    R := Bar[I].FPlace;
+    if IsRectEmpty(R) then Continue;
+    Ink := Bar[I].InkOn(Ground, Box(R, CaptionHit + I, Bar[I].IsOpen));
+    Bar[I].DrawContent(DC, Rect(R.Left, Items.Top, R.Right, Items.Bottom), Ink, Bar.FDpi);
   end;
 end;
 
@@ -5924,14 +6203,18 @@ procedure TColorPainter.DrawCaption(Form: TCustomForm; DC: HDC; const R: TRect);
 var
   Row, Items: TRect;
   Ground, Ink: TColor;
+  Name: string;
+  Left: Integer;
 begin
   Ground := TFormAccess(Form).Color;
   TitlePlaces(Form, Row, Items);
   if GetActiveWindow = Form.Handle then Ink := clWindowText else Ink := Blend(Ground, Shade.Ink, Shade.Gray);
   Fill(DC, R, Ground);
   SelectObject(DC, KeptFont(CaptionFont, CaptionSize, FW_BOLD));
-  Text(DC, TFormAccess(Form).Caption, Rect(CaptionOf(Form).FLeft, CaptionTop, Row.Right - TitleButtonCount(Form) *
-    TitleButtonWidth, Row.Bottom), DT_NOPREFIX or DT_END_ELLIPSIS, Ink);
+  Name := TFormAccess(Form).Caption;
+  Left := CaptionOf(Form).FLeft;
+  Text(DC, Name, Rect(Left, CaptionTop, PlaceCaptionButtons(Form, Row, Items, Left + TextWidth(DC, Name, DT_NOPREFIX)),
+    Row.Bottom), DT_NOPREFIX or DT_END_ELLIPSIS, Ink);
   DrawTitleButtons(Form, DC, Row, Items, Ground);
 end;
 
@@ -6003,8 +6286,7 @@ begin
   Name := Copy(Name, 1, I - 1);
   Gap := TitleSize(Form, NameGap);
   Pad := TitleSize(Form, NamePad);
-  R := Rect(Items.Right + Gap, Items.Top, Row.Right - Length(TitleButtons) * TitleSize(Form, TitleButtonWidth) - Gap,
-    Items.Bottom);
+  R := Rect(Items.Right + Gap, Items.Top, PlaceCaptionButtons(Form, Row, Items, Items.Right) - Gap, Items.Bottom);
   Room := R.Right - R.Left - 2 * Pad;
   if (Name <> '') and (Room > 2 * Pad) then
   begin
@@ -6039,22 +6321,10 @@ begin
   ReleaseDC(Form.Handle, DC);
 end;
 
-procedure TColorPainter.SetTitleMouse(Form: TCustomForm; Hot, Down: Integer);
-begin
-  if Hot <> 0 then TrackLeave(Form.Handle);
-  if (FMouseForm = Form.Handle) and (FHot = Hot) and (FDown = Down) then Exit;
-  FMouseForm := Form.Handle;
-  FHot := Hot;
-  FDown := Down;
-  PaintTitleMouse(Form);
-end;
-
 // The mouse on the title row's buttons and icon: Windows would draw buttons of its own there. The rest of the row is
 // Windows' business, by what WM_NCHITTEST tells it
 function TColorPainter.TakeMessage(Form: TCustomForm; var Message: TMessage): Boolean;
 var
-  Hit: Integer;
-  Command: WPARAM;
   W, Row, Items: TRect;
 begin
   Result := False;
@@ -6129,39 +6399,17 @@ begin
       YCursor := EnsureRange(YCursor, W.Top + Items.Top + TitleSize(Form, BarRise),
         W.Top + Items.Bottom - TitleSize(Form, BarSink) - 1);
   end;
-  Hit := 0;
-  if Message.Msg <> WM_NCMOUSELEAVE then
-    case Message.WParam of
-      HTCLOSE, HTMAXBUTTON, HTMINBUTTON: Hit := Message.WParam;
-    end;
-  Result := Hit <> 0;
-  case Message.Msg of
-    WM_NCMOUSEMOVE:
-      if GetKeyState(VK_LBUTTON) < 0 then SetTitleMouse(Form, Hit, FDown) else SetTitleMouse(Form, Hit, 0);
-    WM_NCMOUSELEAVE:
-      SetTitleMouse(Form, 0, FDown);
-    WM_NCLBUTTONDOWN, WM_NCLBUTTONDBLCLK:
-      if Result then SetTitleMouse(Form, Hit, Hit)
-      else if (Message.WParam = HTSYSMENU) and (Message.Msg = WM_NCLBUTTONDOWN) then
-      begin
-        PostMessage(Form.Handle, WM_SYSCOMMAND, SC_KEYMENU, Ord(' '));   // the window menu, as by Alt+Space
-        Result := True;
-      end
-      // Windows sizes only a window with this style, which is taken away again as that has begun (FormMessage)
-      else if HasCaption(Form) and (Message.WParam >= HTLEFT) and (Message.WParam <= HTBOTTOMRIGHT) then
-        SetWindowLong(Form.Handle, GWL_STYLE, GetWindowLong(Form.Handle, GWL_STYLE) or WS_THICKFRAME);
-    WM_NCLBUTTONUP:
-      if Result then
-      begin
-        if Hit = HTCLOSE then Command := SC_CLOSE
-        else if Hit = HTMINBUTTON then Command := SC_MINIMIZE
-        else if IsZoomed(Form.Handle) then Command := SC_RESTORE
-        else Command := SC_MAXIMIZE;
-        if Hit = FDown then PostMessage(Form.Handle, WM_SYSCOMMAND, Command, 0);
-        SetTitleMouse(Form, Hit, 0);
-      end;
-  end;
-  if Result then Message.Result := 0;
+  Result := TakeTitleMouse(Form, Message);
+  if Result or (Message.Msg <> WM_NCLBUTTONDOWN) and (Message.Msg <> WM_NCLBUTTONDBLCLK) then Exit;
+  if (Message.WParam = HTSYSMENU) and (Message.Msg = WM_NCLBUTTONDOWN) then
+  begin
+    PostMessage(Form.Handle, WM_SYSCOMMAND, SC_KEYMENU, Ord(' '));   // the window menu, as by Alt+Space
+    Message.Result := 0;
+    Result := True;
+  end
+  // Windows sizes only a window with this style, which is taken away again as that has begun (FormMessage)
+  else if HasCaption(Form) and (Message.WParam >= HTLEFT) and (Message.WParam <= HTBOTTOMRIGHT) then
+    SetWindowLong(Form.Handle, GWL_STYLE, GetWindowLong(Form.Handle, GWL_STYLE) or WS_THICKFRAME);
 end;
 
 // what the title row or a dialog's caption adds to a message the form has handled
@@ -6292,8 +6540,6 @@ end;
 // The window of a menu's shadow, behind the menu Wnd: the shadow, the line round the menu and the pixels of its corners
 // that are only partly the menu's, all see-through. The menu's own window is cut down to its whole pixels
 procedure ShowShadow(Wnd: HWND; Ground: TColor);
-const
-  ExStyle = $00080000 or WS_EX_TRANSPARENT or WS_EX_TOOLWINDOW or WS_EX_TOPMOST or $08000000;   // layered, never active
 
   // the part of a Gaussian blur's weight before Z
   function Weight(Z: Single): Single;
@@ -6309,7 +6555,7 @@ const
   end;
 
 var
-  Shadow: HWND;
+  Shadow, Made: HWND;
   R: TRect;
   W, H, X, Y, I, Inner, Dpi, Radius, Room, Lower, Blur: Integer;
   Across: array of Single;
@@ -6317,7 +6563,6 @@ var
   DC: HDC;
   Bits: PPixels;
   Region, Pixel: HRGN;
-  At, Zero: TPoint;
   Size: TSize;
 
   function Channel(Value: Byte): Cardinal;
@@ -6377,15 +6622,10 @@ begin
     end;
   end;
   SetWindowRgn(Wnd, Region, True);
-  Shadow := GetProp(Wnd, ShadowProp);
-  if Shadow = 0 then
-  begin
-    Shadow := CreateWindowEx(ExStyle, 'STATIC', nil, WS_POPUP or WS_DISABLED, 0, 0, 0, 0, 0, 0, HInstance, nil);
-    SetProp(Wnd, ShadowProp, Shadow);
-  end;
-  At := Point(R.Left - Room, R.Top - Room);
-  Zero := Point(0, 0);
-  UpdateLayeredWindow(Shadow, 0, @At, @Size, DC, @Zero, 0, @ByOpacity, 2 {ULW_ALPHA});
+  Made := GetProp(Wnd, ShadowProp);
+  Shadow := Made;
+  SetLayer(Shadow, 0, Bounds(R.Left - Room, R.Top - Room, Size.cx, Size.cy), DC, WS_EX_TOPMOST);
+  if Made = 0 then SetProp(Wnd, ShadowProp, Shadow);
   FreeWithBitmap(DC);
   SetWindowPos(Shadow, Wnd, 0, 0, 0, 0, SWP_NOMOVE or SWP_NOSIZE or SWP_NOACTIVATE or SWP_SHOWWINDOW);
 end;
@@ -6430,10 +6670,13 @@ begin
   RestoreDC(DC, Saved);
 end;
 
-// blended with what is there in a bitmap of its own: the single pixels of a DC take long
-procedure TColorPainter.Arrow(DC: HDC; X, Y: Integer; Down: Boolean; Color: TColor; Dpi: Integer);
 const
-  Wide = 4;                    // one half of the chevron pointing down, from its end to its middle, at 96 dpi
+  ChevronHalf = 4;             // of its width, pointing down, at 96 dpi
+
+// An arrow of two lines, blended with what is there in a bitmap of its own: the single pixels of a DC take long
+procedure Chevron(DC: HDC; X, Y: Integer; Down: Boolean; Color: TColor; Dpi: Integer);
+const
+  Wide = ChevronHalf;          // one half, from its end to its middle
   Deep = 5;
   // how much of each of its pixels it covers, in %
   Cover: array[0..Deep - 1, 0..Wide - 1] of Byte =
@@ -6499,6 +6742,607 @@ begin
     end;
   BitBlt(DC, X, Y, Size, Size, ArrowDC, 0, 0, SRCCOPY);
 end;
+
+procedure TColorPainter.Arrow(DC: HDC; X, Y: Integer; Down: Boolean; Color: TColor; Dpi: Integer);
+begin
+  Chevron(DC, X, Y, Down, Color, Dpi);
+end;
+
+{ TThemeUiCaptionButton }
+
+constructor TThemeUiCaptionButton.Create(AOwner: TComponent);
+var
+  Bar: TCaptionBar;
+begin
+  Bar := CaptionBarOf(AOwner as TCustomForm);
+  if Bar = nil then Bar := TCaptionBar.Create(AOwner);
+  inherited Create(Bar);
+  SetOrder(0);
+end;
+
+// the bar is laid out again without the button, but for one that goes itself: that has no components by then
+destructor TThemeUiCaptionButton.Destroy;
+var
+  Bar: TComponent;
+begin
+  if FFreed <> nil then FFreed^ := True;
+  Bar := Owner;
+  inherited Destroy;
+  if Bar <> nil then TCaptionBar(Bar).Place;
+end;
+
+procedure TThemeUiCaptionButton.Notification(AComponent: TComponent; Operation: TOperation);
+begin
+  inherited Notification(AComponent, Operation);
+  if (Operation = opRemove) and (AComponent = FMenu) then FMenu := nil;
+end;
+
+procedure TThemeUiCaptionButton.WndProc(var Message: TMessage);
+begin
+  inherited WndProc(Message);
+  case Message.Msg of
+    CM_TEXTCHANGED, CM_ENABLEDCHANGED, CM_VISIBLECHANGED: Changed;
+  end;
+end;
+
+// the title bar as the button is now; the last messages come without an owner
+procedure TThemeUiCaptionButton.Changed;
+begin
+  if (Owner <> nil) and not (csDestroying in ComponentState) then TCaptionBar(Owner).Place;
+end;
+
+// the bar has its buttons in the order of their places
+procedure TThemeUiCaptionButton.SetOrder(Value: Integer);
+var
+  Bar: TCaptionBar;
+  I, Before: Integer;
+begin
+  Bar := TCaptionBar(Owner);
+  Before := 0;
+  for I := 0 to Bar.ComponentCount - 1 do
+    if (Bar[I] <> Self) and ((Bar[I].Order < Value) or (Bar[I].Order = Value) and (I < ComponentIndex)) then
+      Inc(Before);
+  FOrder := Value;
+  ComponentIndex := Before;
+  Changed;
+end;
+
+procedure TThemeUiCaptionButton.SetMinWidth(Value: Integer);
+begin
+  FMinWidth := Value;
+  Changed;
+end;
+
+procedure TThemeUiCaptionButton.SetMaxWidth(Value: Integer);
+begin
+  FMaxWidth := Value;
+  Changed;
+end;
+
+procedure TThemeUiCaptionButton.SetMenu(Value: TPopupMenu);
+begin
+  FMenu := Value;
+  if Value <> nil then Value.FreeNotification(Self);
+end;
+
+procedure TThemeUiCaptionButton.SetDropArrow(Value: Boolean);
+begin
+  FDropArrow := Value;
+  Changed;
+end;
+
+procedure TThemeUiCaptionButton.SetGlyph(Value: WideChar);
+begin
+  FGlyph := Value;
+  Changed;
+end;
+
+procedure TThemeUiCaptionButton.SetEmptyText(const Value: string);
+begin
+  FEmptyText := Value;
+  Changed;
+end;
+
+function TThemeUiCaptionButton.ShowsGlyph: Boolean;
+begin
+  Result := (FGlyph <> #0) and (WindowsBuild >= 10240);
+end;
+
+function TThemeUiCaptionButton.ShownText: string;
+begin
+  Result := Caption;
+  if Result = '' then Result := FEmptyText;
+end;
+
+// Ink, or the grey of a button that is disabled or shows its EmptyText
+function TThemeUiCaptionButton.InkOn(Ground, Ink: TColor): TColor;
+begin
+  if Enabled and ((Caption <> '') or ShowsGlyph) then Result := Ink else Result := GrayInk(Ground);
+end;
+
+// its menu is open
+function TThemeUiCaptionButton.IsOpen: Boolean;
+begin
+  Result := FFreed <> nil;
+end;
+
+// The mouse is pressed on the button. False: that closed its menu and came here after it, which is not to open it again
+function TThemeUiCaptionButton.TakesPress: Boolean;
+begin
+  Result := (FClosedAt = 0) or (Cardinal(GetMessageTime) > FClosedAt);
+  FClosedAt := 0;
+end;
+
+procedure TThemeUiCaptionButton.Click;
+begin
+  if FMenu <> nil then DropDown else inherited Click;
+end;
+
+procedure TThemeUiCaptionButton.DropDown;
+var
+  Bar: TCaptionBar;
+  P: TPoint;
+  Freed: Boolean;
+begin
+  Bar := TCaptionBar(Owner);
+  // a modal form has the input
+  if (FMenu = nil) or IsOpen or IsRectEmpty(FPlace) or not IsWindowEnabled(Bar.Form.Handle) then Exit;
+  Freed := False;
+  FFreed := @Freed;
+  try
+    Changed;
+    P := Bar.Corner;
+    FMenu.PopupComponent := Self;
+    FMenu.Popup(P.X + FPlace.Left, P.Y + FPlace.Bottom);
+  finally
+    // the form can be closed while its menu is open
+    if not Freed then
+    begin
+      FFreed := nil;
+      FLevel := 0;
+      FClosedAt := GetTickCount;
+      TitleMouse.Hot := 0;     // the menu had the mouse: its next move over the button shows it again
+      Changed;
+    end;
+  end;
+end;
+
+// half the text's height at each side, as beside the next button
+function TThemeUiCaptionButton.ContentWidth(DC: HDC; Dpi: Integer): Integer;
+var
+  High: Integer;
+begin
+  High := TextHeight(DC);
+  if ShowsGlyph then
+  begin
+    Result := Max(ThemeUi_AtDpi(TitleSignSize, Dpi) + High, 2 * High);
+    Exit;
+  end;
+  Result := TextWidth(DC, ShownText, DT_HIDEPREFIX) + High;
+  if not FDropArrow then Exit;
+  Inc(Result, 2 * ThemeUi_AtDpi(ChevronHalf, Dpi));
+  if ShownText <> '' then Inc(Result, High div 4);
+end;
+
+procedure TThemeUiCaptionButton.DrawContent(DC: HDC; R: TRect; Ink: TColor; Dpi: Integer);
+var
+  High, Half: Integer;
+begin
+  if ShowsGlyph then
+  begin
+    ThemeUi.Glyph(DC, Ord(FGlyph), ThemeUi_AtDpi(TitleSignSize, Dpi), R, Ink, False);
+    Exit;
+  end;
+  High := TextHeight(DC);
+  InflateRect(R, -(High div 2), 0);
+  if FDropArrow then
+  begin
+    Half := ThemeUi_AtDpi(ChevronHalf, Dpi);
+    Chevron(DC, R.Right - Half - 1, (R.Top + R.Bottom) div 2, True, Ink, Dpi);
+    Dec(R.Right, 2 * Half + High div 4);
+  end;
+  // an odd pixel goes over the text, not under it as by DT_VCENTER: it stands as the signs and the arrow do
+  Inc(R.Top, (R.Bottom - R.Top - High) and 1);
+  ThemeUi.Text(DC, ShownText, R, DT_HIDEPREFIX or DT_END_ELLIPSIS, Ink);
+end;
+
+{ TCaptionBar }
+
+constructor TCaptionBar.Create(AOwner: TComponent);
+begin
+  inherited Create(AOwner);
+  FActive := Form.HandleAllocated and (GetActiveWindow = Form.Handle);
+end;
+
+destructor TCaptionBar.Destroy;
+begin
+  if IsWindow(FLayer) then DestroyWindow(FLayer);
+  inherited Destroy;
+end;
+
+function TCaptionBar.Form: TCustomForm;
+begin
+  Result := TCustomForm(FControl);
+end;
+
+// of the form's window, on the screen
+function TCaptionBar.Corner: TPoint;
+var
+  W: TRect;
+begin
+  GetWindowRect(Form.Handle, W);
+  Result := W.TopLeft;
+end;
+
+// the buttons are on Windows' title bar
+function TCaptionBar.IsSeen: Boolean;
+begin
+  Result := (FLayer <> 0) and IsWindowVisible(FLayer);
+end;
+
+function TCaptionBar.GetButton(Index: Integer): TThemeUiCaptionButton;
+begin
+  Result := TThemeUiCaptionButton(Components[Index]);
+end;
+
+// The buttons from the right of Room on, at Dpi, each half the text's height from the one before it; one that would
+// begin left of Room has no place, nor have those after it. The result is where the last one begins
+function TCaptionBar.Arrange(const Room: TRect; Dpi: Integer): Integer;
+var
+  DC: HDC;
+  High, I, X, W: Integer;
+  Fits: Boolean;
+begin
+  Result := Room.Right;
+  FDpi := Dpi;
+  DC := GetDC(0);
+  SelectObject(DC, CaptionFontAt(Dpi));
+  High := TextHeight(DC);
+  Fits := Room.Bottom - Room.Top >= High;
+  X := Room.Right;
+  for I := 0 to ComponentCount - 1 do
+  begin
+    Buttons[I].FPlace := Rect(0, 0, 0, 0);
+    if not Fits or not Buttons[I].Visible then Continue;
+    W := Max(Buttons[I].ContentWidth(DC, Dpi), High * Buttons[I].MinWidth);
+    if Buttons[I].MaxWidth > 0 then W := Min(W, High * Buttons[I].MaxWidth);
+    Dec(X, High div 2 + W);
+    Fits := X >= Room.Left + High;
+    if not Fits then Continue;
+    Buttons[I].FPlace := Rect(X, Room.Top, X + W, Room.Bottom);
+    Result := X;
+  end;
+  ReleaseDC(0, DC);
+end;
+
+// the button at X, Y from the window's corner, as WM_NCHITTEST tells it; 0: none
+function TCaptionBar.HitAt(X, Y: Integer): Integer;
+var
+  I: Integer;
+begin
+  Result := 0;
+  for I := 0 to ComponentCount - 1 do
+    if PtInRect(Buttons[I].FPlace, Point(X, Y)) then Result := CaptionHit + I;
+end;
+
+// the colour of Windows' title bar
+function TCaptionBar.TitleGround: TColor;
+const
+  Names: array[Boolean] of PChar = ('AccentColorInactive', 'AccentColor');
+begin
+  if (Painter is TColorPainter) and (TColorPainter(Painter).FTitleColored or IsDark(TColorPainter(Painter).Ground)) then
+    Result := TColorPainter(Painter).Ground
+  else
+    Result := ChosenAccent(Names[FActive], clWhite);
+end;
+
+// where the caption in Windows' title bar ends, which begins at Left
+function TCaptionBar.TextEnd(Left, Dpi: Integer): Integer;
+var
+  Metrics: TNonClientMetrics;
+  DC: HDC;
+begin
+  Result := Left;
+  FillChar(Metrics, SizeOf(Metrics), 0);
+  Metrics.cbSize := SizeOf(Metrics);
+  if not SystemParametersInfo(SPI_GETNONCLIENTMETRICS, SizeOf(Metrics), @Metrics, 0) then Exit;
+  DC := GetDC(0);
+  SelectObject(DC, KeptFont(Metrics.lfCaptionFont.lfFaceName, MulDiv(Abs(Metrics.lfCaptionFont.lfHeight), Dpi,
+    Screen.PixelsPerInch), Metrics.lfCaptionFont.lfWeight));
+  Inc(Result, TextWidth(DC, TFormAccess(Form).Caption, DT_NOPREFIX));
+  ReleaseDC(0, DC);
+end;
+
+// What Windows' title bar leaves between the caption and the buttons for its commands, from the window's corner. False:
+// no title bar of Windows' is seen
+function TCaptionBar.FindRoom(out Room: TRect): Boolean;
+var
+  Wnd: HWND;
+  Hook: TComponent;
+  W, Commands, Frame: TRect;
+  Corner, Last: TPoint;
+  Wide, Shown, Border: Integer;
+
+  // a length on the screen, as DWM tells it, in the window's own pixels: Windows scales a program that does not know
+  // the monitor's DPI
+  function Own(Size: Integer): Integer;
+  begin
+    Result := MulDiv(Size, Wide, Shown);
+  end;
+
+begin
+  Result := False;
+  if not Form.HandleAllocated or (Form.Parent <> nil) or OwnTitle(Form) then Exit;
+  Wnd := Form.Handle;
+  if not IsWindowVisible(Wnd) or IsIconic(Wnd) or IsIconic(Application.Handle) then Exit;
+  Hook := PartOf(Form, TFormHook);
+  if (Hook <> nil) and TFormHook(Hook).FHidden then Exit;
+  GetWindowRect(Wnd, W);
+  Wide := W.Right - W.Left;
+  if (Wide <= 0) or (DwmGetWindowAttribute(Wnd, DWMWA_CAPTION_BUTTON_BOUNDS, @Commands, SizeOf(Commands)) <> S_OK) or
+    IsRectEmpty(Commands) then Exit;
+  Shown := Wide;
+  Corner := W.TopLeft;
+  Last := Point(W.Right - 1, W.Bottom - 1);
+  if Assigned(ScreenPoint) and ScreenPoint(Wnd, Corner) and ScreenPoint(Wnd, Last) and (Last.X >= Corner.X) then
+    Shown := Last.X - Corner.X + 1
+  else
+    Corner := W.TopLeft;
+  // in a scaled window the buttons' sizes are the screen's, but their place is from the right of one as wide as Wide
+  Room := Rect(0, Own(Commands.Top), Own(Commands.Left + Shown - Wide), Own(Commands.Bottom));
+  // the frame that is seen begins inside the window, and a maximized one's is off the screen
+  if DwmGetWindowAttribute(Wnd, DWMWA_EXTENDED_FRAME_BOUNDS, @Frame, SizeOf(Frame)) = S_OK then
+  begin
+    Room.Left := Own(Frame.Left - Corner.X);
+    Room.Top := Max(Room.Top, Own(Frame.Top - Corner.Y));
+  end;
+  if IsZoomed(Wnd) then
+    Room.Top := Max(Room.Top, Screen.MonitorFromWindow(Wnd).WorkareaRect.Top - W.Top)
+  else
+  begin
+    // the line round the window stays over the buttons
+    if DwmGetWindowAttribute(Wnd, DWMWA_VISIBLE_FRAME_BORDER_THICKNESS, @Border, SizeOf(Border)) <> S_OK then
+      Border := 1;
+    Inc(Room.Top, Own(Border));
+  end;
+  // a dialog's title bar is lower than its buttons
+  Room.Bottom := Min(Room.Bottom, ClientPlace(Wnd, Frame).Top);
+  // the icon has a square
+  Room.Left := TextEnd(Room.Left + Room.Bottom - Room.Top, ThemeUi_DpiOf(Wnd));
+  Result := True;
+end;
+
+// the buttons as they and the form are now
+procedure TCaptionBar.Place;
+var
+  Room: TRect;
+  I: Integer;
+begin
+  if FindRoom(Room) then
+  begin
+    FArea := Rect(Arrange(Room, ThemeUi_DpiOf(Form.Handle)), Room.Top, 0, Room.Bottom);
+    for I := 0 to ComponentCount - 1 do FArea.Right := Max(FArea.Right, Buttons[I].FPlace.Right);
+    if IsRectEmpty(FArea) then Hide
+    else
+    begin
+      Paint;
+      KeepOver;
+    end;
+    Exit;
+  end;
+  Hide;
+  if OwnTitle(Form) then TColorPainter(Painter).PaintTitleMouse(Form);
+end;
+
+procedure TCaptionBar.Hide;
+begin
+  if FLayer <> 0 then ShowWindow(FLayer, SW_HIDE);
+end;
+
+// of FLayer, which Windows can change without a message to the form
+function LayerWndProc(Wnd: HWND; Msg: UINT; WParam: WPARAM; LParam: LPARAM): LRESULT; stdcall;
+begin
+  Result := DefWindowProc(Wnd, Msg, WParam, LParam);
+  if Msg = WM_WINDOWPOSCHANGED then TCaptionBar(GetWindowLongPtr(Wnd, GWL_USERDATA)).KeepOver;
+end;
+
+// The window over Windows' title bar. The buttons draw white on black, so that the pixels tell how much of each is ink;
+// with that come the ink's colour and, where no ink is, the see-through box under the mouse
+procedure TCaptionBar.Paint;
+var
+  DC: HDC;
+  Bits: PPixels;
+  R: TRect;
+  Ground, Ink: TColor;
+  Pixel: Cardinal;
+  Dark, Made: Boolean;
+  Mixed: array[Byte] of Cardinal;      // the pixel for each part of ink
+  I, K, X, Y, Over, Rest, Wide: Integer;
+
+  function Channel(Value: Byte): Cardinal;
+  begin
+    Result := (Value * K + 255 * Ord(Dark) * Rest) div 255;
+  end;
+
+begin
+  Ground := TitleGround;
+  Dark := IsDark(Ground);
+  Wide := FArea.Right - FArea.Left;
+  DC := PixelDC(Wide, FArea.Bottom - FArea.Top, Bits);
+  SetWindowOrgEx(DC, FArea.Left, FArea.Top, nil);
+  SelectObject(DC, CaptionFontAt(FDpi));
+  for I := 0 to ComponentCount - 1 do
+    if not IsRectEmpty(Buttons[I].FPlace) then Buttons[I].DrawContent(DC, Buttons[I].FPlace, clWhite, FDpi);
+  SetWindowOrgEx(DC, 0, 0, nil);
+  GdiFlush;                    // the pixels are there
+  for I := 0 to ComponentCount - 1 do
+  begin
+    R := Buttons[I].FPlace;
+    if IsRectEmpty(R) then Continue;
+    Ink := Buttons[I].InkOn(Ground, TitleInk(Ground, FActive));
+    if Buttons[I].IsOpen or IsTitleHot(Form, CaptionHit + I) and (TitleMouse.Down = CaptionHit + I) then
+      Over := PressedOver[Dark]
+    else Over := HotOver[Dark] * Buttons[I].FLevel div 255;
+    for K := 0 to 255 do
+    begin
+      Rest := Over * (255 - K) div 255;
+      Mixed[K] := Cardinal(K + Rest) shl 24 or Channel(GetRValue(Ink)) shl 16 or Channel(GetGValue(Ink)) shl 8 or
+        Channel(GetBValue(Ink));
+    end;
+    OffsetRect(R, -FArea.Left, -FArea.Top);
+    for Y := R.Top to R.Bottom - 1 do
+      for X := R.Left to R.Right - 1 do
+      begin
+        // ClearType has another part of ink in each colour: their mean has no colour
+        Pixel := Bits[Y * Wide + X];
+        Bits[Y * Wide + X] := Mixed[((Pixel and $FF) + (Pixel shr 8) and $FF + (Pixel shr 16) and $FF) div 3];
+      end;
+  end;
+  R := FArea;
+  OffsetRect(R, Corner.X, Corner.Y);
+  Made := FLayer = 0;
+  SetLayer(FLayer, Form.Handle, R, DC);
+  if Made then
+  begin
+    SetWindowLongPtr(FLayer, GWL_USERDATA, LONG_PTR(Self));
+    SetWindowLongPtr(FLayer, GWL_WNDPROC, LONG_PTR(@LayerWndProc));
+  end;
+  FreeWithBitmap(DC);
+  if not IsSeen then ShowWindow(FLayer, SW_SHOWNOACTIVATE);
+end;
+
+function IsTopmost(Wnd: HWND): Boolean;
+begin
+  Result := GetWindowLong(Wnd, GWL_EXSTYLE) and WS_EX_TOPMOST <> 0;
+end;
+
+// the window lies over the form and is a topmost one just when the form is
+function TCaptionBar.IsOver: Boolean;
+var
+  Over: HWND;
+begin
+  Over := GetWindow(Form.Handle, GW_HWNDPREV);
+  while (Over <> 0) and (Over <> FLayer) do Over := GetWindow(Over, GW_HWNDPREV);
+  Result := (Over <> 0) and (IsTopmost(FLayer) = IsTopmost(Form.Handle));
+end;
+
+// The order is put right once a change of it is over (Fade): in the midst of it one of the windows has not changed yet
+procedure TCaptionBar.KeepOver;
+begin
+  if IsSeen and not IsOver then StartTimer;
+end;
+
+// A form that is made a topmost one comes to lie over the window at times. At others Windows changes the window alone,
+// as with any window a form owns, and leaves the form as it was without telling it: that is made up for here
+procedure TCaptionBar.PutOver;
+
+  procedure Put(Wnd, After: HWND);
+  begin
+    SetWindowPos(Wnd, After, 0, 0, 0, 0, SWP_NOMOVE or SWP_NOSIZE or SWP_NOOWNERZORDER or SWP_NOACTIVATE);
+  end;
+
+begin
+  if IsTopmost(FLayer) and not IsTopmost(Form.Handle) then Put(Form.Handle, HWND_TOPMOST)
+  else if IsTopmost(Form.Handle) and not IsTopmost(FLayer) then Put(FLayer, HWND_TOPMOST);
+  if not IsOver then Put(FLayer, GetWindow(Form.Handle, GW_HWNDPREV));
+end;
+
+procedure TCaptionBar.StartTimer;
+begin
+  FFadedAt := GetTickCount;
+  SetTimer(Form.Handle, WPARAM(Self), 15, nil);
+end;
+
+// The mouse has come to a button or left one: a press is seen at once, the box under the mouse comes and goes slowly.
+// It goes while the form is minimized too, which would have it still when it comes back
+procedure TCaptionBar.StartFade;
+begin
+  StartTimer;
+  if IsSeen then Paint;
+end;
+
+procedure TCaptionBar.Fade;
+var
+  I, Passed: Integer;
+  Hot, Going: Boolean;
+begin
+  Passed := GetTickCount - FFadedAt;
+  Inc(FFadedAt, Passed);
+  Going := False;
+  for I := 0 to ComponentCount - 1 do
+  begin
+    Hot := IsTitleHot(Form, CaptionHit + I);
+    if Hot then Buttons[I].FLevel := Min(Buttons[I].FLevel + 255 * Passed div FadeIn, 255)
+    else Buttons[I].FLevel := Max(Buttons[I].FLevel - 255 * Passed div FadeOut, 0);
+    Going := Going or (Buttons[I].FLevel <> 255 * Ord(Hot));
+  end;
+  if not Going then KillTimer(Form.Handle, WPARAM(Self));
+  if not IsSeen then Exit;
+  Paint;
+  if not IsOver then PutOver;
+end;
+
+// without a theme too; not once the form is destroyed, which takes the buttons with it
+procedure TCaptionBar.Take(var Message: TMessage);
+begin
+  if (csDestroying in ComponentState) or (Message.Msg = CM_RELEASE) then FOldProc(Message) else WndProc(Message);
+end;
+
+procedure TCaptionBar.WndProc(var Message: TMessage);
+var
+  P: TPoint;
+  I, Hit: Integer;
+begin
+  // Windows does not always ask its own title bar by WM_NCHITTEST what the mouse is on
+  if (Message.Msg >= WM_NCMOUSEMOVE) and (Message.Msg <= WM_NCMBUTTONDBLCLK) and (Message.WParam = HTCAPTION) and
+    IsSeen then
+  begin
+    P := Corner;
+    Hit := HitAt(TWMNCHitMessage(Message).XCursor - P.X, TWMNCHitMessage(Message).YCursor - P.Y);
+    if Hit <> 0 then Message.WParam := Hit;
+  end;
+  case Message.Msg of
+    WM_NCMOUSEMOVE, WM_NCMOUSELEAVE, WM_NCLBUTTONDOWN, WM_NCLBUTTONDBLCLK, WM_NCLBUTTONUP:
+      if not OwnTitle(Form) and TakeTitleMouse(Form, Message) then Exit;
+    WM_TIMER:
+      if Message.WParam = WPARAM(Self) then
+      begin
+        Fade;
+        Exit;
+      end;
+    WM_DESTROY:
+      begin
+        // Windows destroys it with the form's window, whose it is, and the timer. The form can get a new one
+        FLayer := 0;
+        for I := 0 to ComponentCount - 1 do Buttons[I].FLevel := 0;
+      end;
+  end;
+  inherited WndProc(Message);
+  case Message.Msg of
+    WM_WINDOWPOSCHANGED:
+      if IsSeen and (PWindowPos(Message.LParam)^.flags and
+        (SWP_NOSIZE or SWP_FRAMECHANGED or SWP_SHOWWINDOW or SWP_HIDEWINDOW) = SWP_NOSIZE) then
+      begin
+        P := Corner;
+        SetWindowPos(FLayer, 0, P.X + FArea.Left, P.Y + FArea.Top, 0, 0,
+          SWP_NOSIZE or SWP_NOZORDER or SWP_NOOWNERZORDER or SWP_NOACTIVATE);
+        KeepOver;
+      end
+      else if not OwnTitle(Form) then Place;
+    WM_SETTEXT, WM_DPICHANGED, WM_SETTINGCHANGE, WM_THEMECHANGED, WM_SYSCOLORCHANGE,
+      $0320 {WM_DWMCOLORIZATIONCOLORCHANGED}:
+      if not OwnTitle(Form) then Place;
+    WM_SHOWWINDOW:
+      if Message.WParam = 0 then Hide;
+    WM_NCACTIVATE:
+      begin
+        FActive := Message.WParam <> 0;
+        if IsSeen then Paint;
+      end;
+  end;
+end;
+
+{ TColorPainter }
 
 function TColorPainter.LineColor(Ground: TColor): TColor;
 begin
@@ -7696,7 +8540,7 @@ var
   SetMode: function(Mode: Integer): Integer; stdcall;
 begin
   // SetPreferredAppMode, without a name, from Windows 10 1903 on (another function before that)
-  if (Win32MajorVersion < 10) or (Win32BuildNumber < 18362) then Exit;
+  if WindowsBuild < 18362 then Exit;
   @SetMode := GetProcAddress(GetModuleHandle(StyleLib), PAnsiChar(135));
   if Assigned(SetMode) then SetMode(Modes[Dark]);
 end;
@@ -7855,6 +8699,19 @@ begin
   Result := IsDark(ThemeGround(Name));
 end;
 
+function RtlGetVersion(var Info: TOSVersionInfoW): Longint; stdcall; external 'ntdll.dll';
+
+// not Win32BuildNumber: Windows 10 and 11 say that they are Windows 8 to a program whose manifest does not name them
+function BuildOfWindows: DWORD;
+var
+  Info: TOSVersionInfoW;
+begin
+  FillChar(Info, SizeOf(Info), 0);
+  Info.dwOSVersionInfoSize := SizeOf(Info);
+  RtlGetVersion(Info);
+  Result := Info.dwBuildNumber;
+end;
+
 procedure FreeAll;
 var
   I: Integer;
@@ -7876,6 +8733,8 @@ initialization
   @WindowDpi := GetProcAddress(GetModuleHandle(user32), 'GetDpiForWindow');
   @MetricsForDpi := GetProcAddress(GetModuleHandle(user32), 'GetSystemMetricsForDpi');
   @MonitorDpi := GetProcAddress(LoadLibrary('shcore.dll'), 'GetDpiForMonitor');
+  @ScreenPoint := GetProcAddress(GetModuleHandle(user32), 'LogicalToPhysicalPointForPerMonitorDPI');
+  WindowsBuild := BuildOfWindows;
 
 finalization
   FreeAll;
